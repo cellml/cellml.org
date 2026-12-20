@@ -1,0 +1,20 @@
+---
+title: "1962_noble"
+date: "2007-06-29T21:33:15+12:00"
+lastmod: "2007-06-29T21:33:15+12:00"
+url: "/Members/andre/andre-s-model-repository/1962Noble/"
+weight: 2
+ploneType: "Document"
+plonePath: "/Members/andre/andre-s-model-repository/1962Noble"
+---
+<p>My implementation of the classical 1962 Noble cardiac model. Originally a CellML 1.0 model, I have added an interface which lets me import it and turn its self-pacing on and off.</p>
+<dl class="docutils">
+<dt>cellml/models/1962_noble/1962_noble.xml</dt>
+<dd>The main body of the 1962 Noble model wrapped by an interface component which provides the way to control certain boundary conditions.</dd>
+<dt>cellml/models/1962_noble/experiments/free-running.xml</dt>
+<dd>Imports <tt class="docutils literal"><span class="pre">../1962_noble.xml</span></tt> and sets the boundary conditions required to allow the model to act as a pacemaker. Imports required units from <tt class="docutils literal"><span class="pre">../../common/units.xml</span></tt>. Defines the some simulation metadata to run the model for a few cycles.</dd>
+<dt>cellml/models/1962_noble/experiments/periodic-stimulus.xml</dt>
+<dd>Imports <tt class="docutils literal"><span class="pre">../1962_noble.xml</span></tt> and sets the boundary conditions required to pace the model using a periodic stimulus. Defines the periodic stimulus by importing <tt class="docutils literal"><span class="pre">../../../protocols/periodic-IStim.xml</span></tt> and setting the stimulus parameters. Imports required units from <tt class="docutils literal"><span class="pre">../../common/units.xml</span></tt>. Defines the some simulation metadata to run the model for a few cycles.</dd>
+</dl>
+<p></p>
+

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This CellML file was generated on 27/05/2008 at 11:02:59 at a.m. using:
+
+COR (0.9.31.955)
+Copyright 2002-2008 Dr Alan Garny
+http://COR.physiol.ox.ac.uk/ - COR@physiol.ox.ac.uk
+
+CellML 1.0 was used to generate this model
+http://www.CellML.org/
+-->
+<model name="MyModel1" cmeta:id="MyModel1" xmlns="http://www.cellml.org/cellml/1.1#" xmlns:cellml="http://www.cellml.org/cellml/1.1#" xmlns:cmeta="http://www.cellml.org/metadata/1.0#"
+xmlns:xlink="http://www.w3.org/1999/xlink">
+
+   <units xmlns="http://www.cellml.org/cellml/1.0#" name="uM">
+      <unit units="mole" prefix="micro"/>
+      <unit units="liter" exponent="-1"/>
+   </units>
+   <units xmlns="http://www.cellml.org/cellml/1.0#" name="millivolt">
+      <unit units="volt" prefix="milli"/>
+   </units>
+   
+     <import xlink:href="tutorial3sub.cellml">
+	             <component name="intracellular" component_ref="firstComponent" />
+       </import>
+   
+   <component xmlns="http://www.cellml.org/cellml/1.0#" name="secondComponent">
+      <variable name="C" units="uM" public_interface="in"/>
+      <variable name="V" units="millivolt"/>
+      <math xmlns="http://www.w3.org/1998/Math/MathML">
+         <apply>
+            <eq/>
+            <ci>V</ci>
+            <apply>
+               <divide/>
+               <cn cellml:units="millivolt">1</cn>
+               <apply>
+                  <plus/>
+                  <cn cellml:units="dimensionless">1</cn>
+                  <apply>
+                     <exp/>
+                     <apply>
+                        <divide/>
+                        <apply>
+                           <plus/>
+                           <ci>C</ci>
+                           <cn cellml:units="uM">1.6</cn>
+                        </apply>
+                        <apply>
+                           <minus/>
+                           <cn cellml:units="uM">1.42</cn>
+                        </apply>
+                     </apply>
+                  </apply>
+               </apply>
+            </apply>
+         </apply>
+      </math>
+   </component>
+   <connection xmlns="http://www.cellml.org/cellml/1.0#">
+      <map_components component_1="intracellular" component_2="secondComponent"/>
+      <map_variables variable_1="C" variable_2="C"/>
+   </connection>
+</model>

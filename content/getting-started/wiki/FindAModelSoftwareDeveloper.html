@@ -1,0 +1,41 @@
+---
+title: "FindAModelSoftwareDeveloper"
+date: "2004-05-19T22:52:51+12:00"
+lastmod: "2004-05-19T22:52:51+12:00"
+url: "/getting-started/wiki/FindAModelSoftwareDeveloper/"
+weight: 51
+ploneType: "Document"
+plonePath: "/getting-started/wiki/FindAModelSoftwareDeveloper"
+---
+<p>This section is likely to grow rapidly, for now we'll just start with a few goals and use-cases.  This use-case is a specialization of the more general find a model(FindAModel) use-case/goal.</p>
+<p>General goal</p>
+<blockquote>
+Machine level interfaces for forming search queries, submitting them, and retrieving result sets.  Result sets contain or make reference to models in the CellML format. <em>Note</em> - this last restriction is quite important - keeps things focused.</blockquote>
+<p>Specific goals</p>
+<blockquote>
+<ul>
+<li><p class="first">form a query from model data in a particular format and submit it to a search interface.</p>
+<p><em>Use-case:</em> Find models by submitting formatted data through a programmable interface - e.g. a biopax model, another CellML model.  Have a look at FindAModelModellerSubmitFormatedData - which is the modeller centric view on this, and which probably ends up using this use-case.</p>
+</li>
+<li><p class="first">form a query from terms used to search data or metadata of a model( see also CellMLMetadata )</p>
+<p>The goal is a pretty classic submit search terms and get some results type machine level interaction.  These queries are done at a programming level, so we should identify some useful ways of doing 'term' searches.</p>
+<p><em>Use-case:</em> submit simple key words to a search interface and get back a result set</p>
+</li>
+<li><p class="first">form a logical query, using for example description logic based queries (see also CellMLOntologies).</p>
+</li>
+<li><p class="first">Searches should return result sets, so a goal is to return result sets.</p>
+<p><em>Use-case:</em> Return search results(FindAModelSoftwareDeveloperGetSearchResults)</p>
+</li>
+</ul>
+</blockquote>
+<p><em>what kinds of data do we want to base our searches on?</em></p>
+<p>It makes sense to base the search terms and query methods on the &quot;metadata specification.&quot;:<a class="reference" href="../../../public/metadata/cellml_metadata_specification.html">http://www.cellml.org/public/metadata/cellml_metadata_specification.html</a>  As the logical model develops for CellML, then this metadata aspect will become a much richer system for annotating and querying models(see CellMLOntologies).
+</p>
+
+<div class="subtopics">
+<a name="subtopics"></a>
+<h4>subtopics:</h4>
+<ul class="outline expandable">
+ <li><a href="../FindAModelSoftwareDeveloperGetSearchResults/" name="FindAModelSoftwareDeveloperGetSearchResults">FindAModelSoftwareDeveloperGetSearchResults</a></li>
+</ul>
+</div>

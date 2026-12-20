@@ -1,0 +1,21 @@
+---
+title: "Model reuse with CellML - across 3 continents and timezones"
+date: "2009-11-12T11:20:00+13:00"
+lastmod: "2009-11-25T08:19:08+13:00"
+url: "/community/case-studies/frank-sachse/"
+weight: 3
+ploneType: "Document"
+plonePath: "/community/case-studies/frank-sachse"
+---
+<p><img alt="null" class="image-left" src="../../../assets/images/casestudypix/frank60px" /> <a class="external-link" href="http://www.cvrti.utah.edu/~fs/">Frank Sachse</a> is a Research Assistant Professor in the Bioengineering Department and Faculty Investigator at the <a class="external-link" href="http://www.cvrti.utah.edu/">Nora Eccles Harrison Cardiovascular Research and Training Institute</a>, <a class="external-link" href="http://www.utah.edu/">University of Utah</a>. His research involvement with CellML is in the context of electrophysiological modelling of fibroblasts and their electrical interaction with myocytes (muscle cells). This was a team effort between <a class="external-link" href="http://www.bioeng.auckland.ac.nz/">Auckland</a> curator Catherine Lloyd, <a class="external-link" href="http://www.ox.ac.uk/">Oxford</a> modeller and tool developer <a class="internal-link" href="../alan-garny/" title="Alan Garny">Alan Garny</a>, and Frank.</p>
+<h3 class="Subheading">The multistep process of model creation</h3>
+<ol>
+<li> The first step involved Catherine translating Frank&rsquo;s <a class="external-link" href="http://models.cellml.org/exposure/cae43996d0f285d988477b8e97633ae9">fibroblast model</a> into CellML. The model was originally implemented in C++ and included in a <span class="Apple-style-span">software framework for biophysical simulation.</span> </li>
+<li>In the second step, Frank took the existing <a class="external-link" href="http://models.cellml.org/exposure/86176461785bd2f43aa15156b7f18c23">Pandit </a><i><a class="external-link" href="http://models.cellml.org/exposure/86176461785bd2f43aa15156b7f18c23">et al</a></i><a class="external-link" href="http://models.cellml.org/exposure/86176461785bd2f43aa15156b7f18c23">. 2001 myocyte model</a> from the <a class="external-link" href="http://models.cellml.org/">CellML Model Repository</a> and further curated it ... with a little help from Alan.</li>
+<li>In the third step, Frank merged the Pandit et al. 2001 myocyte model with his fibroblast model to produce a <a class="external-link" href="http://models.cellml.org/exposure/cae43996d0f285d988477b8e97633ae9">coupled myocyte-fibroblast model</a>.</li>
+<li>In the fourth and final step, Catherine used the simulation tools <a class="external-link" href="../../../tools/opencell/">PCEnv</a> (now known as OpenCell) and <a class="external-link" href="http://cor.physiol.ox.ac.uk/">COR</a> to curate the coupled model &ndash; removing duplicated connections, fixing unit definitions, etc.</li>
+</ol>
+<p>&nbsp;</p>
+<p style="text-align: center;"><img alt="null" class="image-inline" src="../../../assets/images/casestudypix/sachse-myocyte-fibroblast460px" /></p>
+<p style="text-align: center;">Schematic of the coupled myocyte-fibroblast model.</p>
+<div>The result of this multi-step process is a real example of how CellML can be applied to reuse existing models, and develop them further to produce a new, more complex models.</div>

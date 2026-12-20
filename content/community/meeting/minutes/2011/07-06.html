@@ -1,0 +1,53 @@
+---
+title: "ABI CellML Meeting Minutes, 6th July, 2011"
+date: "2011-07-06T12:25:00+12:00"
+lastmod: "2011-07-08T10:10:42+12:00"
+url: "/community/meeting/minutes/2011/07.06/"
+weight: 27
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/07.06"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Poul Nielsen, David "Andre" Nickerson, Tommy Yu</p>
+<h3>This week's agenda:</h3>
+<p><b>1) Repository contributions - update</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: are there any plans for summer projects to do with the repository?</li>
+<li>Poul: possibly applying for funds for a new curator. Adding metadata to models could be the basis for a summer project or two.</li>
+<li>Andrew: changed the SED-ML CellML model example on the SED-ML site to make it valid SED-ML level 1 version 1.</li>
+</ul>
+<p><b>2) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: working on the REST API. Fixed exposure rollover. Working on a good way to perform authentication for application access. Fixed a security flaw from the Z3C form lib.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Tommy: still waiting on the Plone 4.1 release before staging 0.4.</li>
+</ul>
+<p><b>3) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: working on support for uncertain parameter models - looking at code generation, such as what an integrator would want to do to generate these numbers. Writing a mock-up in C. Looking at both numerical and realization approaches. Written a template for CGS, and started work on a template to generate inverse of the density function. SED-ML running and processing services can now run models.</li>
+<li>Andrew: continuing work on converting the build system to CMake. Separating language support from core.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about which cases or methods to supply for parameter uncertainty.</li>
+<li>Poul: is the spec for uncertain parameters the same as SBML?</li>
+<li>Andrew: SBML seem to only provide realizations (sample sets).</li>
+</ul>
+<p><i><span style="font-family: mceinline;">Action item 1:</span></i> Andrew - contact SBML chairperson to find out about SBML parameter uncertainty spec.</p>
+<p><b>4) CellML core specs - update</b></p>
+<ul>
+<li>To be discussed in a breakaway.</li>
+</ul>
+<p><br /><b>5) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Andre: started a discussion about SBML vs CellML imports and relative links.</li>
+<li>There was a discussion about tools, their use of xpath, relative links, XML base, etc.</li>
+<li>Andre: discussions about features included in the CellML API need to occur.</li>
+<li>There was an extensive discussion about which features (eg. SED-ML support) should be in the CellML API, and which should be separated out.</li>
+<li>Poul: this will be discussed at next week's meeting.</li>
+</ul>
+<p>&nbsp;</p>

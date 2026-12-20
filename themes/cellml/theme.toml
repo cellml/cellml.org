@@ -1,0 +1,3 @@
+name = "CellML"
+description = "Clean starter theme for cellml.org, based on the colours of the CellML logo."
+min_version = "0.128.0"

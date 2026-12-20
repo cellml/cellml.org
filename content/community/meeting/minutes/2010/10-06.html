@@ -1,0 +1,63 @@
+---
+title: "ABI CellML Meeting Minutes, 6th October 2010"
+date: "2010-10-06T11:50:00+13:00"
+lastmod: "2010-10-13T10:58:21+13:00"
+url: "/community/meeting/minutes/2010/10.06/"
+weight: 40
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/10.06"
+---
+<p>Present: Andrew Miller, Dougal Cowan, Mike Cooling, Tommy Yu</p>
+<p>Apologies: Randall Britten</p>
+<h3>Last week's action items:</h3>
+<p>1) Tommy to change the cellml.org OpenCell links to latest/previous, plus redirects for older versions.</p>
+<ul>
+<li>Not done, waiting on getting the new links to Sourceforge from Justin or someone else.</li>
+</ul>
+<p>2) Justin to upload the previous versions of OpenCell onto sourceforge so Tommy can then link to them.</p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) OpenCell development</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: asked if Dougal has the binaries for 0.8. Dougal has the binaries for Windows and Linux. We just need to get the Mac binary, and then we can make the 0.8 release.</li>
+<li>Mike: the physiome website has a link to the incorrect version of OpenCell: http://www.physiome.org.nz/cellml/tools/opencell/ . This needs to be updated.</li>
+</ul>
+<p><b>2) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: has been building a reaction model (combustion of hydrogen to make water), and using this process to adjust the modules to make them work as modellers would expect.</li>
+</ul>
+<p><b>3) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: pass-through is now working, and has been used to build correct reset rule support. This now re-starts the IDA integrator at every reset. This works with most models tested, but needs more testing.</li>
+<li>Andrew: removed CellML CORBA server. This was unmaintained and not used.</li>
+<li>Andrew: created test suite for CellML context, also found and fixed bugs in this.</li>
+<li>Andrew: creating a new service, called TeLICeMS, the Text Language for the  Input of CellML Models Service. This service is being created primarily  from the code already in OpenCell for the text view, which is being  moved into the API - with the input language being called TeLICeM.  TeLICeMS will be able to convert between CellML models and TeLICeM  formatted input models, and also convert between MathML and the math  part of TeLICeM.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Andrew: we need people to write the reset-rule containing models that they may have been holding off on, for testing the new reset-rule support.</li>
+<li>Andrew: a meeting is need to discuss how to set priorities for future  development on the API, and encourage involvement from outside of  Auckland in the process, now that we don't have OpenCell development to  drive the API development</li>
+</ul>
+<p><b>4) Repository contributions - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>5) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: has created a test harness, which makes it easier to add test data to the repository, and enables tests separate from Mercurial. Also wrote test cases for this.</li>
+</ul>
+<p><b>6) Metadata</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Mike: has been going through the material presented a few weeks ago, and adding RDF syntax to make the metadata usable. Mike will now mark up some models of interest to Edward de Bono's group using the new system, to see how it might work.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Mike: we need to see an implementation, that is models marked up with the metadata, in order to see how the metadata works in practice.</li>
+</ul>

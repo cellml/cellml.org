@@ -1,0 +1,104 @@
+---
+title: "ABI CellML Meeting Minutes, 30th June 2010"
+date: "2010-06-30T13:20:00+12:00"
+lastmod: "2010-07-02T11:54:10+12:00"
+url: "/community/meeting/minutes/2010/06.30/"
+weight: 26
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/06.30"
+---
+<p>Present: Dougal Cowan, Randall Britten, Tommy Yu, David "Andre" Nickerson, Justin Marsh, Catherine Lloyd (first half), Andrew Miller</p>
+<p>Apologies: Mike Cooling, Peter Hunter</p>
+<p>&nbsp;</p>
+<h3>Last week's action items:</h3>
+<p>&nbsp;</p>
+<p>1) Dougal: Find out what was in the EMBC workshop proposal.</p>
+<ul>
+<li>Still in progress.</li>
+</ul>
+<h3>This week's Agenda:</h3>
+<p>&nbsp;</p>
+<p><b>1) (Randall) Plan for PMR2 v0.4.</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: There are various aspects of the exposure system that don't work. What is required is to be able to create an exposure by picking a file(s) from a workspace at a particular revision, and the exposure is created depending on the content chosen. The simulation results should be displayed, these are essential to compare with curation claims. Users should also be able to link to model maths from results and vice versa. Andre's exposure ideas can be found in <a href="http://rsta.royalsocietypublishing.org/content/367/1895/1823.long">Nickerson &amp; Buist 2009</a>, and demonstrated at <a href="http://www.bioeng.nus.edu.sg/compbiolab/p3/hh.html">http://www.bioeng.nus.edu.sg/compbiolab/p3/hh.html</a> (referred to in the aforementioned paper).</li>
+<li>Randall: Andre's "workflow" for exposure creation is quite different. Any user should be able to make exposures (who is in this any user group needs discussion), but these would not enter the main listing until curated. Alternative versions of the "main list of exposures" could be compiled, possibly independent of the main curators.&nbsp; This would allow for competition between listings, which could be beneficial.</li>
+<li>Catherine: Supports the display of results on exposures. Does not object to curation flags being postponed in favour of new exposure development.</li>
+<li>Andrew: New curation flags do not depend upon new exposure system being in place, as long as their meaning is agreed and remains consistent. Metadata should be created recording who set the flags and when.</li>
+<li>Tommy: Andre's exposure styles can be built on existing PMR2. The system specification may need to be upgraded, due to the extra burden of computing models, and other aspects of these types of exposures.&nbsp; New exposure types can probably be developed within the next iteration, and make it into PMR2 0.4.</li>
+<li>Randall: Exposures system currently allows multiple exposures per commit - this should be maintained. Ideally, in the future any user can see an exposure for any commit in any workspace, created on the fly and then cached.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: Current attendees support proposal to work on new exposure styles for v0.4 of PMR2. This needs to be discussed with Peter &amp; Poul, since the FieldML side of PMR2 is quite new and also likely to require work.</li>
+<li><span style="color: #800000;"><i>Action Item 1</i></span>: Randall to e-mail Poul and Peter for input on this.</li>
+</ul>
+<p><b>2) (Andre) Discussion of Andrew's provenance manuscript.</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: Inclusive authorship should work both ways - rather than dropping authors who disagree with the paper, discussion of possible changes should be had with them. The paper does not show anything about provenance, but rather number of commits.</li>
+<li>Randall: A closer look at the overlap in content between the PMR2 papers needs to be undertaken.</li>
+<li>Further discussion took place at a break-away meeting.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li><i><span style="color: #800000;">Action item 2</span>:</i> Andrew will send out a new draft incorporating Andre's comments.</li>
+</ul>
+<p><b>3) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Catherine: Hanne has created a large number of SVG sessions. She has completed the electrophysiology category, and has created a number in metabolism and endocrine. Catherine is working on a couple of big bone cell models for Marco.&nbsp; </li>
+</ul>
+<p><b>New issues:</b></p>
+<ul>
+<li>Catherine: A bug has been found in OpenCell or the API to do with units checking.</li>
+<li><span style="color: #800000;"><i>Action item 3</i></span>: Catherine to send more info to Justin.</li>
+</ul>
+<p><b>Current activity:</b></p>
+<ul>
+<li>Catherine: Working with Hanne on SVG session files. Soon to begin work on a large virtual liver project with Adriano Henney.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li><i><span style="color: #800000;">Action item 4</span>: </i>Catherine to contact Geoff Nunns about helping with the Saucerman model again.</li>
+</ul>
+<p><b>4) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: Fixed issue with fresh installations of PMR2. Sorted out the domain name and theming issues.</li>
+</ul>
+<p><b>5) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: Closed off old tracker items.</li>
+</ul>
+<p><b>New issues:<br /></b></p>
+<ul>
+<li>Randall: Justin found that the Saucerman model is not working in RunCellML - we think this is a recent change since Geoff tried it.</li>
+</ul>
+<p><b>Current activity:</b></p>
+<ul>
+<li>Andrew: Spending a lot of time on the Windows build environment, which is still disconnecting from the build master.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: Hugh Sorby will be contacting Andrew about Windows build slave -  there is a shared build resource being obtained from ITS. CellML-API/OpenCell Windows build environment will be moved to shared virtual resource from ITS.</li>
+</ul>
+<p><b>6) OpenCell development</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Justin: Failure to converge when integrating is now communicated back to OpenCell, which gets rid of silent failures.</li>
+<li>Randall: There was a Scala/JVM vs Qt/C++ meeting on Friday involving most of the members of the ABI "bioengineering software development group" (BSDG) as well as some others.&nbsp; There were not strong objections to the Scala/JVM approach, and those in favour of using Scala/JVM included participants outside of the OpenCell ABI team.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: Further discussions will be held about the platform choice issue. Busy collaboratively writing/compiling a recommendation document summarising the decision factors.</li>
+</ul>
+<p><b>7) CellML core specs - update</b></p>
+<ul>
+<li>No updates.</li>
+</ul>
+<p><b>8) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<ul>
+<li>No updates.</li>
+</ul>

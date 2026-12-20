@@ -1,0 +1,76 @@
+---
+title: "CellML Licensing Metadata Specification 2.0"
+date: "2011-02-15T09:20:00+13:00"
+lastmod: "2011-10-14T10:50:50+13:00"
+url: "/specifications/metadata/mcdraft/licensingspec/"
+weight: 3
+ploneType: "Document"
+plonePath: "/specifications/metadata/mcdraft/licensingspec"
+---
+<p>June 2011</p>
+<h2>Authors</h2>
+Michael T. Cooling (m.cooling@auckland.ac.nz)
+<p><strong>Contributors</strong></p>
+<p>Catherine M. Lloyd</p>
+<p>David P. Nickerson</p>
+<p>Caton Little</p>
+<h2>Status of this Document</h2>
+Discussion draft.
+<h2>Dependencies</h2>
+This specification is dependent on the CellML Core Metadata Specification 2.0.
+<h2>Introduction</h2>
+This document describes how to annotate a CellML model document with licensing information for that model document.
+<h2>Realisation Strategy</h2>
+<p>Licensing information should be added using the Dublin Core (<a href="http://dublincore.org/documents/2010/10/11/dcmi-terms/">http://dublincore.org/documents/2010/10/11/dcmi-terms/</a>) term 'license', as the RDF Predicate, with the model document’s &lt;model&gt; tag as the RDF Subject. The Object could be a URI to the licensing information, or a literal text version of the license, or a combination of the two. If both are desired, use of the RDF container 'Alt' is recommended. See <a href="http://www.w3.org/TR/rdf-primer/#containers">http://www.w3.org/TR/rdf-primer/#containers</a> for more information on RDF containers.</p>
+
+<p>It may be desirable to specify a multi-license for the model. If the objects of RDF statements are the alternative licenses,  then RDF Container 'rdf:Alt' is not recommended because it is open  - it does not specify that those are the ONLY alternatives. The RDF Collection construct may be used, however here the semantic meaning of being alternatives is lost, implying that all licenses should apply. Hence in this situation, it is recommended to define a license document that specifies the multi-license intent and links to the finite number of alternatives.  It is that initial document that should be specified as the RDF Object of an annotation statement.
+The recommended Dublin Core namespace declaration is as follows:</p>
+<pre>
+xmlns:dcterms="http://purl.org/dc/terms/"
+</pre>
+<p>Dublin Core terms not explicitly mentioned above are not considered part of the CellML Licensing Metadata Specification 1.1.</p>
+
+<h2>Examples</h2>
+
+<p>1.	A URI reference to a license.</p>
+<pre>
+&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;model xmlns=&quot;http://www.cellml.org/cellml/1.1#&quot;
+    xmlns:cmeta=&quot;http://www.cellml.org/metadata/2.0#&quot;
+    cmeta:id=&quot;model_example&quot;
+    name=&quot;model&quot;
+    xmlns:rdf=&quot;http://www.w3.org/1999/02/22-rdf-syntax-ns#&quot;
+    xmlns:dcterms=&quot;http://purl.org/dc/terms/&quot;
+&gt;
+
+&lt;rdf:RDF&gt;
+    &lt;rdf:Description rdf:about=&quot;#model_example&quot;&gt;
+        &lt;dcterms:license rdf:resource=&quot;
+        http://exampleweb.org/licenses/2.0/&quot; /&gt;
+    &lt;/rdf:Description&gt;
+&lt;/rdf:RDF&gt;
+
+<i>... other model elements ...</i>
+
+&lt;/model&gt;
+</pre>
+
+<p>2.	Both a license URI and a literal text of the license (using the rdf:Alt construct)</p>
+
+<pre>
+&lt;rdf:RDF&gt;
+&lt;rdf:Description rdf:about=&quot;#model_example&quot;&gt;
+    &lt;dcterms:license&gt;
+        &lt;rdf:Alt&gt;
+            &lt;rdf:li rdf:resource=&quot;http://exampleweb.org/licenses/2.0/&quot; /&gt;
+            &lt;rdf:li&gt;
+	   	      Example License
+            THE WORK (AS DEFINED BELOW) IS PROVIDED UNDER THE TERMS OF THIS
+            LICENSE. THE WORK IS PROTECTED BY COPYRIGHT AND/OR OTHER
+            APPLICABLE LAW. ANY USE OF THE WORK OTHER THAN AS AUTHORIZED
+            IS...UNAUTHORIZED. 
+      	    &lt;/rdf:li&gt;
+	      &lt;/rdf:Alt&gt;
+	  &lt;/dcterms:license&gt;
+&lt;/rdf:Description&gt;
+</pre>

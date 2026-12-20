@@ -1,0 +1,101 @@
+---
+title: "ABI Meeting Minutes 2008-09-10"
+date: "2008-09-12T09:03:28+12:00"
+lastmod: "2008-09-12T09:03:28+12:00"
+url: "/community/meeting/minutes/2008/09.10/"
+weight: 35
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/09.10"
+---
+<p>Present: Peter Hunter, Mike Cooling, Dougal Cowan, Randall Britten, Justin Marsh, Tommy Yu, Andrew Miller, Jonna Terkildsen, Michael Backhaus, James Lawson, Peter Schmiedeskamp</p>
+Apologies: , Poul Nielsen&nbsp; Catherine Lloyd<br />
+<h3>&nbsp;</h3>
+<h3>Last week's action items</h3>
+<br />
+<p>1) Justin will create a tracker item to discuss possible drag and drop functionality within the model tree view in PCEnv</p>
+<ul>
+    <li>See <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1324">tracker item 1324</a></li>
+</ul>
+2) Tommy to post this summary to CellML-discussion mailing list<br />
+<ul>
+    <li>Tommy has posted this.</li>
+</ul>
+3) James will put up the link the CellO ontology<br />
+<ul>
+    <li>James has done this.</li>
+</ul>
+4) Tommy to activate RSS on cellml.org/news<br />
+<ul>
+    <li>Tommy has done this.</li>
+</ul>
+<br />
+<h3>This week's agenda</h3>
+<br />James - Discussion of who has been accepted for presentations and posters for Singapore.<br />
+<ul>
+    <li>Sarala was accepted for a poster only and is not keen to go.</li>
+    <li>James was accepted for an oral presentation and is keen to go, and to visit Andre's lab at the same time.</li>
+    <li>Mike does not think it is necessary to write a paper. James suggested asking the organisers about this, and Mike suggested James Goh.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1) </span>James will email the conference organisers  and confirm whether or not a paper is explicitly required.
+<ul>
+    <li>Confirmation of attendees and who is to be presenting what should be done by the 30th of September.&nbsp; Catherine to help organize this.</li>
+</ul>
+<br style="font-weight: bold;" />
+<h4><span style="font-weight: bold;">Tommy - Database workshop</span></h4>
+<ul>
+    <li>Tommy attended a workshop on database research organised by the  University of Auckland Department of Computer Science. He wrote two  slides for Duane Malcom's talk, and received some feedback from the  attendees. Christoph Lutteroth, in particular, was interested in Tommy's  work on PMR2, and suggested a collaboration </li>
+    <li>Specifically, Tommy discussed the possibility of putting a relational database into future versions of PMR2 or even PMR3.</li>
+    <li>Using a relational database (RDBMS) for the model repository will require the models be decomposed into individual components, with metadata and results from experiment and simulation be associated with the component by using relationship within the database.&nbsp; Queries can then be constructed that will return the specified components that can be used to construct another model. </li>
+    <li>This decomposition and relational databases raise versioning issues.</li>
+    <li>Randall said there are some benefits to this possibility, but that it is non-trivial to work out which way is better: the current/PMR2 approach where model files are stored intact; or the approach where model files are disassembled, and the sub-parts stored in appropriate database structures.</li>
+    <li>Andrew mentioned that Sarala's work on CellMLOWL has a similar goal, and using an RDF store might achieve the same objective as using an RDBMS. </li>
+    <li>It was agreed that this was a concept to be considered for the future of the repository but was not currently relevant.</li>
+</ul>
+<br />
+<h4><span style="font-weight: bold;">James - Update on repository contributions</span></h4>
+<ul>
+    <li>James has curated all but one of the circadian rhythm models.</li>
+    <li>Peter Hunter raised the idea of having an overview article (in this case on circadian rhythm models) written by an outside expert (Goldbeter?), that all related models could link to.</li>
+    <li>The idea of James and Catherine writing a paper with Goldbeter to use as this initial overview article was generally approved.</li>
+    <li>James has also been closing tracker items as he fixes broken links in PMR.</li>
+</ul>
+<br />
+<h4>Andrew - CellML 1.2 spec progress update</h4>
+<ul>
+    <li>Andrew had no updates.</li>
+    <li>Randall suggested that Andrew could create some mock-ups of CellML 1.2 and type system usage.</li>
+    <li>Andrew pointed out that he is also working on RDF support for the CellML-API, and that we needed to decide which work was the current priority for him.</li>
+    <li>It was generally agreed that support for RDF in PCEnv is a priority.</li>
+    <li>Tommy said that the metadata spec needs to be finalized.</li>
+    <li>There was some more discussion about the CellML Metadata  specifications; Peter Hunter suggested a breakaway meeting to discuss these issues.</li>
+    <li>Mike discussed the idea of removing the &quot;hiding&quot; part of encapsulation which he sees no advantage in.&nbsp; He sees encapsulation as having 2 concepts; the hierarchical tree of components, and the hiding of sub-trees.&nbsp; He wants the structure without the hiding.</li>
+    <li>There was discussion around the terminology.&nbsp; Andrew suggested &quot;nesting&quot; instead of virtual containment, to avoid confusion with the already existing containment.&nbsp; &quot;Packaging&quot;; &quot;public encapsulation&quot; or &quot;assemblies&quot; were also suggested.</li>
+    <li>James asked whether we have a timeframe for the release of  CellML 1.2, and whether we should in fact be spending more time working  on the more immediate task of the metadata specifications. The general  consensus was that CellML 1.2 would not be released for a couple of  years</li>
+</ul>
+<br style="font-weight: bold;" />
+<h4><span style="font-weight: bold;">Justin - PCEnv progress update</span></h4>
+<ul>
+    <li>Justin has implemented the start of a preferences service.&nbsp; At present it allows the user to choose between the startup and shutdown behaviours for session loading.</li>
+    <li>Jonna would like to see a &quot;reset PCEnv&quot; (load blank session) option.&nbsp; Justin said this should be relatively trivial to implement, and he will do this.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2)</span> PCEnv users to obtain latest snapshot and try out the prefs service, and post feedback to <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=277">tracker item 277</a>.<br />
+<ul>
+    <li>Jonna suggested using relative rather than absolute sizing for sessions.&nbsp; This will give sessions a consistent appearance at different screen resolutions.&nbsp; Peter Hunter agreed that this was a very important feature.</li>
+</ul>
+<span style="font-weight: bold;">Action item 3)</span> Justin to create a tracker item for relative session sizing.&nbsp; However, this would not be included in PCEnv 0.5.<br /><br />Andrew - CellML API progress update<br />
+<ul>
+    <li>Andrew has implemented the entire object model for RDF.</li>
+    <li>Andrew has written code that translates between relative and absolute URIs.</li>
+    <li>A problem with processing models that have DAEs (was blocking Jonna's use of PCEnv for some of her models) has been fixed.</li>
+</ul>
+<br />
+<h4><span style="font-weight: bold;">Tommy - PMR2 update</span></h4>
+<ul>
+    <li>Tommy:&nbsp; work continues on building the final PMR2 version.</li>
+</ul>
+<br />
+<h4><span style="font-weight: bold;">Additional Items</span></h4>
+<ul>
+    <li>Justin suggested moving the meetings to a larger room due to the increasing numbers.&nbsp; This was generally agreed upon.</li>
+    <li>Michael mentioned that he had looked at CellO, and does not think it is particularly logically grounded.&nbsp; He will discuss this with James.</li>
+</ul>

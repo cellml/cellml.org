@@ -1,0 +1,127 @@
+---
+title: "Platform Builds"
+date: "2006-04-04T13:50:33+12:00"
+lastmod: "2006-04-04T13:50:33+12:00"
+url: "/tools/api/PlatformBuilds/"
+weight: 7
+ploneType: "Document"
+plonePath: "/tools/api/PlatformBuilds"
+---
+<h1 class="title">Builing instructions by platform</h1>
+<p>This document includes instructions on how to build implementations targetted for various platforms, and information on any problems encountered. This is a wiki page, so feel free to add your information to it. Throughout this document, &lt;srcdir&gt; refers to the directory you have extracted the code in(including the toplevel directory from the tar file).</p>
+<div class="section">
+<h2><a id="libxml2-build" name="libxml2-build">libxml2 build</a></h2>
+<p>On all platforms, you need to build libxml2 first(unless the platform comes with a recent version). All subsequent instructions assume you have done this, and have xml2-config in the path.</p>
+<p>If you see errors like this:</p>
+<pre class="literal-block">
+DOMLoader.cpp: In member function `virtual iface::dom::Document* CDA_DOMImplementation::loadDocument(const wchar_t*, std::wstring&amp;)':
+DOMLoader.cpp:544: error: 'XML_WAR_SPACE_VALUE' was not declared in this scope
+DOMLoader.cpp:545: error: 'XML_ERR_NOT_STANDALONE' was not declared in this scope
+DOMLoader.cpp:546: error: 'XML_ERR_ENTITY_PROCESSING' was not declared in this scope
+DOMLoader.cpp:547: error: 'XML_ERR_NOTATION_PROCESSING' was not declared in this scope
+DOMLoader.cpp:548: error: 'XML_WAR_NS_COLUMN' was not declared in this scope
+DOMLoader.cpp:549: error: 'XML_WAR_ENTITY_REDEFINED' was not declared in this scope
+</pre>
+<p>then your libxml2 is too old(or perhaps you have an old xml2-config around, in which case you should adjust your PATH until xml2-config --version gives the right version).</p>
+</div>
+<div class="section">
+<h2><a id="omniorb-build" name="omniorb-build">omniORB build</a></h2>
+<p>omniORB(I used 4.0.7) and Python are needed, solely because simple_interface_generators use omniidl to parse the IDL files and write C++ headers. If you don't want to do this on a particular platform, you can actually build the headers on another different platform, and copy them across.</p>
+</div>
+<div class="section">
+<h2><a id="cppunit-build-optional" name="cppunit-build-optional">CppUnit build(optional)</a></h2>
+<p>If you want to be able to run unit tests, via make check, you need to install CppUnit. If you are building on a platform other than those listed here, or you are not following these instructions verbatim, this is strongly recommended, as it will find problems early.</p>
+</div>
+<div class="section">
+<h2><a id="linux" name="linux">Linux</a></h2>
+<p>On most GNU/Linux systems, it builds out of the box...</p>
+<pre class="literal-block">
+mkdir CellML_DOM_API_Linux
+cd CellML_DOM_API_Linux
+&lt;srcdir&gt;/configure
+make &amp;&amp; make check &amp;&amp; make install
+</pre>
+</div>
+<div class="section">
+<h2><a id="win32" name="win32">Win32</a></h2>
+<div class="section">
+<h3><a id="cross-compiling-on-linux-for-a-win32-host" name="cross-compiling-on-linux-for-a-win32-host">Cross compiling on Linux for a Win32 host</a></h3>
+<p>My preferred method for producing a Win32 build is to build a cross-compile, using the MingW32 cross-compiler for Linux(I downloaded the binary version and got it working using that). After building the dependencies and installing them in a prefix directory, you can do the following:</p>
+<pre class="literal-block">
+&lt;srcdir&gt;/configure --host=i386-mingw32msvc
+make &amp;&amp; make check &amp;&amp; make install
+</pre>
+<p>Note that the checks will not be run automatically, but you can use wine to run RunTestBin.exe in the &quot;tests&quot; directory, or move it to a Windows box and run it there.</p>
+<p>You can sometimes get problems(like -ldl missing errors, as libdl isn't on Win32) when building the tests, because you got the host xml2-config. The easiest way around this is to go into the tests directory, and run the last command(less the extraneous library) manually.</p>
+<p>All tests pass for me when I do this.</p>
+</div>
+</div>
+<div class="section">
+<h2><a id="aix" name="aix">AIX</a></h2>
+<p>On AIX, some tweaking is required. This build uses xlC. A gcc build doesn't currently work, as std::wstring is disabled on AIX/gcc for some reason.</p>
+<pre class="literal-block">
+&lt;srcdir&gt;/configure CC=xlc CXX=xlC LD=xlC CCFLAGS=&quot;-I/people/amil082/usr_aix/include&quot; CXXFLAGS=&quot;-I/people/amil082/usr_aix/include -qrtti=all&quot; LDFLAGS=&quot;-L/people/amil082/usr_aix/lib&quot;
+make &amp;&amp; make check &amp;&amp; make install
+</pre>
+<p>Of course, you have to change the /people/amil082/usr_aix for the prefix where you installed libraries like libxml2 and CppUnit(if you installed as root in standard locations, you can omit the -I and -L options altogether).</p>
+<p>When you run &quot;make check&quot;, it is common to see errors like this:</p>
+<pre class="literal-block">
+ld: 0711-999 SEVERE ERROR: Unexpected system call error.
+        ld:ftruncate() I/O error
+ld: 0711-996 Error occurred while processing file: RunTestBin
+</pre>
+<p>This is a common problem on some AIX setups, because ld gives errors if it has to create a file. What you should do is cd into the &quot;tests&quot; subdirectory, and re-run the last compile line(starting with xlC) manually. You can now run &quot;make check&quot; and the tests should all pass.</p>
+<p>If make check gives error like this:</p>
+<pre class="literal-block">
+ld: 0711-317 ERROR: Undefined symbol: __vft24__DynaCastDesc_si_public14__DynaCastDesc
+ld: 0711-317 ERROR: Undefined symbol: __vft13eti_cplusplus9type_info
+ld: 0711-317 ERROR: Undefined symbol: __dl__FPv
+ld: 0711-317 ERROR: Undefined symbol: __vft24__DynaCastDesc_vi_public14__DynaCastDesc
+ld: 0711-317 ERROR: Undefined symbol: __PureVirtualCalled
+ld: 0711-317 ERROR: Undefined symbol: __vft24__DynaCastDesc_mi_public14__DynaCastDesc
+ld: 0711-317 ERROR: Undefined symbol: __UnsupportedConditionalExpressionDestruction__FPvl
+ld: 0711-317 ERROR: Undefined symbol: .__dl__FPv
+ld: 0711-317 ERROR: Undefined symbol: ._Xran__Q2_3std12_String_baseCFv
+ld: 0711-317 ERROR: Undefined symbol: ._Xlen__Q2_3std12_String_baseCFv
+ld: 0711-317 ERROR: Undefined symbol: .__ReThrowV6
+ld: 0711-317 ERROR: Undefined symbol: .__setUncaughtExceptionFlag__3stdFb
+</pre>
+<p>Then you accidentally used xlc where you should have used xlC. Start again from the configure line, this time using the recommended options above.</p>
+<p>If you get test failures similar to this:</p>
+<pre class="literal-block">
+.F.F.F.F.F.F.F.F.F..E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.Illegal instruction
+</pre>
+<p>Then make sure you didn't forget the qrtti=all in the configure line above, or you will get warnings(not errors) and the API won't work.</p>
+</div>
+<div class="section">
+<h2><a id="irix" name="irix">Irix</a></h2>
+<p>On Irix, you need to build a recent libxml2 (e.g. 2.6.23) rather than use the one which comes with the system, as changes in the error codes available mean old versions(even older 2.6.x) won't work.</p>
+<p>When you build CppUnit, use the options</p>
+<pre class="literal-block">
+./configure --prefix=/people/amil082/usr_irix CC=cc CXX=CC LD=CC CXXFLAGS=&quot;-LANG:std&quot; --disable-shared
+</pre>
+<p>When building CellML_DOM_API, you need to give a number of compiler flags:</p>
+<pre class="literal-block">
+./configure --prefix=/people/amil082/usr_irix CC=cc CXX=CC LD=CC CXXFLAGS=&quot;-LANG:std -I/people/amil082/usr_irix/include&quot; LDFLAGS=&quot;-L/people/amil082/usr_irix/lib&quot;
+</pre>
+<p>Note that on Irix, you must build in &lt;srcdir&gt;, as out-of-srcdir builds don't work. As always, you need to adjust the /people/amil082/usr_irix parts, or remove them altogether if you are doing everything as root.</p>
+</div>
+<div class="section">
+<h2><a id="mac-os-x" name="mac-os-x">Mac OS/X</a></h2>
+<p>You need to install a recent libxml2 first. Next, extract it into a directory and run configure and make as normal...</p>
+<pre class="literal-block">
+./configure --prefix=/Users/cmiss/Prefix/ CXXFLAGS=&quot;-I/Users/cmiss/Prefix/include&quot; LDFLAGS=&quot;-L/Users/cmiss/Prefix/lib&quot;
+make &amp;&amp; make check &amp;&amp; make install
+</pre>
+</div>
+<div class="section">
+<h2><a id="win32-msvc8" name="win32-msvc8">Win32 + MSVC8</a></h2>
+<p>There are plans to work on this in the future, but it has not been done yet. This will probably require upding the configure script a little bit, making some wrapper code available to translate paths, and so on, but shouldn't require more than a weeks work.</p>
+<p>If anyone does this work, please submit patches and it will be merged in.</p>
+</div>
+<div class="section">
+<h2><a id="win32-bcc32" name="win32-bcc32">Win32 + bcc32</a></h2>
+<p>This configuration has been tried, but it fails at the configure stage, because bcc32 is picky about the order of options like -o. The easiest way would probably be to either find an existing wrapper which makes it get through configure, or to write one. It is unclear whether there are any further issues with bcc32.</p>
+<p></p>
+</div>
+

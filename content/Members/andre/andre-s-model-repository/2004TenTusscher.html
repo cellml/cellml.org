@@ -1,0 +1,34 @@
+---
+title: "2004_tenTusscher"
+date: "2007-07-02T14:09:26+12:00"
+lastmod: "2007-07-02T14:09:26+12:00"
+url: "/Members/andre/andre-s-model-repository/2004TenTusscher/"
+weight: 8
+ploneType: "Document"
+plonePath: "/Members/andre/andre-s-model-repository/2004TenTusscher"
+---
+<p>My original implementation of the 2004 ten Tusscher et al human ventricular cell model (TNNP).</p>
+<dl class="docutils">
+<dt>cellml/models/<a href="../2004TenTusscherComponents/">2004_tenTusscher/components</a></dt>
+<dd>All the individual components of the model.</dd>
+<dt>cellml/models/<a href="../2004TenTusscherExperiments/">2004_tenTusscher/experiments</a></dt>
+<dd>Specific experiments using either components or entire models.</dd>
+<dt>cellml/models/2004_tenTusscher/2004_tenTusscher_noble_noble_panfilov-endo.xml</dt>
+<dd>The endocardial variant of the TNNP model. Here I import all the components and define the connections between them all. A single interface component is defined which allows the model to be imported into specific experiments where boundary conditions can be applied. Imports <tt class="docutils literal"><span class="pre">../common/units.xml</span></tt> to define required units and imports <tt class="docutils literal"><span class="pre">../common/reversal_potential.xml</span></tt> three times for the reversal potential of Na, K, and Ca (one ion) and once for the IKs reversal potential (two ions). Also imports <tt class="docutils literal"><span class="pre">components/*.xml</span></tt> for all the required components for the endocardial variant.</dd>
+<dt>cellml/models/2004_tenTusscher/2004_tenTusscher_noble_noble_panfilov-epi.xml</dt>
+<dd>Same as above, but for epicardial variant.</dd>
+<dt>cellml/models/2004_tenTusscher/2004_tenTusscher_noble_noble_panfilov-M.xml</dt>
+<dd>Same as above, but for mid-myocardial variant.</dd>
+<dt>cellml/models/2004_tenTusscher/variable_values.xml</dt>
+<dd>Defines the default parameter and initial conditions for the TNNP model. Imports <tt class="docutils literal"><span class="pre">../common/units.xml</span></tt> to define the required units.</dd>
+</dl>
+<p></p>
+
+<div class="subtopics">
+<a name="subtopics"></a>
+<h4>subtopics:</h4>
+<ul class="outline expandable">
+ <li><a href="../2004TenTusscherComponents/" name="2004TenTusscherComponents">2004_tenTusscher/components</a></li>
+ <li><a href="../2004TenTusscherExperiments/" name="2004TenTusscherExperiments">2004_tenTusscher/experiments</a></li>
+</ul>
+</div>

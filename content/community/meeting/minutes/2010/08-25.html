@@ -1,0 +1,86 @@
+---
+title: "ABI CellML Meeting Minutes, 25th August 2010"
+date: "2010-08-25T11:10:00+12:00"
+lastmod: "2010-09-01T10:39:21+12:00"
+url: "/community/meeting/minutes/2010/08.25/"
+weight: 34
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/08.25"
+---
+<p>&nbsp;</p>
+<p>Present: Dougal Cowan, Andrew Miller, David "Andre" Nickerson, Catherine Lloyd, Mike Cooling, Randall Britten, Tommy Yu, Justin Marsh</p>
+<h3>Last week's action items:</h3>
+<p>1) Randall: ask Peter whether we should make OpenCell 0.9 with COR support in Auckland, or leave that to Alan.</p>
+<ul>
+<li>Email has been sent, still waiting on a reply.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) (Catherine) Tracker item 1703: e-notation and xml:base issues: Now we know how many models require fixing (quite a few - please see the attached PDF!), how are we going to approach this?&nbsp; i.e. can this be an automated fix or are "we" (Hanne and I) going to have to go through these models by hand and fix them in a text editor?</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Tommy is now working on this instead of Justin.</li>
+<li>Catherine: Can the fixing of these issues be automated now?</li>
+<li>Andre: has a script that will fix e-notation.</li>
+<li>Tommy: Justin has a script that will fix everything.</li>
+<li>Randall: Does Catherine want the fixed models to be automatically re-exposed?</li>
+<li>Catherine: Automatic re-exposure not important as long as tip revision is correct.</li>
+</ul>
+<p><b>2) Repository contributions - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>3) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: no changes came back from latest draft of the application note. Should be ready to submit.</li>
+<li>Randall: PMR2 design meeting was held, URL shortening scheme for exposures was decided.</li>
+<li>Tommy: has been refactoring workspaces and workspace listing.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Catherine: Application note should be submitted.</li>
+<li>Andrew: is there funding for open access for the application note? This is not known.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Catherine: ask Peter and Poul if there is any funding for open access for the application note.</p>
+<p><i><span style="color: #800000;">Action item 2:</span></i> Tommy: get confirmation from everyone that draft is OK, and get all the requirements for submission organised.</p>
+<ul>
+<li>There was a discussion about new exposure types and curation flags.</li>
+<li>Andre: a "reproduces model" flag requires specific simulations and usually multiple models, which current exposures don't have. Different parameters mean different CellML models.</li>
+<li>Andre: new exposure type should show all the tasks done to reproduce a paper. This can be defined by one RDF file, a description of all tasks performed in a hierarchy. We could use multiple SED-ML files, with a linking document.</li>
+<li>Andrew: curation flags could apply to current exposures, provided an english text description is written about what the flags apply to.</li>
+<li>Andre: we want to make sure any curation flag system we implement will apply to FieldML.</li>
+<li>Catherine: when might 0.4 be released?</li>
+<li>Tommy: PMR2 0.4 could be released around Christmas.</li>
+<li>Randall: smaller changes might be possible sooner than this. Other directions to look at might be providing better web-services, or improving the search.</li>
+</ul>
+<p><b>4) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: has been working on ModML reaction processing.</li>
+</ul>
+<p><b>5) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Mike: has spent a lot of time examining and summarising tracker item discussions and other information about past work in this area. Will present these ideas at the meeting in 2 weeks. </li>
+</ul>
+<p><b>6) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: working on Python support, most code generation is working. Also working on the build system.</li>
+<li>Justin: put together basic numerical regression test suite.</li>
+</ul>
+<p><b>7) OpenCell development</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Justin: branched for 0.8 release last week. Windows and half of Linux tests done.</li>
+<li>Catherine: needs VPN or tunnel access to Litmus in order to do the Mac testing.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 3:</i></span> Andre: send Catherine a link on how to tunnel in to Litmus.</p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about problems with the Litmus testing scripts.</li>
+</ul>
+<p><b>8) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Catherine: Thanks to Mike, who has volunteered to help Hanne out with starting work on building the 1.1 component library, as she has finished diagramming the repository.</li>
+</ul>

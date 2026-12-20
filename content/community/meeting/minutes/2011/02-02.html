@@ -1,0 +1,72 @@
+---
+title: "ABI CellML Meeting Minutes, 2nd February 2011"
+date: "2011-02-02T12:05:00+13:00"
+lastmod: "2011-02-09T11:54:35+13:00"
+url: "/community/meeting/minutes/2011/02.02/"
+weight: 4
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/02.02"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Amy You, Randall Britten, Tommy Yu, Poul Nielsen, David "Andre" Nickerson</p>
+<h3 style="text-align: left;">Last week's action items:</h3>
+<p><span style="color: #000000;">1) Tommy - check t</span>hat there is proper disaster recovery (usable backup) for PMR2.</p>
+<ul>
+<li>Done - this is in place. A disaster recovery simulation needs to be run to test that this is all working properly.</li>
+</ul>
+<p>2) Tommy - remove global workspaces list link from main navigation bar.</p>
+<ul>
+<li>Done - also made user workspaces the default.</li>
+</ul>
+<p>&nbsp;</p>
+<p><b>1) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: working on the SED-ML processing service.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: why don't we use libsbml to process SED-ML?</li>
+<li>There was a discussion about what the SED-ML processing service will do, and why it makes sense to create it.</li>
+<li>Andrew: it may make sense to provide the SED-ML processing modules separately from the API. SED-ML support is being added to enable descriptions of stochastic modelling.</li>
+<li>There was a discussion of stochastic modelling, and whether parameter variation descriptions should appear in the CellML or SED-ML.</li>
+<li>Poul: is there a mechanism in SED-ML for specifying pseudo-random (seeded) numbers? Andrew: no. Andre: there probably won't be, as this is being added to SBML.</li>
+<li>Poul: we need to push to get stochastic modelling support included in SED-ML.</li>
+<li>There was a discussion about SED-ML implementations, and the languages they are available from.</li>
+<li>Andre: has re-opened tracker item 2085 about excessive warnings. Also getting random crashes with the Visual Studio linker.</li>
+<li>Andrew: are the binaries working? Andre: on Andre's 32 bit machine they are working, but not on Amy's 64bit Windows.</li>
+<li>Andre: we need to be able to go from xpath in SED-ML to a unique identifier to use in runcellml.</li>
+<li>There was an extensive discussion about this problem, and what to do about xpath vs imports in CellML.</li>
+<li>There was a discussion about the differences between imports and xincludes in CellML and SBML.</li>
+</ul>
+<p><b>2) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew is writing up his ModML work.</li>
+</ul>
+<p><b>3) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Mike Cooling will be looking at Mona's models.</li>
+</ul>
+<p><b>4) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: finished making the protocol generic, moved out the Mercurial side so that workspaces can have a generic backend.</li>
+<li>Randall: do we want to implement mixed technologies? Probably not.</li>
+<li>Tommy: the new separation is cleaner and makes testing easier.</li>
+<li>Tommy: working on the MathML view. This is not yet 1.1 compatible.</li>
+<li>There was a discussion about PMR2 version numbers.</li>
+</ul>
+<p><b>5) ABI summer tutorials:CellML tutorial and PMR2 tutorial</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: can Dougal bring the PKPD tutorial along to the next meeting to see if it is going to be useful for the CellML tutorial.</li>
+<li>Randall: could the PMR2 tutorial be run on a temporarily staged repository or a VM, so that people can make exposures in the tutorial?</li>
+<li>There was a discussion about how to provide PMR2 access, either by a VM or a sandbox server which is periodically reset.</li>
+</ul>
+<p><b>6) PKPD tutorial for PAGANZ<br /></b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Poul: we will need some volunteer tutors, and to do a run through.</li>
+<li>Randall: happy to be a tutor.</li>
+</ul>

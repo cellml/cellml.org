@@ -1,0 +1,92 @@
+---
+title: "ABI CellML Meeting Minutes, 16th of March, 2011 "
+date: "2011-03-16T12:15:00+13:00"
+lastmod: "2011-03-23T12:22:53+13:00"
+url: "/community/meeting/minutes/2011/03.16/"
+weight: 11
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/03.16"
+---
+<p>Present: Dougal Cowan, Randall Britten, David "Andre" Nickerson, Andrew Miller, Mike Cooling, Tommy Yu, Lukas Endler</p>
+<p>Apologies: Poul Nielsen</p>
+<h3>Last week's action items:</h3>
+<p>[From 2 weeks ago]</p>
+<p>1) Randall - will put Mike and Sarala in touch on this issue. [RICORDO]</p>
+<ul>
+<li>Done.</li>
+</ul>
+<p>2) Tommy will check that there is an RSS feed [of models to be published], and add one if necessary, and then Randall will check in with Dougal.</p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) SI/CGS unit compatibility in JSim (Andre)</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: Eric Butterworth has enquired about what possible use of CGS units (ESU) in Jsim could mean for interconversion to/from CellML. We could define these units in CellML, but they are not compatible with the CellML SI units.</li>
+<li>There was a discussion about CGS and SI compatibility, possible conversion techniques, and unit definitions.</li>
+<li>Andrew: the only level of support we would want to offer would probably be a table of conversions. As Jsim has user-defined units, could they not simply define a library of CGS units?</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Andre to contact Eric to explain our thoughts about this.</p>
+<p><b>2) CellML API survey results - discussion</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Dougal: gave a brief summary of the results, with some comments and the results of the feature priorities.</li>
+</ul>
+<p><i><span style="color: #800000;">Action item 2:</span> </i>Andrew to summarise the results of the survey for next week's meeting.</p>
+<p><b>3) Metadata draft spec - discussion</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Mike: Sarala and Pierre are developing a system where the owners of models submit their metadata, where it is stored prior to querying. It is up to owners of models to push the appropriate update, delete, create information incentivised by the prospect of being able to execute said queries. All elements and strategies are someone prototypical at this stage, and are subject to change.</li>
+<li>Tommy: will RICORDO allow both updating and removal of metadata?</li>
+<li>There was a discussion about updating and removing metadata.</li>
+<li>Randall: perhaps the metadata could be updated on exposure, and removed at expiry?</li>
+<li>There was a discussion about how to reference model files in various locations, on various devices and at various URIs, etc.</li>
+<li>Andre: should we register a MIRIAM resource for exposures, to provide a MIRIAM URN?</li>
+<li>Lukas: could this be done like the reactome, which has identifiers for versions and access to files within versions? (?)</li>
+<li>There was a discussion about SED-ML, identifiers, etc.</li>
+<li>Mike: doesn't like the addition of cmeta:ids during annotation, as it changes the model file. Could xpath be used to point to locations within the model?</li>
+<li>There was a discussion about xpath, cmeta:ids, and the standards compliance issues of using xpath.</li>
+<li>There was an extensive discussion about various ways to annotate models.</li>
+</ul>
+<p><b>4) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: started integrating Andre's CellML Simulator into the back-end. The front-end will need more work. There is a security hole which needs to be fixed, allowing the execution of arbitrary JavaScript.</li>
+<li>Tommy: finished refactoring, breaking up the core packages.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about HTML uploads into workspaces, the security issues, and how to fix them.</li>
+</ul>
+<p><b>5) Repository contributions - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>6) CellML core specs - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>7) CellML API - update</b></p>
+<p>Progress:</p>
+<ul>
+<li>Andrew: working on unit tests for SProS - there is one test left to write.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Andrew: need to make something now that uses SED-ML&nbsp; (?).</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: Chris Bradley has reported that a milestone has been reached in using CellML in OpenCMISS.</li>
+</ul>
+<p><b>8) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Randall: the CellML summer tutorial went OK.</li>
+<li>Mike: the CellML team on the website is out of date</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 3:</i> </span>Dougal - update the team page on cellml.org.</p>
+<ul>
+<li>Randall: would like to see dates on the website pages. Tommy will change the template to display the last modified date for all items.</li>
+</ul>
+<p>&nbsp;</p>

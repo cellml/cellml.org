@@ -1,0 +1,46 @@
+---
+title: "PMR2/Workflows meeting 4/5/2012"
+date: "2012-05-04T12:59:37+12:00"
+lastmod: "2012-05-04T12:59:37+12:00"
+url: "/community/meeting/minutes/PMR2meetings/pmr2-04052012/"
+weight: 3
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/PMR2meetings/pmr2-04052012"
+---
+<p>Present: David &quot;Andre&quot; Nickerson, Dougal Cowan, Randall Britten, Hugh Sorby, Martyn Nash</p>
+<div class="section" id="discussion-on-map-client">
+<h3>Discussion on MAP client</h3>
+<ul class="simple">
+<li>Hugh: Working on code/design for MAP workspace, writing code for the workspace manager.</li>
+<li>Andre: suggested Eclipse.</li>
+<li>Hugh: wants plugin system to be simpler.</li>
+<li>Randall: is this reviewed in a document?</li>
+<li>Hugh: documentation mainly about Python vs other technology choices etc. Peter and Thor have the documents.<ul>
+<li><em>Action item</em> Hugh: send document to Randall.</li>
+</ul>
+</li>
+<li>Randall: Why did Alan Garny choose a different plugin architecture?</li>
+<li>Hugh: want to abstract away VCS issues, but still provide low level access when required.</li>
+<li>Randall: what is the status of large binary data?</li>
+<li>Andre: what counts as &quot;large&quot;?</li>
+<li>Randall: there is a way to work around the Mercurial 10MB limit.</li>
+<li>Randall: suggested that if VCS does not store binary data/blobs, then it should store a hash/digest (MD5, SHA etc.).</li>
+<li>Marty: What about version control for the processing tools?</li>
+<li>Andre: process described in metadata annotations, these are version controlled.</li>
+<li>Hugh: Dougal wrote up three test cases, currently implementing Massoud's case - segment rabbit legs through to OpenSim simulation.</li>
+<li>Randall: explained one of Peter Hunter's Ricordo ideas.</li>
+<li>Andre: server side processing brings in server limitations.</li>
+<li>Dougal: BeSTGRID data fabric and computation grid could provide resources.</li>
+<li>Andre: grid computing requires complex infrastructure that we don't want to have to build ourselves.</li>
+<li>Dougal/Andre: either save data produced or describe process so it can be reproduced (metadata).</li>
+<li>Marty: preferably save data to make it easier to adjust or work from a particular step of a multi-step process.</li>
+<li>Andre: not all intermediate data is serialized.</li>
+</ul>
+</div>
+<div class="section" id="general-pmr2-discussion">
+<h3>General PMR2 discussion</h3>
+<ul class="simple">
+<li>Hugh: Poul needs musculo-skeletal models up on the repository, will speak to Dougal about this - bones and muscles of arms and legs.</li>
+<li>There was a discussion of date and ownership of data. What happened to AnatML bones from skeleton using Farro arm? AnatML only had bones.</li>
+</ul>
+</div>

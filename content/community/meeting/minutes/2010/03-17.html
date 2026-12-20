@@ -1,0 +1,94 @@
+---
+title: "ABI CellML meeting minutes 2010-03-17"
+date: "2010-03-18T08:40:00+13:00"
+lastmod: "2010-03-19T13:56:57+13:00"
+url: "/community/meeting/minutes/2010/03.17/"
+weight: 10
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/03.17"
+---
+<p>Present: Randall Britten, Alan Garny, David "Andre" Nickerson, Peter Hunter, Poul Nielsen, Tommy Yu, Andrew Miller, Justin Marsh, Geoff Nunns, Catherine Lloyd</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Dougal to check the browser usage for non-auckland  visitors to PMR2.</b></p>
+<ul>
+<li>Firefox was found to be the most common browser, but not by a large margin.</li>
+</ul>
+<p><b>2) Justin to build a snapshot of OpenCell; Geoff to test it on  Windows &amp; Linux, Catherine to test it on Mac.</b></p>
+<ul>
+<li>Done.</li>
+</ul>
+<p><b>3) Justin to re-enable COR view on the trunk</b></p>
+<ul>
+<li>Done.</li>
+</ul>
+<p><b>4) Andrew will contact Alan with information on what benchmarks  we need regarding speed from Oxford; Alan will find out the information  from the servers in Oxford.</b></p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1. (Lucian) In certain 1.1 models there are inconsistencies between the capitalisation of the model names and the import declarations. Case differences are not picked up when OpenCell is running on Windows, but they have to be the same under Linux and Mac (example: some of the Guyton models). Question: do we want to enforce the same case under Windows too?</b></p>
+<ul>
+<li>Catherine raised the issue of incorrect capitalization breaking 1.1 models.</li>
+<li>There was a discussion of Windows vs Linux file URIs.</li>
+<li>Andrew noted that we needed a way to determine which of the many  possible file URIs on Windows is the canonical form that we could check  was used in URIs. A Mercurial repository would be a possible source for  this information.</li>
+<li>Randall said that modellers can already test for these problems by uploading a model to PMR2 and running it from there.</li>
+<li>Andrew said that we could make a CellML link checker as part of PMR2, which Tommy confirmed.</li>
+<li>Geoff suggested that people who don't follow the meetings would be unaware of this issue, and it is therefore important to provide tests and warning messages.</li>
+<li>There was an extensive discussion about how to validate URIs, and how to provide warning messages.</li>
+</ul>
+<p><b>2. OpenCell development - update</b></p>
+<ul>
+<li>Justin has made release candidate 3, enabled the COR view on the trunk, and fixed a graphing issue, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2481">tracker item 2481</a>.</li>
+<li>Alan has been working on a "Qt port", which currently exists as an interface mock-up similar to YAPE.</li>
+<li>Alan intends to add raw XML editing via Scintilla, a graph plotting demo, and basic metadata editing functionality to this mock-up.</li>
+<li>Peter asked if the mock-up runs on all 3 platforms, Alan confirms that it runs perfectly on all.</li>
+<li>Peter asked what downsides Alan has found to Qt C++; Alan says that there is a lot to learn about Qt, and that because it is C++ the compile times could become long.</li>
+<li>Alan reported that all the things OpenCell needs are supported by Qt, such as SVG, JavaScript, graphing, Scintilla XML editing, Python scripting etc.</li>
+<li>There was a discussion about PyQt vs Qt. </li>
+<li>Previous discussion on the topic of alternative platforms for OpenCell can be found in <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1763">tracker item 1763</a>.</li>
+<li>Alan reported that his current prototype has recieved positive feedback.</li>
+<li>
+<p>Andrew reminded us that he is concerned that c++ is not ideal for writing UI logic, and is a step&nbsp; backwards from Javascript.  Randall reiterated that Alan's work using Qt does not imply that we will adopt it, but serves to allow us to gain experience with it so that we are better informed to make the choice of the new development technology.</p>
+</li>
+</ul>
+<p><b>3. CellML API&nbsp; </b></p>
+<p><b>&nbsp; 1. Release process for the API</b></p>
+<ul>
+<li>Andre asked whether there would be announcements for the CellML API release candidates.</li>
+<li>After some discussion it was agreed that the policy will be to announce the API release candidates with OpenCell release candidate announcements since the two are currently released as part of the same process.</li>
+</ul>
+<p><b>&nbsp; 2. General</b></p>
+<ul>
+<li>Andrew has now produced a Windows installer, and has given it to Alan  and Andre to try. There still appear to be a few minor adjustments  needed for it to work correctly.</li>
+<li>Alan has tried Andrew's installer in a clean Windows 7 VM - the API can be installed, but requires a conflict to be fixed. The OpenCell build failed. Further attempts to install the API have also failed.</li>
+<li>Andrew mentioned that Andre's attempts to install the API failed due to permissions settings.</li>
+<li>Randall reported that the OpenCMISS project has put Windows CellML support on hold due to these API issues. What is needed is an installer that works for the typical OpenCMISS developer, who already has their own development environment installed.</li>
+<li>Randall noted that the OpenCMISS developers have put support for CellML  in OpenCMISS from Windows on hold pending the availability of an  installer, and suggested that this be a higher priority than support  from a clean install. Andrew noted that the installer has been developed  to support both cases, and that it would actually be faster to continue  to fix problems with both use cases in parallel (Java support on  Windows, OpenCMISS support, allowing other developers to test on  Windows). There was consensus for this approach.</li>
+</ul>
+<p><b>4. cellml.org - update</b></p>
+<ul>
+<li>Catherine has <a href="../../../../events/workshop/2010/evo-recordings/">hosted the EVO recordings from the CellML workshop on BeSTGRID</a>. </li>
+</ul>
+<p><b>5. Repository contributions - update</b></p>
+<ul>
+<li>Catherine has been working on the Decker et al. 2009 cardiac model, but this has a calcium description in the MATLAB that can't be translated directly into CellML. She is trying a workaround from the Hund and Rudy 2004 model and also Keith Decker has offered to look at the CellML file.</li>
+<li>There was a discussion about model optimisation.</li>
+<li>Geoff has been working on a Conradie et al. immunology/cell cycle model, but this requires events (to describe cell division).</li>
+<li>Geoff has been working on two more models from Dan Beard's lab which should be finished today.</li>
+<li>There was an extensive discussion about how to implement events, piecewise statements, and other workarounds.</li>
+</ul>
+<p><b>6. PMR2 development - update</b></p>
+<ul>
+<li>Tommy has been working on license and citation support. The license part is mostly done; any number of licenses are supported, and the infrastructure to use licensing is in place. It is possible to extract the license terms from the CellML metadata.</li>
+</ul>
+<p><b>7. CellML specifications</b></p>
+<ul>
+<li>Andrew has implemented full unit support in ModML. Errors will be given if the units are incorrect.</li>
+<li>Andrew noted that ModML Units produces errors when there are units  mismatches, but due to the run-time nature of error, it is sometimes  difficult to pinpoint the underlying cause of the error. Andrew is  looking into ways to improve this situation.</li>
+</ul>
+<p><b>8. Metadata specifications (general, citations, graphing, simulation, other)</b></p>
+<ul>
+<li>Catherine is going to send a fully biologically annotated model (Goldbeter 1991) to Sarala and the saint team. This has been annotated with MIRIAM and SBO terms.</li>
+<li>There was a discussion about annotating this model.</li>
+<li>Catherine said that the model is not structured properly for component annotation, and that only variables have been annotated.</li>
+</ul>

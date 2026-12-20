@@ -1,0 +1,145 @@
+---
+title: "ABI CellML meeting minutes 2009-11-04"
+date: "2009-11-04T13:15:00+13:00"
+lastmod: "2009-11-11T10:01:07+13:00"
+url: "/community/meeting/minutes/2009/11.04/"
+weight: 44
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/11.04"
+---
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view" id="parent-fieldname-text">
+<p><span class="Apple-style-span">
+<div style="height: auto;">Present: Dougal Cowan, Andrew Miller, David "Andre" Nickerson, Randall Britten, Justin Marsh, Tommy Yu, James Lawson, Geoff Nunns, Poul Nielsen<br /></div>
+<div style="height: auto;">Apologies: Mike Cooling, Peter Hunter</div>
+<div style="height: auto;"><span class="Apple-style-span"></span>
+<h3>Last week's action items:</h3>
+<p><b>1) (From two weeks ago) <span class="Apple-style-span">Dougal to write a guide on how to create session files with SVG diagrams.</span></b></p>
+<ul>
+<li><span class="Apple-style-span">Not done - James and Dougal to write some of this guide before James teaches Hanne.<br /></span></li>
+</ul>
+</div>
+</span><span class="Apple-style-span">
+<div style="height: auto;"><b>1)  James to add the offer of hosting to the site.</b></div>
+</span></p>
+<ul>
+<li>Done.</li>
+</ul>
+<p><span class="Apple-style-span">
+<div style="height: auto;"><span class="Apple-style-span">
+<div style="height: auto;">
+<h3>This week's agenda:</h3>
+</div>
+</span></div>
+<div style="height: auto;"><b><span class="Apple-style-span">1) (Catherine)</span> Do we want to apply to host a tutorial at <a href="http://www.icsb-2010.net/">ICSB 2010</a>?&nbsp; The application deadline is Jan 15th </b></div>
+</span></p>
+<ul>
+<li>Randall said that we can apply to host a tutorial at this conference - if the application is successful, we can host for free.</li>
+<li>Randall said that while funding needs to be organised, people can express their interest in attending.</li>
+<li>The conference is in Edinburgh from the 10 to 15 October, 2010.</li>
+<li>Andre mentioned that <a href="http://embc2010.embs.org/">IEEE EMBS</a> is worth looking at as well.</li>
+<li>Poul said that Biobricks would be appropriate for ICSB.</li>
+</ul>
+<p><span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">2) CellML specs - update</div>
+</span></b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b><span class="Apple-style-span">
+<div style="height: auto;">3) Metadata specifications (general, citations, graphing,<span class="moz-txt-citetags"> &nbsp;</span> simulation, other)</div>
+</span></b></p>
+<ul>
+<li>James said that he would like to complete the draft so that Tommy can use it for the metadata editor in PMR2 0.3.</li>
+<li>Randall mentioned that we need to prototype the use of MIASE in OpenCell - perhaps after the 0.7 release, we can write this into the 0.8 plan.</li>
+</ul>
+<p><b><span class="Apple-style-span">
+<div style="height: auto;">4) OpenCell development update</div>
+</span></b></p>
+<ul>
+<li>Justin has been working on bug fixes:</li>
+<ul>
+<li>"Save model as" bug fixed.</li>
+<li><a href="http://tracker.physiomeproject.org/show_bug.cgi?id=2021">TI 2021</a>, TXT view bug fixed.</li>
+<li><a href="http://tracker.physiomeproject.org/show_bug.cgi?id=2069">TI 2069</a>, export CSV when integration fails bug fixed.</li>
+<li><a href="http://tracker.physiomeproject.org/show_bug.cgi?id=2061">TI 2061</a> being worked on.</li>
+<li><a href="http://tracker.physiomeproject.org/show_bug.cgi?id=2047">TI 2047</a>, cmeta id bug is being worked on next.</li>
+</ul>
+</ul>
+</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view" id="parent-fieldname-text"><b>Action item 1) </b>James to make a new tracker item about "broken sessions", unless existing TI is found.</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view">
+<ul>
+<li>Randall asked if there was an estimate of when OpenCell 0.7 can be released.</li>
+<li>There was a discussion about problems (such as lack of a Mac version) that are holding back the 0.7 release.</li>
+</ul>
+<b>Action item 2)</b> Randall to investigate why there is no development Mac yet.</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view">
+<ul>
+<li>There was a discussion about bioeng46, and why it is still on MacOS X 10.4</li>
+<li>Justin reported that there are still a number of bugs to fix, and he would like to migrate some major tracker items to the 0.8 release.</li>
+<li>Randall said that we should not consider adding the TXT view until the OpenCell text editor is fixed.</li>
+<li>Randall reported that he has made a minor fix to the MATLAB code generation, based on Andrew's suggestions; <a href="http://tracker.physiomeproject.org/show_bug.cgi?id=2070">tracker item 2070</a>.</li>
+</ul>
+</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view">
+<p><b><span class="Apple-style-span">
+<div style="height: auto;">5) CellML API - update</div>
+</span></b></p>
+<ul>
+<li>Andrew has fixed a reasonable number of bugs.</li>
+<li>Andrew reported that support for definite integrals has been fixed.</li>
+<li>Randall asked what would happen if non-C code generators had to generate code with these definite integrals.</li>
+<li>Andrew said that whenever we change something like this, someone will have to update the code generators.</li>
+<li>Randall said that we should add tracker items for fixing the code generators; create TIs that say something like "the following language generators don't support this feature".</li>
+<li>Randall suggested that we could update the documentation to give details of features that don't work in some language exporters.</li>
+<li>Andrew said that there is a lot of uncertainty around this; someone would need to test and fix each case.</li>
+<li>There was a discussion about automated numerical testing; this could become part of the 0.8 plan.</li>
+<li>Andrew is still working on fixing some other issues, such as memory leaks.</li>
+</ul>
+<b>Action item 3)</b> Andrew to create a tracker item about Valgrind testing.</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view">
+<ul>
+<li>Randall said that Hugh is working with IT to sort out a shared testing framework for a number of ABI software projects.</li>
+</ul>
+<p><b><span class="Apple-style-span">
+<div style="height: auto;">6) cellml.org update</div>
+</span></b></p>
+<ul>
+<li>James reported that the workshop 2010 pages and registration forms are now up.</li>
+<li>A Plone form generator has been added to the site to make form creation much easier.</li>
+<li>Catherine is working on the community section, creating case-study style content on groups using CellML.</li>
+<li>We plan to create an assets/logos page.</li>
+<li>We need a terms of use page for PMR2, particularly we need to give information on how to cite the diagrams. We will put up a citation template.</li>
+</ul>
+<p><span class="Apple-style-span">
+<div style="height: auto;"><b>7) Repository contributions update</b></div>
+</span></p>
+<ul>
+<li>James contacted <a href="http://www.ebi.ac.uk/Information/Staff/person_maint.php?person_id=445">Nicolas Le Nov&egrave;re</a> about <a href="http://www.ebi.ac.uk/miriam/main/mdb?section=standard">MIRIAM</a>; he said that the website is the same as the paper, with the addition of suggestions.</li>
+<li>James has added the paper referenced in the API paper.</li>
+<li>James has been showing Hanne how to do keywords, will get her creating sessions soon.</li>
+<li>Poul expressed concern about our current ad-hoc keywords system; should be be using SBO terms or some other controlled vocabulary?</li>
+<li>There was a discussion about the keywords, and alternative ontologies to use.</li>
+<li>Poul said that we need to assign detailed terms to models so that these terms can be used in future to automatically categorise models into the keyword categories. It is easiest to annotate models against SBO as they are being created.</li>
+<li>There was a discussion about the use of Saint, and whether to start annotating models in detail now.</li>
+<li>Andrew said that it should be relatively easy to add SBO terms in RDF to annotate models.</li>
+<li>Geoff has been working on the Saucerman model, and has the exported MATLAB code reproducing the graphs from the original MATLAB.</li>
+<li>Randall said that this model is an example of where the OpenCell solver has numerical problems.</li>
+<li>Randall said that he will try using different solvers in MATLAB to try and pin down the difference.</li>
+<li>There was a discussion about solvers to try.</li>
+<li>Andrew said that changing the solver is an easy fix if this turns out to be the difference.</li>
+</ul>
+<p><span class="Apple-style-span">
+<div style="height: auto;"><b>8) PMR2 development - update</b></div>
+</span></p>
+<ul>
+<li>Tommy is finishing the foundation for the new exposure styles, and has started migrating old object types into the new structure.</li>
+<li>Tommy has also been cleaning up unnecessary portlets.</li>
+</ul>
+</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view"><b>Action item 4)</b> Tommy to meet with Michael Backhaus and Roger Clayton to discuss design issues around exposures.</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view">
+<ul>
+<li>There was a discussion about model vs data issues in repositories.</li>
+</ul>
+</div>

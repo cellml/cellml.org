@@ -1,0 +1,25 @@
+---
+title: "Simulation tools"
+date: "2009-06-12T02:15:00+00:00"
+lastmod: "2021-03-30T01:12:35+00:00"
+url: "/tools/simulation/"
+weight: 27
+ploneType: "Document"
+plonePath: "/tools/simulation"
+---
+<p>In addition to the simulation abilities of the complete environments there are also some simulation specific tools available.</p>
+<h2>API Generator for ODE Solution (AGOS)</h2>
+<p><a href="http://www.fisiocomp.ufjf.br/" target="_self">AGOS</a> is a tool developed at FISIOCOMP, Universidade Federal de Juiz de Fora, Brazil. It provides an on-line tool that automatically builds up an object-oriented C++ class library that allows its users to manipulate and numerically solve Initial Value Problems based on ODE systems described by the CellML and MathML standards. Further information about AGOS can be found in this <a href="http://www.springerlink.com/openurl.asp?genre=article&amp;issn=0302-9743&amp;volume=3991&amp;spage=68" target="_self">article</a>.</p>
+<h2>Cell Electrophysiology Simulation Environment (CESE)</h2>
+<p><a href="http://cese.sourceforge.net/" target="_top">CESE</a> is a Java framework for performing computational electrophysiological simulations. See the <a href="http://cese.sourceforge.net/models/cellml.html">CESE website</a> for notes on status of CellML support.</p>
+<h2>CellMLSimulator</h2>
+<p>This is a tool built on top of the C Code Generation Service (CCGS) from the CellML API implementation. It uses the CellML simulation and graphing metadata to decide what simulations need to be performed using the models specified in the metadata and then (optionally) produces the described plots. CellMLSimulator is an open source application developed by David Nickerson and is available from <a href="http://cellml.sourceforge.net/" target="_self">SourceForge.net</a>.</p>
+<h2>CellMLToolkit.jl</h2>
+<p><a class="external-link" href="https://github.com/SciML/CellMLToolkit.jl" target="_self" title="CellMLtooolkit.jl">CellMLToolkit.jl</a> is a Julia library that connects CellML models to <a class="external-link" href="https://github.com/SciML" target="_self" title="">SciML</a>, the Scientific Julia ecosystem. CellMLToolkit.jl acts as a bridge between CellML and <a class="external-link" href="https://github.com/SciML/ModelingToolkit.jl" target="_self" title="">ModelingToolkit.jl</a>. It imports a CellML model (in XML) and emits a ModelingToolkit.jl intermediate representation (IR), which can then enter the SciML ecosystem.</p>
+<h2>Chaste</h2>
+<p><a href="http://web.comlab.ox.ac.uk/chaste/">Chaste</a> is a general purpose simulation package aimed at multi-scale, computationally demanding problems arising in biology and physiology. Current functionality includes tissue and cell level electrophysiology, discrete tissue modelling, and soft tissue modelling. The package is being developed by a team mainly based in the <a href="http://web.comlab.ox.ac.uk/research/compbio/">Computational Biology Group</a> at <a href="http://web.comlab.ox.ac.uk">Oxford University Computing Laboratory</a>, and development draws on expertise from software engineering, high performance computing, mathematical modelling and scientific computing.</p>
+<p>Chaste uses CellML to specify cardiac ionic cell models, which are automatically translated into optimised C++ code using <a href="https://chaste.comlab.ox.ac.uk/cellml">PyCml</a>.</p>
+<h2>OpenCMISS</h2>
+<p><a href="http://www.opencmiss.org">OpenCMISS </a>is a mathematical modelling environment that enables the application of finite element analysis techniques to a variety of complex bioengineering simulations - multi-scale, multi-physics models such as coupling of cardiac electrophysiology, muscle contraction, tissue mechanics and fluid mechanics. Its design takes advantage high performance distributed memory computing hardware. CellML models are used by OpenCMISS to specify parts of the overall model, usually relating to electrophysiology or tissue mechanical properties.  OpenCMISS uses the CellML <a href="../api/">API</a> to process CellML models. OpenCMISS development is done by international collaboration accross a number of leading institutions in this field.</p>
+<h2>runMatLabCellML</h2>
+<p><b><a href="../runMatlabCellML/" target="_self">runMatLabCellML</a></b> (written by David Cumin, Auckland Bioengineering Institute) — runs a CellML model as exported from COR. To use this utility, first load a CellML model in <a href="http://cor.physiol.ox.ac.uk/">COR</a> and export it as MatLab.</p>

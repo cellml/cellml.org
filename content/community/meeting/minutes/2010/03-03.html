@@ -1,0 +1,62 @@
+---
+title: "ABI CellML meeting minutes 2010-03-03"
+date: "2010-03-03T12:50:00+13:00"
+lastmod: "2010-03-08T08:01:52+13:00"
+url: "/community/meeting/minutes/2010/03.03/"
+weight: 8
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/03.03"
+---
+<h1 class="documentFirstHeading"></h1>
+<p>Present: Tommy Yu, Dougal Cowan, Alan Garny, David "Andre" Nickerson, Andrew Miller, Randall Britten</p>
+<p>Apologies: Catherine Lloyd, Justin Marsh, Mike Cooling, Peter Hunter, Poul Nielsen</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Tommy will look at the tracker item to see if any the reasons that we  did not run a script over the whole repository earlier still apply.</b></p>
+<ul>
+<li>Done. This script can be run at PMR2 0.3 release time.</li>
+<li>Tommy mentioned that some models in the repository have been branched; people have forced a push that created 2 heads.</li>
+<li>There was extensive discussion about the best way to fix this problem, and to prevent it occurring in the future.</li>
+<li>A policy could be set that disallows pushes that create multiple heads. This was discussed at length.</li>
+<li>It was decided that documentation for PMR2 should be updated with a minimum amount of Mercurial usage information on all platforms. Multiple head creation should be mentioned. In addition, Tommy agreed to look into how a Mercurial hook could be  used to prevent multiple heads to be pushed, and circulate this for  people to try locally. </li>
+</ul>
+<p><b>Action item 1)</b> Tommy to investigate and circulate a solution to prevent multiple heads in Hg.</p>
+<p><b>2) Ethan to push his remaining models, even if they don't work, and notify  Catherine of which ones need fixing.</b></p>
+<ul>
+<li>Thought to have been done.</li>
+</ul>
+<p><b>3) Catherine to test out Evo with Dagmar to see how well it works from the  US to NZ</b></p>
+<ul>
+<li>Done, and used extensively at the workshop.</li>
+</ul>
+<p><b>1) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has made a change that means pushing to a workspace updates the Plone object, which makes a latest changes RSS feed possible.</li>
+<li>Tommy has added coloured syntax highlighting to the source view.</li>
+<li>Tommy has helped Mike out with some embedded workspace work.</li>
+<li>Randall mentioned that FieldML (possibly a mockup of FieldML) support is a priority for PMR2 0.3.</li>
+<li>FieldML support will require views, ideally selected via entry URL as well as other methods, that allow filtering of the repository view by model type etc.</li>
+</ul>
+<p><b>Action item 2)</b> Dougal to check the browser usage for non-auckland visitors to PMR2.</p>
+<p><b>2) Repository contributions - update</b></p>
+<ul>
+<li>Andre reported that Catherine got her latest models working.</li>
+</ul>
+<p><b>3) CellML core specs - update</b></p>
+<ul>
+<li>Andrew reported that ModML core can now be used to create models. Decisions now need to be made as to how units will be handled.</li>
+<li>There was a discussion about units checking, run-time vs compile-time.</li>
+</ul>
+<p><b>4) Metadata specifications (general, citations, graphing, simulation, other)</b></p>
+<ul>
+<li>Randall mentioned that there was some discussion of the meta-data specs at the workshop last week.</li>
+</ul>
+<p><b>5) OpenCell development - update, CellML API<br /></b></p>
+<ul>
+<li>Randall reported that Justin will be away for some time - if he is unable to return after a week, we will have to go ahead with the OpenCell 0.7 release procedure in his absence.</li>
+<li>Andrew has been working on the NSIS build system installer. There was some discussion about what this should support and how it works.</li>
+<li>There was a discussion about the requests from the Saint developers; Andrew said that it sounds like we need to document a  method for annotating parts of models against databases to make progress on this.</li>
+<li>There was a discussion about annotation.</li>
+<li>Alan is looking at QT to develop a mockup of what the interface for OpenCell could look like on Windows, Linux, and Mac. Alan has found a range of components and libraries for QT which will be very useful.</li>
+<li>Randall said that Alan should look at using PyQT for UI programming.</li>
+<li>There was a discussion of language selection for future OpenCell development.</li>
+</ul>

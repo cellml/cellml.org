@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- partial "redirects.html" . }}
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>{{ .Title }}</h1>
+    <p class="hero-lead">{{ .Description | default site.Params.description }}</p>
+    <ul class="hero-actions">
+      {{- with site.GetPage "/getting-started" }}<li><a class="button" href="{{ .RelPermalink }}">Get started</a></li>{{ end }}
+      {{- with site.GetPage "/specifications" }}<li><a class="button button-quiet" href="{{ .RelPermalink }}">Specifications</a></li>{{ end }}
+    </ul>
+  </div>
+</section>
+<div class="container">
+  <div class="layout layout-home">
+    <main id="main" class="content">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </main>
+    {{- with site.GetPage "/about/news" }}
+    {{- $news := where .RegularPages "Params.ploneType" "News Item" }}
+    <aside class="news-panel" aria-labelledby="latest-news">
+      <h2 id="latest-news">Latest news</h2>
+      <ul>
+        {{- range first 5 $news.ByDate.Reverse }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        </li>
+        {{- end }}
+      </ul>
+      <p><a class="more" href="{{ .RelPermalink }}">All news</a></p>
+    </aside>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

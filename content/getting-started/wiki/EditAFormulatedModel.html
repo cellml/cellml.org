@@ -1,0 +1,74 @@
+---
+title: "EditAFormulatedModel"
+date: "2004-03-02T16:37:30+13:00"
+lastmod: "2004-03-02T16:37:30+13:00"
+url: "/getting-started/wiki/EditAFormulatedModel/"
+weight: 34
+ploneType: "Document"
+plonePath: "/getting-started/wiki/EditAFormulatedModel"
+---
+<p>The goal here is to edit a model at a level of CellML 1.1.  Here we have the concept of components, connections, interfaces, variables, and math that conform the <a href="../CellMLSpecification/">CellMLSpecification</a>.</p>
+<p>Goals</p>
+<blockquote>
+<ul>
+<li><p class="first">Edit a model using a graphical interface that represents the CellML constructs</p>
+<p>CellML has a ruleset for how to structure models, i.e. what constructs are associated with models, components, connections, etc.  The user should be able to represent these graphically so as to provide a one-to-one correlation with these rules.</p>
+</li>
+<li><p class="first">Helps the user to visualize and incorporate the hierachies that encapsulation and import create.</p>
+<p>Encapsulation and importing allow the hiding of details and the teasing out of modelling abstractions into seperate models.  This can result in complex topologies of models.  The user should be able to visualize and navigate these topologies and levels of detail in a way that helps them to conceptualize the value of these constructs.  We want the user to be able to isolate particular aspects of their model at one time so as to not be overwhelmed by complex topologies.</p>
+<p><em>Use-Case</em> VisualizeAFormulatedModel</p>
+</li>
+<li><p class="first">Helps a user to re-use models that they have created or that exist in a repository</p>
+<p>To use the import effectively, the user should also have access to, or be able to maintain, an effective repository of models (See CellMLModelRepositories).  The user should be able to interact with a model repository and locate models they wish to reuse, or perhaps copy parts of.</p>
+</li>
+<li><p class="first">Validate the model</p>
+<p>This is really hook into CellMLModelValidation.</p>
+</li>
+<li><p class="first">Produces CellML/XML output</p>
+</li>
+</ul>
+</blockquote>
+<p>The specific features of such a tool are:</p>
+<blockquote>
+<ul class="simple">
+<li>Add a new model</li>
+<li>Edit an existing model</li>
+<li>Add or modify CellML constructs<ul>
+<li>Add a new component</li>
+<li>Edit a component<ul>
+<li>Add variable constructs</li>
+<li>Edit variable constructs</li>
+<li>Add units constructs</li>
+<li>Edit units constructs</li>
+<li>Add Math constructs</li>
+<li>Edit Math constructs</li>
+</ul>
+</li>
+<li>Add a connection</li>
+<li>Edit a connection</li>
+<li>Add import constructs</li>
+<li>Edit import constructs</li>
+</ul>
+</li>
+<li>Manipulate graphical constructs<ul>
+<li>move and resize objects</li>
+<li>auto layout</li>
+</ul>
+</li>
+<li>Annotate CellML model constructs, conforming to the &quot;CellML metadata specification.&quot;:<a class="reference" href="../../../public/metadata/cellml_metadata_specification.html">http://www.cellml.org/public/metadata/cellml_metadata_specification.html</a></li>
+<li>Create workspaces for helping to manage the editing of a model or set of models</li>
+<li>Load more than one model into a workspace</li>
+<li>Save a workspace</li>
+<li>Swap between workspaces</li>
+<li>Be able to copy items between workspaces</li>
+<li>save multiple views of model - e.g. different layouts etc.</li>
+<li>Navigate repositories</li>
+<li>Search repositories</li>
+<li>Navigate models</li>
+</ul>
+</blockquote>
+<p>Related Systems</p>
+<blockquote>
+CellMLEditorApplication</blockquote>
+<p></p>
+

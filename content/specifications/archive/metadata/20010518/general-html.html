@@ -1,0 +1,755 @@
+---
+title: "general.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:27:47+13:00"
+url: "/specifications/archive/metadata/20010518/general.html"
+weight: 5
+ploneType: "Document"
+plonePath: "/specifications/archive/metadata/20010518/general.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/archive/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">Metadata&nbsp;2001/05/18</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">Metadata&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/metadata/20010518/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20010518/cellml_metadata_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20010518/introduction.html" class="subMenu">Introduction</a><br />
+<span class="activePage">General</span><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20010518/citations.html" class="subMenu">Citations</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/specification/index.html" class="mainMenu">CellML&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/specification/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">The CellML Metadata 1.0 Specification</a></h1><h1>Research Summary - 18 May 2001</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/metadata/20010518/general.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_general">2&nbsp;&nbsp;General Metadata</a></h2></p>
+<p><p class="text">
+The following subsections demonstrate the application of the recommendations in the previous three sections to all non-reference and non-person metadata. Note that the names of the mathematical problem type metadata elements have changed slightly, to remove a potential source of confusion. This is discussed in <a href="#sec_math_problem">Section 2.11</a>.
+</p></p>
+<p><p class="text">
+The discussion presented here assumes that the reader is familiar with the use of Dublin Core elements and Dublin Core qualifiers. These are discussed in the 26 March 2001 meeting minutes.
+</p></p>
+<p><h3><a name="sec_alternative_names">2.1&nbsp;&nbsp;Alternative Names</a></h3></p>
+<p><p class="text">
+Alternative name metadata provides human-readable names for CellML elements. One of these names can be considered to be the preferred name, equivalent to the old "displayname" concept in CellML99. This preferred name could be used by software whenever it needs to display a human-readable name. The use of this metadata allows us to limit the values of <code class="xa">name</code> attributes on CellML elements to enable efficient code generation, without worrying about whether or not the name will be sufficiently meaningful to human readers. 
+</p></p>
+<p><p class="text">
+Alternative name metadata is defined with the Dublin Core title element, <code class="xe">&lt;dc:title&gt;</code>.
+</p></p>
+<p><p class="text">
+One element may have multiple alternative names. Only one should be considered the preferred human-readable name.  The preferred name should be stored in an unquailifed <code class="xe">&lt;dc:title&gt;</code> element. Additional names should be stored in <code class="xe">&lt;dc:title&gt;</code> elements that are qualified by setting the title type (<code class="xe">&lt;dcq:title&gt;</code>) to "alternative".
+</p></p>
+<p><p class="text">
+<a href="#fig_name_example">Figure 6</a> shows the definition of alternative name metadata. The element referenced by <code class="xa">"</code><code class="xac">#cellml_element_id</code><code class="xa">"</code> is given two human-readable names. The preferred one is "EGF-EGFR complex". 
+</p></p>
+<p><hr /><a name="fig_name_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">http://purl.org/dc/qualifiers/1.0/</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:title</code><code class="xe">&gt;</code><code class="xec">EGF-EGFR&nbsp;complex</code><code class="xe">&lt;/dc:title&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:title</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:titleType</code><code class="xe">&gt;</code><code class="xec">alternative</code><code class="xe">&lt;/dcq:titleType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;epidermal&nbsp;growth&nbsp;factor-epidermal&nbsp;growth&nbsp;factor&nbsp;receptor&nbsp;complex<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:title&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 6</strong> Recommended definition of alternative name metadata.</p><hr /></p>
+<p><h3><a name="sec_model_builder">2.2&nbsp;&nbsp;Model Builder</a></h3></p>
+<p><p class="text">
+Model builder metadata stores information about the person or persons who coded the model into CellML. A given element can have multiple model builders, which may need to be considerd as individuals or as members of a group. If they are members of a group, the group may or may not need to be ordered.
+</p></p>
+<p><p class="text">
+Model builder metadata is defined using the Dublin Core creator element, <code class="xe">&lt;dc:creator&gt;</code>. Repeating this element for a given CellML element indicates that the people listed worked independently on the model. This definition is shown in <a href="#fig_mb_repeat_example">Figure 7</a>. Listing multiple people in the <code class="xe">&lt;dc:creator&gt;</code> element using an <code class="xe">&lt;rdf:Bag&gt;</code> container indicates that the group of people worked together on the model, and that they are all considered equal contributors. This definition is shown in <a href="#fig_mb_bag_example">Figure 8</a>. Listing multiple people in the <code class="xe">&lt;dc:creator&gt;</code> element using an <code class="xe">&lt;rdf:Seq&gt;</code> container indicates that the group of people worked together on the model, and that their contributions are ordered (the first member of the list is first author, the second member is second author, and so on). This definition is shown in <a href="#fig_mb_seq_example">Figure 9</a>. The CellML metadata specification will not include the use of an <code class="xe">&lt;rdf:Alt&gt;</code> container with this type of metadata. Metadata authors are free to use this container (as long as they produce valid RDF). However, CellML metadata compliant software is not required to be able to consistently interpret the meaning of an <code class="xe">&lt;rdf:Alt&gt;</code> container in this context. Note that in all of the examples shown here, the basic vCard "name" construct is used to store the name of the model builder. This and other vCard constructs will be discussed in a later document.
+</p></p>
+<p><hr /><a name="fig_mb_repeat_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:vCard="</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Flinstone</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Fred</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Brown</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Charlie</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Doo</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Scooby</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 7</strong> Recommended definition of model builder metadata in which multiple people worked independently on the model.</p><hr /></p>
+<p><hr /><a name="fig_mb_bag_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:vCard="</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Bag</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Flinstone</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Fred</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Brown</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Charlie</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Doo</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Scooby</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Bag&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 8</strong> Recommended definition of model builder metadata in which multiple people worked together on the model, and all are considered equal contributors.</p><hr /></p>
+<p><hr /><a name="fig_mb_seq_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:vCard="</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Seq</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Flinstone</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Fred</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Brown</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Charlie</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Doo</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Scooby</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Seq&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 9</strong> Recommended definition of model builder metadata in which multiple people worked together on the model, but all are not considered equal contributors. In this example, Fred Flinstone is the first author, Charlie Brown is the second author, and Scooby Doo is the third author.</p><hr /></p>
+<p><h3><a name="sec_species">2.3&nbsp;&nbsp;Species</a></h3></p>
+<p><p class="text">
+Species metadata refers to the biological species (such as human, dog, pig, etc.) for which an element is relevant. A given CellML element may be relevant for multiple species. It may also be relevant for an entire class of species, such as all mammals. 
+</p></p>
+<p><p class="text">
+Species metadata is defined with a CellML-specific metadata element, <code class="xe">&lt;cmeta:species&gt;</code>, as shown in <a href="#fig_species_example">Figure 10</a>. The content of this metadata must be a valid scientific name for a species or group of species. Notwithstanding recent arguments among taxonomists about the impact of genomic data on species classifications, scientific names are considered to be sufficiently standard to obviate the need to use a formal controlled vocabulary. Constructing such a vocabulary would be a daunting task! However, the CellML metadata specification will refer to the <a href="http://www.ncbi.nlm.nih.gov/Taxonomy/taxonomyhome.html">NCBI's Taxonomy Browser</a> as a good resource for scientific names. If a modeller needs to refer to a discontinuous group of species (i.e., one that cannot be specified by a single scientific name) he/she can include multiple <code class="xe">&lt;cmeta:species&gt;</code> elements. This was chosen over the use of RDF containers because it is simpler, and there was no need to differentiate between different possible meanings of multiple values for the species metadata. Multiple values for the species metadata will always mean that the CellML element is relevant for any one of the species listed. Relevance to all of the species as a group would imply some sort of population dynamics model, which is outside of the scope of CellML.
+</p></p>
+<p><hr /><a name="fig_species_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:species</code><code class="xe">&gt;</code><code class="xec">Mammalia</code><code class="xe">&lt;/cmeta:species&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:species</code><code class="xe">&gt;</code><code class="xec">Xenopus&nbsp;laevis</code><code class="xe">&lt;/cmeta:species&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 10</strong> Recommended definition of species metadata. The element referenced by <code class="xa">"</code><code class="xac">#cellml_element_id</code><code class="xa">"</code> is relevant for all mammals and the African clawed frog, Xenopus laevis.</p><hr /></p>
+<p><h3><a name="sec_sex">2.4&nbsp;&nbsp;Sex</a></h3></p>
+<p><p class="text">
+Sex metadata refers to the sex for which a CellML element is relevant. A given element may be relevant for more than one sex.
+</p></p>
+<p><p class="text">
+Sex metadata is defined with the CellML-specific element, <code class="xe">&lt;cmeta:sex&gt;</code>, as shown in <a href="#fig_sex_example">Figure 11</a>. The valid content of this element must be chosen from the following controlled vocabulary:
+</p></p>
+<p><ul><li>
+male
+</li><li>
+female
+</li><li>
+hermaphrodite
+</li><li>
+undefined (the element is explicitly specified not to have a defined relevance to any particular sex).
+</li></ul></p>
+<p><hr /><a name="fig_sex_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:sex</code><code class="xe">&gt;</code><code class="xec">male</code><code class="xe">&lt;/cmeta:sex&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 11</strong> An example of the use of sex metadata</p><hr /></p>
+<p><h3><a name="sec_create_date">2.5&nbsp;&nbsp;Creation Date</a></h3></p>
+<p><p class="text">
+The creation date is the date upon which the model or model part was coded into CellML. A given CellML element can have only one creation date.
+</p></p>
+<p><p class="text">
+Creation date metadata is defined using the fully-qualified form of the Dublin Core date element, <code class="xe">&lt;dc:date&gt;</code>. The fact that the date is a creation date is indicated by setting the date type qualifer (<code class="xe">&lt;dcq:dateType&gt;</code>) to "created". The encoding scheme for the date is named in the date scheme qualifier (<code class="xe">&lt;dcq:dateScheme&gt;</code>). The allowed values of the encoding scheme qualifier are a controlled vocabulary from the Dublin Core (see <a href="http://dublincore.org/documents/dcmes-qualifiers/">the Dublin Core Qualifiers document</a>.) The definition of creation date metadata is demonstrated in <a href="#fig_create_date_example">Figure 12</a>.
+</p></p>
+<p><hr /><a name="fig_create_date_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">http://purl.org/dc/qualifiers/1.0/</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:date</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateScheme</code><code class="xe">&gt;</code><code class="xec">W3C-DTF</code><code class="xe">&lt;/dcq:dateScheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateType</code><code class="xe">&gt;</code><code class="xec">created</code><code class="xe">&lt;/dcq:dateType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">2000-10-05</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:date&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 12</strong> 
+Recommended definition of the creation date metadata.
+</p><hr /></p>
+<p><h3><a name="sec_last_mod_date">2.6&nbsp;&nbsp;Last Modified Date</a></h3></p>
+<p><p class="text">
+The last modified date is the date upon which the content of a CellML element was last changed. A given CellML element can have only one last modified date.
+</p></p>
+<p><p class="text">
+The last modified date metadata is defined with the fully-qualifed Dublin Core date element. Its definition is exactly the same as that of the creation date metadata, except that the value of the date type qualifier (<code class="xe">&lt;dcq:dateType&gt;</code>) is "modified".The definition of creation date metadata is demonstrated in <a href="#fig_mod_date_example">Figure 13</a>.
+</p></p>
+<p><hr /><a name="fig_mod_date_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">http://purl.org/dc/qualifiers/1.0/</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:date</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateScheme</code><code class="xe">&gt;</code><code class="xec">W3C-DTF</code><code class="xe">&lt;/dcq:dateScheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateType</code><code class="xe">&gt;</code><code class="xec">modified</code><code class="xe">&lt;/dcq:dateType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">2000-10-05</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:date&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 13</strong> 
+Recommended definition of the last modified date metadata.
+</p><hr /></p>
+<p><h3><a name="sec_annotations">2.7&nbsp;&nbsp;Annotations</a></h3></p>
+<p><p class="text">
+There are four types of annotations that will be recognized by the CellML metadata specification. Model authors are free to create additional types. However, CellML metadata compliant software will not be required to recognize any annotation types except for the following four:
+</p></p>
+<p><ul><li>
+<strong>comment</strong>: free-form comment of the person who coded the model into CellML.
+</li><li>
+<strong>limitation</strong>: brief description of the limitations/scope of the content of the CellML element.
+</li><li>
+<strong>modification</strong>: description of a change made to the content of the CellML element.
+</li><li>
+<strong>validation</strong>: description of the level of validation of  the content of the CellML element. This may be a code. Note that validation codes are unlikely to be interoperable.
+</li></ul></p>
+<p><p class="text">
+Each annotation also has creator and creation date metadata that refers to it.
+</p></p>
+<p><p class="text">
+Annotation metadata is defined using a CellML-specific element, <code class="xe">&lt;cmeta:annotation&gt;</code>. This element is qualified to include a type (<code class="xe">&lt;cmeta:annotation_type&gt;</code>) that indicates which type of annotation is included. The content of the <code class="xe">&lt;cmeta:annotation_type&gt;</code> element is a vocabulary controlled by the CellML RDF specification, with four valid values: comment, limitation, modification, validation. If a model author wishes to use a different value, he/she must place the <code class="xe">&lt;annotation_type&gt;</code> element in an application-specific namespace.
+</p></p>
+<p><p class="text">
+The author metadata associated with an annotation is defined exactly as the model builder metadata (<a href="#sec_model_builder">Section 2.2</a>), and creation date metadata associated with an annotation is defined exactly as the general creation date metadata (<a href="#sec_create_date">Section 2.5</a>).
+</p></p>
+<p><p class="text">
+<a href="#fig_annot_example1">Figure 14</a> demonstrates the definition of comment and limitation annotations. <a href="#fig_annot_example2">Figure 15</a> demonstrates the definition of modification and validation annotations.
+</p></p>
+<p><hr /><a name="fig_annot_example1"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">http://purl.org/dc/qualifiers/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:vCard="</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:annotation</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:annotation_type</code><code class="xe">&gt;</code><code class="xec">comment</code><code class="xe">&lt;/cmeta:annotation_type&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">This&nbsp;model&nbsp;does&nbsp;not&nbsp;include&nbsp;the&nbsp;data&nbsp;of&nbsp;Jones,&nbsp;et&nbsp;al.&nbsp;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;about&nbsp;the&nbsp;corresponding&nbsp;pathway&nbsp;in&nbsp;canine.</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">PowerPuff</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Bubbles</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:date</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateScheme</code><code class="xe">&gt;</code><code class="xec">W3C-DTF</code><code class="xe">&lt;/dcq:dateScheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateType</code><code class="xe">&gt;</code><code class="xec">created</code><code class="xe">&lt;/dcq:dateType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">2001-04-01</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:date&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/cmeta:annotation&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:annotation</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:annotation_type</code><code class="xe">&gt;</code><code class="xec">limitation</code><code class="xe">&lt;/cmeta:annotation_type&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;component&nbsp;is&nbsp;only&nbsp;valid&nbsp;for&nbsp;temperatures&nbsp;above&nbsp;20&nbsp;degrees&nbsp;C<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Doo</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Scooby</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:date</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateScheme</code><code class="xe">&gt;</code><code class="xec">W3C-DTF</code><code class="xe">&lt;/dcq:dateScheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateType</code><code class="xe">&gt;</code><code class="xec">created</code><code class="xe">&lt;/dcq:dateType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">2001-03-28</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:date&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/cmeta:annotation&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 14</strong> Recommended definition of comment and limitation annotation metadata.</p><hr /></p>
+<p><hr /><a name="fig_annot_example2"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">http://purl.org/dc/qualifiers/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:vCard="</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:annotation</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:annotation_type</code><code class="xe">&gt;</code><code class="xec">modification</code><code class="xe">&lt;/cmeta:annotation_type&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">changed&nbsp;the&nbsp;equation&nbsp;for&nbsp;the&nbsp;sodium&nbsp;current</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">PowerPuff</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Bubbles</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:date</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateScheme</code><code class="xe">&gt;</code><code class="xec">W3C-DTF</code><code class="xe">&lt;/dcq:dateScheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateType</code><code class="xe">&gt;</code><code class="xec">created</code><code class="xe">&lt;/dcq:dateType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">2001-04-01</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:date&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/cmeta:annotation&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:annotation</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:annotation_type</code><code class="xe">&gt;</code><code class="xec">validation</code><code class="xe">&lt;/cmeta:annotation_type&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">Physiome&nbsp;level&nbsp;2</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Too</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Shaggy</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:date</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateScheme</code><code class="xe">&gt;</code><code class="xec">W3C-DTF</code><code class="xe">&lt;/dcq:dateScheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:dateType</code><code class="xe">&gt;</code><code class="xec">created</code><code class="xe">&lt;/dcq:dateType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">2001-03-28</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:date&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/cmeta:annotation&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 15</strong> Recommended definition of modification and validation annotation metadata.</p><hr /></p>
+<p><h3><a name="sec_bio_entity">2.8&nbsp;&nbsp;Biological Entity</a></h3></p>
+<p><p class="text">
+This area of the metadata will almost certainly be expanded in future versions of CellML. For now, it is simply a name or database unique identifier for a biological entity, such as an ion channel, signaling pathway, or specific cell type, that is represented by the model or model component. A given CellML element can represent multiple biological entities, either as a complete group or as a list of alternatives. A CellML element that represents a list of alternative biological entities would probably be a "superclass" component, that will re-used multiple times in a model, each time to represent a different entity on the list of alternatives. For instance, a modeller might define a general "calcium-binding protein" component, and then re-use this component three times in his/her model: once to represent calmodulin, once to represent troponin C, and once to represent parvalbumin. [Note that the component re-use capabilities are not yet defined in CellML. They will be a part of the a future version of CellML. The list of alternative biological entities metadata construct is provided now for use in the future.]
+</p></p>
+<p><p class="text">
+Biological entity metadata is defined using a CellML-specific element, <code class="xe">&lt;cmeta:bio_entity&gt;</code>. A biological entity may be identified by name, database identifier, or both. Multiple database identifiers may be provided, but all except one must be marked "alternative". The name of the biological entity is defined exactly as alternative names for CellML elements are defined (with the <code class="xe">&lt;dc:title&gt;</code> element, which may be qualified by a <code class="xe">&lt;dcq:titleType&gt;</code> element).
+</p></p>
+<p><p class="text">
+Each database identifier is stored in a <code class="xe">&lt;cmeta:identifier&gt;</code> element, which must be qualified by a <code class="xe">&lt;cmeta:identifier_scheme&gt;</code> element that identifies the database. The CellML metadata specification will control names for certain encoding schemes (see below). The <code class="xe">&lt;cmeta:identifier&gt;</code> element may also be qualified by a <code class="xe">&lt;cmeta:identifier_type&gt;</code> element. This element should have a value of "alternative" for all <code class="xe">&lt;cmeta:identifier&gt;</code> elements except for one, which is considered the primary identifier. This addresses a concern about allowing multiple database identifiers that might actually refer to different biological entities. Such an error may still occur, but marking all identifiers except one as "alternative" provides software a method by which to determine which identifier should be given precedence.
+</p></p>
+<p><p class="text">
+The CellML metadata specification will define the following encoding schemes:
+</p></p>
+<p>  <ul><li>
+  SWISS-PROT (SWISS-PROT protein database)
+  </li><li>
+  GenBank (GenBank nucleic acid database)
+  </li><li>
+  URI (URI for a web resource providing info about the biological entity)
+  </li></ul></p>
+<p><p class="text">
+Model authors and authors of processing software are free to define additional encoding schemes, by putting the <code class="xe">&lt;entity_scheme&gt;</code> element in an application-specific namespace. However, software claiming to be "CellML metadata compliant" is not required to recognize these schemes. 
+</p></p>
+<p><p class="text">
+RDF containers can be used to indicate that a given CellML element is relevant for more than one biological entity. An <code class="xe">&lt;rdf:Bag&gt;</code> element can be used to indicate that the CellML element is relevant for an entire group of biological entities. An <code class="xe">&lt;rdf:Alt&gt;</code> element can be used to indicate that the CellML element can be relevant for one member of a group of entities. Note that the first member listed in the <code class="xe">&lt;rdf:Alt&gt;</code> element will be considered the preferred value. The use of the <code class="xe">&lt;rdf:Bag&gt;</code> element is shown in <a href="#fig_bio_entity_example">Figure 16</a>. The use of the <code class="xe">&lt;rdf:Alt&gt;</code> element would be identical. "CellML metadata compliant" software will be required to recognize RDF containers in biological entity metadata. The use of RDF containers is preferred to simply repeating the <code class="xe">&lt;cmeta:bio_entity&gt;</code> element because it removes all ambiguity about how the group of biological entities relates to the referenced CellML element. 
+</p></p>
+<p><p class="text">
+<a href="#fig_bio_entity_example">Figure 16</a> demonstrates the definition of biological entity metadata. 
+</p></p>
+<p><hr /><a name="fig_bio_entity_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">http://purl.org/dc/qualifiers/1.0/</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:bio_entity</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Bag</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:title</code><code class="xe">&gt;</code><code class="xec">calmodulin</code><code class="xe">&lt;/dc:title&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:title</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:titleType</code><code class="xe">&gt;</code><code class="xec">alternative</code><code class="xe">&lt;/dcq:titleType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">CaM</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:title&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:identifier</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:identifier_scheme</code><code class="xe">&gt;</code><code class="xec">SWISS-PROT</code><code class="xe">&lt;/cmeta:identifier_scheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">CALM_HUMAN</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/cmeta:identifier&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:title</code><code class="xe">&gt;</code><code class="xec">troponin&nbsp;C</code><code class="xe">&lt;/dc:title&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:identifier</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:identifier_scheme</code><code class="xe">&gt;</code><code class="xec">SWISS-PROT</code><code class="xe">&lt;/cmeta:identifier_scheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">PRVA_HUMAN</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/cmeta:identifier&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Bag&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/cmeta:bio_entity&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 16</strong> 
+Recommended definition of biological entity metadata. The referenced CellML element represents the following group of proteins: calmodulin, troponin C, and parvalbumin (the protein identified by SWISS-PROT entry <code>PRVA_HUMAN</code>). The calmodulin biological entity has an alternative name and a database entry. The troponin C biological entity is only identified by name. The <code>PRVA_HUMAN</code> protein is only identified by database reference.
+</p><hr /></p>
+<p><h3><a name="sec_copyright">2.9&nbsp;&nbsp;Copyright</a></h3></p>
+<p><p class="text">
+The copyright metadata refers to the copyright that protects the CellML document, model, model component, or other CellML element. It is defined using the Dublin Core rights element (<code class="xe">&lt;dc:rights&gt;</code>), and therefore, a given CellML element can technically have multiple copyrights. However, the recommended practice is to include only one copyright for any given element.
+</p></p>
+<p><p class="text">
+<a href="#fig_copyright_example">Figure 17</a> demonstrates the definition of the copyright metadata.
+</p></p>
+<p><hr /><a name="fig_copyright_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:rights</code><code class="xe">&gt;</code><code class="xec">Physiome&nbsp;Sciences,&nbsp;2000</code><code class="xe">&lt;/dc:rights&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 17</strong> Recommended definition of copyright metadata</p><hr /></p>
+<p><h3><a name="sec_publisher">2.10&nbsp;&nbsp;Publisher</a></h3></p>
+<p><p class="text">
+The publisher is the person or organization responsible for providing the model, model component, or other CellML element. A given CellML element can have multiple publishers. 
+</p></p>
+<p><p class="text">
+Publisher metadata is defined with the Dublin Core publisher element (<code class="xe">&lt;dc:publisher&gt;</code>), as shown in <a href="#fig_publisher_example">Figure 18</a>. Multivalued publisher metadata is handled exactly as multivalued model builder metadata. Simple repetition of the element indicates that the people or organizations publsih the resource independently. The use of RDF bag (<code class="xe">&lt;rdf:Bag&gt;</code>) or sequence (<code class="xe">&lt;rdf:Seq&gt;</code>) containers indicates that the people or organization publish the resource as an unordered or ordered group, respectively. 
+</p></p>
+<p><hr /><a name="fig_publisher_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac"></code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:publisher</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;University&nbsp;of&nbsp;Auckland,&nbsp;Bioengineering&nbsp;Research&nbsp;Group<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:publisher&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 18</strong> Recommended definition of publisher metadata. Note that the empty <code class="xa">about</code> attribute indicates that this metadata refers to the CellML <em>document</em> (as opposed to the model or a specific element in the model).</p><hr /></p>
+<p><h3><a name="sec_math_problem">2.11&nbsp;&nbsp;Mathematical Problem Type</a></h3></p>
+<p><p class="text">
+The mathematical problem type is a classification of the type of problem encoded in the math associated with the model or model component. It should be specified using some sort of controlled vocabulary, such as the NIST's <a href="http://gams.nist.gov/">GAMS classification tree</a>.
+</p></p>
+<p><p class="text">
+Mathematical problem type is defined using a CellML-specific element, <code class="xe">&lt;cmeta:math_problem&gt;</code>. (Note that earlier documents use an element called <code class="xe">&lt;math_problem_type&gt;</code>. The name of the element has been changed to avoid confusion with the <code>type</code> element qualifier.) This element is qualified by an encoding scheme element (<code class="xe">&lt;cmeta:math_problem_scheme&gt;</code>), which provides the name of the controlled vocabulary used for the classification. The allowed values of this element are themselves a vocabulary controlled by the CellML RDF schema. Currently, the only allowed value is "GAMS", which indicates that the math problem classification is taken from the NIST's <a href="http://gams.nist.gov/">GAMS classification tree</a>. Modellers are free to use a different controlled vocabulary for the math problem classifications by placing the <code class="xe">&lt;math_problem_scheme&gt;</code> element in an application-specific namespace. However, CellML metadata compliant software is not requried to recognize any classification scheme other than the GAMS tree.
+</p></p>
+<p><p class="text">
+<a href="#fig_math_problem_example">Figure 19</a> shows the recommended definition of mathematical problem type metadata.
+</p></p>
+<p><hr /><a name="fig_math_problem_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:math_problem</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cmeta:math_problem_scheme</code><code class="xe">&gt;</code><code class="xec">GAMS</code><code class="xe">&lt;/cmeta:math_problem_scheme&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">I1a</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/cmeta:math_problem&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 19</strong> Recommended definition of the mathematical problem type metadata. The meaning of the value "GAMS" for the encoding scheme will be controlled by the CellML metadata specification.</p><hr /></p>
+<p><h3><a name="sec_contributor">2.12&nbsp;&nbsp;Contributor</a></h3></p>
+<p><p class="text">
+Contributor metadata indicates that a person contributed to a resource, but did not actually create it (an example of this is an editor). 
+</p></p>
+<p><p class="text">
+Contributor metadata is defined using the Dublin Core contributor element, <code class="xe">&lt;dc:contributor&gt;</code>, as shown in <a href="#fig_contributor_example">Figure 20</a>. Multivalued contributor metadata is handled exactly as multivalued model builder metadata. Simple repetition of the element indicates that the people contributed to the resource independently. The use of RDF bag (<code class="xe">&lt;rdf:Bag&gt;</code>) or sequence (<code class="xe">&lt;rdf:Seq&gt;</code>) containers indicates that the people contributed to the resource as an unordered or ordered group, respectively. 
+</p></p>
+<p><hr /><a name="fig_contributor_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:vCard="</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:contributor</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Flinstone</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Fred</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:contributor&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 20</strong> Recommended definition of contributor metadata.</p><hr /></p>
+<p><h3><a name="sec_description">2.13&nbsp;&nbsp;Description</a></h3></p>
+<p><p class="text">
+Description metadata is a short description of the referenced resource. 
+</p></p>
+<p><p class="text">
+Description metadata is defined with the Dublin Core description element, <code class="xe">&lt;dc:description&gt;</code>. This element is qualified by a type element (<code class="xe">&lt;dcq:descriptionType&gt;</code>), which may have a value of "abstract" or "table of contents". The "abstract" type will probably be most common in CellML metadata.
+</p></p>
+<p><p class="text">
+<a href="#fig_description_example">Figure 21</a> shows how to define description metadata.
+</p></p>
+<p><hr /><a name="fig_description_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">http://purl.org/dc/qualifiers/1.0/</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:description</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:descriptionType</code><code class="xe">&gt;</code><code class="xec">abstract</code><code class="xe">&lt;/dcq:descriptionType&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This&nbsp;element&nbsp;uses&nbsp;simple&nbsp;mass-action&nbsp;kinetics&nbsp;to&nbsp;describe&nbsp;the<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;+&nbsp;B&nbsp;&lt;-&gt;&nbsp;C&nbsp;+&nbsp;D&nbsp;reaction.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:description&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 21</strong> Recommended definition of the Dublin Core description metadata.</p><hr /></p>
+<p><h3><a name="sec_metadata_about_people">2.14&nbsp;&nbsp;Metadata about People</a></h3></p>
+<p><p class="text">
+Warren and Melanie were confident that <em>someone</em> must have solved this problem before. After all, the need to store information about people is common to most projects. Perhaps it is so common that everyone just defines their own method, because the only existing RDF definition of metadata about people is a note submitted to the W3C in February 2001 entitled <a href="http://www.w3.org/TR/2001/NOTE-vcard-rdf-20010222">Representing vCard Objects in RDF/XML</a>. (This note is the work of Renato Iannella working at the Distributed Systems Technology Centre at the University of Queensland and orginally appeared on their <a href="http://www.dstc.edu.au/Research/Projects/rdf/">RDF project page</a>.) This leaves us with two choices: use the "vCard in RDF" option, or define our own metadata elements for people. 
+</p></p>
+<p><p class="text">
+The vCard data model includes all of the information that the <a href="../../../../private/fundamentals/requirements.html">original CellML requirements</a> indicated we need. This is:
+</p></p>
+<p><ul><li>
+Name, split into last name, first name, and middle name/initial
+</li><li>
+Contact info, which may include mailing address(es), e-mail address(es), and phone number(s)
+</li><li>
+Affiliation
+</li></ul></p>
+<p><p class="text">
+It is an attractive option to use an existing data model when (1) the model is complete, meaning that it includes all of the information we need or (2) we will use all or almost all of the elements in the model, even if we need to add some additional elements. Furthermore, the existence of an RDF implementation of a data model makes it more attractive for use in CellML. The vCard data model meets the first option, and also has an existing RDF implementation. Therefore, we should use it.
+</p></p>
+<p><p class="text">
+However, the vCard data model includes some elements that are not necessary for CellML metadata, such as nickname and birthday. We will therefore not require CellML processing software to recognize those elements. However, model authors are free to use them. That is, the use of vCard elements outside of the list defined in the CellML metadata specification will not invalidate the metadata, but these elements may not necessarily be recognized by all CellML metadata compliant processing software.
+</p></p>
+<p><p class="text">
+The CellML metadata specification should recommend the use of the following "vCard in RDF" elements to meet the information needs in the requirements:
+</p></p>
+<p><ul><li>
+<code class="xe">&lt;vCard:N&gt;</code> (the name construct), with all of its subelements:</p>
+<p>  <ul><li>
+  <code class="xe">&lt;vCard:Family&gt;</code>: the person's family, or last name
+  </li><li>
+  <code class="xe">&lt;vCard:Given&gt;</code>: the person's given, or first name
+  </li><li>
+  <code class="xe">&lt;vCard:Other&gt;</code>: additional names, used for middle names and initials
+  </li><li>
+  <code class="xe">&lt;vCard:Prefix&gt;</code>: honorific prefixes, such as "Dr."
+  </li><li>
+  <code class="xe">&lt;vCard:Suffix&gt;</code>: suffixes such as "III" and "Jr."
+  </li></ul></p>
+<p></li><li>
+<code class="xe">&lt;vCard:ADR&gt;</code> (the mailing address construct), with all of its subelements:</p>
+<p>  <ul><li>
+  <code class="xe">&lt;vCard:Pobox&gt;</code>: post office box
+  </li><li>
+  <code class="xe">&lt;vCard:Street&gt;</code>: street address
+  </li><li>
+  <code class="xe">&lt;vCard:Locality&gt;</code>: city, town, rural route, etc.
+  </li><li>
+  <code class="xe">&lt;vCard:Region&gt;</code>: state, etc.
+  </li><li>
+  <code class="xe">&lt;vCard:Country&gt;</code>: country
+  </li><li>
+  <code class="xe">&lt;vCard:Pcode&gt;</code>: postal code (such as the American zip code)
+  </li><li>
+  <code class="xe">&lt;vCard:Extadd&gt;</code>: extended address field. This is used to include the company or institution name.
+  </li></ul></p>
+<p></li><li>
+<code class="xe">&lt;vCard:EMAIL&gt;</code> (the e-mail address construct)
+</li><li>
+<code class="xe">&lt;vCard:TEL&gt;</code> (the telephone number construct)
+</li><li>
+<code class="xe">&lt;vCard:ORG&gt;</code> (the organization construct, which maps to the CellML requirement to be able to store a person's affiliation), with all of its subelements:</p>
+<p>  <ul><li>
+  <code class="xe">&lt;vCard:Orgname&gt;</code>: the name of the organization (i.e., "The University of Auckland")
+  </li><li>
+  <code class="xe">&lt;vCard:Orgunit&gt;</code>: the division or department (i.e., "The Bioengineering Research Group")
+  </li></ul></p>
+<p></li><li>
+<code class="xe">&lt;vCard:TITLE&gt;</code>: the person's job title (not required in original requirements list, but deemed useful enough to include in the metadata specification).
+</li><li>
+<code class="xe">&lt;vCard:ROLE&gt;</code>: the person's job role (not required in original requirements list, but deemed useful enough to include in the metadata specification).
+</li></ul></p>
+<p><p class="text">
+The <code class="xe">&lt;rdf:type&gt;</code> element is used to specify "type parameters" on certain vCard elements. For instance, an address may be typed as domestic, international, postal, parcel, home, work, or preferred. Note that one address may be given more than one type. See section 3.3 of the <a href="http://www.w3.org/TR/2001/NOTE-vcard-rdf-20010222">vCard in RDF document</a> for more info.
+</p></p>
+<p><p class="text">
+In addition, lists of alternative values for some vCard elements are implemented using the <code class="xe">&lt;rdf:Alt&gt;</code> container. Ordered groups of values are implemented using the <code class="xe">&lt;rdf:Seq&gt;</code> container, and unordered groups of values are implemented using the <code class="xe">&lt;rdf:Bag&gt;</code> container. See section 3.2 of the <a href="http://www.w3.org/TR/2001/NOTE-vcard-rdf-20010222">vCard in RDF document</a> for more info. The CellML metadata specification will only require processing software to recognize the following group values:
+</p></p>
+<p><ul><li>
+<code class="xe">&lt;rdf:Seq&gt;</code> and <code class="xe">&lt;rdf:Bag&gt;</code> containers for job title and job role metadata.
+</li><li>
+<code class="xe">&lt;rdf:Alt&gt;</code> and <code class="xe">&lt;rdf:Bag&gt;</code> containers for organization metadata.
+</li><li>
+<code class="xe">&lt;rdf:Seq&gt;</code> for organization units, to support the implied ordering (see special case 2 in section 3.4 of the <a href="http://www.w3.org/TR/2001/NOTE-vcard-rdf-20010222">vCard in RDF document</a>.)
+</li></ul></p>
+<p><p class="text">
+The metadata specification will specifically NOT require the use of the <code class="xe">&lt;rdf:Alt&gt;</code> container for multivalued contact info. Modellers will instead be recommended to use the <code class="xe">&lt;rdf:type&gt;</code> element with repeated instances of the basic vCard contact info elements. (See section 3.3 of the <a href="http://www.w3.org/TR/2001/NOTE-vcard-rdf-20010222">vCard in RDF document</a>.)
+</p></p>
+<p><h3><a name="sec_examples">2.15&nbsp;&nbsp;Examples of the Use of vCard in CellML Metadata</a></h3></p>
+<p><p class="text">
+<a href="#fig_vcard_ex1">Figure 22</a> shows the use of vCard to supply basic information about a model builder.  
+</p></p>
+<p><hr /><a name="fig_vcard_ex1"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:vCard="</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Powerpuff</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Bubbles</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:EMAIL</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">bubbles@townville.net</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#internet</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:EMAIL&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:TITLE</code><code class="xe">&gt;</code><code class="xec">PowerPuff&nbsp;Girl</code><code class="xe">&lt;/vCard:TITLE&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:ROLE</code><code class="xe">&gt;</code><code class="xec">fighting&nbsp;crime&nbsp;before&nbsp;bedtime</code><code class="xe">&lt;/vCard:ROLE&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec">&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 22</strong> Use of vCard elements to define metadata about a model builder.</p><hr /></p>
+<p><p class="text">
+<a href="#fig_vcard_ex2">Figure 23</a> shows the use of vCard to supply more detailed information about a model builder. This example attempts to show many of the complicated uses of vCard. It is unlikely that real world examples will be this pathological.
+</p></p>
+<p><hr /><a name="fig_vcard_ex2"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.0/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:vCard="</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">about="</code><code class="xac">#cellml_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:FN</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Literal</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">Dr.&nbsp;Fred&nbsp;Flinstone</code><code class="xe">&lt;/vCard:FN&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:N</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Family</code><code class="xe">&gt;</code><code class="xec">Flinstone</code><code class="xe">&lt;/vCard:Family&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Given</code><code class="xe">&gt;</code><code class="xec">Fred</code><code class="xe">&lt;/vCard:Given&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Prefix</code><code class="xe">&gt;</code><code class="xec">Dr.</code><code class="xe">&lt;/vCard:Prefix&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:N&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:EMAIL</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">fred@bedrock.edu</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#internet</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#pref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:EMAIL&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:EMAIL</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">fred_flinstone@yahoo.com</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#internet</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:EMAIL&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:ORG</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Orgname</code><code class="xe">&gt;</code><code class="xec">The&nbsp;University&nbsp;of&nbsp;Bedrock</code><code class="xe">&lt;/vCard:Orgname&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Orgunit</code><code class="xe">&gt;</code><code class="xe">&lt;rdf:Seq</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Department&nbsp;of&nbsp;Computer&nbsp;Science</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Parallel&nbsp;Computing&nbsp;Research&nbsp;Group</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Seq&gt;</code><code class="xe">&lt;/vCard:Orgunit&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:ORG&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:TEL</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">609-999-1111</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#work</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#voice</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#pref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:TEL&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:TEL</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">609-777-7777</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#cell</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#voice</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:TEL&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:ADR</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Street</code><code class="xe">&gt;</code><code class="xec">800&nbsp;Paleolithic&nbsp;Drive</code><code class="xe">&lt;/vCard:Street&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Locality</code><code class="xe">&gt;</code><code class="xec">Bedrock</code><code class="xe">&lt;/vCard:Locality&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Pcode</code><code class="xe">&gt;</code><code class="xec">6767</code><code class="xe">&lt;/vCard:Pcode&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Country</code><code class="xe">&gt;</code><code class="xec">Australia</code><code class="xe">&lt;/vCard:Country&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#work</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#pref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:ADR&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:ADR</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Street</code><code class="xe">&gt;</code><code class="xec">16&nbsp;Yabba&nbsp;Dabba&nbsp;Doo&nbsp;Ave.</code><code class="xe">&lt;/vCard:Street&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Locality</code><code class="xe">&gt;</code><code class="xec">Bedrock</code><code class="xe">&lt;/vCard:Locality&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Pcode</code><code class="xe">&gt;</code><code class="xec">6767</code><code class="xe">&lt;/vCard:Pcode&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;vCard:Country</code><code class="xe">&gt;</code><code class="xec">Australia</code><code class="xe">&lt;/vCard:Country&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://imc.org/vCard/3.0#home</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/vCard:ADR&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec">&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 23</strong> Use of vCard elements to define detailed metadata about a model builder. See text for more info.</p><hr /></p>
+<p><p class="text">
+The example demonstrates how to include multiple e-mail addresses, phone numbers, and mailing addresses for a person, and how to indicate the type of each piece of contact info. For instance, Fred Flinstone's preferred e-mail address is his work e-mail address, <code>fred@bedrock.edu</code>. The example also demonstrates the use of an <code class="xe">&lt;rdf:Seq&gt;</code> container to provide multiple subunits in the organization unit metadata. The metadata in this example is correctly interpreted to say that Dr. Fred Flinstone works in the Parallel Computing Research Group, which is a subunit of the Department of Computer Science at the University of Bedrock.
+</p></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Wed Nov 28 16:05:35 NZDT 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

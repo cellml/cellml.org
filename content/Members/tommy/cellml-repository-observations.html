@@ -1,0 +1,116 @@
+---
+title: "CellML Repository Observations"
+description: "Some notes I've made on what I saw on/from/about the current state of the Physiome CellML Repository."
+date: "2007-04-11T12:47:00+12:00"
+lastmod: "2007-04-12T10:17:15+12:00"
+url: "/Members/tommy/cellml-repository-observations/"
+weight: 1
+ploneType: "Document"
+plonePath: "/Members/tommy/cellml-repository-observations"
+---
+<h1 class="western">CellML Repository</h1>
+<p>Current Limitations:</p>
+<ul><li><h3 class="Subheading">Version and Variants are not
+	distinguished properly</h3>
+	<ul><li><p>New repository will address the
+		naming convention</p>
+		</li><li><p>Currently there is not much can
+		be done for that.</p>
+	</li></ul>
+	</li><li><h3 class="Subheading">Multiple References/Papers not
+	handled at all</h3>
+	<ul><li><p>There is a bug that collapses
+		both references into one, resulting in misleading (i.e. wrong)
+		reference about the model.</p>
+		</li><li><p>No remedies for broken data,
+		until a proper CellML metadata library is out to handle it</p>
+		<ul><li><p>That has been created, in the
+			process of integration with the repository.</p>
+			</li><li><p>Old models will need to be
+			fixed, will be a mostly manual process.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><h3 class="Subheading">Broken RDF graphs created</h3>
+	<ul><li><p>RDF graph generation was broken because resource
+		nodes were presented as literal nodes. Bug/Feature in 4Suite compounded that
+		problem by treating the graph as graphs are considered
+		broken by software that deals with RDF in a compliant way, such as
+		PCEnv.</p>
+		<ul><li><p>New CellML metadata library
+			fixes that.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><h3 class="Subheading">Speed</h3>
+	<ul><li><p>It should not take a minute to
+		upload/process a 100 kb CellML model from within the same network,
+		or the same computer even. Inefficient code was culprit.</p>
+		<ul><li><p>New CellML metadata library is
+			significantly faster.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><h3 class="Subheading">Model listing</h3>
+	<ul><li><p>Having all 300 models shown on a
+		full listing at the front page is fine, but long, but there are
+		over a thousand models that may start to chew up bandwidth.</p>
+		<ul><li><p>Provide a front page with
+			categories for models, search, and fine, a link to the full
+			listing of models, broken down by pages filled with a smaller
+			number of models (50 – 100?, user specified?)</p>
+		</li></ul>
+		</li><li><p>Tags/Categories are a requested
+		feature</p>
+		<ul><li><p>CellML RDF metadata has
+			provisions for that. This will be used</p>
+			</li><li><p>Can be used as a list also,
+			searchable</p>
+		</li></ul>
+	</li></ul>
+	</li><li><h3 class="Subheading">Model Documentation</h3>
+	<ul><li><p>No way to edit that aside from
+		editing the CellML file</p>
+		<ul><li><p>Working on the Plone site. No
+			way to reserialize the data back into the file for the lack of RDF
+			spec on a more verbose documentation</p>
+		</li></ul>
+		</li><li><p>No RDF spec for verbose
+		documentation</p>
+		<ul><li><p>A draft will probably need to be
+			written</p>
+		</li></ul>
+	</li></ul>
+	</li><li><h3 class="Subheading">Validation/Validator</h3>
+	<ul><li><p>Lack of thereof</p>
+		<ul><li><p>To properly integrate Jonathan
+			Cooper's CellML validator, Python 2.4 will need to be used by
+			Zope, but that may require an upgrade.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><h3 class="Subheading">Lack of
+	CellML 1.1 support</h3>
+	<ul><li><p>This is
+		simple on the surface, but in order to properly support the
+		features and synchronize everything. Such as providing properly
+		changesets, and having the ability to retrieve submodels or flatten
+		one. Relationship between various models will be required.</p>
+		<ul><li><p>New
+			Repository by Ting Ting should support that properly, and API will
+			need to be provided.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><h3 class="Subheading">Graphs,
+	diagrams and sessions from software such as PCEnv, JSim, COR.</h3>
+	<ul><li><p>Need some
+		way to attach files to a model so it can be used or viewed in a
+		better light</p>
+		<ul><li><p>Repository
+			will need to be upgraded. A reference to a URI can be created to
+			those files, which may be more flexible than storing the file
+			directly into the repository. However this will scatter files all
+			over the place and make backups difficult.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><h3 class="Subheading">Model
+	curation</h3>
+	<ul><li><p>Being
+		worked on.</p></li></ul></li></ul><p></p><ul><li><h3 class="Subheading">Archetypes</h3>
+	<ul><li><p>Not used properly. This one will have to wait, as there are various types of data in different formats, and I am not sure how to integrate the output form that's automatically generated with the Javascript add author function.<br /></p></li></ul></li></ul>

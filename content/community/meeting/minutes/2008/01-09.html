@@ -1,0 +1,100 @@
+---
+title: "Meeting Minutes 2008-01-09"
+date: "2008-01-11T15:28:37+13:00"
+lastmod: "2008-01-25T14:41:42+13:00"
+url: "/community/meeting/minutes/2008/01.09/"
+weight: 21
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/01.09"
+subjects: ["ABI CellML Meeting Minutes"]
+---
+<p class="people">Present: Randall Britten, Michael Cooling, James
+Lawson, Catherine Lloyd, Peter Hunter, Justin Marsh, Andrew Miller,
+Tommy Yu</p>
+<p class="people">Apologies: Poul Nielsen</p>
+<p><br /></p>
+<p class="section"><b>Agenda</b></p>
+<p class="topic"><i>Alan: CellML workshop/meeting 2008 update</i></p>
+<ul><li><p class="notes">Catherine has a list of confirmed attendees and
+	the list of twelve speakers and the topics they will cover.</p>
+	</li><li><p>Peter named a few other people that may want to speak on a
+	few different topics.</p>
+	</li><li><p>Mike noted that he can speak about using CellML as he has had
+	some experiences that he might be able to share.</p>
+</li></ul>
+
+<p class="topic"><i>James: Awareness of CellML in ABI</i></p>
+<ul><li><p class="notes">James pointed out that the CellML group has grown significantly during 2007 and is now one of the larger groups within the ABI. However awareness within the ABI of work relating to the development of CellML and related tools needs to be improved.</p>
+	<ul><li><p class="notes">Peter pointed out that one of the ideas raised
+		during the ABI retreat was for people to be able to give talks. The proposals raised during the annual
+ABI retreat was to split the regular Friday morning seminar session
+into three 20 minute blocks. James suggested that the CellML team should make use of these shorter
+blocks and present regular talks during 2008.</p></li><ul><li>Michael would be keen to volunteer to give a Friday morning talk with regards to thesis work using CellML.<br /></li></ul><li><p class="notes">Curation of models created here will be of
+		help.</p>
+		</li><li><p class="notes">Peter noted that fostering closer relations between the CellML team and various modelling groups within the ABI could help to improve awareness of the potential relevance of CellML to their research. The possibility of engaging one member of each group and helping them build their knowledge of CellML was raised; these people would then be able to teach their colleagues about CellML.</p>
+	</li></ul>
+	</li><li><p class="notes">To foster a good environment to exchange
+	models, the model repository needs to support a more robust access
+	control.</p>
+	<ul><li><p class="notes">This will include reviewer access. It was
+		noted that the current PMR handles this insufficiently due to the
+		way the permissions settings were set up on the site.</p>
+		</li><li><p class="notes">Currently Tommy is taking the time to learn
+		Plone 3 and Mercurial, which are not simple technologies.</p>
+		</li><li><p class="notes">Randall pointed out the design goals that were
+		discussed with Tommy yesterday that the PMR2 would need to cover.</p></li><ul><li><p class="notes">This includes support for CellML 1.1, workspaces, curation and replication</p></li><li><p class="notes">The target is to get some sort
+		of prototype working that covers the major planned features.</p></li><li>It was decided that functionality (especially support for CellML 1.1) was more important than the access controls for the prototype.<br /></li></ul><li><p class="notes">However it was noted that we do need to set
+		some sort of timeline to complete this prototype. The workshop was
+		decided as a natural time and it could be possible that Tommy gives
+		a talk on what the next version of PMR will do and to exhibit the
+		prototype.</p>
+		<ul><li><p class="notes">Andrew noted that with all these features, it
+			might be best not to enforce a too concrete timeline.</p>
+			</li><li><p class="notes">Catherine and James volunteered to discuss
+			about curating CellML models if Tommy cannot give the talk in that
+			time, however the actual schedule for the talks is quite tight
+			already.</p>
+		</li></ul>
+	</li></ul>
+</li></ul>
+
+<p class="topic"><i>Randall: PCEnv 0.4/CellML API 1.4 priorities</i></p>
+<ul><li><p class="notes">There was a discussion with PCEnv/CellML Api developers on Tuesday.<br /></p>
+	<ul><li><p class="notes">Mac release for PCEnv was scheduled as top priority (when planning the PCEnv 0.3 release, Mac support was deferred, under the understanding that it would be worked on straight after the release so that PCEnv 0.4 was to have a working Mac version), but discussions with Peter Hunter later on Tuesday and via developers mailing list resulted in that being replaced with the task of adding support for solving multidimensional non-linear algebraic systems during integration.</p></li><li><p class="notes">It was also noted that we are not certain what the demand is for PCEnv on Mac.<br /></p>
+		<ul><li><p class="notes">Andrew pointed out that it the importance depends not so much on how many current Mac/PCEnv users there are, but rather how many potential users.</p></li></ul></li></ul></li><li>The outcome was the following plan</li><ul><li>Justin's next tasks:<br />1) Non-linear algebraic system solver  <br />2) Continue Andrew's work on CellML validation service <br /></li><li>Andrew's next task: Continue work on CellML specification version 1.2<br /></li><li>Alan's next task: Refactoring of the user interface, but it probably won't be ready for 0.4 release.<br /></li></ul></ul><ul><li>Peter gave an explanation of what a non-linear system is, what PCEnv can currently do (just solve a single non-linear equation but not more than one non-linear equation).</li><li>A possible implementation approaches were discussed: <br /></li><ul><li>User could be required to flag non-linear algebraic system (NLAS) via metadata.  <br /></li><li>Software should either notify user which equations are circular, and may need to be manually flagged as part of the NLAS. <br /></li><li>NLAS equations could be automatically detected by the software (Andrew's pointed out that Poul favoured this approach, since it is cleaner.  Andrew also pointed out that the flagging approach creates the burden of another metadata specification.)<br /><br /></li></ul></ul>
+
+<p class="topic"><i>Peter on the European Framework</i></p>
+<ul><li><p class="notes">The ABI  has joined the network of excellence
+	in the European Framework, and is currently the only non-European
+	participant.</p>
+	<ul><li><p class="notes">CellML and FieldML are going to be used
+		extensively by all European groups for modeling</p>
+	</li></ul>
+	</li><li><p class="notes">There are areas that have been granted funding</p>
+	<ul><li><p class="notes">Heart modeling.</p>
+		</li><li><p class="notes">Drug design</p>
+		<ul><li><p class="notes">Designing a better measure for effectiveness
+			in the heart than the current practices.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><p class="notes">James – with new people and projects, the website could
+	use an update</p>
+	<ul><li><p class="notes">Peter – there will be a full time staff that
+		will focus exclusively on documentation.</p>
+	</li></ul>
+</li></ul>
+<p class="notes"><br />
+</p>
+<p class="section"><b>Updates from Everyone<br /></b></p>
+<p class="topic"><i>Catherine</i></p>
+<ul><li><p class="notes">Looked through the model repository over the
+	break and recoded eight models that used reaction elements.</p>
+	</li><li><p class="notes">There are still eleven outstanding models that had the deprecated reaction elements.</p>
+	<ul><li><p class="notes">Many of those models are "learning"
+		models that were built using pathway diagrams.</p>
+		</li><li><p class="notes">Question was raised on whether it is fine to
+		have a model without mathematics.</p>
+		</li><li><p class="notes"><b>Action item</b>: Randall will add a note on
+		next week's agenda to invite Poul to give his input on this matter.</p>
+	</li></ul>
+</li></ul>

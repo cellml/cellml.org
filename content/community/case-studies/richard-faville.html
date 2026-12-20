@@ -1,0 +1,18 @@
+---
+title: "Publishing a model in CellML to overcome the potential errors of manuscript translation"
+date: "2009-11-12T11:20:00+13:00"
+lastmod: "2009-11-23T13:52:01+13:00"
+url: "/community/case-studies/richard-faville/"
+weight: 4
+ploneType: "Document"
+plonePath: "/community/case-studies/richard-faville"
+---
+
+<p><img class="image-left" src="../../../assets/images/casestudypix/richard60px" alt="null" /></p>
+<p>Richard Faville recently completed his PhD at the  <a class="external-link" href="http://www.bioeng.auckland.ac.nz/"> Auckland Bioengineering Institute</a>,  <a class="external-link" href="http://www.auckland.ac.nz/uoa/">The University of Auckland</a>&nbsp;where he studied electrical activity and smooth muscle contraction in the gut.&nbsp;One of the main objectives of his research was to develop a realistic mathematical model to quantitatively describe pacemaker activity in the interstitial cells of Cajal (ICC). These cells reside in the gastrointestinal tract where they act as a pacemaker to trigger smooth muscle contraction in the walls of the gut.</p>
+<h3 class="Subheading">Richard’s model was developed in two stages</h3>
+<ol>
+<li>The    <a class="external-link" href="http://models.cellml.org/exposure/b08d615934121547d7669c36ca710882"> first model</a>&nbsp;describes a single ICC pacemaker unit:<img class="image-inline" src="../../../assets/images/casestudypix/faville-pacemaker460px" alt="null" /></li>
+<li>The    <a class="external-link" href="http://models.cellml.org/exposure/43b9741ffd7603f3fa3f5f2669c541ad"> second model</a>&nbsp;embeds this pacemaker unit within a whole cell:<img class="image-inline" src="../../../assets/images/casestudypix/faville-wholecell460px" alt="null" /></li></ol>
+<h3 class="Subheading">The advantage of using CellML 1.1</h3>
+<p>This latter model was implemented in  <a class="external-link" href="../../../specifications/cellml_1.1/"> CellML 1.1</a>, and represents an elegant example of how the import feature of CellML 1.1 can be used to reduce the size and complexity of a single model.&nbsp; In this particular case, the cell and the pacemaker unit were defined as two separate files, and the pacemaker was imported into the cell ten times. This allowed Richard to avoid the need to duplicate the pacemaker code and create a monolithic single file.</p>

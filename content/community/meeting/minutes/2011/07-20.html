@@ -1,0 +1,71 @@
+---
+title: "ABI CellML Meeting Minutes, 20th July, 2011"
+date: "2011-07-20T14:10:00+12:00"
+lastmod: "2011-07-22T14:03:42+12:00"
+url: "/community/meeting/minutes/2011/07.20/"
+weight: 29
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/07.20"
+---
+<p>Present: Dougal Cowan, Caton Little, Tommy Yu, Andrew Miller, David "Andre" Nickerson, Poul Nielsen, Randall Britten (later)</p>
+<h3>This week's agenda:</h3>
+<p><strong>1) CellML core specs - update</strong></p>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Andrew: last week's breakaway resolved the type issues for the primary spec. See&nbsp;<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=47#c16">https://tracker.physiomeproject.org/show_bug.cgi?id=47#c16</a></li>
+<li>There was a discussion about last week's breakaway, concerning namespace mixing. It has been agreed that mixed namespaces will not be valid. See <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=193#c7">https://tracker.physiomeproject.org/show_bug.cgi?id=193#c7</a></li>
+<li>Andre: will 1.2 models be able to import 1.1 models?</li>
+<li>There was an extensive discussion about import and compatibility issues. There seem to be several options for dealing with this: </li>
+</ul>
+<ol><ol>
+<li>Convert all models in the repository, and provide tools for conversion. Expect that users will need to convert.</li>
+<li>Provide a webservice where converted models can be obtained using the URL of an old model appended to a specific URL.</li>
+<li>Say nothing about the problem and let tool developers deal with it.</li>
+</ol></ol> 
+<ul>
+<li>Andre: perhaps 1.2 should be 2.0, because it will break backwards compatibility.</li>
+<li>There was a discussion about these various compatibility issues.</li>
+<li>Further discusssion was put off until the 1.2 breakaway.</li>
+</ul>
+<p><strong>2) CellML API - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Andrew: temporarily put the work on uncertain parameters on hold in order to prioritize the binary releases.</li>
+<li>Andrew: CMake now supports running tests. Clean builds are now working on Linux &amp; Mac, which required an overhaul of the buildbot configuration. Working on buildbot for Windows. Working on packaging with CMake, using CPackage.</li>
+<li>Andrew: only 32bit Mac available at present. It may be possible to build 64bit Mac versions on 32bit with an updated version of XCode, but this now has to be purchased.</li>
+</ul>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Andrew: it may be possible to build a Mac linker using the open source version from Apple, which would eliminate the need for XCode.</li>
+<li>There was a discussion about how much work this would be.</li>
+</ul>
+<p><strong>3) PMR2 development - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Tommy: backported the security fix to 0.3 and released it. Work on the security plugin revealed a CSRF vulnerability in Plone, which has been reported to them.</li>
+<li>Tommy: cleaning up the JSON API to&nbsp;make it easier to extend.</li>
+</ul>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Tommy: Peter Hunter reported&nbsp;issues accessing cellml.org from overseas. This may be caused by some networking issue.</li>
+<li>There was an extensive discussion about problems with the hosting for cellml.org and the repository.</li>
+<li>Andre: the site[s] should be hosted somewhere else and tested, to see if the issue arises from the hosting.</li>
+<li>It was agreed to test the sites on US hosting services, and potentially move them if the problems are not seen.</li>
+</ul>
+<p><strong>4) Repository contributions - update</strong></p>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Poul: Hanne is back encoding liver models &amp; sessions.</li>
+<li>Andrew: do we want to make sessions? Should we be making SED-ML files instead?</li>
+<li>Dougal: it should be possible to convert sessions, and this would be desirable in any case due to the very large number of sessions already existing.</li>
+<li>There was a discussion of summer students working on this project.</li>
+</ul>
+<p><em><span style="color: #800000;">Action item 1:</span></em> Andrew - write a summer student project for the session to SED-ML converter.</p>
+<p><strong>5) Time permitting: Updates or additional items from volunteering attendees</strong></p>
+<ul>
+<li>Andre: discussion of the COMBINE standards is ongoing. We need to have an elected editorial board to be a part of COMBINE. We should probably adopt the SBML procedures for this. Having an editorial board is a good idea anyway, to expedite approval and publication of specifications.</li>
+<li>There was an extensive discussion about editorial board election.</li>
+<li>Andrew: should use STV to avoid vote splitting.</li>
+<li>Andre: we need to call for nominations for the board to get the ball rolling as soon as possible.</li>
+<li>Randall: Dougal will be returning officer for the voting when it occurs.</li>
+</ul>

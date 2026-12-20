@@ -1,0 +1,88 @@
+---
+title: "ABI CellML Meeting minutes 2009-06-17"
+date: "2009-06-19T13:56:43+12:00"
+lastmod: "2009-06-22T07:34:03+12:00"
+url: "/community/meeting/minutes/2009/06.17/"
+weight: 23
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/06.17"
+---
+Present: Dougal Cowan, Andrew Miller, Mike Cooling, Randall Britten, Julian Eden, David Long, Tommy Yu, Poul Nielsen, David &quot;Andre&quot; Nickerson, James Lawson, Matt Halstead<br />Apologies: Peter Hunter, Catherine Lloyd, Justin Marsh<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1)</span> James to get the IUPS website information on the workshop updated.<br />
+<ul>
+    <li>James has sent a couple of emails - no promotional material allowed, but the blurb can hopefully be changed</li>
+</ul>
+<span style="font-weight: bold;">Action item 1)</span> James re-writes the blurb, including URLs for CellML and CMGUI.<br /><br /><span style="font-weight: bold;">2)</span> James to get the logs of cellml.org uptime for Peter.<br />
+<ul>
+    <li>No comprehensive logs exist to provide this information.</li>
+    <li>Randall suggested re-thinking the decision to move cellml.org down the road to ITS, due to the problems uncovered during discussions between Tommy and Andrew Cantell.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2)</span> Tommy (with Andrew Cantell) to devise a plan to move cellml.org.<br /><br /><br />
+<h3>This week's agenda:</h3>
+<br /><span style="font-weight: bold;">1) VPH Toolkit paper</span><br />
+<ul>
+    <li>Randall reported that Jonathan Cooper is writing a paper on the VPH Toolkit, and he wants to know if anyone from ABI wants to be a co-author. Randall agreed to organize the Auckland contribution.</li>
+    <li>It was agreed that Andrew should write any section about the API, so as to control any overlap with his API paper.</li>
+    <li>Poul suggested that Randall get some more details on the paper.</li>
+</ul>
+<br /><span style="font-weight: bold;">2) IUPS preparation</span><br />
+<ul>
+    <li>James asked if any progress had been made towards IUPS preparation; posters, talks, tutorial planning?</li>
+    <li>Mike said that his poster is ready, to be transported by Kenneth as Mike can no longer attend.</li>
+    <li>Poul suggested that James push the organization for IUPS, as we are running out of time.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) Repository contributions - update</span><br />
+<ul>
+    <li>James did a few units and e-notation changes before PMR1 was frozen.</li>
+    <li>Andre has been committing a Mercurial workspace. During the process of finishing a book chapter on cardiac electrophyiological models, Andre has extracted models from physiome.org.nz to a single Mercurial workspace, decomposed them to CellML 1.1, and generated figures for the chapter.</li>
+    <li>Andre said that this work could be used as part of the tutorial.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) PMR2 update</span><br />
+<ul>
+    <li>Tommy is stuck at migration; there is an issue with the keywords listing which requires manual migration.</li>
+    <li>Randall explained that this was due to Peter Hunter seeing the keyword categories missing from PMR2 0.1rc and wanting to see them available in the PMR2 0.1 release.</li>
+    <li>Peter Hunter also wants to see the model listing identical to that of PMR1, with more fields in each list entry (authors, citation, etc).</li>
+    <li>Andre said that continually adding features could lead to problems, and ascribed many of PMR1's problems to this process.</li>
+    <li>Randall suggested unfreezing PMR1 until Peter is happy with PMR2.</li>
+    <li>Tommy does not want to unfreeze PMR1 again, as this will lead to additional data to migrate. This will slow down the changeover.</li>
+    <li>Tommy said that getting things indexed (PMR1 style) with adequate performance requires polluting the codebase.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) Website redesign - update</span><br />
+<ul>
+    <li>James said that new content is still being put into the templates, and that more of the index pages are being made to look something like the main home page. The site is generally progressing well.</li>
+    <li>Tommy said that the whole Plone software center is up and running.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) CellML API - update</span><br />
+<ul>
+    <li>Andrew is still working on the buildbot setup.</li>
+    <li>Andrew is working on getting Windows and Mac versions working for buildbot, and is also working on documentation on how to set up build environments. Buildbot will provide automated builds on each check-in, and clean nightly builds to provide snapshots.</li>
+    <li>Andre asked if precompiled binary versions of the API will be available?</li>
+    <li>Andrew said that most developers will want to start from source.</li>
+    <li>There was some discussion of value of having precompiled API binaries available.</li>
+    <li>Randall said that at the moment we probably don't have the capacity to provide these, but that we will revisit this later.</li>
+    <li>Poul reported that Amir is arriving next week from UCSD to work on the Python bindings.</li>
+    <li>Randall reported that Sarala has spent a week getting up to speed with the Java bindings. She probably needs some idea of a basic Java app to develop using the API.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) OpenCell development - update</span><br />
+<ul>
+    <li>Randall said that Justin has spent a week at Oxford, which was very productive.</li>
+    <li>Alan has CellML to COR-text working, and is working on the other direction now.</li>
+    <li>Randall highlighted the potential loss of information (metadata) in converting between CORtext and CellML. This needs to be addressed.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) CellML Specs - update</span><br />
+<ul>
+    <li>Randall reported that the last meeting focused on reset rules, and reset rules with or without a delay.</li>
+</ul>
+<span style="font-weight: bold;">Action item 3)</span> Randall to post the picture of the whiteboard from last week's meeting to the tracker item.<br />
+<ul>
+    <li>James said that Morgan is waiting for responses from us about Saint. Morgan sent screenshots of Saint.</li>
+    <li>Matt discussed the problems with using the SBML annotation for CellML models - difficulty with applying annotation qualifiers.</li>
+</ul>
+<br /><span style="font-weight: bold;">9) Updates or additional items</span><br />
+<ul>
+    <li>Randall said that Jonathan Cooper had mentioned an ABI paper that could have used CellML but did not.</li>
+    <li>James suggested using a Friday morning seminar to help show off applications of CellML.</li>
+    <li>Andre said that API documentation is sorely needed to encourage CellML use.</li>
+    <li>Poul brought up the issue of his new version of the CellML logo; do we need more discussion, and if so, who should be included?</li>
+</ul>

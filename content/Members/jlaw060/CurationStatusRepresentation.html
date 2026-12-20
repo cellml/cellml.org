@@ -1,0 +1,194 @@
+---
+title: "Curation Status Representation"
+date: "2007-08-10T10:49:05+12:00"
+lastmod: "2007-08-10T10:49:05+12:00"
+url: "/Members/jlaw060/CurationStatusRepresentation/"
+weight: 8
+ploneType: "Document"
+plonePath: "/Members/jlaw060/CurationStatusRepresentation"
+---
+<h1 class="title"><strong>Curation Status Representation</strong></h1>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p><em>by James Lawson, 28/08/07</em></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>This document discusses the issues with the current system of model curation status representation on the cellml.org model repository and outlines a proposal to change this representation from a sequential level based system, which is currently represented by one, two or three stars, to a discretised 'descriptive flag' system, to be represented by a set of icons or glyphs.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Almost all information is useless when out of context. The job of a curator of any information resource, whether it be a museum or an internet database of biological data, is to provide this context - curation metadata. Information in a curated digital database must be represented in a manner that fulfills two main requirements. Firstly, it can be read easily and quickly, because people are busy. Secondly, it must be comprehensive.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>The cellml.org model repository has (as of 11:42am, 28/08/07,) 282 unique models. All of these models have been curated to at least some extent. Their curation status (in brief,) however, may be anything from &quot;non-functional&quot; to &quot;can not currently be represented in CellML, as model contains discrete delay elements,&quot; to &quot;model produces identical output to published model, but contains inherent unit inconsistencies.&quot; We need an effective, flexible, and intuitive system of informing repository users of the curation status of each model.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="section">
+<h2><a id="description-of-the-current-system" name="description-of-the-current-system"><em>Description of the Current System:</em></a></h2>
+<p>The current system for representation of the curation status of each model in the CellML model repository uses stars.</p>
+<p>The main model listing page uses a binary system, where a star next to the model name/link denotes that at least one version of that model has been curated to <em>Level 1</em> of the general curation system. A description of the current system of curation levels can be found at <a class="reference" href="../../../model/repository-info/info/">http://www.cellml.org/repository-info/info</a> and is as follows:</p>
+<p><strong>CellML Model Curation</strong></p>
+<p>The basic measure of curation in a CellML model is described by the curation level of the model document. We have defined four levels of curation:</p>
+<blockquote>
+<ul class="simple">
+<li>Level 0: not curated;</li>
+<li>Level 1: the CellML model is consistent with the mathematics in the original published paper;</li>
+<li>Level 2: the CellML models has been checked for (i) typographical errors, (ii) consistency of units, (iii) that all parameters and initial conditions are defined, (iv) that the model is not over-constrained, in the sense that it contains equations or initial values which are either redundant or inconsistent, and (v) that running the model in an appropriate simulation environment reproduces the results published in the original paper;</li>
+<li>Level 3: the model is checked for the extent to which it satisfies physical constraints such as conservation of mass, momentum, charge, etc. This level of curation needs to be conducted by specialised domain experts.</li>
+</ul>
+</blockquote>
+<p><strong>CellML Model Simulation</strong></p>
+<p>As part of the model curation, it is important to know what tools were used to simulate (run) the model and how well the model runs in a specific simulation environment. Thus, we provide a level of confidence as part of a simulator's metadata for each model. The four confidence levels are defined as:</p>
+<blockquote>
+<ol class="arabic simple" start="0">
+<li>not curated;</li>
+<li>the model loads and runs in the specified simulation environment;</li>
+<li>the model produces results that are qualitatively similar to those previously published for the model;</li>
+<li>the model has been quantitatively and rigorously verified as producing identical results to the original published model.</li>
+</ol>
+</blockquote>
+<dl class="docutils">
+<dt>On the model specific pages, the representation of curation status of each model file is split into two categories:</dt>
+<dd><ul class="first last simple">
+<li>the first, denoted by the term 'standard,' refers to the general curation status of the model (described in 'CellML Model Curation' above.)</li>
+<li>the second, denoted by the names of three CellML model simulation programs, 'PCEnv,' 'COR,' and 'JSim,' refers to the ability of those programs to perform a simulation of the model using the CellML file (described in 'CellML Model Simulation' above.)</li>
+</ul>
+</dd>
+</dl>
+<p>For each of 'standard,' 'PCEnv,' 'COR,' and 'JSim,' a maximum of three stars can be allocated as a representation of the curation level of the model file. Therefore, it is currently possible to inform the user of the general curation level of the model, and also which software packages (out of the three currently shown,) the model can be run in. <em>Ideally</em>, a model conforming exactly to the CellML specification should be able to be run in any software that simulates CellML models. One of the major differences between the three programs mentioned here is how rigorously they apply the requirements of the CellML specification. For example, PCEnv will allow a model to be integrated simply if it can be, whereas COR will require that no connections are duplicated, amongst other things that are required by the specification but not necessary to actually integrate the model. JSim requires that the models have unit consistency, which virtually none of the models have, usually by fault of the model author. Andrew Miller comments, &quot;there are currently not many limitations (as defined in the specification) on what can be represented in CellML. One can represent constructs which have a mathematical meaning but would require a specific algorithm to actually evaluate (such as various types of infinite sums).&quot; A further example of this is the model &quot;Modeling beta-adrenergic control of cardiac myocyte contractility in silico&quot; by Saucerman et al. This model can be represented in CellML, but the simulation packages currently available for CellML models are not able to perform Newton-Raphson solve operations, and can therefore not solve the set of non-linear simultaneous equations that part of the model depends on.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="motivations-for-change" name="motivations-for-change"><em>Motivations for Change:</em></a></h2>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<dl class="docutils">
+<dt>There are a number of problems with the current system of representing the curation status of the models in the cellml.org repository.</dt>
+<dd><ul class="first last simple">
+<li>The curation status of a model is a relatively complex issue. I believe the current system is too simple to accurately represent enough of the relevant information.</li>
+<li>On the model specific pages, the star system is aesthetically unpleasing, and can be confusing.</li>
+<li>We currently offer three software packages which we apparently test the model in. To date, most models that have been tested in PCEnv, but more testing is beginning to be done in COR, and more testing in JSim will follow.</li>
+<li>We do not specify which version of the simulation software was used to test the software. This is an issue which has been discussed among the cellML team and should be relatively simple to amend.</li>
+<li>If we offer three packages, and a group develops another package, do we support testing in that package as well? Matt Halstead's response here is &quot;I guess the answer there is how much resource we have to apply to this and how important this new package is to the community. It could also be left to the software package owners to do this testing.&quot;</li>
+<li>The specification of what the actual curation levels need refinement, in the case of 'general curation,' or in the case of the simulator specific levels, some of the requirements are not achievable. Replacement of the 'level system' with the system of descriptive flags proposed herein would alleviate this problem.</li>
+<li>One example of the above is that we can not currently 'quantitatively and rigorously verify models as producing identical results to the original published model,' since in most cases, all we have for reference is a small, low resolution graph in a pdf file. This is an issue that requires more flexibility in the system used to describe the current curation status of a model. We need to be able to describe what kinds of tests have been applied here, and give either a quantitative or qualitative rating of how well the cellML model output matches the publication.</li>
+<li>In the case of 'general curation,' many of the better curated models in the repository at present fulfil all the conditions required to achieve <em>level 2</em> curation, except for unit consistency. This is usually due to no fault of the person who coded the model into CellML, or the curator - many, if not most, of the models published in the scientific literature are neither dimensionally nor units consistent. Therefore fixing the model so that it has units consistency would require an investment of resources into the model that would be beyond the scope of our current model of curation strategy, beyond the skills of the current curator, and would indeed require that the model in question be of disproportionate importance. Since this is the case, there is a large disparity in the curation status of many models that can not be represented using the current system. Models that have been extensively curated (i.e. <em>&quot;the CellML models has been checked for (i) typographical errors, (ii) consistency of units, (iii) that all parameters and initial conditions are defined, (iv) that the model is not over-constrained, in the sense that it contains equations or initial values which are either redundant or inconsistent, and (v) that running the model in an appropriate simulation environment reproduces the results published in the original paper&quot;</em> must be given the same rating as models that are simply mathematically consistent with the original paper but no more. A solution to this particular problem would be to remove the requirement for units consistency from <em>level 2</em> and put it either in <em>level 3</em> or create a new level between the current <em>level 2</em> and <em>level 3</em>. However I believe this issue highlights the insufficiency of the current curation system.</li>
+<li>Satisfying <em>level 2</em> of the 'general curation' system might require changing the model to get it to reproduce the published results. This would thereby invalidate the <em>level 1</em> requirement for mathematical consistency with the published paper. Currently it is not possible to give a model a second star without the first. This is simply a technical issue which could be fixed, but if it were fixed, I believe it would be confusing.</li>
+<li>The current system is very general. Often there is very specific information about the curation status of a model that it would be useful to be able to represent. For example, there might be an issue which the curator is not qualified to fix, but that someone else might find very easy. If this information could be displayed, then someone might be able to fix the model.</li>
+</ul>
+</dd>
+</dl>
+</div>
+<div class="section">
+<h2><a id="ideas-for-improvement-of-the-curation-status-representation-system" name="ideas-for-improvement-of-the-curation-status-representation-system"><em>Ideas for Improvement of the Curation Status Representation System:</em></a></h2>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p><strong>Remove the 'level' system</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p><strong>Create two levels of representation:</strong></p>
+<p><strong>1.)</strong> <em>A simple tag system that uses glyphs,</em> which can be used to sort/order/fiter models as well as just display information. On the main repository page, several tags could be shown for each model in the listing (or set of models as grouped by the reference they are based on). The number of tags shown on the main page would be ideally kept to a minimum, but the general advantage over using a single star here would be the amount of information able to be represented. Discussions to date have identified several tags that should be shown on the main page for each model. Peter has suggested some kind of column format, which would allow different glyphs to be put in the same column to represent different permutations of the same type of information, i.e. for a 'runs in simulator X' column, the icon(s) of the simulator(s) in which it runs could be used. The actual display of this information is certainly moot - again the idea is just to represent more information about the curation status of the model on the front page. Glyphs could have question marks over them to represent that the information is unknown, or be crossed out to represent a FALSE state.</p>
+<blockquote>
+<p>i.) Model is CellML X.Y compliant (some models are not CellML compliant, and contain vectors, matrices, discrete delays, etc. but the general consensus appears to be that these models should be kept in the repository until such time as CellML incorporates these features and the models can be properly represented.) Note, I do not entirely concur with displaying these models on the main listing - my personal opinion is that they should be moved to a separate listing of models which have been partially coded but are incomplete because they are either unable to be represented, or because the paper describes them incompletely. Glyph is simply the CellML logo or part of it, along with the most recent version of the specification the model complies with.</p>
+<p>ii.) Model runs in simulator A, B, C. Glyph is the icon for the simulator. Implicit here is that levels describing how well the simulator works for a particular model will be dropped. If this information is relevant, in that a particular simulator handles a model incorrectly, this information will be flagged in the wiki. This is similar to a situation where a particular integrator may give distorted output.</p>
+<p>iii.) Model agrees with published paper / model source code. These can be two quite different things. Sometimes the source code is informally published by referring to it in the paper. Some papers say that any information about the model not included in the paper can be found in the source code.) This term is also a conglomeration of the requirements defined in &quot;CellML Model Curation&quot; Level 1, and &quot;CellML Model Simulation&quot; Levels 2 and 3. Which should we refer to here?</p>
+<p>iv.) Model produces some/all correct output</p>
+<p>v.) Units are consistent / not consistent.</p>
+<p>vi.) Model is dimensionally valid and has been checked by a domain expert.</p>
+<p>vii.) A wiki page is available providing further detail.</p>
+<p>viii.) The model complies with MIRIAM (including what specification version of MIRIAM if further versions are released)</p>
+<p>ix.) The model is published/unpublished</p>
+<p>x.) the model is mathematical&amp;quantitative / qualitative and contains no mathematics and/or parameterisation</p>
+</blockquote>
+<p>Additionally, each glyph will have a 'tooltip,' so the user can put their mouse over the glyph, and some text will appear describing what the glyph means.</p>
+<p>In the model pages, the list of versions and variants could be ascribed glyphs in a similar manner to the main listing.</p>
+<p><strong>2.)</strong> <em>A wiki page providing further detail</em> on the work that has been done on the model and its curation status. This wiki will link to any bugs/tracker issues or mailing list posts in the archives regarding the model. Any correspondence with model authors will also be posted (might need permission for this...) and any source code for models will also be accessible. Perhaps some kind of restriction could be placed on this, as it is not our aim to provide model code in any form but CellML, except for the purpose of aiding curation of CellML files. There will eventually be a wiki page for every model in the repository. While the glyph system is intended as a quick reference to curation status for people scanning through models in the repository, the curation wiki page for each model is intended as a comprehensive resource that not only contains all the information represented by the glyph system, but also contains all the information on the model that has been generated or collected. This includes notes on any communication with the model author - including transcripts of the communications themselves if consent is obtained, notes on what work has been done on the model, what further work is required, and any other information that could conceivably be useful to people who might use or work on the model. When it is fully implemented, this system of wikis will encompass the entire sphere of knowledge about every CellML model in the repository. At present, the wiki proposed here, which is to be a long term, large scale effort, will be generated, and itself curated by the present cellml.org model repository curator, James Lawson. It is intended that the cellml community, specifically those people who create, modify and use the models in the repository, will be responsible for its content. Perhaps a salient analogy here is a 'Wikipedia' for the cellml.org repository.</p>
+<p>James Lawson is currently in the process of recording information about model curation, and has in fact begun experimenting with using the wiki format for representing this information. It may be some time, however, until this develops into a useful resource. If anyone in the community has any information regarding specific models that they believe might be relevant to this 'CellML-curation-wikipedia,' they would be strongly encouraged to share this information with the community.</p>
+<p>The more people that work on this project, the faster it will develop, which will make the site more useful to users, which will increase the community, etc. etc.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p><strong>Sorting by Curation Status</strong></p>
+<p>The ability to sort/filter/search by curation status would be a useful feature to have on the site. Currently we can only sort models by the number of 'general curation' stars assigned to the latest version of each model.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="section">
+<h3><a id="pros-and-cons-of-the-proposed-system" name="pros-and-cons-of-the-proposed-system"><strong>Pros and Cons of the Proposed System:</strong></a></h3>
+</div>
+</div>
+<div class="section">
+<h2><a id="pros" name="pros"><em>Pros:</em></a></h2>
+<blockquote>
+<ul class="simple">
+<li>We will be able to represent the model curation status in a clear, concise manner.</li>
+<li>We will be able to record all the relevant information about the curation process a model has undergone</li>
+<li>The proposed system of wikis will create some proper documentation for each model, over and above the scope of the metadata</li>
+</ul>
+</blockquote>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="cons" name="cons"><em>Cons:</em></a></h2>
+<blockquote>
+<ul class="simple">
+<li>The user is presented with several icons they have to learn the meaning of before they can get any value out of the proposed system</li>
+<li>Displaying 6 or 7 different glyphs next to each model in the main model listing is going to take up a fair bit of space</li>
+<li>The glyphs might look tacky</li>
+<li>Displaying correspondence with authors in the model wikis might be a problem</li>
+<li>Each listing entry on the main page is an umbrella representing multiple versions and variants. The glyphs would probably only describe the most highly curated version/variant, which might be misleading if other versions/variants are in some way useful.</li>
+</ul>
+</blockquote>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="questions-considerations" name="questions-considerations">Questions &amp; Considerations:</a></h2>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p><em>Do we have a model wiki for each version/variant?</em>  Perhaps we could have an umbrella wiki which describes all versions and variants.*</p>
+<p><em>What will this glyph/icon based system look like? How will we avoid 'cluttering' the glyphs/icons?</em></p>
+<p><em>We would need quite a formal structure for the wikis to represent information in a clear, consistent manner - what will this be?</em></p>
+<p><em>What will a CellML 1.1 repository look like and how might the representation of curation status information be required to change?</em></p>
+<p><em>What considerations do we need to make to ensure the consistency of the proposed representation system throughout future versions of the cellml.org model repository.</em></p>
+<p><em>The above proposed descriptive flags are limited to describing the mathematical status of the model. We will need flags for representing the curation status of models with respect to annotation with ontologies and database references, but we have not yet decided on exactly how this process will work</em></p>
+<p><em>Further discussion on curation theory is needed to make a set of standards (that can be represented by the proposed descriptive flags) that will continue to be relevant</em></p>
+<p><em>Input from other groups working with CellML and indeed other groups developing repositories of curated computational biology models would be very helpful. It is possible that a universal standard of curation status representation could be developed.</em></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="discussion" name="discussion">Discussion:</a></h2>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>A mailing list thread on <a class="reference" href="mailto:team&amp;#64;cellml.org">team&#64;cellml.org</a> has been started on this topic. The archives of this thread can be found at <a class="reference" href="../../../pipermail/team/2007-August/000102.html">http://www.cellml.org/pipermail/team/2007-August/000102.html</a></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>At the Auckland CellML meeting of 15/08/07, these matters were discussed. The minutes for this meeting can be found at: <a class="reference" href="../../../meeting_minutes/MeetingMinutes15August2007/">http://www.cellml.org/meeting_minutes/MeetingMinutes15August2007/</a></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>The objective of this proposal is to kick-start a discussion with the wider community on how to better represent the curation status of models in our cellml.org repository. A 'descriptive flag' system is currently one of the better ideas we have come up with. If anyone has an idea that out of the scope of this document, please feel free to express it.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Ideally, after discussion on the cellml-discussion mailing list, we will be able to flesh out this document to the point where it becomes an official action plan, and also we will have, at least to some extent, co-ordinated our efforts with the BioModels group and other groups who are providing curated, community oriented repositories/databases for computational models of biology.
+</p>
+</div>
+

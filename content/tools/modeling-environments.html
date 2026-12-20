@@ -1,0 +1,35 @@
+---
+title: "Modeling environments"
+description: "CellML modeling environments are software tools that allow users to work with CellML models via a graphical interface."
+date: "2009-06-12T02:15:00+00:00"
+lastmod: "2017-02-02T08:53:41+00:00"
+url: "/tools/modeling-environments/"
+weight: 36
+ploneType: "Document"
+plonePath: "/tools/modeling-environments"
+---
+<h2>Native CellML environments</h2>
+<p>These tools use CellML natively. They are capable of model creation, editing, simulation, validation, and visualisation.</p>
+<h3>OpenCOR</h3>
+<p><a href="http://opencor.ws/" target="_self">OpenCOR</a> is a cross-platform modelling environment, which is aimed at organising, editing, simulating and analysing <a href="../../" target="_self">CellML</a> files on <a href="https://en.wikipedia.org/wiki/Microsoft_Windows" target="_self">Windows</a>, <a href="https://en.wikipedia.org/wiki/Linux" target="_self">Linux</a> and <a href="https://en.wikipedia.org/wiki/MacOS" target="_self">macOS</a>. It is an open source environment (released under the <a href="https://opensource.org/licenses/Apache-2.0" target="_self">Apache v2.0 license</a>) being developed at the Auckland Bioengineering Institute. The latest available release is <a href="http://opencor.ws/downloads/index.html" target="_self">OpenCOR 0.5</a>.</p>
+<h3>OpenCell <em>(deprecated in favour of OpenCOR)</em></h3>
+<p><a href="../opencell/" target="_self">OpenCell</a> is an open source environment that was developed at the Auckland Bioengineering Institute. It makes use of the <a href="https://github.com/cellmlapi/cellml-api/" target="_self">CellML API</a>. It is built on top of the Mozilla platform. The last available release is <a href="../../software-unavailable/" target="_self">OpenCell 0.8</a>.</p>
+<h3>Cellular Open Resource (COR) <em>(deprecated in favour of OpenCOR)</em></h3>
+<p>COR is a <a href="https://en.wikipedia.org/wiki/Microsoft_Windows" target="_self">Windows</a> environment for cellular modelling that is built around <a href="../../" target="_self">CellML</a>. It was developed by <a href="mailto:alan.garny@inria.fr?Subject=COR">Alan Garny</a>, from whom you can still get a copy of the software.</p>
+<p> </p>
+<hr />
+<h2>Other modelling environments</h2>
+<p>The following modelling environments differ from full CellML environments in that they are not based entirely on CellML but rather offer various levels of support for utilising CellML. These environments provide tools for the support of general mathematical modelling as well as interfaces specific to certain areas of biological modelling.</p>
+<h3>JSim</h3>
+<p><a href="http://www.physiome.org/jsim" target="_self">JSim</a> is a Java-based simulation system for building quantitative numeric models and analyzing them with respect to experimental reference data. JSim's primary focus is in physiology and biomedicine, however its computational engine is quite general and applicable to a wide range of scientific domains. JSim models may intermix ODEs, PDEs, implicit equations, integrals, summations, discrete events and procedural code as appropriate. JSim's model compiler can automatically insert conversion factors for compatible physical units as well as detect and reject unit unbalanced equations. JSim also imports the SBML and CellML model archival formats.</p>
+<p>JSim is developed by the <a href="http://nsr.bioeng.washington.edu/" target="_self">National Simulation Resource for Transport, Metabolism and Reaction</a> at the <a href="http://www.washington.edu/" target="_self">University of Washington</a>.</p>
+<h3>Virtual Cell</h3>
+<p>The <a href="http://www.vcell.org/" target="_self">Virtual Cell</a> is developed at the National Resource for Cell Analysis and Modeling (NRCAM) located at the <a href="http://www.uchc.edu/">University of Connecticut Health Center</a>. It is a tool to build models and run simulations of cellular processes, including the modelling of reactions, diffusion, membrane transport, flow, electrical potential and currents. VCell has the facilities for compartmental and spatial simulations (1-, 2-, and 3-dimensional) on analytical or image-based geometries. It provides a collaborative working environment via a shared database, and interoperability through the use of various data formats (including CellML and SBML).</p>
+<h3>insilicoIDE</h3>
+<p>The <a href="http://www.physiome.jp/downloads.html" target="_self">insilicoIDE</a> is developed at the <a href="http://www.mei.osaka-u.ac.jp/english/index.html" target="_self">Center for Advanced Medical Engineering and Informatics</a> at <a href="http://www.osaka-u.ac.jp/eng/index.html" target="_self">Osaka University</a>. It is a tool to browse, build and run simulation models of physiological dynamics. It can import models in CellML format. It is used for exploring the hierarchical structure of models, editing, modifying, and networking models, and for simulating dynamics of models.</p>
+<h3>Myokit :: The Maastricht Myocyte Toolkit</h3>
+<p>The <a href="http://myokit.org/">Maastricht Myocyte Toolkit</a>, myokit for short, is a software package designed to simplify the use of numerical models in the analysis of cardiac myocytes. Specifically, models that can be formulated as an ODE. Myokit allows partial CellML model definitions to be imported, with particular focus on the types of models and expressions common in the electrophysiological models in the model repository.</p>
+<h3>CellMLGUIgo</h3>
+<p><a href="../david-cumin-s-java-cellml-editor/cellmlguigo.jar" target="_self">CellMLGUIgo</a> is a graphical editor for CellML 1.0 models written by David Cumin. This application will open a CellML file and display each component as a rectangle, with variables shown within; public interface:in variables on the left, public interface:out on the right, and others in the middle. Connected variables are linked with lines. Users can create components and variables within them, connect variables, and edit the math parts of the component (although this functionality is still under development). The colour of the represented components and variables can also be changed. When a CellML file is saved, XML attributes describing the visual representation of the CellML file within CellMLGUIgo are added. This application is written in Java and can be run using the <a href="http://www.java.com/en/download/manual.jsp">Java Runtime Environment</a>.</p>
+<h2>Miscellaneous modeling tools</h2>
+<p><strong><a href="../fitMatLabCellML/" target="_self">fitMatLabCellML</a></strong> (written by David Cumin, Auckland Bioengineering Institute) — performs parameter estimation on a CellML model as exported from COR. To use this utility, first load a CellML model in <a href="http://cor.physiol.ox.ac.uk/">COR</a> and export it as MatLab.</p>

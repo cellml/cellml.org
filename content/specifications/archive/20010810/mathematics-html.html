@@ -1,0 +1,296 @@
+---
+title: "mathematics.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:31:04+13:00"
+url: "/specifications/archive/20010810/mathematics.html"
+weight: 14
+ploneType: "Document"
+plonePath: "/specifications/archive/20010810/mathematics.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;Specifications</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;1.1<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<a href="http://nohost/cellml/specifications/archive/mathematics.html" class="subMenu">Mathematics</a><br />
+<a href="http://nohost/cellml/specifications/archive/units.html" class="subMenu">Units</a><br />
+<a href="http://nohost/cellml/specifications/archive/grouping.html" class="subMenu">Grouping</a><br />
+<a href="http://nohost/cellml/specifications/archive/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+<a href="http://nohost/cellml/specifications/archive/appendices.html" class="subMenu">Appendices</a><br />
+</div><br />
+</div><div class="mainMenu">CellML&nbsp;1.0<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20010810/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010810/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010810/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<span class="activePage">Mathematics</span><br />
+<a href="http://nohost/cellml/specifications/archive/20010810/units.html" class="subMenu">Units</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010810/grouping.html" class="subMenu">Grouping</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010810/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010810/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010810/appendices.html" class="subMenu">Appendices</a><br />
+</div><br />
+</div><div class="mainMenu">Metadata<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/metadata/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/metadata/cellml_metadata_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/metadata/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/metadata/background.html" class="subMenu">Background</a><br />
+<a href="http://nohost/cellml/specifications/metadata/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/metadata/general.html" class="subMenu">General</a><br />
+<a href="http://nohost/cellml/specifications/metadata/citations.html" class="subMenu">Citations</a><br />
+</div><br />
+</div><div class="mainMenu">Ontologies<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/tools/index.html" class="subMenu">Statement&nbsp;of&nbsp;Purpose</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification</a></h1><h1>Recommendation  &#8212;  10 August 2001</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20010810/mathematics.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_mathematics">4&nbsp;&nbsp;Mathematics</a></h2></p>
+<p><h3><a name="sec_math_introduction">4.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+CellML allows modellers to unambiguously specify the underlying mathematics of a cellular model. Model components may contain mathematical expressions that manipulate the values of variables that belong to them. These expressions are also free to use (but must not modify) the values of any other variable declared in those components.
+</p></p>
+<p><p class="text">
+Mathematical expressions are embedded in CellML documents using <a href="http://www.w3.org/Math">Mathematical Markup Language 2.0 (MathML)</a>, an XML-based language that encodes the underlying structure of a mathematical expression. CellML uses a subset of the elements from MathML 2.0, known as the <em>content markup</em> element set, which includes several deprecated elements from MathML 1.0.
+</p></p>
+<p><p class="text">
+CellML 1.0 does not require processing software to implement support for scripting. If software chooses to do so, some recommendations on the use of scripting are given in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_math_scripting_functionality_in_cellml">Appendix B</a>.
+</p></p>
+<p><h3><a name="sec_math_basic_structure">4.2&nbsp;&nbsp;Basic Structure</a></h3></p>
+<p><h4><a name="sec_math_bs_definition_of_mathematics">4.2.1&nbsp;&nbsp;Definition of mathematics</a></h4></p>
+<p><p class="text">
+All mathematical expressions defined using MathML must be placed inside a <code class="xe">&lt;mathml:math&gt;</code> element. <code class="xe">&lt;mathml:math&gt;</code> elements must only be defined in <code class="xe">&lt;cellml:component&gt;</code> or <code class="xe">&lt;cellml:role&gt;</code> elements. The <code class="xns">mathml</code> and <code class="xns">cellml</code> namespace prefixes are used throughout this section to indicate that elements are in the MathML and CellML namespaces, respectively. The <code class="xe">&lt;cellml:role&gt;</code>, <code class="xe">&lt;cellml:variable_ref&gt;</code> and <code class="xe">&lt;cellml:reaction&gt;</code> elements mentioned in this section are described in detail in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_reactions">Section 7</a> of this specification.
+</p></p>
+<p><p class="text">
+<code class="xe">&lt;mathml:math&gt;</code> elements that occur as child elements of <code class="xe">&lt;cellml:component&gt;</code> elements can be used to define arbitrary expressions relating the variables declared in that component. A mathematical expression may make use of any variable declared within the current component by placing the variable's name within a <code class="xe">&lt;mathml:ci&gt;</code> element. Expressions must only modify the values of variables that <em>belong</em> to that component. Variables that belong to a component are those that are not declared with a <code class="xa">public_interface</code> or <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>.
+</p></p>
+<p><p class="text">
+<code class="xe">&lt;mathml:math&gt;</code> elements that occur as child elements of <code class="xe">&lt;cellml:role&gt;</code> elements (these are defined within <code class="xe">&lt;cellml:variable_ref&gt;</code> elements, which are in turn defined within <code class="xe">&lt;cellml:reaction&gt;</code> elements) can be used to define expressions that modify the values of specific variables in specific ways. These expressions may make use of any variable declared in the current component but must only modify the value of the variable referenced by the ancestor <code class="xe">&lt;cellml:variable_ref&gt;</code> element, subject to further limitations that are described in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_rxn_basic_structure">Section 7.2</a>.
+</p></p>
+<p><p class="text">
+CellML processing software must interpret MathML elements according to the semantics defined in the <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221">MathML 2.0 Recommendation</a>. However, CellML 1.0 does define some restrictions on, and additions to, the MathML syntax. These are covered in the subsequent sections.
+</p></p>
+<p><h4><a name="sec_presentation_vs_content">4.2.2&nbsp;&nbsp;MathML's presentation and content markup elements</a></h4></p>
+<p><p class="text">
+The complete set of elements defined in the <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221">MathML 2.0 Recommendation</a> is split into two principal sub-vocabularies: the <em>presentation markup</em> and <em>content markup</em> elements. The presentation markup elements describe the visual rendering of mathematical expressions and objects. The content markup elements specify the underlying meaning of a mathematical expression or object, without regard to its presentation.
+</p></p>
+<p><p class="text">
+CellML is used to describe the structure and mathematics of cellular models. For this reason, valid CellML documents must only contain content markup elements within a <code class="xe">&lt;mathml:math&gt;</code> element. There is one exception: model authors may associate rendering information with a particular expression by placing MathML presentation markup elements inside a <code class="xe">&lt;mathml:annotation-xml&gt;</code> element. CellML processing software may ignore the contents of <code class="xe">&lt;mathml:annotation&gt;</code> and <code class="xe">&lt;mathml:annotation-xml&gt;</code> elements.
+</p></p>
+<p><p class="text">
+An example demonstrating the embedding of MathML content and presentation markup elements in a CellML document is presented in <a href="#sec_math_examples">Section 4.3</a>.
+</p></p>
+<p><h4><a name="sec_math_cellml_subset">4.2.3&nbsp;&nbsp;The CellML subset of MathML content elements</a></h4></p>
+<p><p class="text">
+<em>Valid CellML documents</em> may contain any MathML content markup elements within a <code class="xe">&lt;mathml:math&gt;</code> element, as long as the arrangement of these elements follows the rules defined in the <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221">MathML 2.0 Recommendation</a>. However, it is anticipated that it will be some time before software is able to interpret all of these elements. To encourage interoperability, this section defines a subset of the MathML content markup elements known as the <em>CellML subset</em>. CellML documents that only contain content markup elements from the CellML subset are known as <em>valid CellML subset documents</em>. CellML processing software may only call itself <em>CellML conformant</em> if it is able to correctly interpret all of the MathML elements in the CellML subset according to the semantics defined in the MathML 2.0 Recommendation.
+</p></p>
+<p><p class="text">
+The complete list of MathML elements in the CellML subset is given in <a href="#fig_mathml_basic_set">Figure 5</a>. Many of the elements in the CellML subset are included to provide facilities for the definition of algebraic and ordinary differential equations. Others (such as the trigonometric operators) have been included because they are reasonably straightforward to translate to computer code.
+</p></p>
+<p><hr /><a name="fig_mathml_basic_set"></a><dl>
+<dt><br /><strong><em>token elements</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;cn&gt;</code>, <code class="xe">&lt;ci&gt;</code>
+</dd>
+<dt><br /><strong><em>basic content elements</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;apply&gt;</code>, <code class="xe">&lt;piecewise&gt;</code>, <code class="xe">&lt;piece&gt;</code>, <code class="xe">&lt;otherwise&gt;</code>
+</dd>
+<dt><br /><strong><em>relational operators</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;eq&gt;</code>, <code class="xe">&lt;neq&gt;</code>, <code class="xe">&lt;gt&gt;</code>, <code class="xe">&lt;lt&gt;</code>, <code class="xe">&lt;geq&gt;</code>, <code class="xe">&lt;leq&gt;</code>
+</dd>
+<dt><br /><strong><em>arithmetic operators</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;plus&gt;</code>, <code class="xe">&lt;minus&gt;</code>, <code class="xe">&lt;times&gt;</code>, <code class="xe">&lt;divide&gt;</code>, <code class="xe">&lt;power&gt;</code>, <code class="xe">&lt;root&gt;</code>, <code class="xe">&lt;abs&gt;</code>, <code class="xe">&lt;exp&gt;</code>, <code class="xe">&lt;ln&gt;</code>, <code class="xe">&lt;log&gt;</code>, <code class="xe">&lt;floor&gt;</code>, <code class="xe">&lt;ceiling&gt;</code>, <code class="xe">&lt;factorial&gt;</code>
+</dd>
+<dt><br /><strong><em>logical operators</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;and&gt;</code>, <code class="xe">&lt;or&gt;</code>, <code class="xe">&lt;xor&gt;</code>, <code class="xe">&lt;not&gt;</code>
+</dd>
+<dt><br /><strong><em>calculus elements</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;diff&gt;</code>
+</dd>
+<dt><br /><strong><em>qualifier elements</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;degree&gt;</code>, <code class="xe">&lt;bvar&gt;</code>, <code class="xe">&lt;logbase&gt;</code>
+</dd>
+<dt><br /><strong><em>trigonometric operators</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;sin&gt;</code>, <code class="xe">&lt;cos&gt;</code>, <code class="xe">&lt;tan&gt;</code>, <code class="xe">&lt;sec&gt;</code>, <code class="xe">&lt;csc&gt;</code>, <code class="xe">&lt;cot&gt;</code>, <code class="xe">&lt;sinh&gt;</code>, <code class="xe">&lt;cosh&gt;</code>, <code class="xe">&lt;tanh&gt;</code>, <code class="xe">&lt;sech&gt;</code>, <code class="xe">&lt;csch&gt;</code>, <code class="xe">&lt;coth&gt;</code>, <code class="xe">&lt;arcsin&gt;</code>, <code class="xe">&lt;arccos&gt;</code>, <code class="xe">&lt;arctan&gt;</code>, <code class="xe">&lt;arccosh&gt;</code>, <code class="xe">&lt;arccot&gt;</code>, <code class="xe">&lt;arccoth&gt;</code>, <code class="xe">&lt;arccsc&gt;</code>, <code class="xe">&lt;arccsch&gt;</code>, <code class="xe">&lt;arcsec&gt;</code>, <code class="xe">&lt;arcsech&gt;</code>, <code class="xe">&lt;arcsinh&gt;</code>, <code class="xe">&lt;arctanh&gt;</code>
+</dd>
+<dt><br /><strong><em>constants</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;true&gt;</code>, <code class="xe">&lt;false&gt;</code>,
+<code class="xe">&lt;notanumber&gt;</code>, <code class="xe">&lt;pi&gt;</code>, <code class="xe">&lt;infinity&gt;</code>, <code class="xe">&lt;exponentiale&gt;</code>
+</dd>
+<dt><br /><strong><em>semantics and annotation elements</em></strong></dt>
+<dd><br />
+<code class="xe">&lt;semantics&gt;</code>, <code class="xe">&lt;annotation&gt;</code>, <code class="xe">&lt;annotation-xml&gt;</code>
+</dd>
+</dl><p class="caption"><strong>Figure 5</strong> 
+The <em>CellML subset</em> of MathML content markup elements, grouped according to function. All elements in this figure are in the MathML namespace.
+</p><hr /></p>
+<p><h4><a name="sec_math_ordering_of_expressions">4.2.4&nbsp;&nbsp;Ordering of expressions</a></h4></p>
+<p><p class="text">
+The mathematics in a model defined using CellML 1.0 consist of a static system of expressions, which are distributed over a network of components. CellML does not define the order of evaluation of equations, as this is simulation information rather than model information.
+</p></p>
+<p><h4><a name="sec_math_scope_of_expressions">4.2.5&nbsp;&nbsp;Scope of expressions</a></h4></p>
+<p><p class="text">
+Within a CellML model, all expressions are assumed to have unlimited scope with respect to the independent variables unless explicitly stated using MathML's <code class="xe">&lt;piecewise&gt;</code> construct or some other form of conditional expression. This means that if the initial conditions for a variable, the value of which is determined by a differential equation, are to be specified using an equality, the two equations should have their scope limited so that they do not contradict each other.
+</p></p>
+<p><h4><a name="sec_math_associating_units_with_numbers">4.2.6&nbsp;&nbsp;Associating units with numbers</a></h4></p>
+<p><p class="text">
+To ensure that models are robust and portable, all variables and numbers that occur in mathematical expressions within a CellML document must have units associated with them. CellML's units framework is introduced in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_units">Section 5</a> and the association of units with variables is presented in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_structure_variable_element">Section 3.2.3</a>. The association of units with numbers in equations requires an extension to MathML. This can be done in a manner consistent with the association of units with variables and with application-specific extensions to CellML by adding a <code class="xa">units</code> attribute in the CellML namespace to the <code class="xe">&lt;mathml:cn&gt;</code> element, which encloses all numbers. The example presented in <a href="#sec_math_examples">Section 4.3</a> demonstrates this.
+</p></p>
+<p><h4><a name="sec_math_scripting">4.2.7&nbsp;&nbsp;Definition of scripts</a></h4></p>
+<p><p class="text">
+CellML 1.0 does not define a standard method by which model authors can embed scripts in CellML documents in a portable way. It is anticipated that this functionality will be defined in a subsequent version of CellML. However, the use of scripts in CellML is strongly discouraged. CellML is aimed at specifying a model in terms of its most basic governing equations. Wherever possible, mathematical equations should be used to specify the changing behaviour of a model's state variables.
+</p></p>
+<p><p class="text">
+If implementors do decide to add scripting functionality to CellML documents, these scripts must be defined within elements placed in an application-specific extension namespace. Implementors are advised to follow the recommendations on the best practices for embedding and executing scripts described in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_math_scripting_functionality_in_cellml">Appendix B</a>. The key recommendations are summarised in the following list:
+</p></p>
+<p><ul><li>For interoperability, scripts should be defined using ECMAScript.</li><li>The <code class="xe">&lt;mathml:csymbol&gt;</code> element should be used from within MathML markup to call scripts defined using a non-MathML syntax. These elements must define a <code class="xa">definitionURL</code> that identifies the element containing the script, and an <code class="xa">encoding</code> attribute specifying the scripting language used.</li><li>Function names (or the identifier used to reference a script) should be valid CellML identifiers, as defined in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_fundamentals_identifiers">Section 2.2.1</a>.</li><li>The content of a <code class="xe">&lt;mathml:csymbol&gt;</code> element should be a human-readable identifier for the script, preferably the function name.</li><li>Functions must be side-effect free. That is, a function must not assign values to variables that are not local to that function. In particular, functions must not alter the values of their arguments or global variables.</li></ul></p>
+<p><h3><a name="sec_math_examples">4.3&nbsp;&nbsp;Examples</a></h3></p>
+<p><p class="text">
+The CellML fragment in <a href="#fig_math_examples_mathml">Figure 6</a> demonstrates how MathML can be employed within CellML to define mathematical expressions. This fragment is part of the definition of a component that represents the behaviour of the <em>n</em> gate from the potassium channel in the Hodgkin-Huxley squid axon model of 1952. The component contains two units definitions (with syntax defined in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_units">Section 5</a>), two variable declarations (with syntax defined in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_model_structure">Section 3</a>), and a block of MathML that defines an expression calculating the <em>alpha</em> variable of the <em>n</em> gate as well as the rendering of this equation, which is given in <a href="#eqn_alpha_n_in_hh">Equation 2</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_alpha_n_in_hh"></a><img src="http://nohost/cellml/specifications/archive/20010810/equations/eqn_2.gif" alt="Equation: alpha_n_in_hh" title="" /></td><td align="right">(2)</td></tr></table></p>
+<p><hr /><a name="fig_math_examples_mathml"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;component</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">potassium_channel_n_gate</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cellml="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">per_millisecond</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">milli</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">second</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">milli</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">volt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">per_millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">milli</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">volt</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">alpha_n</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">per_millisecond</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">V</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;semantics</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xec">&nbsp;</code><code class="xa">id="</code><code class="xac">alpha_n_calculation</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;alpha_n&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">per_millisecond</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;1.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;divide</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">per_millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;0.01&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;plus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;10.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;minus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;exp</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">per_millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;0.1&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;plus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;10.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">dimensionless</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;1.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;annotation-xml</code><code class="xec">&nbsp;</code><code class="xa">encoding="</code><code class="xac">MathML-Presentation</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mrow</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mi</code><code class="xe">&gt;</code><code class="xec">&nbsp;alpha_n&nbsp;</code><code class="xe">&lt;/mi&gt;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;=&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xe">&lt;mn</code><code class="xe">&gt;</code><code class="xec">&nbsp;1.0&nbsp;</code><code class="xe">&lt;/mn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mfrac</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mrow</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mn</code><code class="xe">&gt;</code><code class="xec">&nbsp;0.01&nbsp;</code><code class="xe">&lt;/mn&gt;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;(&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mi</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/mi&gt;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;+&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xe">&lt;mn</code><code class="xe">&gt;</code><code class="xec">&nbsp;10.0&nbsp;</code><code class="xe">&lt;/mn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;)&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/mrow&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mrow</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">exp</code><code class="xe">&lt;/mo&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;(&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xe">&lt;mn</code><code class="xe">&gt;</code><code class="xec">&nbsp;0.1&nbsp;</code><code class="xe">&lt;/mn&gt;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;(&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mi</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/mi&gt;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;+&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xe">&lt;mn</code><code class="xe">&gt;</code><code class="xec">&nbsp;10.0&nbsp;</code><code class="xe">&lt;/mn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;)&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;)&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mo</code><code class="xe">&gt;</code><code class="xec">&nbsp;-&nbsp;</code><code class="xe">&lt;/mo&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;mn</code><code class="xe">&gt;</code><code class="xec">&nbsp;1.0&nbsp;</code><code class="xe">&lt;/mn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/mrow&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/mfrac&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/mrow&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/annotation-xml&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/semantics&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/component&gt;</code>
+</p>
+<p class="caption"><strong>Figure 6</strong> 
+Part of the definition of a component that represents the behaviour of the <em>n</em> gate from the potassium channel in the Hodgkin-Huxley squid axon model of 1952. See text for more details.
+</p><hr /></p>
+<p><p class="text">
+Content that isn't defined using the MathML content markup elements can be associated with a MathML expression using the <code class="xe">&lt;mathml:semantics&gt;</code>, <code class="xe">&lt;mathml:annotation&gt;</code> and <code class="xe">&lt;mathml:annotation-xml&gt;</code> elements. The first child of a <code class="xe">&lt;mathml:semantics&gt;</code> element is the expression to be annotated, and the subsequent <code class="xe">&lt;mathml:annotation&gt;</code> and <code class="xe">&lt;mathml:annotation-xml&gt;</code> elements contain character data and XML annotations, respectively. In the CellML fragment in <a href="#fig_math_examples_mathml">Figure 6</a>, the expression of interest has been annotated with rendering information encoded using the MathML presentation markup elements. The MathML presentation elements are very flexible and it is possible to produce the same rendering of an equation in many ways  &#8212;  the choice of elements in <a href="#fig_math_examples_mathml">Figure 6</a> is somewhat arbitrary.
+</p></p>
+<p><p class="text">
+The <code class="xe">&lt;mathml:apply&gt;</code> element at the top level of the expression defines an <code class="xa">id</code> attribute, which can be used to associate further metadata with the expression. The linking of metadata with elements in a CellML document is described in more detail in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_metadata_basic_structure">Section 8.2</a>.
+</p></p>
+<p><p class="text">
+All of the <code class="xe">&lt;mathml:cn&gt;</code> elements in the equation define <code class="xa">cellml:units</code> attributes, which associate a units definition with the number delimited by the <code class="xe">&lt;mathml:cn&gt;</code> element. The inclusion of units in the equation allows CellML processing software to check that the dimensions of the terms in an equation are consistent, as discussed in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_units">Section 5</a>. The presence of the unit scale factor on the right hand side of the equation is needed for the equation to have consistent dimensions.
+</p></p>
+<p><h3><a name="sec_math_document_rules">4.4&nbsp;&nbsp;Rules for CellML Documents</a></h3></p>
+<p><h4><a name="sec_math_spec_rules_mathml:math_element">4.4.1&nbsp;&nbsp;The <code class="xe">&lt;mathml:math&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;mathml:math&gt;</code> element</strong>
+<ul><li></p>
+<p>        The <code class="xe">&lt;mathml:math&gt;</code> element must only appear as a child of the following elements in the CellML namespace: <code class="xe">&lt;cellml:component&gt;</code> and <code class="xe">&lt;cellml:role&gt;</code>.</p>
+<p>      [&nbsp;In this and subsequent rules, the use of the <code class="xns">mathml</code> and <code class="xns">cellml</code> namespace prefixes indicates that elements and attributes are in the MathML and CellML namespaces, respectively. The <code class="xe">&lt;mathml:math&gt;</code> element may appear inside elements in the RDF and CellML Metadata namespaces if permitted by the relevant specifications, and may be used inside extension elements. When MathML elements occur within extension elements, CellML processing software is free to ignore them.&nbsp;]
+    </li><li></p>
+<p>        All elements in the MathML namespace that are within a <code class="xe">&lt;mathml:math&gt;</code> element, and not within a <code class="xe">&lt;mathml:annotation&gt;</code> or <code class="xe">&lt;mathml:annotation-xml&gt;</code> element, must be taken from the complete set of MathML content markup elements, as defined in <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221/chapter4.html#contm_elem">Section 4.4 of the MathML 2.0 Recommendation</a>, with the addition of the <code class="xe">&lt;mathml:logbase&gt;</code> element.</p>
+<p>      [&nbsp;CellML only makes use of the content markup elements from MathML. However presentation markup elements may be used within the annotation elements to associate rendering information with expressions. The <code class="xe">&lt;mathml:logbase&gt;</code> element was erroneously omitted from the list of content markup elements in Section 4.4 of the MathML 2.0 Recommendation.&nbsp;]
+    </li><li></p>
+<p>        The content of a <code class="xe">&lt;mathml:math&gt;</code> element must conform to the <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221">MathML 2.0 Recommendation</a> from the W3C. </p>
+<h2>    </li><li></h2>
+<p>        For interoperability, all elements in the MathML namespace that are within a <code class="xe">&lt;mathml:math&gt;</code> element, and not within a <code class="xe">&lt;mathml:annotation&gt;</code> or <code class="xe">&lt;mathml:annotation-xml&gt;</code> element should be taken from the CellML subset of MathML content markup elements defined in <a href="#fig_mathml_basic_set">Figure 5</a>.</p>
+<p>      [&nbsp;The CellML subset is discussed further in <a href="#sec_math_cellml_subset">Section 4.2.3</a>. Note that this is an interoperability recommendation and not a firm rule.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h4><a name="sec_math_spec_rules_mathml:ci_element">4.4.2&nbsp;&nbsp;The <code class="xe">&lt;mathml:ci&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;mathml:ci&gt;</code> element</strong>
+<ul><li></p>
+<p>        After leading and trailing whitespace is removed, the content of a <code class="xe">&lt;mathml:ci&gt;</code> element must match the value of the name of a variable declared within the current component.</p>
+<p>      [&nbsp;The <code class="xe">&lt;mathml:ci&gt;</code> element is used to reference variables from inside equations. Whitespace may be added before and/or after a variable's name to make the MathML more readable. The handling of whitespace in MathML is described in more detail in <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221/chapter2.html#fund_collapse">Section 2.4.6 of the MathML 2.0 Recommendation</a>.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h4><a name="sec_math_spec_rules_mathml:cn_element">4.4.3&nbsp;&nbsp;The <code class="xe">&lt;mathml:cn&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;mathml:cn&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;mathml:cn&gt;</code> element must define a <code class="xa">cellml:units</code> attribute.</p>
+<p>      [&nbsp;All bare numbers in MathML content markup are enclosed in a <code class="xe">&lt;mathml:cn&gt;</code> element in the MathML namespace. &nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">cellml:units</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">cellml:units</code> attribute must be taken from the standard dictionary of units given in <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#sec_units_cellml_units_dictionary">Section 5.2.1</a>, or be the value of the <code class="xa">name</code> attribute on a <code class="xe">&lt;cellml:units&gt;</code> element defined in the current <code class="xe">&lt;cellml:component&gt;</code> or <code class="xe">&lt;cellml:model&gt;</code> element.</p>
+<p>    </li></ul></li></ol></p>
+<h2><h4><a name="sec_math_rules_variable_modification">4.4.4&nbsp;&nbsp;Modification of variables</a></h4><ul><li></h2>
+<p>      A mathematical expression defined using MathML must only modify the values of variables that belong to the current component.</p>
+<p>    [&nbsp;Variables that belong to a component are those that are not declared with a <code class="xa">public_interface</code> or <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>.&nbsp;]
+  </li></ul></p>
+<p><h3><a name="sec_math_processor_rules">4.5&nbsp;&nbsp;Rules for Processor Behaviour</a></h3></p>
+<p><h4><a name="sec_math_rules_order_of_calculations">4.5.1&nbsp;&nbsp;Ordering of expressions</a></h4></p>
+<p><p class="text">
+CellML processing software must not assume that the ordering of expressions within a CellML document has any significance.
+</p></p>
+<p><h4><a name="sec_math_rules_scope_of_expressions">4.5.2&nbsp;&nbsp;Scope of expressions</a></h4></p>
+<p><p class="text">
+CellML processing software must make no assumptions about the scope or domain of a mathematical expression defined within a model. Unless explicitly stated, all expressions hold for any and all combinations of independent variables.
+</p></p>
+<p><h4><a name="sec_math_rules_treatment_of_annotations">4.5.3&nbsp;&nbsp;Treatment of annotations</a></h4></p>
+<p><p class="text">
+CellML processing software must assume that the content of the first child of a <code class="xe">&lt;mathml:semantics&gt;</code> element defines an expression describing the mathematical behaviour of the model. CellML processing software may ignore the content of <code class="xe">&lt;mathml:annotation&gt;</code> and <code class="xe">&lt;mathml:annotation-xml&gt;</code> elements.
+</p></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Fri Aug 10 16:22:45 NZST 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

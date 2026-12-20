@@ -1,0 +1,82 @@
+---
+title: "ABI CellML meeting minutes 2009-09-30"
+date: "2009-09-30T12:35:00+13:00"
+lastmod: "2009-10-07T12:01:02+13:00"
+url: "/community/meeting/minutes/2009/09.30/"
+weight: 39
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/09.30"
+---
+<p>Present: Dougal Cowan, Randall Britten, Andrew Miller, David "Andre" Nickerson, Peter Hunter, Poul Nielsen, Tommy Yu, Catherine Lloyd, Justin Marsh</p>
+<p>Apologies: Mike Cooling, James Lawson</p>
+<h3>Last week's action items:<br /></h3>
+<p><b>1) Dougal to get the IUPS notes with photos up on the website.</b></p>
+<ul>
+<li>Content is created and up as private on the website; almost complete pending a few bits and pieces.</li>
+</ul>
+<p><b>2) Tommy will look into how a rapid exposure rollover can be done.</b></p>
+<ul>
+<li>Tommy thinks that the rollover can be done fairly quickly. There was a discussion about workflows to deprecate exposures; currently this is done by setting an expiry date for the page.</li>
+</ul>
+<p><b>3) Catherine to create a tracker item about the authors (curators and paper authors) for exposure pages.</b></p>
+<ul>
+<li>Done, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2002">tracker item 2002</a>. Catherine has discovered that there is a lot of metadata not being used to create exposures.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) (Randall) Editing policy on www.cellml.org site:<br />Should be restored to something more similar to previous site's policy:broaden who can edit, but have changes reviewed.&nbsp; Other possible policies?</b></p>
+<ul>
+<li>Randall raised the issue of it being impossible for CellML team members to edit pages at the moment.</li>
+<li>Catherine explained the approach we will be using with the Plone roles and workflows, to enable everyone to be able to do what they need to to on the site.</li>
+<li>Tommy said that this will require the creation of new custom roles and workflows.</li>
+</ul>
+<p><b>2) (Randall) The way we do revisions to meeting minutes: directly editing minutes and using RSS feeds vs sending e-mails.</b></p>
+<ul>
+<li>Randall strongly supports the ability to edit in place, which is working well for OpenCMISS minutes.</li>
+<li>There was a discussion about how to utilize RSS feeds and on-site editing to accomplish the minute editing. It seems that at the moment, Plone does not support the facilities we need to make on-site editing of the minutes by meeting attendees practical and useful.</li>
+</ul>
+<p><b>3) CellML Specs - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b><span class="moz-txt-citetags"></span>4) Metadata specifications (general, citations, graphing,<span class="moz-txt-citetags"> </span>simulation, other)</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>5) OpenCell development update</b></p>
+<ul>
+<li>Justin has written a graphical setup for the build environment in Windows, which sets up the Physiome build environment on any machine. This is almost finished.</li>
+<li>Randall reported that Alan Garny has made improvements to the COR text parsing, and is making progress towards parsing COR text into CellML; this is blocked by <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1331">tracker item 1331</a>.</li>
+<li>Catherine asked if the units checking issue has been fixed.</li>
+<li>There was a long discussion about errors and warnings issued by the validate CellML service.</li>
+<li>Peter Hunter is strongly in favour of keeping all warnings, and having a range of warning severities.</li>
+<li>There was a discussion about what should cause a warning to be issued - it is clear that errors should be reported when CellML is not valid, but there are a range of style or best practice issues that could potentially cause warnings of various severities to be shown.</li>
+</ul>
+<p><b>Action item 1)</b> Andrew to create a a tracker item about showing warnings for unit definitions problems.</p>
+<p><b>Action item 2)</b> Andrew to create a tracker item about warning severity levels.</p>
+<p><b>6) CellML API - update</b></p>
+<ul>
+<li>Andrew continues to work on the paper, and is working on including comments and changes by co-authors.</li>
+<li>Andrew is working on code for top-level split piecewise equations and reset rules.</li>
+<li>Randall reported that Sarala is now waiting for Justin to make progress on the Windows build problems.</li>
+<li>Peter asked about progress on DAE support. Randall said that this is a big job, which could be a good project for Justin.</li>
+<li>Randall said that we need to go for another release and then we can start another round of planning.</li>
+</ul>
+<p><b>7) cellml.org update</b></p>
+<ul>
+<li>Catherine reported on the discussions within the website group about roles and privileges.</li>
+<li>Peter requested documentation on a few details of PMR2 to be put up on the site.</li>
+<li>Randall said that Dougal can re-work his old documentation from the prototype and put it up on models.cellml.org. A documentation section will be created on the site.</li>
+<li>Catherine said that we need best practice docs for a lot of things in PMR2.</li>
+<li>There was a discussion about how to get people to use Mercurial instead of emailing files and requesting that curators put models into the repository.</li>
+<li>Randall said that we will always have to provide these email-based services for the people for whom CellML is a very small part of their work.</li>
+</ul>
+<p><b>8) Repository contributions update</b></p>
+<ul>
+<li>James has been overwhelmed with curation requests and has just gone on leave. Consequently, Catherine  curated twelve models yesterday; Catherine has therefore now learned how to use PMR2.</li>
+<li>Catherine reported that two fourth-year honours students have just finished, both submitting excellent reports.</li>
+</ul>
+<p><b>9) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has been distracted from PMR2 by multiple website issues.</li>
+<li>Tommy has been working on a metadata viewing tool for Catherine, and has taught her to use the repository for her curation work.</li>
+</ul>

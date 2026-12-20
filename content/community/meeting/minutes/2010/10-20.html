@@ -1,0 +1,70 @@
+---
+title: "ABI CellML Meeting Minutes, 20th October 2010"
+date: "2010-10-20T12:55:00+13:00"
+lastmod: "2010-10-22T15:07:28+13:00"
+url: "/community/meeting/minutes/2010/10.20/"
+weight: 42
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/10.20"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Tommy Yu, Randall Britten, Yubing Shi</p>
+<h3>This week's agenda:</h3>
+<p><b>1) OpenCell development - enabling the COR-like view (Alan)</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: It would take a lot of work to get the COR-text view in OpenCell to be as useful as COR, and there is not much point enabling it as-is.</li>
+<li>Andrew: there appear to be some bugs in the COR-text view, such as memory leaks.</li>
+<li>Randall: still to hear back from Mike about the COR-text testing.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: up to Alan, but probably not worth releasing OpenCell 0.9 with the current code-base to enable COR-text view.</li>
+</ul>
+<p><b>2) CellML API - binary distribution (Alan)</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Alan: would like a "binary" release (on Windows, dll plus header files) of the API. This being available would encourage more people to use the CellML API. It would be good if these binary releases were available as snapshots and official releases.</li>
+<li>Andrew: there are a large number of permutations of possible binary releases. How beneficial would having these binary releases be?</li>
+<li>Randall: the suggested options for configuring the API build could be used for the binary releases.</li>
+<li>Andrew: turning on all options including bindings could be a good option for binary releases.</li>
+<li>Andrew: it might be worth trying to get the API into Linux distributions.</li>
+<li>There was a discussion about how to distribute API binaries for the three platforms.</li>
+<li>Randall: look at other API distributions and see what they do.</li>
+</ul>
+<p><b>3) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: continuing work on TeLICeMS. The lexer is now mostly ready, and has been tidied up. Working on the parser next.</li>
+<li>Randall: Lucian Smith and Jonathon Cooper might be interested in the parser.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: Yubing sent us a model that required a reset rule, which could be something to concentrate on while Yubing is here.</li>
+<li>There was a discussion about reset rule problems.</li>
+</ul>
+<p><b>4) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: some of the ModML code is now on github. <a href="http://github.com/A1kmm/">http://github.com/A1kmm/</a></li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Andrew: ModML: planning to work on the Tran et al. cardiac muscle model, recommended by Edmund Crampin because it contains both biochemical and physics modelling. Andrew will probably work first on the Rice 2008 model on which the Tran et al. model is based.</li>
+</ul>
+<p><b>5) Repository contributions - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>6) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: refactoring code and building test cases on the workspace side. Enabling different types of file rendering under the workspace view, which would allow creation of an exposure-like view on a file based-basis. File types (eg images, other custom file types) could have their own renderers.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about exposure "previewing", which is currently provided by the fact that new exposures are private by default.</li>
+<li>Andrew: custom JavaScript is a security risk.</li>
+<li>There was a discussion about Andre's CellML Simulator exposure type, which uses custom JavaScript. A secure way to do this would be to have the JavaScript in PMR2, under Tommy's control. </li>
+<li>Dougal created a FieldML exposure.</li>
+<li>Randall: it will be common to have files larger than 10MB in FieldML workspaces. There was a discussion about large files and how to handle them.</li>
+</ul>

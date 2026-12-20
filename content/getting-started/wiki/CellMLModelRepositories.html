@@ -1,0 +1,300 @@
+---
+title: "CellMLModelRepositories"
+date: "2005-01-18T12:53:39+13:00"
+lastmod: "2005-01-18T12:53:39+13:00"
+url: "/getting-started/wiki/CellMLModelRepositories/"
+weight: 76
+ploneType: "Document"
+plonePath: "/getting-started/wiki/CellMLModelRepositories"
+---
+<p>This section is about the systems related to CellML repositories.</p>
+<dl class="docutils">
+<dt>These systems have been designed so that models can be:</dt>
+<dd><ul class="first last simple">
+<li><a class="reference" href="../FindAModel/">found</a></li>
+<li><a class="reference" href="../StoreAModel">stored</a></li>
+<li><a class="reference" href="../ShareAModel">shared</a></li>
+<li><a class="reference" href="../ReuseAModel/">reused</a></li>
+</ul>
+</dd>
+</dl>
+<div class="section">
+<h2><a id="cellml-model-repository" name="cellml-model-repository">CellML Model Repository</a></h2>
+<p>See also CellMLRepositoryMigration for a discussion on how we are setting out to implement this, and CellMLRepositoryWorkflow for a discussion on the workflow governing model curation, review, and publication.</p>
+<div class="section">
+<h3><a id="objectives" name="objectives">Objectives</a></h3>
+<ul class="simple">
+<li>Promote the sharing of models</li>
+<li>Accessible to the public</li>
+<li>Provide useful software level interfaces for accessing, querying,
+and storing models.</li>
+<li>Provide a curatorial work-flow where models can be submitted,
+reviewed, validated, and published.</li>
+<li>Provide a mechanism for people in various roles to provide feedback
+on models.</li>
+<li>Provide a mechanism for advertising new models or changes to existing models.</li>
+</ul>
+</div>
+<div class="section">
+<h3><a id="operation" name="operation">Operation</a></h3>
+<p>A diagram of the system is shown in <a class="reference" href="#repository-design">Repository Design</a></p>
+<p>How does the repository work?</p>
+<p>CVS subsystem:</p>
+<ul class="simple">
+<li>A CVS repository is the primary source.  Users can make public
+checkouts of it for local use.  Regular releases of the repository
+in archive formats could be made available.</li>
+<li>People with developer access are allowed to modify the CVS
+repository directly.</li>
+<li>Any model validation checks are run on regular automated checkouts
+of the repository, and the appropriate people notified by email.</li>
+<li>The version system that CVS uses and the version system that is
+relevant to the models (CellML model version) themselves will be
+independent from each other.  The CellML model version will be added
+as a CVS tag, so that older versions can be located and served.</li>
+</ul>
+<p>Content management subsystem:</p>
+<ul>
+<li><p class="first">The content management system provides a human and software level
+interface to the repository.</p>
+</li>
+<li><p class="first">Public viewers are able to:</p>
+<ul class="simple">
+<li>review the meta-data and pretty print of a model</li>
+<li>download individual models</li>
+<li>add comments; for example, add comments, suggestions for
+corrections or improvements</li>
+<li>submit new or changed models for review</li>
+</ul>
+</li>
+<li><p class="first">Reviewers run validation tests on models that are waiting review and
+submit them to the CVS, which also makes them published to the
+public.</p>
+</li>
+<li><p class="first">Model developers are able to change, or add new models, which then
+become part of the CVS repository once they have passed some levels
+of validation.</p>
+</li>
+<li><p class="first">Notification about new models or changes to existing ones will be
+made via a human readable interface, such as new items, or recent
+changes page, as well as through software level interfaces such as
+RSS feeds.</p>
+</li>
+<li><p class="first">The software interfaces provide:</p>
+<ul>
+<li><p class="first">a range of interfaces for querying the repository and
+returning data sets.  They also provide a mechanism for adding
+new models or updating others.</p>
+</li>
+<li><p class="first">the main HTTP interface for all the models and all their
+versions.  This will be the main HTTP layer interface for
+resolving Uris in imports relevant to the repository.</p>
+<p>Sample URL for a particular version of a model:</p>
+<pre class="literal-block">
+http://www.cellml.org/cellmlmodels/2004_10_hunter_nielsen_1?&amp;version=1.0
+</pre>
+</li>
+<li><p class="first">access at the software level to query interfaces using SQL or
+HTTP based query string.</p>
+</li>
+<li><p class="first">software level submission of new or changed models.  Depending
+on the status of the authenticated user, the models may or may
+not need to pass review.</p>
+<p>While RDF and OWL based queries are an ultimate goal, it is
+perhaps better to provide at first a SQL interface.  This is
+familiar to many more developers and still provides a good
+mechanism for doing some cross result set Boolean operations.</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Naming a model in a repository should follow a best practice guide.
+See <a class="reference" href="#cellml-model-naming">CellML Model Naming</a> for a discussion of this and a proposal.</p>
+<p id="repository-design">Design of the repository system</p>
+<img alt="repository_design.png" src="../repository_design.png" style="width: 800px;" />
+</div>
+<div class="section">
+<h3><a id="implementation" name="implementation">Implementation</a></h3>
+<p>The CVS repository would reside on sourceforge.  Developers would need
+to create member logins and an administrator can add them as
+repository developers.</p>
+<p>The CellML repository content management system would be implemented
+as a Plone site <a class="footnote-reference" href="#plonesiteref" id="id1" name="id1">[1]</a>.  The model objects will be archetype
+wrappers around python object representation of CellML models. There
+are a few work-flows that are available to plug-in
+<a class="footnote-reference" href="#ploneworkflowsref" id="id2" name="id2">[2]</a>, or customized ones could be added.</p>
+<p>SQL interfaces would be implemented using Zope based SQL interfaces to
+the CellML model objects stored in the repository.</p>
+<p>RSS feeds would be implemented using the Zope syndication capability,
+perhaps modified to enable search based RSS, which are RSS feeds based
+on a specific Plone search query.</p>
+<p>HTTP based queries would be translated into a Plone search, or SQL
+query, or method calls on a custom python based query object.</p>
+<table class="docutils footnote" frame="void" id="plonesiteref" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id1" name="plonesiteref">[1]</a></td><td><a class="reference" href="http://www.plone.org/">Plone Site</a></td></tr>
+</tbody>
+</table>
+<table class="docutils footnote" frame="void" id="ploneworkflowsref" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id2" name="ploneworkflowsref">[2]</a></td><td><a class="reference" href="http://cvs.sourceforge.net/viewcvs.py/collective/PloneWorkflows/">Plone Workflows</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section">
+<h2><a id="cellml-model-naming" name="cellml-model-naming">CellML Model Naming</a></h2>
+<div class="section">
+<h3><a id="considerations" name="considerations">Considerations</a></h3>
+<ul class="simple">
+<li>human readable names do help some understanding of what is in a
+model.</li>
+<li>there should be a set of best practices</li>
+<li>a name should always remain stable, a change in name is considered
+to be a variant of the original model.  See <a class="reference" href="#cellml-model-versioning">CellML Model
+Versioning</a>.</li>
+<li>what is considered to be a version update should not force a change
+in name; therefore, versions should not be included in the name.
+See <a class="reference" href="#cellml-model-versioning">CellML Model Versioning</a></li>
+<li>it is difficult to place a model exactly in one biological category,
+so using these to help name a model should be avoided.</li>
+<li>the meta-data of models should be readily available to users and
+editors so that names are not used to hold too much meaning</li>
+</ul>
+<p>Useful references:</p>
+<p><a class="reference" href="http://www.w3.org/Provider/Style/URI.html">Cool Uris don't change</a></p>
+<p><a class="reference" href="http://www.w3.org/Addressing/">Naming and Addressing: URIs, URLs, ...</a></p>
+</div>
+<div class="section">
+<h3><a id="formula-for-naming-cellml-models" name="formula-for-naming-cellml-models">Formula for naming CellML models</a></h3>
+<p>The model name formula is:</p>
+<pre class="literal-block">
+$modelauthor1_$modelauthor2_..$modelauthorN
+   +publication year
+   +a,b,c... (optional)
+   +_versionNN
+   +_variantNN (optional)
+   +_partNN (optional)
+</pre>
+<p><tt class="docutils literal"><span class="pre">$modelauthor1_$modelauthor2_..$modelauthorN</span></tt> are the last names of
+authors in publication order.</p>
+<p><tt class="docutils literal"><span class="pre">publication</span> <span class="pre">year</span></tt> is the year of publication of the article defining the model.</p>
+<p><tt class="docutils literal"><span class="pre">a,b,c...</span></tt> resolves conflicts with the same author list publishing more than one model in a calendar year.</p>
+<p><tt class="docutils literal"><span class="pre">partNN</span></tt> serves to differentiate the constituant components of a CellML 1.1 model.</p>
+<p>The URI for model import and metadata is built using:</p>
+<pre class="literal-block">
+physical location+/name.suffix
+</pre>
+<p>where location and suffix are implicit. Models will be stored at the <a class="reference" href="../../../cellmlmodels/">http://www.cellml.org/cellmlmodels/</a> address.</p>
+<p>Example: <a class="reference" href="http://models.cellml.org/">this model</a>
+which is currently called:</p>
+<pre class="literal-block">
+http://www.cellml.org/examples/models/glycolysis_pathway_1997.xml
+</pre>
+<p>would be called:</p>
+<pre class="literal-block">
+http://www.cellml.org/cellmlmodels/rizzi_baltes_theobald_reuss_2004_version01
+</pre>
+<p>The form of authors has some problems:</p>
+<ol class="arabic simple">
+<li>author order.  It would be nice to apply a simple rule such as
+alphabetical, and leave arguments about order of authorship to the
+meta-data.</li>
+<li>encoding - characters outside of ASCII need to be mapped into
+ASCII.  We cannot use URL encoding since we want to be able to map
+these URIs to file system paths, as well as the reverse, i.e. to be
+able to engineer the URI from the file-system.</li>
+<li>the current formula uses underscore '_' as a delimiter.  I did
+consider sub-folders, but there is really no argument to have them.
+An important consideration is that files may be taken out of their
+original context, so lose some meaningful information if they were
+deeply nested in folders.</li>
+</ol>
+</div>
+</div>
+<div class="section">
+<h2><a id="cellml-model-versioning" name="cellml-model-versioning">CellML Model Versioning</a></h2>
+<div class="section">
+<h3><a id="reasons-to-change-a-model" name="reasons-to-change-a-model">Reasons to change a model</a></h3>
+<div class="section">
+<h4><a id="fix-errors" name="fix-errors">Fix errors</a></h4>
+<p>Errors in models are fixed for the reasons:</p>
+<ul class="simple">
+<li>so that it validates as a CellML model</li>
+<li>to fix math</li>
+<li>so that it is a true representation of the publication, i.e.<ul>
+<li>to match the architecture of the published model - i.e. the
+abstractions they make</li>
+<li>to make the mathematic formulations the same</li>
+<li>to generate the same results from simulations; however:<ul>
+<li>there may be differences in simulation systems, which is outside
+the scope of the CellML model</li>
+<li>there results may be incorrect w.r.t the published model</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>there may be an update/amendment/errata to the publication that
+correct errors in the original one</li>
+</ul>
+</div>
+<div class="section">
+<h4><a id="change-model" name="change-model">Change model</a></h4>
+<p>A model may be changed for the reasons:</p>
+<ul class="simple">
+<li>a different formulation of the math - CellML models that use
+reactions perhaps have some examples of these - they may not exactly
+represent the equations of the model.  Another candidate is changing
+some math so that the model can run as a simulation, for example, to
+break cycles that are in the published math, but which are expected
+to be modified in simulations.</li>
+<li>new structures, math, or relationships are required to achieve the
+results that were published with the original model</li>
+<li>general evolution of models</li>
+<li>to promote reuse - e.g. break down the model into smaller models
+that are imported.  While the overall model should be the same
+semantically, the syntactical representation has changed.</li>
+<li>add new meta-data.  But this should not impact the versioning of the
+model itself, though it is usually associated with a change that
+would.  Meta-data versioning should be an ontology issue.</li>
+</ul>
+</div>
+</div>
+<div class="section">
+<h3><a id="method-for-determining-a-variant-vs-version" name="method-for-determining-a-variant-vs-version">Method for determining a variant vs version</a></h3>
+<p>A simple method for determining a new version or a new variant could be :</p>
+<ul class="simple">
+<li>if an error is fixed, then it is a new version.  An exception to
+this is errata - where we should be able to make a variant that
+implements this errata and which is actively promoted as the more
+correct primary version of the model.</li>
+<li>if a change is made, then it is a new variant.  There is an argument
+that a change to make use of imports does not change the overall
+semantic structures, and therefore will not break other models that
+import components from it.  This may only require a version change.
+However, if we are changing a CellML 1.0 to a CellML 1.1 type model,
+then perhaps it is a variant.</li>
+</ul>
+<p>How do we name these versions and variants?</p>
+<p>Versions do not change the model name; therefore, we need to add
+another structure to CellML core, such as a version element.  We could
+add this in the meta-data - but it would be nice not to have to use
+RDF to get at it.</p>
+<p>Variants are more difficult.  A new variant may be a very big step
+that someone else wants to take ownership of and publish.  It should
+have a new name, and so should be accommodated by the naming
+practices.
+</p>
+</div>
+</div>
+
+<div class="subtopics">
+<a name="subtopics"></a>
+<h4>subtopics:</h4>
+<ul class="outline expandable">
+ <li><a href="../CellMLRepositoryMigration/" name="CellMLRepositoryMigration">CellMLRepositoryMigration</a></li>
+ <li><a href="../CellMLRepositoryWorkflow/" name="CellMLRepositoryWorkflow">CellMLRepositoryWorkflow</a></li>
+</ul>
+</div>

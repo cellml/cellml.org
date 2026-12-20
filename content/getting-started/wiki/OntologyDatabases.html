@@ -1,0 +1,25 @@
+---
+title: "OntologyDatabases"
+date: "2005-02-26T12:14:02+13:00"
+lastmod: "2005-02-26T12:14:02+13:00"
+url: "/getting-started/wiki/OntologyDatabases/"
+weight: 77
+ploneType: "Document"
+plonePath: "/getting-started/wiki/OntologyDatabases"
+---
+<p>We need to store ontology schemas and instances in a data store of some kind.  A database makes sense.</p>
+<p>Requirements:</p>
+<ul class="simple">
+<li>protege can interact with it.  Protege is our main ontology editor at the moment.</li>
+<li>supports collaboration, i.e. more than one person can edit the ontology at the same time</li>
+<li>supports versioning, i.e. like CVS for code.</li>
+<li>supports the representation language that we use.  At present we are using RDF/XML exports of Protege's OKBC-lite format.  We want to move to OWL.</li>
+<li>scales well with large datasets</li>
+</ul>
+<p>Would be nice</p>
+<ul class="simple">
+<li>if we could access the data without having to go through Protege</li>
+<li>supports ontological querying - though this may need to be another module that uses a copy/import of the database store.</li>
+</ul>
+<p></p>
+

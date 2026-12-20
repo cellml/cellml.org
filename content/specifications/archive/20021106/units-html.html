@@ -1,0 +1,374 @@
+---
+title: "units.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:30:20+13:00"
+url: "/specifications/archive/20021106/units.html"
+weight: 14
+ploneType: "Document"
+plonePath: "/specifications/archive/20021106/units.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;2002/11/06</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20021106/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/mathematics.html" class="subMenu">Mathematics</a><br />
+<span class="activePage">Units</span><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/grouping.html" class="subMenu">Grouping</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/import_model.html" class="subMenu">Importing&nbsp;Models</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/appendices.html" class="subMenu">Appendices</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/metadata/index.html" class="mainMenu">Metadata&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification 1.1</a></h1><h1>Draft  &#8212;  6 November 2002</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20021106/units.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_units">5&nbsp;&nbsp;Units</a></h2></p>
+<p><h3><a name="sec_units_introduction">5.1&nbsp;&nbsp;Introduction</a></h3>
+<p class="text">
+One of the key features ensuring robustness and re-usability of CellML components and models is the requirement that units be associated with all variables and numbers in a CellML document. This allows components and models that declare variables with different units to be connected, as long as variables that are mapped to one another have the same dimensions. For instance, it is possible to map a variable declared with units of "pound/foot" to a variable declared with units of "kilogram/metre", but not to a variable declared with units of "mole/litre" or "kilogram-squared/metre". The explicit declaration of units also allows CellML processing software to check the consistency of each equation in a model.
+</p></p>
+<p><h3><a name="sec_units_basic_structure">5.2&nbsp;&nbsp;Basic Structure</a></h3></p>
+<p><h4><a name="sec_units_cellml_units_dictionary">5.2.1&nbsp;&nbsp;Dictionary of standard units</a></h4></p>
+<p><p class="text">
+CellML provides a dictionary of standard units that may be used in variable declarations or attached to bare numbers in mathematics. References to these units should make use of the actual name of the units, rather than the standard abbreviation, thus avoiding confusion between units (e.g., metre) and prefixes (e.g., milli). The full list of units that any CellML processing application is expected to recognise is given in <a href="#tab_units_cellml_units_dictionary">Table 2</a>. The keywords in the table comprise the SI base units, the SI derived units with special names and symbols, and some additional units commonly used in the types of biological models likely to be defined using CellML.
+</p></p>
+<p><hr /><a name="tab_units_cellml_units_dictionary"></a><table cellpadding="5" class="center" border="0"><tr><td class="left"><strong>ampere</strong></td><td class="left">farad</td><td class="left">katal</td><td class="left">lux</td><td class="left">pascal</td><td class="left">tesla</td></tr><tr><td>becquerel</td><td><em>gram</em></td><td><strong>kelvin</strong></td><td><strong>meter</strong></td><td>radian</td><td>volt</td></tr><tr><td><strong>candela</strong></td><td>gray</td><td><strong>kilogram</strong></td><td><strong>metre</strong></td><td><strong>second</strong></td><td>watt</td></tr><tr><td>celsius</td><td>henry</td><td><em>liter</em></td><td><strong>mole</strong></td><td>siemens</td><td>weber</td></tr><tr><td>coulomb</td><td>hertz</td><td><em>litre</em></td><td>newton</td><td>sievert</td><td>&nbsp;</td></tr><tr><td><em>dimensionless</em></td><td>joule</td><td>lumen</td><td>ohm</td><td>steradian</td><td>&nbsp;</td></tr></table><p class="caption"><strong>Table 2</strong> 
+The dictionary of units keywords that CellML processing applications are expected to recognise. Base SI units are printed in bold text, derived SI units are printed in plain text, and additions to the standard units defined purely for the convenience of model authors are italicized.
+  </p><hr /></p>
+<p><p class="text">
+The SI base units are the foundation of the units system in CellML. The conversion of a variable's value between two sets of units involves the expansion of all units definitions to linear combinations of the SI base units and user-defined base units (described in <a href="#sec_units_new_base_units">Section 5.2.3</a>). The list of SI base and derived units is taken from <a href="http://www.bipm.fr/pdf/si-brochure.pdf">The International System of Units (SI)</a>, including the <a href="http://www.bipm.fr/pdf/si-supplement2000.pdf">Year 2000 Supplement</a>. The American spellings of <code class="xeln">meter</code> and <code class="xeln">liter</code> are taken from the <a href="http://physics.nist.gov/Pubs/SP811/contents.html">NIST Guide for the Use of the International System of UNITS (SI)</a>. The SI standard defines the mathematical relationships between the SI derived units and the SI base units. These relationships are given in the right hand column of Table 3 in the Year 2000 Supplement, with the exception of <code class="xeln">celsius</code>, which is related to <code class="xeln">kelvin</code> as described in Section 2.1.1.5 of the SI standard.
+</p></p>
+<p><p class="text">
+The CellML units dictionary includes four non-SI units definitions for the convenience of modellers: <em>dimensionless</em>, <em>gram</em>, <em>liter</em> and <em>litre</em>. The only unfamiliar name on this list is <em>dimensionless</em>, which is used to indicate that a number or variable has no units associated with it. The mathematical relationships between <em>gram</em> and <em>litre</em> and the base SI units are given in <a href="#sec_units_expansion_of_non_SI_units">Section 5.2.5</a>.</p>
+<p></p></p>
+<p><h4><a name="sec_units_user_defined_units">5.2.2&nbsp;&nbsp;User defined units</a></h4></p>
+<p><p class="text">
+CellML also provides a facility whereby new units can be defined in terms of the units provided in the dictionary. This functionality allows the definition of units which are expressed as a scaled version of other units (as is the case for most imperial units), the definition of units which are made up of the product of other units, and even the creation of units that require an offset, such as degrees Fahrenheit. This allows model authors to work in whatever set of units they feel most comfortable, while still ensuring that their models can be integrated with those of other authors using other units.
+</p></p>
+<p><p class="text">
+New units are defined using the <code class="xe">&lt;units&gt;</code> element, which may be placed inside both <code class="xe">&lt;model&gt;</code> and <code class="xe">&lt;component&gt;</code> elements. When a <code class="xe">&lt;units&gt;</code> element is placed inside the <code class="xe">&lt;model&gt;</code> element, the units definition may be referenced from within any component in the model. When a <code class="xe">&lt;units&gt;</code> element is placed inside a <code class="xe">&lt;component&gt;</code> element, the units definition may only be referenced from within that component.
+</p></p>
+<p><p class="text">
+Each units element must define a <code class="xa">name</code> attribute, which is used to reference the units definition elsewhere. The value of the <code class="xa">name</code> attribute must be unique across all <code class="xe">&lt;units&gt;</code> elements in the <code class="xe">&lt;model&gt;</code> or <code class="xe">&lt;component&gt;</code> element in which it is defined. If the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;units&gt;</code> element defined inside a <code class="xe">&lt;component&gt;</code> element matches the value of the <code class="xa">name</code> attribute on a <code class="xe">&lt;units&gt;</code> element defined inside the parent <code class="xe">&lt;model&gt;</code> element, then it will redefine the units, and all references to these units within the <code class="xe">&lt;component&gt;</code> element refer to the new definition. Model authors must not redefine any of the standard units. Therefore, the value of the <code class="xa">name</code> attribute must not equal one of the names from the standard units dictionary in <a href="#tab_units_cellml_units_dictionary">Table 2</a>.
+</p></p>
+<p><p class="text">
+A <code class="xe">&lt;units&gt;</code> element may also define a <code class="xa">base_units</code> attribute, the associated behaviour of which is discussed in <a href="#sec_units_new_base_units">Section 5.2.3</a>. A  <code class="xe">&lt;units&gt;</code> element may contain a set of <code class="xe">&lt;unit&gt;</code> elements that reference units from the dictionary or some previously defined units.
+</p></p>
+<p><p class="text">
+A <code class="xe">&lt;unit&gt;</code> element must not contain any elements in the CellML namespace, but may have up to five attributes. The <code class="xa">units</code> attribute is the only one that is required. It is used to set the base quantity for the current <code class="xe">&lt;unit&gt;</code> element, and its value must correspond to a keyword from the standard CellML units dictionary or to the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;units&gt;</code> element in the current component or model or in an imported model.  If the referenced units are found in an imported model the <code class="xe">&lt;unit&gt;</code> element must be further clarified with a <code class="xa">units_model</code> attribute.  The <code class="xa">units_model</code> attribute is discussed in detail in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_import_model">Section 9</a>.
+</p></p>
+<p><p class="text">
+The definition of new units in terms of subunits may require the use of some combination of the optional <code class="xa">offset</code>, <code class="xa">prefix</code>, <code class="xa">exponent</code>, and <code class="xa">multiplier</code> attributes.
+</p></p>
+<p><p class="text">
+A <code class="xa">multiplier</code> attribute can be used to pre-multiply the quantity to be converted by any real scale factor. For instance, a multiplier of <code>0.45359237</code> is used to define a pound in terms of a kilogram. The <code class="xa">multiplier</code> attribute has a default value of <code class="xa">"</code><code class="xac">1.0</code><code class="xa">"</code>
+</p></p>
+<p><p class="text">
+The <code class="xa">offset</code> attribute is used to represent the addition of a constant in the transformation between the current units and the base units. This should only be necessary for the definition of temperature scales. For instance, an <code class="xa">offset</code> attribute value of <code class="xa">"</code><code class="xac">32.0</code><code class="xa">"</code> is needed to define Fahrenheit in terms of Celsius. The <code class="xa">offset</code> attribute has a default value of <code class="xa">"</code><code class="xac">0.0</code><code class="xa">"</code>.
+</p></p>
+<p><p class="text">
+The <code class="xa">prefix</code> attribute can be used to indicate a scale for the referenced units. It is included primarily for the convenience of modellers who want to define units that differ from another units definition only by an SI scale factor. Its value must be from the standard set of CellML prefix names given in <a href="#tab_units_prefix_names">Table 3</a> or be an integer, in which case the units are pre-multiplied by 10 to the power of this number. The default value of the <code class="xa">prefix</code> attribute is <code class="xa">"</code><code class="xac">0</code><code class="xa">"</code> (the referenced units are scaled by a factor of one).
+</p></p>
+<p><hr /><a name="tab_units_prefix_names"></a>
+
+  <table border="1" cellpadding="2">
+    <tr>
+      <th>name</th>
+      <th>factor</th>
+      <th>name</th>
+      <th>factor</th>
+    </tr>
+    <tr>
+      <td>yotta</td>
+      <td>10<sup>24</sup></td>
+      <td>deci</td>
+      <td>10<sup>-1</sup></td>
+    </tr>
+    <tr>
+      <td>zetta</td>
+      <td>10<sup>21</sup></td>
+      <td>centi</td>
+      <td>10<sup>-2</sup></td>
+    </tr>
+    <tr>
+      <td>exa</td>
+      <td>10<sup>18</sup></td>
+      <td>milli</td>
+      <td>10<sup>-3</sup></td>
+    </tr>
+    <tr>
+      <td>peta</td>
+      <td>10<sup>15</sup></td>
+      <td>micro</td>
+      <td>10<sup>-6</sup></td>
+    </tr>
+    <tr>
+      <td>tera</td>
+      <td>10<sup>12</sup></td>
+      <td>nano</td>
+      <td>10<sup>-9</sup></td>
+    </tr>
+    <tr>
+      <td>giga</td>
+      <td>10<sup>9</sup></td>
+      <td>pico</td>
+      <td>10<sup>-12</sup></td>
+    </tr>
+    <tr>
+      <td>mega</td>
+      <td>10<sup>6</sup></td>
+      <td>femto</td>
+      <td>10<sup>-15</sup></td>
+    </tr>
+    <tr>
+      <td>kilo</td>
+      <td>10<sup>3</sup></td>
+      <td>atto</td>
+      <td>10<sup>-18</sup></td>
+    </tr>
+    <tr>
+      <td>hecto</td>
+      <td>10<sup>2</sup></td>
+      <td>zepto</td>
+      <td>10<sup>-21</sup></td>
+    </tr>
+    <tr>
+      <td>deka</td>
+      <td>10<sup>1</sup></td>
+      <td>yocto</td>
+      <td>10<sup>-24</sup></td>
+    </tr>
+  </table>
+
+<p class="caption"><strong>Table 3</strong> 
+The set of names that may be used in the <code class="xa">prefix</code> attribute on a <code class="xe">&lt;unit&gt;</code> element and the corresponding scale factors that will pre-multiply the unit.
+</p><hr /></p>
+<p><p class="text">
+The scale factor described by the <code class="xa">prefix</code> attribute and the units referenced by the <code class="xa">units</code> attribute are raised to a power equal to the value of the <code class="xa">exponent</code> attribute. The value of the <code class="xa">exponent</code> attribute must be a floating point number, and is typically an integer. The <code class="xa">exponent</code> attribute has a default value of <code class="xa">"</code><code class="xac">1.0</code><code class="xa">"</code>. Note that an <code class="xa">exponent</code> attribute value of <code class="xa">"</code><code class="xac">0.0</code><code class="xa">"</code> has the effect of removing the parent <code class="xe">&lt;unit&gt;</code> element from the current units definition.
+</p></p>
+<p><p class="text">
+A <em>simple units</em> definition occurs when units are defined as a linear function of some previously defined simple units or base units. In a simple units definition, a <code class="xe">&lt;units&gt;</code> element contains only a single child <code class="xe">&lt;unit&gt;</code> element, that <code class="xe">&lt;unit&gt;</code> element has an <code class="xa">exponent</code> attribute value of <code class="xa">"</code><code class="xac">1.0</code><code class="xa">"</code>, and the units definition referenced by the <code class="xa">units</code> attribute is one of the SI or user-defined base units or is itself a simple units definition. These are the only conditions under which a <code class="xe">&lt;unit&gt;</code> element may define an <code class="xa">offset</code> attribute with a value other than <code class="xa">"</code><code class="xac">0.0</code><code class="xa">"</code>. The formula that expresses how the old units (referenced by the value of the <code class="xa">units</code> attribute on the <code class="xe">&lt;unit&gt;</code> element) are transformed into the new units (defined by the value of the <code class="xa">name</code> attribute on the parent <code class="xe">&lt;units&gt;</code> element) is given below.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_simple_units"></a><img src="http://nohost/cellml/specifications/archive/20021106/equations/eqn_3.gif" alt="Equation: simple_units" title="" /></td><td align="right">(3)</td></tr></table></p>
+<p><p class="text">
+Terms in square brackets represent the units associated with values in the expression, which are italicised. <em>x<sub>old</sub></em> is the value to be transformed from the old units, and <em>x<sub>new</sub></em> is the resulting value in the new units. <code class="xeln">Units</code> are the units being defined, and <em>multiplier</em>, <em>prefix</em>, <code class="xeln">units</code> and <em>offset</em> correspond to the values of the appropriate attributes on the <code class="xe">&lt;unit&gt;</code> element.
+</p></p>
+<p><p class="text">
+<em>Complex units</em> are the product of multiple units. In a complex units definition, a <code class="xe">&lt;units&gt;</code> element contains more than one <code class="xe">&lt;unit&gt;</code> element or a <code class="xe">&lt;unit&gt;</code> element that defines an <code class="xa">exponent</code> attribute with a value other than <code class="xa">"</code><code class="xac">1.0</code><code class="xa">"</code>. The conversion between the new units and the product of the constituent units is given by the formula below.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_complex_units"></a><img src="http://nohost/cellml/specifications/archive/20021106/equations/eqn_4.gif" alt="Equation: complex_units" title="" /></td><td align="right">(4)</td></tr></table></p>
+<p><p class="text">
+The <em>m<sub>i</sub></em>, <em>p<sub>i</sub></em>, <code class="xeln">u<sub>i</sub></code>, and <em>e<sub>i</sub></em> terms refer to the values of the <code class="xa">multiplier</code>, <code class="xa">prefix</code>, <code class="xa">units</code> and <code class="xa">exponent</code> attributes on the <em>i</em>-th <code class="xe">&lt;unit&gt;</code> element respectively.
+</p></p>
+<p><p class="text">
+An <code class="xa">offset</code> attribute may not be defined on any <code class="xe">&lt;unit&gt;</code> elements that occur inside a complex units definition. When a complex units definition references a simple units definition, any offset associated with the simple units definition is removed. This means that conversions such as the one between degrees Fahrenheit per inch and degrees Celsius per centimetre involve only a scale factor.
+</p></p>
+<p><h4><a name="sec_units_new_base_units">5.2.3&nbsp;&nbsp;New base units</a></h4></p>
+<p><p class="text">
+A modeller might want to define and use units for which no simple conversion to SI units exist. A good example of this is pH, which is dimensionless, but uses a log scale. Ideally, pH should not simply be defined as dimensionless because software might then attempt to map variables defined with units of pH to any other dimensionless variables.
+</p></p>
+<p><p class="text">
+CellML addresses this by allowing the model author to indicate that a units definition is a new type of base unit, the definition of which cannot be resolved into simpler subunits. This is done by defining a <code class="xa">base_units</code> attribute value of <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code> on the <code class="xe">&lt;units&gt;</code> element. This element must then be left empty. The <code class="xa">base_units</code> attribute is optional and has a default value of <code class="xa">"</code><code class="xac">no</code><code class="xa">"</code>. If the <code class="xa">base_units</code> attribute is omitted or assigned a value of <code class="xa">"</code><code class="xac">no</code><code class="xa">"</code>, units are expected to be defined in terms of other units as described in <a href="#sec_units_user_defined_units">Section 5.2.2</a>.
+</p></p>
+<p><p class="text">
+The indiscriminate use of the <code class="xa">base_units</code> attribute is strongly discouraged, because it has a significant impact on the re-usability of models and components. In particular, the <code class="xa">base_units</code> attribute should not be used to restrict users to creating models with an application-specific dictionary of units, as this prevents the efficient exchange of CellML models with other applications.
+</p></p>
+<p><p class="text">
+Software that is checking the consistency of the units in an equation (described in more detail in <a href="#sec_units_equation_dimension_checking">Section 5.2.7</a>) can stop the recursive resolution of units definitions when the only remaining units are base SI units and user-defined base units.
+</p></p>
+<p><h4><a name="sec_units_expansion_of_units_definitions">5.2.4&nbsp;&nbsp;Expansion of units definitions</a></h4></p>
+<p><p class="text">
+For interoperability, software that claims to perform units conversion when passing variables between components and/or claims to perform dimension consistency checking of equations should obtain results that are equivalent to those produced using the algorithms described in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_conversion_between_units_definitions">Appendix C.3.5</a> and <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a>, respectively. Both of these algorithms make use of the algorithm defined in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_units_definition_expansion">Appendix C.3.4</a> to fully expand units definitions into functions of the SI and user-defined base units.
+</p></p>
+<p><p class="text">
+For both simple and complex units definitions (as defined by <a href="#eqn_simple_units">Equation 3</a> and <a href="#eqn_complex_units">Equation 4</a>, respectively), the algorithm recursively substitutes in equations expanding the unknown term <em>x<sub>old</sub></em>, stopping when the unknown term has only SI or user-defined base units.
+</p></p>
+<p><p class="text">
+Although this specification does not require software to implement this algorithm exactly, it is used extensively to demonstrate units conversion and dimension checking as described in <a href="#sec_units_conversion_between_units_definitions">Section 5.2.6</a> and <a href="#sec_units_equation_dimension_checking">Section 5.2.7</a>, respectively. <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_examples_expansion">Appendix C.4.2</a> provides examples of units definition expansion according to the algorithm described in  <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_units_definition_expansion">Appendix C.3.4</a>.
+</p></p>
+<p><h4><a name="sec_units_expansion_of_non_SI_units">5.2.5&nbsp;&nbsp;Expansion of the non-SI units definitions in the CellML dictionary</a></h4></p>
+<p><p class="text">
+Having defined a mathematical notation in <a href="#sec_units_user_defined_units">Section 5.2.2</a> and a technique for the expansion of units definitions, it is now possible to formally specify how the definitions of the non-SI units in <a href="#tab_units_cellml_units_dictionary">Table 2</a> should be expanded. The CellML versions of these units definitions and the associated equations are given below. The definition of <em>liter</em> is identical to the definition of <em>litre</em>. As described in <a href="#sec_units_basic_structure">Section 5.2</a>, <em>dimensionless</em> is not related to the SI units, and cannot be expanded.
+</p></p>
+<p><p class="embedded-xml">
+<code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">gram</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">multiplier="</code><code class="xac">0.001</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">kilogram</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code>
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_gram_definition"></a><img src="http://nohost/cellml/specifications/archive/20021106/equations/eqn_5.gif" alt="Equation: gram_definition" title="" /></td><td align="right">(5)</td></tr></table></p>
+<p><p class="embedded-xml">
+<code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">litre</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">multiplier="</code><code class="xac">1000</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">centi</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">metre</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">3</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code>
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_litre_definition"></a><img src="http://nohost/cellml/specifications/archive/20021106/equations/eqn_6.gif" alt="Equation: litre_definition" title="" /></td><td align="right">(6)</td></tr></table></p>
+<p><h4><a name="sec_units_conversion_between_units_definitions">5.2.6&nbsp;&nbsp;Conversion between units definitions</a></h4></p>
+<p><p class="text">
+Associating units definitions with every variable declaration in a component allows variables from components that make use of different sets of units to be mapped together, as long as the variables have the same dimensions. <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_conversion_between_units_definitions">Appendix C.3.5</a> specifies a possible method for converting a numeric value from one set of units to another. CellML processing software is not required to be capable of converting between units definitions. However, for interoperability, software that does implement this functionality should achieve the same results as if this method were used, although the exact implementation may differ.
+</p></p>
+<p><p class="text">
+This implementation generates an expression that relates each units definition to SI and user-defined base units. This expression is obtained by recursively expanding each units definition as described in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_units_definition_expansion">Appendix C.3.4</a>, and then simplifying the result. The expression for the input units is then inverted to give an expression that relates the appropriate base units to the input units. This inverted expression is substituted into the expression for the target units, producing a single expression that relates the quantity to be converted from the input units to a corresponding quantity in the target units. The inversion and substitution process is demonstrated by example in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_examples_conversion_of_units_definitions">Appendix C.4.3</a>.
+</p></p>
+<p><h4><a name="sec_units_equation_dimension_checking">5.2.7&nbsp;&nbsp;Equation dimension checking</a></h4></p>
+<p><p class="text">
+The association of units with every variable and bare number that appears in an equation in a CellML document provides CellML processing software the opportunity to perform equation dimension checking. Verifying that equations have consistent dimensions can potentially catch many basic mathematical errors.
+</p></p>
+<p><p class="text">
+<a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a> specifies a possible implementation of equation dimension checking. This implementation splits an equation into a tree of equation parts, in which each parent part is obtained by the application of a single operator to its children. The units definition on each leaf node (i.e., part without children) is expanded into base units, as described in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_units_definition_expansion">Appendix C.3.4</a>. The units definition for a node at a higher level of the tree is constructed by combining the units definitions of its children. An equation has consistent dimensions if no errors are found while traversing the tree and if the fully expanded units definitions of the two nodes at the top level of the tree are equivalent, as defined in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_dimension_equivalence">Appendix C.2.2</a>.
+</p></p>
+<p><p class="text">
+CellML processing software is free to ignore units in mathematics and assume that equations are consistent. For interoperability, software that performs equation dimension checking should achieve the same results as if the implementation discussed in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a> were used, although the exact implementation may differ.
+</p></p>
+<p><p class="text">
+This specification does not attempt to completely prevent model authors from creating invalid mathematics. Dimension consistency checking prevents modellers from adding variables with different dimensions but would not find errors in <a href="#eqn_uedc_1">Equation 7</a> and <a href="#eqn_uedc_2">Equation 8</a>, which have different units but the same dimensions:
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_uedc_1"></a><img src="http://nohost/cellml/specifications/archive/20021106/equations/eqn_7.gif" alt="Equation: uedc_1" title="" /></td><td align="right">(7)</td></tr></table></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_uedc_2"></a><img src="http://nohost/cellml/specifications/archive/20021106/equations/eqn_8.gif" alt="Equation: uedc_2" title="" /></td><td align="right">(8)</td></tr></table></p>
+<p><p class="text">
+Although it would be technically possible (and useful) to find and correct such errors, CellML processing software is not required to be able to do so.
+</p></p>
+<p><h3><a name="sec_units_examples">5.3&nbsp;&nbsp;Examples</a></h3></p>
+<p><h4><a name="sec_units_examples_units_definitions">5.3.1&nbsp;&nbsp;User-defined units and new base units</a></h4></p>
+<p><p class="text">
+<a href="#fig_units_definition_examples">Figure 7</a> demonstrates how users can extend the set of units in the CellML dictionary by defining new sets of units.
+</p></p>
+<p><hr /><a name="fig_units_definition_examples"></a>
+<p class="embedded-xml">
+<code class="xc">&lt;!--&nbsp;User-defined&nbsp;Base&nbsp;Units&nbsp;--&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">pH</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">base_units="</code><code class="xac">yes</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xc">&lt;!--&nbsp;Simple&nbsp;Units&nbsp;Definitions&nbsp;--&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">inch</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">multiplier="</code><code class="xac">2.54</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">centi</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">metre</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">fahrenheit</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">multiplier="</code><code class="xac">1.8</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">celsius</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">offset="</code><code class="xac">32.0</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xc">&lt;!--&nbsp;Complex&nbsp;Units&nbsp;Definitions&nbsp;--&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">celsius_per_centimetre</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">celsius</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">centi</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">metre</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">fahrenheit_per_inch</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">fahrenheit</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">inch</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">pH_per_celsius</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">pH</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">celsius</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code>
+</p>
+<p class="caption"><strong>Figure 7</strong> 
+Some examples of the use of the <code class="xe">&lt;units&gt;</code> element demonstrating the definition of simple and complex units.
+</p><hr /></p>
+<p><h4><a name="sec_units_examples_advanced_examples">5.3.2&nbsp;&nbsp;Advanced examples</a></h4></p>
+<p><p class="text">
+Examples of the expansions of units definitions, conversion between units definitions and equation dimension checking are given in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_adv_units_examples">Appendix C.4</a>.
+</p></p>
+<p><h3><a name="sec_units_document_rules">5.4&nbsp;&nbsp;Rules for CellML Documents</a></h3></p>
+<p><p class="text">
+Units are a fundamental part of a CellML model definition. In this section, formal rules are specified for the system of units definition introduced in <a href="#sec_units_basic_structure">Section 5.2</a>.
+</p></p>
+<p><h4><a name="sec_units_spec_rules_units_element">5.4.1&nbsp;&nbsp;The <code class="xe">&lt;units&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;units&gt;</code> element</strong>
+<ul><li></p>
+<p>        Both the <code class="xe">&lt;model&gt;</code> and <code class="xe">&lt;component&gt;</code> elements may contain any number of <code class="xe">&lt;units&gt;</code> elements.</p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;units&gt;</code> element must define a <code class="xa">name</code> attribute, and may define a <code class="xa">base_units</code> attribute.</p>
+<h3>    </li><li></h3>
+<p>        If a <code class="xe">&lt;units&gt;</code> element defines a <code class="xa">base_units</code> attribute with a value of <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code>, then that <code class="xe">&lt;units&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<h4>    </li><li></h4>
+<p>        If a <code class="xe">&lt;units&gt;</code> element does not define a <code class="xa">base_units</code> attribute with a value of <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code>, then that <code class="xe">&lt;units&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li><code class="xe">&lt;unit&gt;</code> elements in the CellML namespace,</li><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">name</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">name</code> attribute must be a valid CellML identifier as discussed in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_fundamentals_identifiers">Section 2.2.1</a>.</p>
+<h5>    </li><li></h5>
+<p>        The value of the <code class="xa">name</code> attribute must not equal one of the names defined in the standard dictionary of units in <a href="#tab_units_cellml_units_dictionary">Table 2</a>.</p>
+<p>      [&nbsp;Model authors may not redefine the standard units.&nbsp;]
+    </li><li></p>
+<p>        The value of the <code class="xa">name</code> attribute must be unique across all <code class="xe">&lt;units&gt;</code> elements within a given <code class="xe">&lt;model&gt;</code> or <code class="xe">&lt;component&gt;</code> element.</p>
+<p>      [&nbsp;Two <code class="xe">&lt;units&gt;</code> elements in the same <code class="xe">&lt;model&gt;</code> element may not have the same <code class="xa">name</code> attribute value, although a <code class="xe">&lt;units&gt;</code> element in a <code class="xe">&lt;component&gt;</code> element may share the same name as a <code class="xe">&lt;units&gt;</code> element in the parent <code class="xe">&lt;model&gt;</code> element. In this case, the units definition in the <code class="xe">&lt;component&gt;</code> element supersedes the model-wide definition when referenced inside that component.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">base_units</code> attribute</strong>
+<ul><li></p>
+<p>        If present, the value of the <code class="xa">base_units</code> attribute must be <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">no</code><code class="xa">"</code>.</p>
+<h6>    </li><li></h6>
+<p>        If not present, the value of the <code class="xa">base_units</code> attribute defaults to <code class="xa">"</code><code class="xac">no</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li></ol></p>
+<p><h4><a name="sec_units_spec_rules_unit_element">5.4.2&nbsp;&nbsp;The <code class="xe">&lt;unit&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;unit&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;unit&gt;</code> element must contain only the following elements:
+        <ul><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;unit&gt;</code> element must define a <code class="xa">units</code> attribute. It may also define <code class="xa">prefix</code>, <code class="xa">exponent</code>, <code class="xa">multiplier</code>, and <code class="xa">offset</code> attributes.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">units</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">units</code> attribute must be taken from the standard dictionary of units listed in <a href="#tab_units_cellml_units_dictionary">Table 2</a> or be the value of the <code class="xa">name</code> attribute on a <code class="xe">&lt;units&gt;</code> element defined in the current <code class="xe">&lt;component&gt;</code> or <code class="xe">&lt;model&gt;</code> element.</p>
+<h3>    </li><li></h3>
+<p>        The value of the <code class="xa">units</code> attribute must not reference a units definition that contains <code class="xe">&lt;unit&gt;</code> elements that in turn directly or indirectly reference the current units definition.</p>
+<p>      [&nbsp;This rule prevents circular units definitions. It must be possible to break down a complex units definition into SI and user-defined base units.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">units_model</code> attribute</strong>
+<ul><li></p>
+<p>        If present, the value of the <code class="xa">units_model</code> attribute must equal the value of the <code class="xa">xlink:title</code> attribute of an <code class="xe">&lt;import_model&gt;</code> element contained within the current <code class="xe">&lt;model&gt;</code> element.</p>
+<p>      [&nbsp;In this rule the use of the <code class="xns">xlink</code> namespace prefix indicates that the <code class="xa">title</code> attribute is in the XLink namespace.&nbsp;]
+    </li><li></p>
+<p>        The absence of the <code class="xa">units_model</code> attribute implies the current model.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">prefix</code> attribute</strong>
+<ul><li></p>
+<p>        If present, the value of the <code class="xa">prefix</code> attribute must be an integer or a name taken from one of the name columns of <a href="#tab_units_prefix_names">Table 3</a>.</p>
+<p>      [&nbsp;The unit is scaled by 10 raised to the power of the specified integer or the factor corresponding to the specified name. Therefore, <code class="xa">prefix</code> attribute values of <code class="xa">"</code><code class="xac">centi</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">-2</code><code class="xa">"</code> are equivalent.&nbsp;]
+    </li><li></p>
+<p>      If not present, the value of the <code class="xa">prefix</code> attribute defaults to <code class="xa">"</code><code class="xac">0</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">exponent</code> attribute</strong>
+<ul><li></p>
+<p>        If present, the value of the <code class="xa">exponent</code> attribute must be a real number.</p>
+<h4>    </li><li></h4>
+<p>        If not present, the value of the <code class="xa">exponent</code> attribute defaults to <code class="xa">"</code><code class="xac">1.0</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">multiplier</code> attribute</strong>
+<ul><li></p>
+<p>        If present, the value of the <code class="xa">multiplier</code> attribute must be a real number.</p>
+<h5>    </li><li></h5>
+<p>        If not present, the value of the <code class="xa">multiplier</code> attribute defaults to <code class="xa">"</code><code class="xac">1.0</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">offset</code> attribute</strong>
+<ul><li></p>
+<p>      If present, the value of the <code class="xa">offset</code> attribute must be a real number.</p>
+<h6>    </li><li></h6>
+<p>      If not present, the value of the <code class="xa">offset</code> attribute defaults to <code class="xa">"</code><code class="xac">0.0</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Proper use of the <code class="xa">offset</code> attribute</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;units&gt;</code> element containing a <code class="xe">&lt;unit&gt;</code> element that defines an <code class="xa">offset</code> attribute with a value other than <code class="xa">"</code><code class="xac">0.0</code><code class="xa">"</code> must not contain other <code class="xe">&lt;unit&gt;</code> elements.</p>
+<p>      [&nbsp;The <code class="xa">offset</code> attribute can only be used in a simple units definition, as defined in <a href="#sec_units_user_defined_units">Section 5.2.2</a>.&nbsp;]
+    </li><li></p>
+<p>        A <code class="xe">&lt;unit&gt;</code> element that defines an <code class="xa">offset</code> attribute with a value other than <code class="xa">"</code><code class="xac">0.0</code><code class="xa">"</code> must not define an <code class="xa">exponent</code> attribute with a value other than <code class="xa">"</code><code class="xac">1.0</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;The <code class="xa">offset</code> attribute can only be used in a simple units definition, as defined in <a href="#sec_units_user_defined_units">Section 5.2.2</a>.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h3><a name="sec_units_processor_rules">5.5&nbsp;&nbsp;Rules for Processor Behaviour</a></h3></p>
+<p><h4><a name="sec_units_rules_scope_of_units">5.5.1&nbsp;&nbsp;Resolving references to units definitions</a></h4></p>
+<p><p class="text">
+The <code class="xe">&lt;units&gt;</code> element may be placed inside both <code class="xe">&lt;model&gt;</code> and <code class="xe">&lt;component&gt;</code> elements. When user-defined units are referenced by a variable or number declaration inside a component, the units definition is first looked for inside the current <code class="xe">&lt;component&gt;</code> element. If a matching units definition cannot be found, then the units definition is looked for in the parent <code class="xe">&lt;model&gt;</code> element.
+</p></p>
+<p><h4><a name="sec_units_rules_units_associated_with_the_mathml_constants_elements">5.5.2&nbsp;&nbsp;Units associated with the MathML constants elements</a></h4></p>
+<p><p class="text">
+This section defines the units associated with the MathML elements that appear in the <strong><em>constants</em></strong> subset of the CellML set defined in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_math_cellml_subset">Section 4.2.3</a>. These elements represent numerical values. Operators can be applied to combinations of these elements, variables and numbers in an equation. Units must be associated with these elements to allow for equation dimension checking.
+</p></p>
+<p><p class="text">
+The <code class="xe">&lt;true&gt;</code> and <code class="xe">&lt;false&gt;</code> elements have units of <code class="xeln">cellml:boolean</code>, where <code class="xeln">cellml:boolean</code> is a set of base units defined purely for use in this specification. (Note that users may not define their own <code class="xeln">cellml:boolean</code> units, as this is not a valid CellML identifier.) <code class="xeln">cellml:boolean</code> units are not associated with variables or numbers, but can be produced as the result of the application of relational or logical operators, as discussed in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_rules_applying_operators_to_units_definitions">Appendix C.3.3</a>.
+</p></p>
+<p><p class="text">
+The <code class="xe">&lt;notanumber&gt;</code>, <code class="xe">&lt;pi&gt;</code>, <code class="xe">&lt;infinity&gt;</code> and <code class="xe">&lt;exponentiale&gt;</code> elements all have units of <code class="xeln">dimensionless</code>.
+</p></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Thu Oct 30 16:04:30 NZDT 2003</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

@@ -1,0 +1,75 @@
+---
+title: "Proposal: Best current practice for the top-level mathematics operator"
+description: "The CellML specification does not define exactly what form the top-level mathematical expression in CellML models can take. However, all tools in current use only support a limited number of such expressions. This specification aims to provide guidance to model authors and tool authors on this issue."
+date: "2007-03-22T12:20:37+12:00"
+lastmod: "2007-07-12T11:28:55+12:00"
+url: "/Members/miller/bcp-toplevel-maths/"
+weight: 4
+ploneType: "Document"
+plonePath: "/Members/miller/bcp-toplevel-maths"
+---
+<h2>Status of this document</h2>
+This document is a proposed Best Current Practice document. If it attains wider support, it will be moved out of Members and into specifications, and will become a 'Best Current Practice' document.
+<h2>Abstract</h2>
+The CellML specifications version 1.0 and version 1.1 allow for CellML models to contain any MathML which is allowed by the content MathML specification, and recommends that documents only use a limited subset of this, for interoperability purposes. However, it does not provide a semantic meaning for the expressions, address the fact that tools need to interpret any expressions found in the model in order to determine the actual procedure by which the model is validated.<br /><br />This document attempts to provide guidance for the authors of CellML models and processing tools, with the intention of allowing the widest variety of CellML model use.<br /><br />The document will firstly provide a general semantic interpretation of expressions found in MathML models. This provides a firm interpretation for CellML models, and provides an underlying basis on which the remainder of the document can rest.<br /><br />Because of the wide range of uses to which CellML could potentially be put, there will necessarily be an unlimited number of forms which the top-level apply operator can take, but many classes of CellML processing tool will need to recognise classes of mathematics and interpret them. This document addresses this by providing a number of 'patterns' in expressions which CellML processing tools can recognise, and provides some guidance on exactly what these patterns mean, and how they can be converted into steps for the evaluation of the model.<br /><br />It will never be possible to define all possible patterns. Instead, authors should attempt to define their model using the patterns identified as being the most portable, and if not possible, should move onto less portable constructs. Where a model author finds that they cannot express their model using the available patterns, the author may propose a new pattern, and a corresponding interpretation of that pattern. All new patterns should be consistent with the CellML specification (and hence should be valid MathML), and should also be consistent with the semantic interpretation described in this document.<br /><br />
+<h2>A semantic interpretation for top-level expressions in CellML</h2>
+Note: within this document, an expression is defined as a content MathML element and all descendants of that element. A top-level expression is an expression which has, as its parent element, a MathML math element (whether that MathML math element has as its parent a component or a reaction element).<br /><br />A top-level expression shall be interpreted as a declaration that the value of the top-level expression is unconditionally equal to the boolean value true within the model.<br /><br />Authors of models should be mindful that their model could be used by tools in any way consistent with this semantic interpretation. They should not assume that tools will use a particular pattern defined below.<br /><br />
+<h2>Rules for developing and interpreting patterns</h2>
+<ol>
+    <li>A pattern should be expressed in an XML-like syntax.</li>
+    <li>Whitespace should be used in the pattern to maximise readability. Whitespace does not affect the meaning of the pattern.</li>
+    <li>The following elements have special meaning:</li>
+    <ol>
+        <li>&lt;expression/&gt; means any valid content MathML expression. </li>
+        <li>&lt;boolean/&gt; means any valid content MathML expression which will always evaluate to an element of the set {true, false}, where true and false are the boolean truth values.</li>
+        <li>&lt;pattern match="some pattern reference" /&gt; means a match of another pattern defined in this document.</li>
+        <li>&lt;variablereference/&gt; means a reference, using the MathML &lt;ci&gt; element, and following the rules of the MathML and CellML specifications, to a variable in a CellML component.</li>
+    </ol>
+    <li>Any element which does not have a special meaning shall be interpreted as being the corresponding MathML element.</li>
+    <li>id attributes appearing in the pattern are used to reference parts of a pattern match in any text describing the pattern, and are not required to be present in any documents using the pattern. </li>
+</ol>
+<br />Note that despite the phrase 'any valid content MathML expression', authors should still take note of the interoperability recommendations in CellML, and in particular, the recommendation that they choose content MathML elements from the CellML subset.<br />
+<h2>Pattern 1: A variable equals an expression</h2>
+Model authors who use the following pattern will find that their model is interpreted by the largest number of tools (at least from the tools publicly available at the time this was written). All examples in the CellML specification match this pattern.<br /><br />Model authors should note that some of the tools which support pattern 1 do so by supporting a more general pattern, such as pattern 2 or pattern 3. Model authors should therefore not make any assumptions about the specific steps taken to evaluate a model.<br /><br />Pattern 1 matches may be divided into two classes:<br />Class A: Variable computations<br />
+<pre>&lt;apply&gt;<br />  &lt;eq/&gt;<br />  &lt;variablereference id="assigninto"/&gt;<br />  &lt;expression id="assignfrom"/&gt;<br />&lt;/apply&gt;</pre>
+Class B: Rate computations<br />
+<pre>&lt;apply&gt;<br />  &lt;eq/&gt;<br />  &lt;apply&gt;<br />    &lt;diff/&gt;<br />    &lt;variablereference id="ratevar"/&gt;<br />    &lt;bvar id="bound"&gt;&lt;variablereference/&gt;&lt;/bvar&gt;<br />  &lt;/apply&gt;<br />  &lt;expression id="ratefrom"/&gt;<br />&lt;/apply&gt;</pre>
+The order of the ratevar and bound may be interchanged without changing the interpretation of the pattern.<br /><br />The authors of CellML tools are encouraged to use a more general pattern, such as pattern 3, which also matches this pattern, as implementing these more general patterns will also allow CellML models to be used more flexibly.<br /><br />Tools supporting only Pattern 1 will generally produce procedural steps which compute assigninto by evaluating the expression assignfrom. This does limit the flexibility of the model within that tool, as it may be that assigninto is known, and one of the variables used to compute assignfrom is unknown.<br /><br />Even for pattern 1 only tools, the order of top-level expressions within the CellML model is not significant. Tools are still expected to determine the correct order in which expressions are calculated. For pattern 1 only tools, this can be done efficiently by representing all class A equations as nodes in a directed acyclic graph (DAG), with arcs running from expressions which have variable v as assigninto, to expressions which involve variable v in expression assignfrom. The ordering of calculations is then determined by a standard topological ordering algorithm.<br /><br />
+<h2>Pattern 2: Bi-directional equalities with a variable on one side</h2>
+A match to class A or class B is also a match to the corresponding class in pattern 2.<br /><br />In addition, a match to the following form is a class A match to pattern 2:<br />
+<pre>&lt;apply&gt;<br />  &lt;eq/&gt;<br />  &lt;expression id="assignfrom"/&gt;<br />  &lt;variablereference id="assigninto"/&gt;<br />&lt;/apply&gt;<br /></pre>
+<p>A match to the following is a class B match to pattern 2:</p>
+<pre>&lt;apply&gt;<br />  &lt;eq/&gt;<br />  &lt;expression id="ratefrom"/&gt;<br />  &lt;apply&gt;<br />    &lt;diff/&gt;<br />    &lt;variablereference id="ratevar"/&gt;<br />    &lt;bvar id="bound"&gt;&lt;variablereference/&gt;&lt;/bvar&gt;<br />  &lt;/apply&gt;<br />&lt;/apply&gt;<br /></pre>
+The order of the bound and ratevar elements may be interchanged without changing the meaning of the expression.<br /><br />
+<p>In summary, the difference between pattern 1 and pattern 2 is that pattern 2 makes the ordering of arguments to the eq operator unimportant.</p>
+If an expression matching the pattern:<br />
+<pre>&lt;apply&gt;<br />  &lt;eq/&gt;<br />  &lt;variablereference id="a-var"/&gt;<br />  &lt;variablereference id="b-var"/&gt;<br />&lt;/apply&gt;<br /></pre>
+<p> is given to a pattern 2 based tool, the tool has two possible interpretations: a-var is assignfrom and b-var is assignto, or vice versa. While this flexibility provides an additional burden on the tool (as the more efficient DAG topological ordering approach is no longer possible), it also means that the mathematics can remain useful after changes. This flexibility is further expanded by a match to pattern 3.</p>
+<br />
+<h2>Pattern 3: General equalities</h2>
+The following pattern rule is used for pattern 3:
+<pre>&lt;apply&gt;<br />  &lt;eq/&gt;<br />  &lt;expression id="expr1"&gt;<br />  &lt;expression id="expr2"&gt;<br />&lt;/apply&gt;</pre>
+<br />Pattern three is a more general case of patterns 1 and 2. It allows arbitrary expressions on either side of the equals signs. Some guidelines are provided:<br />
+<ol>
+    <li>Tools are encouraged to compute variables by the most efficient means possible. Where a tool needs to compute a variable, and that variable can be resolved as assignto from a patten 2 match (or a rate, which can be resolved to ratevar), the tool should compute the variable by evaluating the expression on the other side of the equation, and assigning into the variable.</li>
+    <li>Tools may perform symbolic algebra on expressions. Tools which do this must ensure that the manipulations are valid for all real numbers, and are not invalid for certain special values, such as zero, unless the tool has other information which indicates that value will never occur. However, model authors should not rely on any non-real values (such as infinity, -infinity, and not a number) to work in a particular way in a tool supporting patten 3.</li>
+    <li>Tools may also perform a linear or non-linear solve (either univariate over a single top-level expression, or multivariate over multiple top-level expressions) as required to compute values. Model authors should be aware that many tools may not support multivariate solves, and even if they do, they may be prohibitively expensive. They should therefore try to define their models so that multivariate solves of systems of equations are not required. This is particularly true for non-linear systems of equations, but as many tools do not have linear solvers, authors are advised to convert their systems into 'triangular' forms so that tools can evaluate expressions as a series of equations with a single unknown.</li>
+    <li>Model authors should note that not all tools support the case where there is more than one expression involving the same derivative, and even in tools that do support this, the tool will need to choose one expression to use to solve for the derivative. The choice made by the tool might not be the best one for computational speed or numerical stability point of view, so authors are advised to define a single variable to contain the rate, and assign this into the rate variable.</li>
+</ol>
+<br />
+<h2>Pattern 4: Rates with reset rules</h2>
+The following pattern is not supported, at the time of writing, by any tools. However, this pattern allows 'reset conditions', and other similar modelling constructs, which cannot be reliably expressed using any of the earlier patterns. It should be noted that tools which support this would normally also support one of the earlier patterns.<br />The following pattern rule applies:<br />
+<pre>&lt;apply&gt;&lt;or/&gt;<br />  &lt;apply&gt;&lt;eq/&gt;<br />    &lt;apply&gt;&lt;diff/&gt;<br />      &lt;variablereference id="ratevar"/&gt;<br />      &lt;bvar id="bound"&gt;&lt;variablereference/&gt;&lt;/bvar&gt;<br />    &lt;/apply&gt;<br />    &lt;expression id="rateexpression"/&gt;<br />  &lt;/apply&gt;<br />  &lt;apply id="resetrule"&gt;&lt;and/&gt;<br />    &lt;apply id="resetaction"&gt;&lt;eq/&gt;<br />      &lt;variablereference id="same-as-ratevar"/&gt;<br />      &lt;expression id="resetvalue"/&gt;<br />    &lt;/apply&gt;<br />    &lt;boolean id="condition"/&gt;<br />  &lt;/apply&gt;<br />&lt;/apply&gt;<br /></pre>
+<p>The apply element resetrule may be repeated an arbitrary number of times within the same or application (provided at least one resetrule apply is present).</p>
+<p>The apply element resetaction may be repeated an arbitrary number of time within the same and application (provided at least one resetaction apply is present).</p>
+<p>The variable referred to by ratevar must refer to the same variable as same-as-ratevar.</p>
+The ratevar and bound elements may be interchanged without changing the interpretation of the pattern match.<br /><br />
+<p>This form is used to define that normally, the rate of change of ratevar (with respect to the bound variable) is the value of evaluating rateexpression. However, when condition is true, the variable ratevar (not its rate) is clamped to resetvalue.</p>
+<br />
+<p>The following guidelines are provided:</p>
+<ol>
+    <li>Model authors are advised to choose a condition which is true for a finite period of time. Choosing a condition which is only true at a certain point in the model is likely to result in the condition being skipped over. The author may need to also provide simulation parameters required for the model to reproduce the correct results.</li>
+    <li>Model authors should not use this pattern solely to express the initial values of state variables. Instead, they should use the initial_value attribute defined in the CellML specification.</li>
+    <li>Tool developers may be able to achieve better results for models using the pattern by setting the default step size or maximum step size to a smaller value. They might also be able to improve results by reducing the step size or maximum step size once a condition has evaluated to true.</li>
+    <li>In some cases, it might be possible for tool developers to identify special values of the bound variable over which the model is running, at which the condition is likely to change, and ensure that a step ends exactly on that point. However, model authors should note guideline 1, and should not rely on tools to implement this behaviour.</li>
+</ol>

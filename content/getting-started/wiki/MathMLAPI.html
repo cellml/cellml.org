@@ -1,0 +1,14 @@
+---
+title: "MathMLAPI"
+date: "2004-03-02T18:14:09+13:00"
+lastmod: "2004-03-02T18:14:09+13:00"
+url: "/getting-started/wiki/MathMLAPI/"
+weight: 37
+ploneType: "Document"
+plonePath: "/getting-started/wiki/MathMLAPI"
+---
+<p>&quot;MathML website&quot;:<a class="reference" href="http://www.w3.org/Math/">http://www.w3.org/Math/</a></p>
+<p>Not so interested in the &quot;MathML dom interface&quot;:<a class="reference" href="http://www.w3.org/TR/2003/REC-MathML2-20031021/appendixd.html">http://www.w3.org/TR/2003/REC-MathML2-20031021/appendixd.html</a> but more in figuring out ourselves what we would want in an interface to math structures for the <em>use</em> of the MathML in CellML simulation environments.  This &quot;appendix&quot;:<a class="reference" href="http://www.w3.org/TR/2003/REC-MathML2-20031021/appendixc.html">http://www.w3.org/TR/2003/REC-MathML2-20031021/appendixc.html</a> of the MathML spec gives us a useful way to interpret the meaning of the structures we are creating, and therefore want to be able to interpret.  What we are likely to be most interested is a representation of the MathML in an abstract syntax tree(AST) and methods for interfacing with it at a semantic level.  The AST should have a similar structure to that which is useful for rebuilding the math in a simulation environment, or manipulating the mathematical formulation.</p>
+<p>Section 4.2.6 of the MathML version 2.0 specification describes the parse-tree of content MathML corresponding directly to the expression tree of the underlying mathematical expression.
+</p>
+

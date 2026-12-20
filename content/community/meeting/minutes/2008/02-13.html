@@ -1,0 +1,125 @@
+---
+title: "Meeting Minutes 2008-02-13"
+date: "2008-02-15T16:31:46+13:00"
+lastmod: "2008-02-15T16:31:46+13:00"
+url: "/community/meeting/minutes/2008/02.13/"
+weight: 16
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/02.13"
+subjects: ["ABI CellML Meeting Minutes"]
+---
+<p>Present: Randall Britten, Sarala Dissanayake, Michael Cooling,
+Catherine Lloyd, James Lawson, Justin Marsh, Andrew Miller, Anil
+Wipat, Tommy Yu</p>
+<p><br />
+</p>
+<p><b>Action items from previous meeting:</b></p>
+<ul><li><p>Randall to speak with Gareth
+	about creating the missing FieldML page.</p>
+	<ul><li><p>Randall has told Gareth, but no
+		response from him yet. It will be followed on the tracker.</p>
+	</li></ul>
+	</li><li><p>James
+	to organize meeting with Sarala (and others) to learn about
+	(automating the generation of Javascript hooks between SVG diagrams
+	in PCEnv).</p>
+	<ul><li><p>James
+		was able to meet with Sarala and Justin yesterday and had a nice
+		discussion</p>
+		<ul><li><p>However,
+			Sarala cannot help now, but it may be possible in the future</p>
+			</li><li><p>Justin planned to spend some time development some kind of interface
+			that will aid the manual process of building the Javascript
+			bindings.</p>
+			<ul><li><p>Andrew
+				has a concern: how would the correct SVG components be
+				identified?</p>
+				<ul><li><p>Events
+					could be bubbled up to the root container element.</p>
+					</li><li><p>Also
+					there needs to be a way to group a set of SVG elements together.</p>
+				</li></ul>
+			</li></ul>
+		</li></ul>
+		</li><li><p>Discussion
+		deferred to breakaway.</p>
+	</li></ul>
+</li></ul>
+<p><b>Agenda</b></p>
+<p><i>Randall: Mapping between CellML 1.1 specification and a version
+of draft of CellML 1.2 specification</i></p>
+<ul><li><p>There was not enough time to discuss this in last week's
+	breakaway session.</p>
+	</li><li><p>This is already a tracker item.</p>
+	<ul><li><p>Need an informative annotated version of the 1.2
+		specification.</p>
+	</li></ul>
+	</li><li><p>Andre wants a more accessible draft of the CellML 1.2
+	specification.</p>
+	<ul><li><p>Concern is if the draft changes, the mappings may need to be
+		corrected.</p>
+		</li><li><p>Alan and Andre could really use one, however.</p>
+	</li></ul>
+	</li><li><p>It's decided that a quick and dirty mapping could be done.</p>
+</li></ul>
+<p><i>Peter: Models with delays:
+specification and PCEnv</i></p>
+<ul><li><p>Catherine has received an email from Rui Zhu, about a Delayed
+	Nonlinear PBPK Model being incorrect as it does not have time delay
+	represented properly in the CellML model.</p>
+	<ul><li><p>He noted that SBML can support this</p>
+		</li><li><p>However PCEnv cannot.</p>
+		</li><li><p>Catherine passed this issue to Andre, and he guided Rui on
+		how to use Virtual Cell to achieve this.</p>
+		</li><li><p>Anil wonders if partial differential equations (PDE) can be
+		used to express time delays.</p>
+		<ul><li><p>Andrew points out MathML supports this, however current
+			tools cannot solve PDEs.</p>
+		</li></ul>
+		</li><li><p>This may need to be a priority, as we don't want to lose users and support over deficiencies in provided tools.</p>
+		<ul><li><p>Currently Peter makes the decisions as to what to develop.</p>
+		</li></ul>
+		</li><li><p>New programmer will interface CMISS with CellML, and will
+		also do what Andrew and Justin is currently doing when that task is
+		done.</p>
+		</li><li><p>There will be discussion in the workshop (about 30 minutes)
+		about what priorities the CellML project should focus on.</p>
+	</li></ul>
+</li></ul>
+<p><i>CellML Workshop/meeting of 2008 update.</i></p>
+<ul><li><p>The plan is basically frozen.</p>
+	</li><li><p>Filming people is fine, as permissions has been given by speakers.</p>
+	</li><li><p>Mike points out that the copyright
+	issue still stands, as presenters could put up items that they do
+	not own the copyright to, and if we film them and broadcasts it, we
+	will also violate copyright.</p>
+	<ul><li><p>We could review the videos and
+		censor questionable parts before distributing them.</p>
+	</li></ul>
+	</li><li><p>Jonna organized the items for the
+	Washington Synthetic Biology conference.</p>
+	<ul><li><p>Originally she was supposed to
+		go, but Poul decided that Andrew is a better candidate to represent the CellML team for that conference.</p></li><li>Funding is available for someone to go, and that James and Catherine believe strongly that we need to make the case for CellML at this meeting, lest we miss an important opportunity. <br /></li><li><p>May need to clarify with Poul
+		about this.</p>
+	</li></ul>
+	</li><li><p>Waiheke conference</p>
+	<ul><li><p>James is available to do a poster about curation and other related topics.</p>
+	</li></ul>
+</li></ul>
+<p><i>PMR2 Update</i></p>
+<ul><li><p>Tommy has got the Mercurial
+	repository backend to pretty much the point he got with Git.</p>
+	</li><li><p>He will be working on the
+	interface that exposes the model.</p>
+	</li><li><p>PMR – Peter wants the
+	'solve model box' to be improved slightly.</p>
+</li></ul>
+<p><i>CellML 1.2 Specification</i></p>
+<ul><li><p>Andrew is using the tracker
+	to handle issues that are raised.</p>
+</li></ul>
+<p><i>MathML escaping variables in CellML</i></p>
+<ul><li><p>Catherine wonders why the
+	'$' sign is added in front of certain variables.</p>
+	</li><li><p>Andrew points out that it must be PCEnv's escaping mechanism which ensures that variable names don't get confused with reserved names.</p>
+</li></ul>

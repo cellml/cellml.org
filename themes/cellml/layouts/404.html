@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="container">
+  <main id="main" class="content content-narrow">
+    <h1>Page not found</h1>
+    <p class="lead">Sorry, there is no page at this address.</p>
+    <p>It may have been removed when the site moved to its new home. Try the
+      <a href="{{ "/" | relURL }}">home page</a>{{ with site.GetPage "/about/contact" }}, or
+      <a href="{{ .RelPermalink }}">let us know</a> what you were looking for{{ end }}.</p>
+  </main>
+</div>
+{{ end }}

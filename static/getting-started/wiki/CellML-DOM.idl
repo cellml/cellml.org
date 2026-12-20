@@ -1,0 +1,1175 @@
+/**
+ * This document is a working draft of the CellML Document Object Model
+ * specification. This DOM specification is used to define how
+ * CellML API implementations and CellML applications will interact.
+ *
+ * $Id: CellML-DOM.idl,v 1.3 2004/12/21 01:19:58 amil082 Exp $
+ */
+#ifndef _CELLMLDOM_IDL_
+#define _CELLMLDOM_IDL_
+
+#include "dom.idl"
+#include "mathml-dom.idl"
+
+#pragma prefix "physiome.org"
+
+module cellml_dom
+{
+  interface CellMLDocument;
+  interface CellMLDocumentPromise;
+  interface CellMLApplyList;
+  interface CellMLImportList;
+  interface CellMLImportedUnitsList;
+  interface CellMLImportedComponentsList;
+  interface CellMLUnitsList;
+  interface CellMLUnitList;
+  interface CellMLGroupList;
+  interface CellMLConnectionList;
+  interface CellMLVariableRefList;
+  interface CellMLComponentRefList;
+  interface CellMLComponentList;
+  interface CellMLVariableList;
+  interface CellMLComponent;
+  interface CellMLVariable;
+
+  /**
+   * This is implementated by applications using this API. It is assumed that
+   * the platform provides a way to refcount it, or provides automatic memory
+   * management. On platforms where this does not happen, ownership of the
+   * CellMLAppData passes to the CellML API.
+   */
+  interface CellMLAppData
+  {
+  };
+
+  /**
+   * This is implementated by applications using this API.
+   * It provides a way for the API to update the list of models which must be
+   * loaded before a CellMLDocumentPromise can give a flattened CellMLDocument.
+   */
+  interface CellMLModelLoader
+  {
+    /**
+     * Requests that a certain URL be loaded and the resulting model passed to
+     * the promise.
+     */
+    void requestModel(in CellMLDocumentPromise promise, in dom::DOMString href);
+  };
+
+  /**
+   * The DOMImplementation class for the CellML DOM
+   */
+  interface CellMLDOMImplementation : dom::DOMImplementation
+  {
+    /**
+     * Create a new CellML document.
+     * @return A new CellML document.
+     */
+    CellMLDocument createCellMLDocument();
+  };
+
+  /**
+   * This represents a CellML document.
+   */
+  interface CellMLDocument : dom::Document
+  {
+    /**
+     * Creates model promise which can be used to obtain an identical model,
+     * except with all imports resolved.
+     * Ownership of the CellMLDocumentPromise stays with the CellMLDocument.
+     * The object should not be used after the document is destroyed, or
+     * createFlatModelPromise has been called a second time.
+     */
+    CellMLDocumentPromise createFlatModelPromise(in CellMLModelLoader loader);
+
+    /**
+     * This may be set by the application, or when a DOM element is imported.
+     * It is used to automatically manage import elements.
+     * Modifying it does not automatically change documents in memory which
+     * import this document.
+     */
+    attribute dom::DOMString sourceURL;
+
+    /**
+     * This method allows a component to be found by name.
+     * @throws failure if not found.
+     */
+    CellMLComponent findComponent(in dom::DOMString name);
+  };
+  
+  /**
+   * This represents a list of CellML nodes.
+   */
+  interface CellMLNodeList : dom::NodeList
+  {
+  };
+
+  /**
+   * This represents an element in the CellML namespace.
+   */
+  interface CellMLElement : dom::Element
+  {
+    /**
+     * Sets a parameter(application private data that does not get written
+     * out if the document is serialised).
+     */
+    void setParameter(in dom::DOMString name, in CellMLAppData value);
+    /**
+     * Fetches a parameter value back.
+     */
+    CellMLAppData getParameter(in dom::DOMString name);
+  };
+
+  /**
+   * This represents a CellML import element.
+   */
+  interface CellMLImport : CellMLElement
+  {
+    /**
+     * A list of all imported units.
+     */
+    readonly attribute CellMLImportedUnitsList importedUnits;
+    /**
+     * A list of all imported components.
+     */
+    readonly attribute CellMLImportedComponentsList importedComponents;
+  };
+
+  /**
+   * This represents a &lt;component&gt; node inside an &lt;import&gt;
+   */
+  interface CellMLImportedComponent : CellMLElement
+  {
+    /**
+     * The name of the imported component.
+     */
+    attribute dom::DOMString name;
+    /**
+     * The name of the component referenced in the imported model.
+     */
+    attribute dom::DOMString reference;
+  };
+
+  /**
+   * This represents a &lt;units&gt; element inside an &lt;import&gt;
+   */
+  interface CellMLImportedUnits : CellMLElement
+  {
+    /**
+     * The name of the import unit.
+     */
+    attribute dom::DOMString name;
+    /**
+     * The name of component referenced in the imported model.
+     */
+    attribute dom::DOMString reference;
+  };
+
+  /**
+   * This represents a &lt;units&gt; element inside a model or component.
+   */
+  interface CellMLUnits : CellMLElement
+  {
+    /**
+     * The name of the units.
+     */
+    attribute dom::DOMString name;
+    /**
+     * True if this is a base unit, false otherwise.
+     */
+    attribute boolean baseUnits;
+    /**
+     * The list of all unit elements.
+     */
+    readonly attribute CellMLUnitList unitList;
+  };
+
+  /**
+   * This represents a &lt;unit&gt; element.
+   */
+  interface CellMLUnit : CellMLElement
+  {
+    /**
+     * The name of the unit.
+     */
+    attribute dom::DOMString unit;
+
+    /**
+     * The multiplier value.
+     */
+    attribute double multiplier;
+
+    /**
+     * The fixed offset.
+     */
+    attribute double offset;
+
+    /**
+     * The exponent of the prefix(10<sup>prefixExponent</sup>) for this unit.
+     * This will automatically convert to/from SI prefix names when setting
+     * or changing the attribute node, if applicable.
+     */
+    attribute long prefixExponent;
+
+    /**
+     * The exponent on this unit.
+     */
+    attribute long exponent;
+  };
+
+  /**
+   * This represents a &lt;component_ref&gt; element
+   */
+  interface CellMLComponentRef : CellMLElement
+  {
+    /**
+     * The name of the component referenced.
+     */
+    attribute dom::DOMString componentName;
+
+    /**
+     * Getting this will find the component(null if it is in an import and this
+     *   is not from a flattened document).
+     * Setting this will also set componentName. It is also legal to set this to
+     * a component from another document, in which case the import
+     * elements will automatically be managed using CellMLDocument::sourceURL
+     */
+    attribute CellMLComponent componentRef;
+
+    /**
+     * The list of component references which are nested immediately inside
+     * this one.
+     */
+    readonly attribute CellMLComponentRefList childRelationships;
+  };
+
+  /**
+   * This represents a &lt;group&gt; element
+   */
+  interface CellMLGroup : CellMLElement
+  {
+    /**
+     * Set to true if this group describes the containment of the model, or
+     * false otherwise.
+     */
+    attribute boolean containment;
+    /**
+     * Set to true if this group describes the encapsulation of the model, or
+     * false otherwise.
+     */
+    attribute boolean encapsulation;
+    /**
+     * A list of all top-level component references in this group.
+     */
+    readonly attribute CellMLComponentRefList topLevelRelationships;
+  };
+
+  /**
+   * This represents a &lt;connection&gt; element
+   */
+  interface CellMLConnection : CellMLElement
+  {
+    /**
+     * The names of the two components according to the attributes
+     * component_one and component_two
+     */
+    attribute dom::DOMString componentOneName, componentTwoName;
+    /**
+     * Getting these will find the component(null if it is in an import and
+     *   this is not from a flattened document).
+     * Setting these will also set component*Name. It is also legal to set
+     * these to a component from another document, in which case the import
+     * elements will automatically be managed using CellMLDocument::sourceURL
+     */
+    attribute CellMLComponent componentOne, componentTwo;
+
+    /**
+     * A list of all variable_ref elements inside this one.
+     */
+    readonly attribute CellMLVariableRefList connections;
+  };
+
+  /**
+   * This represents a &lt;variable_ref&gt; element.
+   */
+  interface CellMLVariableRef
+  {
+    /**
+     * The names of the two variables according to the attributes
+     * variable_one and variable_two
+     */
+    attribute dom::DOMString variableOneName, variableTwoName;
+    /**
+     * Getting these will find the variable(null if it is in an import and this
+     *   is not from a flattened document).
+     * Setting these will also set variable*Name. It is also legal to set these
+     * to a variable from another document, in which case the import
+     * elements will automatically be managed using CellMLDocument::sourceURL
+     */
+    attribute CellMLVariable variableOne, variableTwo;
+  };
+
+  /**
+   * This represents a CellML &lt;component&gt; element inside a model.
+   */
+  interface CellMLComponent : CellMLElement
+  {
+    /**
+     * The list of units defined in this component.
+     */
+    readonly attribute CellMLUnitsList units;
+    /**
+     * The list of variables in this component.
+     */
+    readonly attribute CellMLVariableList variables;
+    /**
+     * The list of toplevel math apply elements in this component.
+     */
+    readonly attribute CellMLApplyList maths;
+
+    /**
+     * This method allows a variable to be found by name.
+     * @throws failure if not found.
+     */
+    CellMLVariable findVariable(in dom::DOMString name);
+  };
+
+  /**
+   * This represents a &lt;variable&gt; element.
+   */
+  interface CellMLVariable : CellMLElement
+  {
+    /**
+     * INTERFACE_IN corresponds to the string in in the attributes
+     * public_interface or private_interface
+     */
+    const unsigned short INTERFACE_IN = 0;
+    /**
+     * INTERFACE_OUT corresponds to the string out in the attributes
+     * public_interface or private_interface     
+     */
+    const unsigned short INTERFACE_OUT = 1;
+    /**
+     * INTERFACE_OUT corresponds to the string none in the attributes
+     * public_interface or private_interface(or alternatively the absense of
+     * any such attribute).
+     */
+    const unsigned short INTERFACE_NONE = 2;
+    
+    /**
+     * The name of this variable(name attribute)
+     */
+    attribute dom::DOMString name;
+    /**
+     * The public_interface attribute. This must be one of INTERFACE_IN,
+     * INTERFACE_OUT, INTERFACE_NONE
+     */
+    attribute unsigned short publicInterface;
+    /**
+     * The private_interface attribute. This must be one of INTERFACE_IN,
+     * INTERFACE_OUT, INTERFACE_NONE
+     */
+    attribute unsigned short privateInterface;
+    /**
+     * The name of the units for this variable.
+     */
+    attribute dom::DOMString unitsName;
+    /**
+     * Getting this will find the units(null if it is imported and this is not
+     *   a flattened document, or the units couldn't be found).
+     * Setting this will also set unitsName. It is also legal to set these
+     * to a units from another document, in which case the import
+     * elements will automatically be managed using CellMLDocument::sourceURL
+     */
+    attribute CellMLUnits units;
+
+    /**
+     * The value represented by the initial_value attribute, or if this is the
+     * name of another variable, the initial_value extracted from that variable.
+     */
+    attribute double initialValue;
+
+    /**
+     * The variable named in the initial_value variable, or null if no
+     * variable is named in initial_value. If this is set to null, then
+     * initial_value should be set to a string representation of the
+     * initialValue attribute above.
+     */
+    attribute CellMLVariable initialValueVariable;
+
+    /**
+     * This recursively "resolves" a variable as follows...
+     *  - A variable which has neither publicInterface nor
+     *    privateInterface set to INTERFACE_IN resolves to itself.
+     *  - A variable which has both public and private interface set to
+     *    INTERFACE_IN resolves to null(this has no meaning).
+     *  - A variable with only one interface set to INTERFACE_IN will resolve
+     *    to whatever the variable it is connected to resolves to.
+     */
+    readonly attribute CellMLVariable resolvedVariable;
+  };
+
+  /**
+   * This represents a list of apply elements.
+   */
+  interface CellMLApplyList : CellMLNodeList
+  {
+    /**
+     * Obtain an apply element
+     * @param index The index of the apply element.
+     * @return The apply element
+     */
+    mathml_dom::MathMLApplyElement getApply(in unsigned long index);
+
+    /**
+     * The number of apply elements.
+     */
+    readonly attribute unsigned long nApply;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertApply(in unsigned long index,
+                     in mathml_dom::MathMLApplyElement el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    mathml_dom::MathMLApplyElement
+      setApply(in unsigned long index,
+               in mathml_dom::MathMLApplyElement el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteApply(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    mathml_dom::MathMLApplyElement removeApply(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of import elements.
+   */
+  interface CellMLImportList : CellMLNodeList
+  {
+    /**
+     * Get an import
+     * @param index The index of the import.
+     * @return The import element
+     */
+    CellMLImport getImport(in unsigned long index);
+
+    /**
+     * The number of import elements.
+     */
+    readonly attribute unsigned long nImport;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertImport(in unsigned long index,
+                      in CellMLImport el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLImport setImport(in unsigned long index,
+                           in CellMLImport el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteImport(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLImport removeImport(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;units&gt; elements inside &lt;import&gt;
+   */
+  interface CellMLImportedUnitsList : CellMLNodeList
+  {
+    /**
+     * Get an imported unit
+     * @param index The index of the import unit.
+     * @return The imported units element
+     */
+    CellMLImportedUnits getUnits(in unsigned long index);
+
+    /**
+     * The number of units elements.
+     */
+    readonly attribute unsigned long nUnits;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertUnits(in unsigned long index,
+                     in CellMLImportedUnits el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLImportedUnits setUnits(in unsigned long index,
+                                 in CellMLImport el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteUnits(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLImportedUnits removeUnits(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;component&gt; elements inside &lt;import&gt;
+   */
+  interface CellMLImportedComponentsList : CellMLNodeList
+  {
+    /**
+     * Get an imported component
+     * @param index The index of the imported component.
+     * @return The imported component element
+     */
+    CellMLImportedComponent getComponent(in unsigned long index);
+
+    /**
+     * The number of components elements.
+     */
+    readonly attribute unsigned long nComponents;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertComponent(in unsigned long index,
+                         in CellMLImportedComponent el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLImportedComponent setComponent(in unsigned long index,
+                                         in CellMLImportedComponent el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteComponent(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLImportedComponent removeComponent(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;units&gt; elements inside &lt;model&gt;
+   */
+  interface CellMLUnitsList : CellMLNodeList
+  {
+    /**
+     * Get a units element
+     * @param index The index of the units element
+     * @return The units element
+     */
+    CellMLUnits getUnits(in unsigned long index);
+
+    /**
+     * The number of units elements.
+     */
+    readonly attribute unsigned long nUnits;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertUnits(in unsigned long index,
+                     in CellMLUnits el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set.
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLUnits setUnits(in unsigned long index,
+                         in CellMLUnits el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteUnits(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLUnits removeComponent(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;unit&gt; elements.
+   */
+  interface CellMLUnitList : CellMLNodeList 
+  {
+    /**
+     * Get a unit element
+     * @param index The index of the units element
+     * @return The unit element
+     */
+    CellMLUnit getUnit(in unsigned long index);
+
+    /**
+     * The number of unit elements.
+     */
+    readonly attribute unsigned long nUnits;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertUnit(in unsigned long index,
+                    in CellMLUnit el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set.
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLUnit setUnit(in unsigned long index,
+                       in CellMLUnit el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteUnit(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLUnit removeUnit(in unsigned long index);
+  };
+
+  /**
+   * This represents a list &lt;group&gt; elements.
+   */
+  interface CellMLGroupList : CellMLNodeList
+  {
+    /**
+     * Get a group element
+     * @param index The index of the group element
+     * @return The group element
+     */
+    CellMLGroup getGroup(in unsigned long index);
+
+    /**
+     * The number of group elements.
+     */
+    readonly attribute unsigned long nGroups;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertGroup(in unsigned long index,
+                     in CellMLGroup el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set.
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLGroup setGroup(in unsigned long index,
+                         in CellMLGroup el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteGroup(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLGroup removeGroup(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;connection&gt; elements.
+   */
+  interface CellMLConnectionList : CellMLNodeList
+  {
+    /**
+     * Get a connection element
+     * @param index The index of the connection element
+     * @return The connection element
+     */
+    CellMLConnection getConnection(in unsigned long index);
+
+    /**
+     * The number of connection elements.
+     */
+    readonly attribute unsigned long nConnections;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertConnection(in unsigned long index,
+                          in CellMLConnection el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set.
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLConnection setConnection(in unsigned long index,
+                                   in CellMLConnection el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteConnection(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLConnection removeConnection(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;variable_ref&gt; elements.
+   */
+  interface CellMLVariableRefList : CellMLNodeList
+  {
+    /**
+     * Get a variable_ref element
+     * @param index The index of the variable_ref element
+     * @return The variable_ref element
+     */
+    CellMLVariableRef getVariableRef(in unsigned long index);
+
+    /**
+     * The number of variable_ref elements.
+     */
+    readonly attribute unsigned long nVariableRefs;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertVariableRef(in unsigned long index,
+                           in CellMLVariableRef el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set.
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLVariableRef setGroup(in unsigned long index,
+                               in CellMLVariableRef el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteVariableRef(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLVariableRef removeVariableRef(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;component_ref&gt; elements.
+   */
+  interface CellMLComponentRefList : CellMLNodeList
+  {
+    /**
+     * Get a component_ref element
+     * @param index The index of the component_ref element
+     * @return The component_ref element
+     */
+    CellMLComponentRef getComponentRef(in unsigned long index);
+
+    /**
+     * The number of component_ref elements.
+     */
+    readonly attribute unsigned long nComponentRefs;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertComponentRef(in unsigned long index,
+                            in CellMLComponentRef el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set.
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLComponentRef setComponentRef(in unsigned long index,
+                                       in CellMLComponentRef el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteComponentRef(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLComponentRef removeComponentRef(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;component&gt; elements inside &lt;model&gt;
+   */
+  interface CellMLComponentList : CellMLNodeList
+  {
+    /**
+     * Get a component element
+     * @param index The index of the component element
+     * @return The component element
+     */
+    CellMLComponent getComponent(in unsigned long index);
+
+    /**
+     * The number of component elements.
+     */
+    readonly attribute unsigned long nComponents;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertComponent(in unsigned long index,
+                         in CellMLComponent el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set.
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLComponent setComponent(in unsigned long index,
+                                 in CellMLGroup el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteComponent(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLComponent removeComponent(in unsigned long index);
+  };
+
+  /**
+   * This represents a list of &lt;variable&gt; elements inside &lt;model&gt;
+   */
+  interface CellMLVariableList : CellMLNodeList
+  {
+    /**
+     * Get a variable element
+     * @param index The index of the variable element
+     * @return The variable element
+     */
+    CellMLVariable getVariable(in unsigned long index);
+
+    /**
+     * The number of variable elements.
+     */
+    readonly attribute unsigned long nVariables;
+
+    /**
+     * Insert an element
+     * @param index The index which the inserted element will have.
+     * @param el The element to insert
+     */
+    void insertVariable(in unsigned long index,
+                        in CellMLVariable el);
+
+    /**
+     * Set an element
+     * @param index The index at which to set.
+     * @param el The element to set to.
+     * @return The previous value at that index
+     */
+    CellMLVariable setVariable(in unsigned long index,
+                               in CellMLVariable el);
+
+    /**
+     * Delete an element
+     * @param index The index at which to delete.
+     */
+    void deleteVariable(in unsigned long index);
+
+    /**
+     * Remove an element, and return it.
+     * @param index The index at which to remove.
+     * @return The removed element.
+     */
+    CellMLVariable removeVariable(in unsigned long index);
+  };
+
+  /**
+   * This represents a CellML &lt;model&gt; element
+   */
+  interface CellMLModel : CellMLElement
+  {
+    /**
+     * The name that identifies this model.
+     */
+    attribute dom::DOMString name;
+
+    /**
+     * The list of toplevel imports.
+     */
+    readonly attribute CellMLImportList imports;
+
+    /**
+     * The list of units.
+     */
+    readonly attribute CellMLUnitList units;
+
+    /**
+     * The list of toplevel group elements.
+     */
+    readonly attribute CellMLGroupList groups;
+
+    /**
+     * The list of connections.
+     */
+    readonly attribute CellMLConnectionList connections;
+
+    /**
+     * The list of components.
+     */
+    readonly attribute CellMLComponentList allComponents;
+
+    /**
+     * A list of all components which are not in the encapsulated set for any
+     * other components. Appending to this automatically appends to
+     * allComponents.
+     */
+    readonly attribute CellMLComponentList toplevelComponents;
+  };
+
+  /**
+   * This object is a temporary object while imports are loaded used to obtain
+   * a flat object with no imports.
+   */
+  interface CellMLDocumentPromise
+  {
+    /**
+     * Determines whether the CellMLDocument can be fetched yet.
+     */
+    readonly attribute boolean isReady;
+
+    /**
+     * Called to indicate a requested pre-requisite document has been loaded.
+     * @param href
+     *   The URL from which the document was fetched(as passed to the model
+     *   loader).
+     * @param doc
+     *   The CellMLDocument that has been loaded.
+     */
+    void addDocument(
+                     in dom::DOMString href,
+                     in CellMLDocument doc
+                    );
+
+    /**
+     * The CellMLDocument with all imports folded into the main model. This is
+     * only available after all imports have been loaded.
+     *
+     * The current model is the CellML DOM used to create this CellMLDocumentPromise.
+     *
+     * The imported component set consists of
+     * 1) all components in the current model, and
+     * 2) all components(either in the same model or in another model)
+     *    encapsulated by all members of the imported component set.
+     *
+     * The imported units set consists of
+     * 1) all units which are directly imported by the current model, and
+     * 2) all units which are used by a member of the imported set, and
+     *    a) are direct children of an import element, or
+     *    b) are direct children of a component element
+     *
+     * The name resolution rules are as follows...
+     * 1) The set of all components which would otherwise have the same name
+     *    is called the conflicting set.
+     * 2) The change set consists of all components which are
+     *    a) in the conflicting set, and
+     *    b) are present due to a chain of imports at least as long as every
+     *       other component in the conflicting set.
+     * 3) Every component in the change set shall be prefixed with the value of
+     *    the name attribute of the underlying model, followed by an underscore.
+     * 4) Where rule 3 fails to produce a unique name, an integer is appended as
+     *    follows:
+     *    a) if the name ends in a non-numeric character, the initial integer is
+     *       set to 1.
+     *    b) if the name ends in a numeric character, the initial integer is
+     *       parsed from the contiguous numeric characters at the end of the
+     *       name, and is then incremented by 1.
+     *    c) the initial integer is appended to the name from rule 3, and
+     *       rule c is repeated until a unique name is produced.
+     * 5) When two components have the same name after rule 3, the order in
+     *    which the numbers are assigned is undefined.
+     * 
+     * The import change rules are as follows...
+     * 1) The element in an import element in the current model, which caused
+     *    the presence of the object being changed in the flattened document
+     *    object model, is removed from the current model.
+     * 2) If the application of rule 1 causes an import element with no child
+     *    component or units elements to be produced, the import element is
+     *    also removed.
+     * 3) The following nodes in the flat DOM are added to the current model
+     *    a) the node being changed, and all child nodes which correspond to a
+     *       node in the same original DOM, and
+     *    b) all ancestors of the nodes in a) above, except those which are
+     *       descendants of any node in the current model.
+     * 4) Despite rule 3, where the same model is imported more than once in
+     *    flat DOM, only nodes which are present by virtue of the same
+     *    import node shall be added.
+     * 5) After the current model is updated, the properties for flattened
+     *    document objects must still hold.
+     *  
+     *
+     * flatDocument must conform to the following properties for flattened
+     * document objects.
+     *
+     * Properties for flattened document objects:
+     * 1) All methods and attributes on the flat document object(including
+     *    those from the DOM core) must behave as if there was only one model
+     *    containing:
+     *    a) all nodes present in the current document, and
+     *    b) all component elements in the imported component set, and any
+     *       descendant nodes of such elements.
+     *    c) all units elements in the imported units set, and any descendant
+     *       nodes of such elements.
+     * 2) Despite property 1, the name attribute of a component element which
+     *    is in the imported component set by virtue of a component element
+     *    in an import element, shall behave as if its value was the same
+     *    as the name attribute in the component element in the import
+     *    element. All other attributes and methods on the flat document object
+     *    shall behave accordingly.
+     * 3) Despite properties 1 and 2, where the application of properties 1 and
+     *    2 would cause two or more components to have the same name, the name
+     *    conflict resolution rules given above shall be used.
+     * 4) Despite property 1, the name attribute of a units element which
+     *    is in the imported units set by virtue of a units element in an
+     *    import element, shall behave as if its value was the same as the name
+     *    attribute in the units element in the import element.
+     * 5) Despite properties 1 and 4, where the application of properties 1 and
+     *    4 would cause two or more units to have the same name, the name
+     *    conflict resolution rules given above shall be used.
+     * 6) Despite property 1, when the application of properties 2-5 on some
+     *    part of the flattened document model tree would cause the behaviour of
+     *    a name attribute to change, the behaviour of all other attribute
+     *    nodes in the flattened document object model which refer to this name
+     *    attribute shall change to refer to this changed name. All other
+     *    attributes and methods on the flat document object model shall behave
+     *    accordingly.
+     * 7) Despite property 1, all methods and attributes on the flat
+     *    document object must behave as if any import elements, and any
+     *    descendant nodes of such elements, are absent.
+     * 8) Any call to a non-const method or setting of an attribute on a flat
+     *    document object which corresponds to part of the current document
+     *    shall change the corresponding part of the current document.
+     * 9) Any call to a method or setting of an attribute on a flat document
+     *    object which does not correspond to part of the current document
+     *    shall cause the invocation of the import change rules defined above.
+     * 10) Any change to any document corresponding to part of the flattened
+     *     document object model shall cause the behaviour of all methods and
+     *     attributes of the flat document object to correspond to the new
+     *     value subject to these properties.
+     * 11) Despite property 10, the effect of any change which would cause
+     *     a component or units element from a model to correspond to a
+     *     flat document object is undefined unless a component or units
+     *     element from that model already corresponds to part of this
+     *     flat DOM.
+     * 12) All methods and attributes which return any object inheriting from
+     *     dom::Node must return an object which meets these properties for
+     *     flattened document objects.
+     * 13) The clone method is exempt from property 12.
+     */
+    readonly attribute CellMLDocument flatDocument;
+  };
+};
+
+#endif // _CELLMLDOM_IDL_

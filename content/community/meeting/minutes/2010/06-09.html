@@ -1,0 +1,87 @@
+---
+title: "ABI CellML Meeting Minutes, 9th June 2010"
+date: "2010-06-09T14:10:00+12:00"
+lastmod: "2010-06-11T15:39:39+12:00"
+url: "/community/meeting/minutes/2010/06.09/"
+weight: 22
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/06.09"
+---
+<p>Present: Randall Britten, Dougal Cowan, Mike Cooling, Andrew Miller, Tommy Yu, David "Andre" Nickerson, Justin Marsh</p>
+<p>Apologies: Catherine Lloyd, Peter Hunter, Poul Nielsen</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Justin will test the Saucerman model and compare with the   output of the MATLAB code.</b></p>
+<ul>
+<li>Justin has been testing the IDA support, see agenda item 1.</li>
+</ul>
+<p><b>2) Mike to generate a starting list/outline for Dougal from which  he and Tommy could start a document.</b></p>
+<ul>
+<li>Done. Dougal has begun work on the guides/how tos.</li>
+</ul>
+<p><b>3) Mike to explain the situation to Peter and Poul via email.</b></p>
+<ul>
+<li>Done.</li>
+</ul>
+<p><b>4) Randall will flesh out his outline of the PMR2 general paper.  This can be used to help work out where the content should be shared out  into the various publications.</b></p>
+<ul>
+<li>Done. Randall handed out copies of his initial outline at the meeting.</li>
+<li>Randall thinks that Tommy should be the first author on the general  paper, even if Randall coordinates the writing of the paper, as PMR2 was  most strongly influenced by Tommy.</li>
+<li>On the 2 page application note, it has been decided to have an  inclusive authorship policy.</li>
+<li>Andre said that if we have the resources to get the general paper  written, this should start now, and be published before the application  note.</li>
+<li>There was a discussion about the general paper; how long it might  take, and who should work on it.</li>
+<li>There was a discussion about Randall's outline of the general paper.</li>
+<li>Mike discussed his exposure style, and there was an extensive  discussion about exposures (as a PMR2 concept). This discussion included  ideas about metadata, categories and annotations.</li>
+<li>Mike said that there is a lot of metadata that should not be  included in the model [file].</li>
+<li>Andrew said that all the metadata should be included in the model  [file].</li>
+<li>There was an extensive discussion about how and where to add  metadata; in the "model file" itself, or in associated separate RDF  files.</li>
+<li>Mike suggested using the CellML repository as an exemplar of PMR2 in  the general paper.</li>
+<li>Andrew said that it is important to pick a journal and style of  article before too much work is done on the paper.</li>
+<li>There was a discussion about what other ways PMR2 could be used,  such as for JavaScript or paper development.</li>
+<li>Andrew suggested that the general paper will probably be a database  paper.</li>
+<li>Still to be discussed next week are: which paper should be written  first, the 2 page application note or the general paper, and which  journal the general paper should be targetted at.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<ul>
+</ul>
+<p><b>1) OpenCell development</b></p>
+<ul>
+<li>Justin has been working in IDA support. Current builds (Linux only) will integrate several timesteps of the Saucerman model, and work with the simple DAE model Randall provided.</li>
+<li>Randall discussed the CellML 1.1 model by Yubing Shi. The changes to the way xml:base policy have tripped them up. Randall suggested we have another look at how xml:base is being handled in OpenCell and PMR2.</li>
+</ul>
+<p><b>Action item 1)</b> Randall to send an email about the xml:base issue for Justin to investigate.</p>
+<p><b>2) CellML API - update</b></p>
+<ul>
+<li>Andrew has been working on CeLEDS, changing it to working with IDA code generation.</li>
+<li>Andrew has been working on getting the Windows build working on Windows 7. There is possibly a timeout problem with buildbot.</li>
+<li>Randall asked if anyone has had a look at <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2590">tracker item 2590</a>.</li>
+<li>Randall said that it would be good to have automated re-testing of models, where the latest version of the API is run against the latest exposed version of some models, and then comparing results by ndiff.</li>
+<li>Andre said that automated testing of the API should cover all the API functions, and would therefore require a special suite of test models.</li>
+<li>There was a discussion about automated testing of the API and automated testing/curation of models.</li>
+<li>Justin reported that he has done some work on a metadata editor in Scala, which can now read and write metadata.</li>
+</ul>
+<p><b>3) CellML core specs - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>4) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<ul>
+<li>Justin started a discussion about problems with the metadata spec; he  wants to use appropriate RDF containers for all cases of multiple  objects satisfying the same subject-predicate combination (eg multiple  authors) rather than the approach in the spec, which in the case of  independent authors recommends multiple resources, but no container  object. It should use an Alt object containing those resources. He noted  that the interpretation of multiple objects for a given  subject-predicate combination is generally ambiguous, and that while  triple-store rdf libraries may handle this case, rdf graph libraries in  general do not.</li>
+<li>There was a discussion about problems with the current metadata spec.</li>
+<li>Tommy and Randall said that it is not worth making incremental fixes to the spec when it needs a total re-write.</li>
+</ul>
+<p><b>5) Repository contributions - update</b></p>
+<ul>
+<li>Tommy started a discussion on problems with accessing and working with PMR2 from the UK, as reported by Catherine.</li>
+<li>There was a discussion about the speed and hosting of PMR2.</li>
+<li>Tommy said that Amazon hosting opens up a number of possibilities, but there are problems as well, such as reliability.</li>
+<li>Catherine has added 3 new bone cell models, Komarova 2003, Komarova 2005 and Maldonado 2006, and 5 new CellML 1.1 models on cardiovascular circulation which have come from Rod Hose's group at the University of Sheffield. </li>
+<li>Hanne is creating SVG diagrams and sessions for these new models.</li>
+</ul>
+<p><b>6) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has been working on bugfixes to do with rendering, security and permissions.</li>
+<li>Randall said that the irrelevant curation flags being on FieldML exposures needs to be fixed before 0.3 is released.</li>
+<li>Tommy finished some work on the PMR2 application note, and sent it to the other authors.</li>
+</ul>
+<p><b>Action item 2) </b>Tommy to create a tracker item regarding a problem  with FieldML exposures: CellML specific aspects should not be present  on FieldML exposures, e.g. curation stars for various CellML software.</p>
+<p>&nbsp;</p>

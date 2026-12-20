@@ -1,0 +1,116 @@
+---
+title: "import_model.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:30:16+13:00"
+url: "/specifications/archive/20021106/import_model.html"
+weight: 3
+ploneType: "Document"
+plonePath: "/specifications/archive/20021106/import_model.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;2002/11/06</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20021106/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/mathematics.html" class="subMenu">Mathematics</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/units.html" class="subMenu">Units</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/grouping.html" class="subMenu">Grouping</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+<span class="activePage">Importing&nbsp;Models</span><br />
+<a href="http://nohost/cellml/specifications/archive/20021106/appendices.html" class="subMenu">Appendices</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/metadata/index.html" class="mainMenu">Metadata&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification 1.1</a></h1><h1>Draft  &#8212;  6 November 2002</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20021106/import_model.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_import_model">9&nbsp;&nbsp;Importing Models</a></h2></p>
+<p><h3><a name="sec_import_model_introduction">9.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+The modular structure of CellML seen so far can be taken up one level to make it easier to build a model on previously published models.  Often in systems biology, molecular behaviour is researched, modelled, and described in steps.  One (group of) scientist(s) will model the flux of ions across a cell membrane, for instance, limiting their study to certain variables.  Others will build on the first's work, expanding the focus of the study, and so on.  To reflect a realistic method of model building, a CellML modeller may choose to use the import features described below. 
+</p></p>
+<p><h3><a name="sec_import_model_structure">9.2&nbsp;&nbsp;Basic Structure</a></h3></p>
+<p><h4><a name="sec_import_model_definition">9.2.1&nbsp;&nbsp;Definition of imported models</a></h4></p>
+<p><p class="text">
+To be able to reuse a model, the model must first be imported into the current model.  The <code class="xe">&lt;cellml:import_model&gt;</code> element is used to locate the model that will be imported.  The CellML import feature makes use of the W3C hyperlink standard, <a href="http://www.w3.org/TR/2001/REC-xlink-20010627/">XLink</a>, to identify the link between the current model and the model being imported.  Each <code class="xe">&lt;cellml:import_model&gt;</code> element must have an <code class="xa">xlink:title</code> attribute and an <code class="xa">xlink:href</code> attribute.  The <code class="xns">xlink</code> and <code class="xns">cellml</code> namespace prefixes are used throughout this section to indicate that the elements are in the XLink and CellML namespaces, respectively.  The value of the <code class="xa">xlink:title</code> attribute is a CellML identifier which must be unique amongst all <code class="xe">&lt;cellml:import_model&gt;</code> elements within the current model.  It <em>need not</em> be equal to the value of the <code class="xa">cellml:name</code> attribute of the root <code class="xe">&lt;cellml:model&gt;</code> element of the imported model.  The <code class="xa">xlink:href</code> attribute has a value equal to the Uniform Resource Identifier that identifies the location of the imported cell model.  Throughout the current CellML model, the value of the <code class="xa">xlink:title</code> attribute will be used to point to the model identified by the value of the <code class="xa">xlink:href</code> attribute.  A model may import any number of valid CellML models.
+</p></p>
+<p><h4><a name="sec_referencing_import">9.2.2&nbsp;&nbsp;Referencing units from an imported model</a></h4></p>
+<p><p class="text">
+Units from an imported model may be called in the current model by use of the <code class="xa">cellml:units_model</code> attribute.  Any <code class="xa">cellml:units</code> attribute may be clarified by tagging a <code class="xa">cellml:units_model</code> attribute to the same element the <code class="xa">cellml:units</code> attribute qualifies.  If the <code class="xa">cellml:units_model</code> attribute is present, the units referenced by the <code class="xa">cellml:units</code> attribute must be a globally defined units in the model referenced by the <code class="xa">cellml:cellmlunits_model</code> attribute.
+</p></p>
+<p><h4><a name="sec_mapping_to_imported">9.2.3&nbsp;&nbsp;Mapping variables between models</a></h4></p>
+<p><p class="text">
+Variables can be mapped between models in much the same way as mapping variables between components in a model.  Variables must still be mapped through components, and connections can be made between two models' components by using the <code class="xa">cellml:model_1</code> and <code class="xa">cellml:model_2</code> attribute qualifiers on a <code class="xe">&lt;cellml:map_components&gt;</code> element.  If the <code class="xa">cellml:model_1</code> attribute is present, the model referenced must contain the component referenced by the <code class="xa">cellml:component_1</code> attribute on the same element.  Similarly, the model referenced by the <code class="xa">cellml:model_2</code> attribute, if present, must contain the component referenced by the <code class="xa">cellml:component_2</code> attribute on the same element.
+</p></p>
+<p><h3><a name="sec_import_model_examples">9.3&nbsp;&nbsp;Examples</a></h3></p>
+<p><p class="text">
+<a href="#fig_importing_units">Figure 17</a> shows the use of the <code class="xe">&lt;cellml:import_model&gt;</code> element to import a CellML model located at <br /><code class="xec">http://www.example.com/units.xml</code> that contains two units definitions: one with the name of <code class="xec">microF</code> and another named <code class="xec">microA_per_microF</code>.  The imported model is aliased to the name <code class="xec">units_dictionary</code> so that when a <code class="xa">cellml:units_model</code> attribute calls the alias, a processor knows in which document to look for the corresponding units.
+</p></p>
+<p><p class="text">
+When a connection is made between the <code class="xec">membrane</code> component and another imported model, the <code class="xa">cellml:model_1</code> attribute is tagged to the <code class="xe">&lt;cellml:map_components&gt;</code> element to indicate that the component referenced by the <code class="xa">cellml:component_1</code> attribute can be found in the model aliased to the name <code class="xec">sodium_current_component</code>.  In this example, the model containing the <code class="xec">membrane</code> component, <code class="xa">cellml:component_2</code>, is the current model; therefore, no <code class="xa">cellml:model_2</code> attribute is necessary.
+</p></p>
+<p><hr /><a name="fig_importing_units"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;model</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cellml.org/cellml/1.1#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:xlink="</code><code class="xnsc">http://www.w3.org/1999/xlink</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;import_model</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">xlink:href="</code><code class="xac">http://www.example.com/units.xml</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">xlink:title="</code><code class="xac">units_dictionary</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;import_model</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">xlink:href="</code><code class="xac">http://www.example.com/sodium_current_component.xml</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">xlink:title="</code><code class="xac">sodium_current_component</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">Cm</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microF</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units_model="</code><code class="xac">units_dictionary</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">I_st</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microA_per_microF</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units_model="</code><code class="xac">units_dictionary</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;...<br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;connection</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_components</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">component_1="</code><code class="xac">sodium_current</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">component_2="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">model_1="</code><code class="xac">sodium_current_component</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">V</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">V</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">constant_T</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">T</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/connection&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;/model&gt;</code>
+</p>
+<p class="caption"><strong>Figure 17</strong> 
+The <code class="xe">&lt;cellml:import_model&gt;</code> identifies the URI of the file being imported and gives the model a name by which it will be referred in the current model.  See text for more details.
+</p><hr /></p>
+<p><h3><a name="sec_importing_models_document_rules">9.4&nbsp;&nbsp;Rules for CellML Documents</a></h3></p>
+<p><h4><a name="sec_importing_models_spec_rules_import_model_element">9.4.1&nbsp;&nbsp;The <code class="xe">&lt;import_model&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;import_model&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;cellml:import_model&gt;</code> element must contain only the following elements:
+        <ul><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;cellml:import_model&gt;</code> element must define an <code class="xa">xlink:title</code> attribute and an <code class="xa">xlink:href</code> attribute.</p>
+<p>      [&nbsp;In this and subsequent rules, the <code class="xns">cellml</code> and <code class="xns">xlink</code> prefixes are used to indicate that elements and attributes are in the CellMl and XLink namespaces, respectively.&nbsp;]
+    </li></ul></li><li><strong>Proper use of the <code class="xe">&lt;cellml:import_model&gt;</code> element</strong>
+<ul><li></p>
+<p>        A model must not import a model that directly or indirectly imports itself.</p>
+<p>      [&nbsp;The model tree must be acyclic.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">xlink:title</code> attribute</strong>
+<ul><li></p>
+<p>      The value of the <code class="xa">xlink:title</code> attribute must be a valid CellML identifier as discussed in <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_fundamentals_identifiers">Section 2.2.1</a>.</p>
+<h3>    </li><li></h3>
+<p>      The value of the <code class="xa">xlink:title</code> attribute must be unique across all <code class="xe">&lt;cellml:import_model&gt;</code> elements contained in the parent <code class="xe">&lt;cellml:model&gt;</code> element.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">xlink:href</code> attribute</strong>
+<ul><li></p>
+<p>      The value of the <code class="xa">xlink:href</code> attribute must be a valid <a href="http://www.ietf.org/rfc/rfc2396.txt">Uniform Resource Identifier</a>.</p>
+<p>    </li></ul></li></ol></p>
+<p><h3><a name="sec_importing_models_processor_rules">9.5&nbsp;&nbsp;Rules for Processor Behaviour</a></h3></p>
+<p><h4><a name="sec_treatment_imported_models">9.5.1&nbsp;&nbsp;Treatment of imported models</a></h4></p>
+<p><p class="text">
+CellML processing software must include the imported models in the current model.  Values of every <code class="xa">name</code> attribute in the imported models must be qualified with the value of the <code class="xa">xlink:title</code> attribute associated with the imported model.
+</p></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Thu Oct 30 16:04:30 NZDT 2003</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

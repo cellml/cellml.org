@@ -1,0 +1,18 @@
+---
+title: "CellML 1.0 API - Historical Documentation"
+description: "Historical documentation of the CellML 1.0 API and its C++ implementation."
+date: "2005-10-21T08:30:00+13:00"
+lastmod: "2012-11-12T10:45:43+13:00"
+url: "/tools/cellml-1.0-api/"
+weight: 10
+ploneType: "Folder"
+plonePath: "/tools/cellml-1.0-api"
+defaultPage: "/tools/cellml-1.0-api/index_html"
+---
+<p>While this code is still in use in the <a href="http://www.cmiss.org/cm">CMISS software</a>, it is no longer supported and the code is no longer available from SourceForge as noted below. The documentation below is maintained for historical reference only. New developers looking to support CellML should take a look at the <a href="http://cellml-api.sourceforge.net">Auckland CellML DOM API implementation</a>.</p>
+<h3>Historical information</h3>
+<p>The C++ code is available through the <a href="http://sourceforge.net/cvs/?group_id=75900">SourceForge CVS</a> system - this page       has good instructions on how to use the anonymous pserver to check out the       source code. You can also download gzipped tarballs of the source from the       file release page, with the most recent version available under the       libcellml-c++ package on the <a href="http://sourceforge.net/projects/cellml">summary</a> page and older       versions under the <a href="http://sourceforge.net/project/showfiles.php?group_id=75900">File       List</a>.</p>
+<p>To build the API library, you need to point the Makefile at a recent       version of the <a href="http://xml.apache.org/xerces-c/">Xerces-C</a> XML parser from the <a href="http://www.apache.org/">Apache</a> <a href="http://xml.apache.org/">XML Project</a> (&gt;= version 2.2.0).</p>
+<p>The Solver example application in       cellml_api/c++/samples/Solver is a good example to look at. This example program takes in       a CellML model file, validates it, and writes out a FORTRAN version of the       mathematics. This example might be useful for anyone trying to get their       software to import CellML and convert the mathematics into a format you       can use. In the future, I'll be trying to add a few more example       applications - so I'm open to any suggestions.</p>
+<p>I currently have success building the API library and the       Solver example (and Xerces-C) under Linux (egcs-2.91.66, gcc       2.96 and 3.2) and IRIX 6.5 (MIPSpro Compilers: Version 7.3.1.3m), and AIX       5.1 (using the AIX compilers).</p>
+<p>I have now added an <a href="generate-solver-example/" target="_self"> example application</a> which will generate a FORTRAN       program from a CellML model which will integrate the ordinary differential       equations given in the model using the        <a href="http://www.unige.ch/math/folks/hairer/software.html">RADAU</a> stiff integrator.</p>

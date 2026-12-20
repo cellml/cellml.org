@@ -1,0 +1,23 @@
+---
+title: "Using the import feature of CellML 1.1 to reuse existing models"
+date: "2009-11-12T11:20:00+13:00"
+lastmod: "2009-11-23T13:52:01+13:00"
+url: "/community/case-studies/jonna-terkilsen/"
+weight: 7
+ploneType: "Document"
+plonePath: "/community/case-studies/jonna-terkilsen"
+---
+
+<p><img class="image-left" src="../../../assets/images/casestudypix/jonna60px" alt="null" /></p>
+<h3>Describing heart cells</h3>
+<p>Jonna Terkildsen completed her Masters thesis at the <a class="external-link" href="http://www.bioeng.auckland.ac.nz/">Auckland Bioengineering Institute</a>, <a class="external-link" href="http://www.auckland.ac.nz/uoa/">The University of Auckland</a> and has recently started her PhD. Jonna has created a number of case-studies demonstrating the use of the import feature of CellML 1.1. One such case study is the coupling of three existing published mathematical models of rat heart cell function (an electrophysiology model (<a class="external-link" href="http://models.cellml.org/exposure/86176461785bd2f43aa15156b7f18c23">Pandit et al.</a>, <em>Biophysical Journal</em> 81:3029-3051, 2001), a model of cellular calcium dynamics (<a class="external-link" href="http://models.cellml.org/exposure/0e319a9866993063d53daaf4ac5dc513">Hinch et al.</a>, <em>Biophysical Journal</em> 87:3723-3736, 2004) and a mechanics model (<a class="external-link" href="http://models.cellml.org/exposure/d3849e5de91b0b94de79c30548a44a79">Niederer et al.</a>, <em>Biophysical Journal</em> 90:1697-1722, 2006)) to produce a single, detailed, accurate electomechanic cell model&nbsp;(<a class="external-link" href="http://models.cellml.org/exposure/dc41492907be226d7e15fc9dc925d3e7">Terkildsen et al.</a>,&nbsp;<em>Experimental Physiology 93</em>:919-929, 2008).&nbsp;</p>
+<p style="text-align: center;"><img class="image-inline" src="../../../assets/images/casestudypix/pandit-2001_460px" alt="null" /></p>
+<p style="text-align: center;">Schematic of the Pandit 2001 model.</p>
+<p>&nbsp;</p>
+<h3 class="Subheading">The pros and the cons of reusing existing models</h3>
+<p>Using the import feature of <a class="external-link" href="../../../specifications/cellml_1.1/">CellML 1.1</a>, Jonna was able to couple the models together – and in doing so demonstrated the advantages and disadvantages associated with the process of model reuse. On the one hand she was able to use existing work and develop it further, while on the other the process of combining models required a degree of adaptation – such as units conversion, and maintaining consistency between variable names.</p>
+<p style="text-align: center;"><img class="image-inline" src="../../../assets/images/casestudypix/terkildsen_2008_700px.png" alt="null" /></p>
+<p style="text-align: center;">Schematic of the Terkildsen 2008 model, a coupling of three different models using CellML 1.1 import functions.</p>
+<p>&nbsp;</p>
+<h3 class="Subheading">Applying similar techniques to describe cardiovascular circulation</h3>
+<p>Jonna has also implemented the 1992 Guyton Cardiovascular Circulation model in CellML – both CellML 1.0 and CellML 1.1. This large model was implemented as a central Circulation Dynamics model, the behaviour of which is influenced by 20 modules. These modules each represent a separate physiological subsystem (for example, the dynamics of the kidney, electrolytes and cell water, thirst and drinking, hormone regulation, autonomic regulation, cardiovascular system) and these feedback on the central circulation model. The 20 modules were coded up as <a class="external-link" href="http://models.cellml.org/cardiovascular_circulation">separate CellML models</a>&nbsp;and also combined into a&nbsp;<a class="external-link" href="http://models.cellml.org/workspace/guyton_2008">complete model</a>.&nbsp;</p>

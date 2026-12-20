@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This CellML file was generated on 27/05/2008 at 11:02:59 at a.m. using:
+
+COR (0.9.31.955)
+Copyright 2002-2008 Dr Alan Garny
+http://COR.physiol.ox.ac.uk/ - COR@physiol.ox.ac.uk
+
+CellML 1.0 was used to generate this model
+http://www.CellML.org/
+-->
+<model name="submodel" cmeta:id="submodel" xmlns="http://www.cellml.org/cellml/1.0#" xmlns:cellml="http://www.cellml.org/cellml/1.0#" xmlns:cmeta="http://www.cellml.org/metadata/1.0#">
+ 
+   <units xmlns="http://www.cellml.org/cellml/1.0#" name="uM">
+      <unit units="mole" prefix="micro"/>
+      <unit units="liter" exponent="-1"/>
+   </units>
+   <units xmlns="http://www.cellml.org/cellml/1.0#" name="per_second">
+      <unit units="second" exponent="-1"/>
+   </units>
+   <units xmlns="http://www.cellml.org/cellml/1.0#" name="uM_per_second">
+      <unit units="uM"/>
+      <unit units="per_second"/>
+   </units>
+   <units xmlns="http://www.cellml.org/cellml/1.0#" name="per_uM_per_second">
+      <unit units="uM" exponent="-1"/>
+      <unit units="per_second"/>
+   </units>
+   <component xmlns="http://www.cellml.org/cellml/1.0#" name="firstComponent">
+      <variable name="t" units="second"/>
+      <variable name="A" units="uM" initial_value="2"/>
+      <variable name="B" units="uM" initial_value="3"/>
+      <variable name="C" units="uM" initial_value="0" public_interface="out"/>
+      <variable name="kf" units="per_uM_per_second" initial_value="0.15"/>
+      <variable name="kb" units="per_second" initial_value="0.5"/>
+      <variable name="J" units="uM_per_second"/>
+      <math xmlns="http://www.w3.org/1998/Math/MathML">
+         <apply>
+            <eq/>
+            <ci>J</ci>
+            <apply>
+               <minus/>
+               <apply>
+                  <times/>
+                  <ci>kf</ci>
+                  <ci>A</ci>
+                  <ci>B</ci>
+               </apply>
+               <apply>
+                  <times/>
+                  <ci>kb</ci>
+                  <ci>C</ci>
+               </apply>
+            </apply>
+         </apply>
+         <apply>
+            <eq/>
+            <apply>
+               <diff/>
+               <bvar>
+                  <ci>t</ci>
+               </bvar>
+               <ci>A</ci>
+            </apply>
+            <apply>
+               <minus/>
+               <ci>J</ci>
+            </apply>
+         </apply>
+         <apply>
+            <eq/>
+            <apply>
+               <diff/>
+               <bvar>
+                  <ci>t</ci>
+               </bvar>
+               <ci>B</ci>
+            </apply>
+            <apply>
+               <minus/>
+               <ci>J</ci>
+            </apply>
+         </apply>
+         <apply>
+            <eq/>
+            <apply>
+               <diff/>
+               <bvar>
+                  <ci>t</ci>
+               </bvar>
+               <ci>C</ci>
+            </apply>
+            <ci>J</ci>
+         </apply>
+      </math>
+   </component>
+   
+  
+</model>

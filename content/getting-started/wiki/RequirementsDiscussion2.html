@@ -1,0 +1,288 @@
+---
+title: "RequirementsDiscussion2"
+date: "2004-03-02T16:16:46+13:00"
+lastmod: "2004-03-02T16:16:46+13:00"
+url: "/getting-started/wiki/RequirementsDiscussion2/"
+weight: 32
+ploneType: "Document"
+plonePath: "/getting-started/wiki/RequirementsDiscussion2"
+---
+<p>This document pre-dates this wiki development bowl, so it wasn't intended to make reference to other pages here.</p>
+<p>What this is about</p>
+<blockquote>
+<p>The aim is to develop tools for CellML and the Physiome project.  While there are some that are in development, the process has so far highlighted two areas that need more attention:</p>
+<ol class="arabic simple">
+<li>Use-cases.   The requirements for various tools has been refined over time as we get a better idea on what is needed.  The initial requirement &quot;to visualize CellML models&quot;, &quot;evolve physiome language/data systems&quot;, and &quot;to design databases&quot; has been pulled out into many different use cases we wish to solve.</li>
+</ol>
+<ol class="arabic simple">
+<li>As we begin to implement particular solutions, we come across areas in the core architectures that need to be 1) re-addressed, or 2) researched and defined.  This has been the focus of CellML language evolution, and research into ontology languages and meta-modelling architectures.</li>
+</ol>
+</blockquote>
+<p>Overview of general requirements</p>
+<blockquote>
+<p>Here I give a small breakdown of the most important refinements of the general requirements.</p>
+<p>Rendering CellML models</p>
+<blockquote>
+<p>This has been broken down into</p>
+<ol class="arabic simple">
+<li>interpreting components and variables as biological entities, i.e. : associating these constructs with some biological type.</li>
+</ol>
+<ol class="arabic simple">
+<li>representation language for particular states.  This would represent values for parameters such as flux, concentration, potential differences etc.  This becomes part of the thread for representing simulation data, and intermediate model representation.  A result of this representation language is a serialized form of <em>renderings</em> that can be associated with a model.  In a more compact form we are saying &quot;a rendering of the mathematical model(i.e. a cellml file) to a rendering of various biological states that the mathematical model might happen to be encompassing.&quot;</li>
+</ol>
+<ol class="arabic simple">
+<li>integration of structure constructs for use in 1D, 2D, and 3D interfaces.  FieldML is an obvious mindset to start in, since it is used to represent 3 dimensional structures of anatomy.  However, we will not want to influence the development of FieldML at all - its intention is not for solving our rendering requirements.  There is likely to be some other intermediate model that uses FieldML constructs in those places that map directly to use of those structures.</li>
+</ol>
+</blockquote>
+<p>Physiome language and data systems</p>
+<blockquote>
+<ul class="simple">
+<li>public and editorial interfaces to physiome databases.</li>
+<li>databases include<ul>
+<li>hierarchies/graphs of concepts</li>
+<li>images, cmiss files, descriptions etc - as already exist.</li>
+</ul>
+</li>
+<li>we have settled on the use of ontologies to represent concept relationships(properties), and specifically, we have chosen the OWL-DL language.</li>
+<li>interfaces for public and reviewers is through web interfaces.  Ontology editors can use a web interface or ontology editing tools.</li>
+</ul>
+</blockquote>
+<p>Database design</p>
+<blockquote>
+<p>At the moment a model comes from a serialised form in a 'cellml/xml' file, but once we start using database repositories then the main interface will likely become various interfaces, such as db queries, RPC calls, exchange syntaxes(such as 'cellml/xml').  The use cases for where and how to obtain or add and modify a model are necessary.  This use-case suggests we should start stepping outside of the XML mindset CellML is currently in; here XML exchange syntax simply becomes another requirement.  I think we should be thinking within a layered modelling architecture with an abstract syntax (see later).</p>
+<p>Another consideration with this database requirement is the entry of the ontologies, i.e. these are themselves a strcuture and langauge for databases with inference capabilities.  An example would be RDF query languages used with a database of individuals defined in an OWL ontology.</p>
+<p>We need to sort out the requirements of a database, these probably include answers to</p>
+<ul class="simple">
+<li>can represent the form of the language used to define the data structures so that no there is no loss of semantic value when the data is interpreted.  This is not so clear like this, but imagine that a particular language, say CellML, has semantics defined in an ontology or similar framework - it is not necessary to also include representations of these semantics, but instead maintain the constructs of CellML and the rules that relate them.</li>
+<li>do query languages such as SQL and OODB(usually via path query systems) have a relevant interpretation for our languages.</li>
+<li>interfaces for adding, removing, finding, navigating, annotating, updating - etc - i.e., what are the things we want to be able to do with it</li>
+<li>maintenance - backups, mirrors, operating systems etc</li>
+</ul>
+</blockquote>
+</blockquote>
+<p>Where this has taken us</p>
+<blockquote>
+<p>CellML typing</p>
+<blockquote>
+<p>A general requirement is to bring a sense of typing to CellML.  Initially proposed w.r.t rendering, but is really part of the bigger requirement of building in &quot;levels of modelling&quot;, &quot;inference interfaces&quot;, and &quot;Object oriented Programming(OOP) interfaces&quot;.  We have ended up with some examples of where this sense of typing is going to be important.</p>
+<ul class="simple">
+<li>rendering - as explained already.</li>
+<li>binding of constructs into the &quot;levels of modelling&quot;.</li>
+<li>inference through tools such as ontology query facilities.</li>
+<li>OOP interfaces - such as used by model editor tools, APIs etc.</li>
+<li>mechanisms for model developers to create library systems and domains of specialization.</li>
+</ul>
+<p>The explicit form of this typing, i.e. what the language constructs look like, is not clear yet, but there are a few requirements</p>
+<ul class="simple">
+<li>fits into the CellML language</li>
+<li>can be interpreted within the OWL-DL framework</li>
+<li>can be interpreted within OOP constructs</li>
+<li>allows modellers to have some process for merging type systems.</li>
+</ul>
+</blockquote>
+<p>Ontologies</p>
+<blockquote>
+<p>We are certain that we want to integrate the intention and math of ontologies into our modelling languages environment, but we are not so clear exactly what this will look like on paper - e.g. as structures in a DB, or in serialized XML form.</p>
+<p>OWL-DL is the best candidate so far for an ontology language and framework to use.  The philosophy and path of the w3c group responsible for evolving it is certainly in line with ours.  The integration of the exchange syntax still needs to be thought out some more as it has some implications on the <em>completeness</em> of the current 'CellML/XML' specification(see section on CellML exchange syntax and following requirements).</p>
+<p>General requirements so far for ontology</p>
+<ul class="simple">
+<li>We use OWL-DL as our ontology language - i.e. adopting both its language constructs and exchange syntax(RDF/XML).</li>
+<li>Experts in domains other than computer-science should not need to understand how to build ontologies, but should be intimately involved in the knowledge acquisition process - i.e the process of capturing the information required to build concepts and interfaces for reviewing and annotating areas that need work.</li>
+<li>A resolution of what the RDF/XML exchange syntax means for the CellML/XML specification.  CellML/XML can be interpreted as RDF/XML instances of an OWL ontology.  The CellML/XML specifications are sound in this respect, but not complete - i.e. there are ways of writing out the same information in different XML constructs(differences range from minor to major) but still be describing the same RDF graph.  Note : the RDF graph is the normative form of an RDF document, whether it is based on a schema extension or not.</li>
+<li>CellML constructs are to be represented in the ontology, but we need to make sure that their interpretation in the domain of OOP or serialization for exchange with simulation engines is unambiguous - i.e. that we are not interpreting ontological constructs in an incorrect fashion, all interpretation schemas need to be built into the ontology.</li>
+<li>Ontologies are an option for a database technology, which is a requirement of ours (see database design)</li>
+</ul>
+<p>The following is a blurb written for the web-ontology group - they requested a short description of how we are using OWL</p>
+<p>What we are doing :</p>
+<p>We have developed(and are still evolving) a representation language for the mathematical modelling of biological systems.  Two resources for information about this are :</p>
+<ol class="arabic simple">
+<li>CellML main site – <a class="reference" href="../../../">http://www.cellml.org/</a></li>
+<li>IUPS Physiome project - <a class="reference" href="http://www.bioeng.auckland.ac.nz/physiome/physiome.php">http://www.bioeng.auckland.ac.nz/physiome/physiome.php</a></li>
+</ol>
+<p>Both these aspects of our work will benefit from a formal semantic representation.  For the first domain, semantic representation languages help us to provide a formal metamodel description of our language, and therefore a more structured environment and toolset in which to evolve it.  If you get into the spec for CellML at all, it’s pretty obvious that constructs such as ‘reaction’ need to be pushed into a different level and also semantic relationship than they currently are in the base language.  Within the second domain, i.e. the IUPS Physiome project, it is obvious how a formalization of the concepts there would benefit the project, especially as we integrate Physiome data into toolsets and the modelling language itself.</p>
+<p>Why we chose OWL :</p>
+<ul class="simple">
+<li>Based on description logics, which we feel is a natural way for us to describe our concepts and relations.</li>
+<li>Extends RDF/RDF-S, which we are already using in CellML.  Sidenote : I am particularly pleased to see the RDFS(FA) branch that the Manchester group have formed.</li>
+<li>Is focused on machine operability – i.e. computationally attractive for developing or integrating reasoning tools, interpretation into exchange syntaxes that we already know how to process at various levels.</li>
+<li>People do seem to be building tools around it</li>
+<li>Promotes ontology integration and sharing – in this context we will be working closely with BioPAX to integrate their domain of biochemical pathways with ours on mathematical modelling of biological systems.  We are starting similar initiatives with other groups – so I guess it provides a common interpretation and communication language for us at many levels, not just databases.</li>
+</ul>
+<p>Where are we at with OWL :</p>
+<ul class="simple">
+<li>Still comparing the language architecture of OWL with that of OMG’s levelled architecture that starts with MOF.  The viewpoint here is from the software design perspective, I’m not suggesting we are looking at OMG for semantic representation, but do value their perspective on modelling language architectures for software development.</li>
+<li>Trying to think how one can move “elegantly” through the levels  IDE(Modelling tools) &lt;-&gt; OWL AS+S &lt;-&gt; RDF/XML – i.e. the exchange form of OWL is useful for between application data exchange, but seems very messy in terms of this need to break frames down into triples to interpret it and then build them back up again.</li>
+<li>Exporting OWL from bioengineering modelling tools that we are developing for users to more easily design and define mathematical models of biological systems.  These tools aren’t currently ready to be released – but they will be open source when they are.</li>
+</ul>
+</blockquote>
+<p>CellML exchange syntax</p>
+<blockquote>
+<p>Is there a requirement for there to be only one form of an CellML/XML exchange form?  This question is a result of trying to resolve the RDF/XML interpretation of CellML.  There is a useful argument in that building schemas for a language that can have multiple forms becomes non-trivial, and certainly is the case for the different forms of RDF/XML.  Personally, I am finding it hard to find anything positive about this multiple form business, and at the moment it is the problem that most pushes me away from RDF/XML and hence OWL/XML representations.</p>
+<p>Aside from this OWL problem, there are some clearer issues with CellML/XML.</p>
+<ol class="arabic simple">
+<li>We see a more general modelling description language forming that includes <em>ontologies</em> and <em>levels of modelling</em>.  CellML/XML would become a subset of this.</li>
+</ol>
+<ol class="arabic simple">
+<li>CellML/XML has some untidiness for application developers. While this is gradually improving, operability for application developers is one of the most important requirements.</li>
+</ol>
+<ol class="arabic simple">
+<li>As a result of these two issues, we are required to step back and address this modelling language environment as more than the development of a simple exchange syntax.  The introduction of typing and semantics, and a template oriented 'import' construct in the CellML 1.1 specification, leads us towards thinking in similar ways to other language development efforts, notably OWL and OMG(MOF framework).  In this realm we are interested in building some formal abstract syntax and semantics within a layered architecture, such as the L4 system that MOF is part of (see section on abstract syntax and formal architecture).</li>
+</ol>
+</blockquote>
+<p>Leveraging existing standards</p>
+<blockquote>
+I think we need to change our view on &quot;leveraging existing standards&quot; a bit.  This seems to imply that 1) there is a solution to our problems that is now a standard, and 2) that the syntax, usually XML, is what we should use.  I'd rather place emphasis on clarifying the requirements of our modelling representation language(s) and looking to see what groups of people around the world are forging out niches in the various areas.  We then look at their workflows and toolsets and think about how either 1) adopting them, or 2) becoming part of them would benefit.  Another mistake that is easily made is adopting a standard and misinterpreting it - instead it is more useful to try a standard through some use - e.g. implementing code, solving some problems, and get a feel for whether it serves the purpose we thought it did.  Using other tools developed to interpret the standard can give you insight into proper usage and interpretation.  Examples : implementing a custom interpreting  function of ontological frames without putting in place formal constructs that demonstrate it's soundness and utility.  Using xml structures to hold data where they are not intended to - e.g. attribute names that have another level of data formatted into them -  'variable_1' comes to mind.</blockquote>
+<p>CellML general evolution</p>
+<blockquote>
+<p>The previous section was mainly concerned with the CellML syntax side of things - but dissolved into some thoughts on language development architectures, so is partly relevant to this section too.  Other requirements then in here, aside from the language architecture are</p>
+<ol class="arabic">
+<li><p class="first">Integration of FieldML from a modelling point of view - i.e. NOT a rendering point of view.  Many examples of this, here are some obvious ones that have come up recently :</p>
+<blockquote>
+<ol class="arabic simple">
+<li>Continuum modelling of cell models at tissue level - e.g. activation of sheets of myocardial cells</li>
+</ol>
+<ol class="arabic simple">
+<li>Cancer therapy modelling - i.e. tumours as aggregations of instances of cell models that behave according to various models of drug action on the biochemical pathways of the cells.</li>
+</ol>
+<ol class="arabic simple">
+<li>Wound healing, again spatial and temporal domains over which some kind of continuum representation of an entity is useful - in this case I am thinking of Dawn Walker and Steve Wood's work where spatial distribution and strucure of the cells is important as is the Ca++ concentration field.</li>
+</ol>
+<ol class="arabic simple">
+<li>Everything that Andre(David) is doing :-)</li>
+</ol>
+</blockquote>
+</li>
+</ol>
+<ol class="arabic simple">
+<li>Evaluation of the current set of MathML structures we use - are they enough still?</li>
+</ol>
+<ol class="arabic simple">
+<li>Units ontology - while this is part of the greater intention of ontologies - i.e. specialized domains of types - it is still a requirement to address <em>units</em> again in CellML.  I'm not too clear on how this reflects on the current <em>units</em> spec for CellML, I need Poul to elaborate on what he was thinking.</li>
+</ol>
+</blockquote>
+<p>Abstract syntax and formal architecture</p>
+<blockquote>
+<p>I personally feel there is a requirement for a formal language architecture to be established.  As mentioned in the exchange syntax section we might benefit from following the L4 system adopted by OMG and now OWL, along with an abstract syntax and semantics specification such as that of OWL.  If we are to use OWL for our core description environment, and we resolve the exchange syntax issues, then we may be able to use the OWL abstract syntax and semantics to describe our modelling language environment.  There is nothing stopping us adding more layers to the L4 system.</p>
+<p>The benefits of this approach is that we</p>
+<ul class="simple">
+<li>have a formal way to introduce and define new language elements</li>
+<li>show a formal evolution of the language and maintain an environment in which language evolution is understood and expected.</li>
+<li>can more easily integrate other languages/schemas such as OWL, MOF, OOP, DB-schemas etc.</li>
+<li>become less constrained by &quot;thinking in XML&quot;.</li>
+</ul>
+</blockquote>
+<p>Levels of modelling</p>
+<blockquote>
+<p>We have a vision of &quot;<em>levels of modelling</em>&quot;:LevelsOfModelling.pdf .  These levels are:</p>
+<p>Conceptual -- writing down in English what you wish to represent</p>
+<p>Mathematical -- classes, types etc - the process of representing concepts within a useful syntax.  We can conceptualize processes, regions etc at this level.</p>
+<p>Formulation -- instances - now we have connections in the CellML sense, i.e. explicit relationships between instances.</p>
+<p>Computation -- implementation of actual computation - eg : CMISS, SIMULINK - requires import libraries/CellML API.</p>
+<p>Perhaps the line between Mathematical and Formulation is a little fuzzy.  One of the most important requirements is to enable people to represent what they want in the most natural way to them - i.e. do not restrict them in the way they can conceptualize and realize their models.  In the recent Physiome paper I replaced all this with:</p>
+<p>Roles and  representation</p>
+<blockquote>
+<p>Modelling biological systems involves at least three key roles:</p>
+<ol class="arabic simple">
+<li>Biologist –  represents biological systems using terms from the biological domain.</li>
+<li>Mathematician – represents the mathematical formulations of the biological system.</li>
+<li>Computer scientist/engineer – helps develop representation languages that represent mathematical formulations as structures interpretable by software, for example abstractions of biological and mathematical entities, mathematical relationships and rules for their interpretation.</li>
+</ol>
+<p>To provide an effective interplay between these roles, we need particular tools for representing and interpreting the data generated.  Producing these representations is one of the roles of the computer scientist/engineer, i.e. to provide tools and structures that not only provide for the biologists and mathematicians, but also provide for the machine processing of data in simulations, inference engines, and databases.</p>
+<p>One set of tools the Physiome group is developing are visual editors.  Visual building blocks and interfaces are a very natural way for biologists and mathematicians to build concepts, navigate libraries, and interpret models (Fig 1.).  To develop a framework for building toolsets, the computer scientist needs to develop machine interpretable representations of what modelers are describing.  To do this, we have been using the representation languages :</p>
+<ol class="arabic simple">
+<li>CellML – a modelling description language (<a class="reference" href="../../../">http://www.cellml.org</a>).</li>
+<li>OWL – an ontology reprepresetation language specified by the W3C web Ontology Group</li>
+</ol>
+</blockquote>
+</blockquote>
+<p>Object oriented programming interfaces</p>
+<blockquote>
+<p>In the CellML language there is a strong emphasis on using computer science based language constructs such as variables, abstraction, encapsulation, interfaces, etc.   The result of this are structures that have elegant and useful representations in the programming environment.  We need to maintain this mindset, especially now that we are moving into areas such as <em>import</em> and <em>typing</em>.  One characteristic of using formal language architectures to define our language is that there is a community of people who have similar requirements to us.  i.e.</p>
+<ul class="simple">
+<li>unambiguously define object oriented software architectures</li>
+<li>remain programming language independent</li>
+<li>think across all programming applications - e.g. databases, API design, remote object and procedure systems, language evolution, etc.</li>
+</ul>
+<p>Given this kind of philosophy, we need to make sure whatever language system we end up with allows us to interpret structures in this context where it is useful or intended to do so.  Why this is particularly relevant now is that some methods of building ontology data make it difficult to interpret in a way suitable for defining object oriented constructs.    This is discussed a little more in the ontologies section.</p>
+</blockquote>
+<p>Model validation</p>
+<blockquote>
+<p>There are many faces to validating a CellML model.  If it is represented in XML we can validate the wellformedness and conformance of its structure.  Independent of it's representation syntax we can validate if it is valid according to the rules of the language - such as the dimensions of connected variables, the connectivity between encapsulated components, etc.  Following this we move up through the <em>levels of modelling</em>, i.e. we have valid the model within its immediate definition of form, but now we'd like to validate it at the mathematical and biological levels.  A couple of examples might help make this clearer :</p>
+<ol class="arabic simple">
+<li>quasi-steady state approximation, along with its mathematical and biological assumptions.</li>
+</ol>
+<ol class="arabic simple">
+<li>valid participants in a reaction, and valid representation - i.e. given steady state approximation is ok, is it reversible?</li>
+</ol>
+<ol class="arabic simple">
+<li>connections between particular biological components considered incorrect</li>
+</ol>
+<ol class="arabic simple">
+<li>need to add many more examples here</li>
+</ol>
+<p>The rules for such validation are expected to be represented in the ontolgy data.  Some of these rules will be fundamental principles of math and biology, others may have more to do with maintaining interpretable modelling abstractions, such as the interpretation of a particular membrane compartment that can be re-used in other models.</p>
+<p>There are also other axes of validation.  Considering many of these models come from publications, there are other potential errors.</p>
+<ol class="arabic simple">
+<li>the mathematics in the paper was presented incorrectly - i.e. the math did not match the graphs(in so many words).</li>
+</ol>
+<ol class="arabic simple">
+<li>the mathematics simply does not work</li>
+</ol>
+<p>As a result of using models from publications, new ones are likely to be produced that contain perhaps more accurate mathematical constructs, or correct misused constructs.  Such changes are necessarily a new model and potentially a new publication, but there is at least a requirement to reference or be able to infer that this new model was based on other particular models.</p>
+</blockquote>
+</blockquote>
+<p>Tools</p>
+<blockquote>
+<p>Most of the requirements above point towards various kinds of tools being necessary or produced.  So far we have :</p>
+<ol class="arabic simple">
+<li>Modelling languages - i.e. the languages we use for representing the models, ontology data, exchange formats etc.</li>
+</ol>
+<ol class="arabic simple">
+<li>Model repository - in particular</li>
+</ol>
+<blockquote>
+<ul class="simple">
+<li>database technologies</li>
+<li>workflow tools</li>
+</ul>
+</blockquote>
+<ol class="arabic simple">
+<li>Interfaces for simulation</li>
+</ol>
+<blockquote>
+<ul class="simple">
+<li>APIs<ul>
+<li>CMISS</li>
+<li>Matlab</li>
+</ul>
+</li>
+<li>web interfaces for running simulations and viewing results</li>
+</ul>
+</blockquote>
+<ol class="arabic simple">
+<li>Visualization of models</li>
+</ol>
+<blockquote>
+<ul class="simple">
+<li>simple - for navigation, model checking - leads towards the editor toolset</li>
+<li>graphical - see rendering of CellML requirement</li>
+</ul>
+</blockquote>
+<ol class="arabic simple">
+<li>General APIs</li>
+</ol>
+<blockquote>
+<ul class="simple">
+<li>for programmers<ul>
+<li>C++</li>
+<li>python</li>
+<li>java</li>
+<li>etc</li>
+</ul>
+</li>
+</ul>
+<p>General APIs can be thought of as the most direct representation of the modelling language constructs as programming objects along with some interfaces for I/O, one of which will be reading and writing serialized exchange forms.  So far XML has influenced us quite heavily, and so we do think of DOM like interfaces to the language constructs.  I think this is a useful interface to mixin at some points, but should not be a defining aspect of the language.  If we find constructs such as parent and sibling pointers being useful, and they already seem so with things such as encapsulation, then we should make them part of our primary language structures and not rely on something like XML providing these for us.</p>
+</blockquote>
+</blockquote>
+<p></p>
+

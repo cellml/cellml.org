@@ -1,0 +1,56 @@
+---
+title: "2004_tenTusscher/components"
+date: "2007-07-02T14:31:28+12:00"
+lastmod: "2007-07-02T14:31:28+12:00"
+url: "/Members/andre/andre-s-model-repository/2004TenTusscherComponents/"
+weight: 9
+ploneType: "Document"
+plonePath: "/Members/andre/andre-s-model-repository/2004TenTusscherComponents"
+---
+<p>All the individual components of the model. All models import <tt class="docutils literal"><span class="pre">../../common/units.xml</span></tt> to define required units. All these models define a single top-level (encapsulation) component which can be imported and used to set parameter values, get calculated values, and access values from encapsulated gating components. Ideally the gating components would be separated out into their own models, but I haven't gone that far yet.</p>
+<dl class="docutils">
+<dt>cellml/models/2004_tenTusscher/components/Cai.xml</dt>
+<dd>The calcium dynamics for both intracellular space and SR.</dd>
+<dt>cellml/models/2004_tenTusscher/components/IbCa.xml</dt>
+<dd>Background Ca current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/IbNa.xml</dt>
+<dd>Background Na current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/ICaL.xml</dt>
+<dd>L-type Ca current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/IK1.xml</dt>
+<dd>Inward rectifier K current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/IKr.xml</dt>
+<dd>Rapid delayed rectifier K current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/IKs.xml</dt>
+<dd>Slow delayed rectified K current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/INaCa.xml</dt>
+<dd>NCX current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/INaK.xml</dt>
+<dd>Na-K current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/INa.xml</dt>
+<dd>Fast Na current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/IpCa.xml</dt>
+<dd>Plateau Ca current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/IpK.xml</dt>
+<dd>Plateau K current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Ito-components.xml</dt>
+<dd>All the transient outward current components: a generic current component; the activation (r) gate; the epicardial &amp; M variant of the inactivation (s) gate; and the endocardial variant of the s gate.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Ito-endo.xml</dt>
+<dd>The endocardial specific variant of the transient outward current. Imports the generic current, r gate, and endocardial s gate components from <tt class="docutils literal"><span class="pre">Ito-components.xml</span></tt> and defines the encapsulation hierarchy for the current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Ito-epi.xml</dt>
+<dd>The epicardial specific variant of the transient outward current. Imports the generic current, r gate, and epicardial s gate components from <tt class="docutils literal"><span class="pre">Ito-components.xml</span></tt> and defines the encapsulation hierarchy for the current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Ito-M.xml</dt>
+<dd>The mid-myocardial specific variant of the transient outward current. Imports the generic current, r gate, and mid-myocardial s gate components from <tt class="docutils literal"><span class="pre">Ito-components.xml</span></tt> and defines the encapsulation hierarchy for the current.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Jleak.xml</dt>
+<dd>Ca leak flux from SR into cytosol.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Jrel.xml</dt>
+<dd>Ca release flux from the the SR into the cytosol.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Jup.xml</dt>
+<dd>Ca uptake from the cytosol into the SR.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Ki.xml</dt>
+<dd>Intracellular K dynamics.</dd>
+<dt>cellml/models/2004_tenTusscher/components/Nai.xml</dt>
+<dd>Intracellular Na dynamics.</dd>
+</dl>
+<p></p>
+

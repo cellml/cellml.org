@@ -1,0 +1,91 @@
+---
+title: "ABI CellML meeting minutes 2009-11-25"
+date: "2009-11-25T14:10:00+13:00"
+lastmod: "2009-12-02T13:07:51+13:00"
+url: "/community/meeting/minutes/2009/11.25/"
+weight: 47
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/11.25"
+---
+<p>Present: Andrew Miller, Catherine Lloyd, James Lawson, [students], Peter Hunter, Tommy Yu, Justin Marsh, Adam Reeve, Randall Britten, Dougal Cowan, Poul Nielsen</p>
+<p>Apologies: Geoff Nunns</p>
+<h3>Last week's action items:</h3>
+<p><b>1) James to give Dougal a xul template for SVG sessionprs</b></p>
+<ul>
+<li>Done.</li>
+</ul>
+<p><b>2) Tommy to create an aggregated workspace commit RSS after PMR2 0.2 is deployed</b></p>
+<ul>
+<li>Tommy will do this after the release. See <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1305">Tracker Item 1305</a>.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b><span class="Apple-style-span">1) (James) Terms of use for CellML models and associated content hosted on models.cellml.org</span></b></p>
+<ul>
+<li>James reported that the MIRIAM standard requires terms of use/license.</li>
+<li>James raised the issue of people accessing repository assets such as images through a Google&trade; search, and that we need a way to inform people of the need to properly acknowledge these images.</li>
+<li><a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2055">Tracker item 2055</a> is to be used to discuss this issue.</li>
+<li>There was a discussion about which license to use.</li>
+<li>Peter said that we should choose a license and require that models in the repository use that license.</li>
+<li>Peter said that we do not want to restrict use, but we do want to ensure correct acknowledgement. Citations should cite the model in the repository, and also the original paper if applicable.</li>
+<li>Randall suggested that the license/agreement/terms of use could be presented at the time of registration for access to the repository.</li>
+<li>Justin said that the attribution-only Creative Commons license might be suitable.</li>
+<li>Randall suggested that <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2055">Tracker item 2055</a> be emailed to the cellml-discussion mailing list.</li>
+</ul>
+<p><b>Action item 1)</b> James to update Tracker Item 2055 and email a request for comment on this item to cellml-discussion.</p>
+<p><b>2) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has created the exposure rollover feature. Changes can be committed and used to create a new exposure much more easily.</li>
+<li>There was a discussion about testing of PMR2, and where the testing instance will be hosted.</li>
+<li>Tommy said that a testing instance could be up on a VM by Friday.</li>
+<li>Tommy performed a demo of the new features to the meeting:</li>
+<ul>
+<ul>
+<li>The new expire workflow (and there was much rejoicing).</li>
+<li>The new exposure listing in the workspaces.</li>
+<li>Exposure rollover functionality.</li>
+</ul>
+</ul>
+<li>Randall suggested a dual-selection scheme for rolling over exposures, where the user selects both an exposure and a commit from the workspace listing.</li>
+<li>James asked if the workspace listing dates could be changed from "## days ago" to a real date.</li>
+<li>Tommy reported that Mercurial 1.4 is now in PMR2 (will be available when PMR2 v0.2 deployed).</li>
+</ul>
+<p><b>3) Repository contributions update</b></p>
+<ul>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Geoff has been working on the Miles Rubin models together with Prasad to interface the CellML with CMISS.</span></li>
+<li>James has been working on 3 new PKPD models, which are not yet running.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Catherine reported that Jeelean has finished for the year. All of her cell cycle models are finished. Alys Clark and Nic Warren will complete the curation of the Warren et al. lung model.</span></li>
+<li>Geoff has got the Saucerman model working as exported MATLAB code from the CellML model.</li>
+<li>There was a discussion about how to get the Saucerman model working in OpenCell.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Catherine has completed Mathieu Cloutier's second brain metabolism model, which Mathieu&nbsp;has kindly agreed to curate.</span></li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">The summer students - Tessa, Ethan and Mark - have just started and they reported that have been working on a set models of pancreatic beta cells and neurons published by Richard Bertram and his colleagues. The students have picked up the fundamentals of CellML quickly and have already curated at least one model each. James and Catherine are happy with their progress.</span></li>
+</ul>
+<p><b>4) CellML core specs - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>5) Metadata specifications (general, citations, graphing, simulation, other)</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>6) OpenCell development update</b></p>
+<ul>
+<li>Justin reported that OpenCell is now working on Mac OSX 10.6.</li>
+<li><a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2053">Tracker item 2053</a> has been fixed.</li>
+<li>Justin fixed a problem reported by Geoff, that FORTRAN77 output should be limited to 72 characters instead of 80.</li>
+<li>Andrew has been closing off and fixing a number of tracker items.</li>
+<li>Randall called a breakaway to discuss bug priorities for the 0.7 release.</li>
+<li>Randall reported that FORTRAN77 code generation will not be disabled in this release.</li>
+<li>Justin has removed the XML view syntax highlighting in order to make the XML view more usable.</li>
+</ul>
+<p><b>7) CellML API - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>8) cellml.org update</b></p>
+<ul>
+<li>Seven case studies of CellML users have been published within the Community section</li>
+<li>Publication of the reorganised tools section (with the addition of a 'Visualisation and Annotation Tools' subsection and merger of 'CellML Environments' and 'Modelling Environments' sections,) is pending feedback from Sarala and Alyson Lister who are to meet in Newcastle (UK) this week.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">The CellML Project Team pictures are too dark and are being altered by Michael Backhaus to increase contrast.</span></li>
+<li>James is writing a tutorial explaining private interfaces and encapsulation, as this is an aspect of CellML that newcomers often find confusing.</li>
+</ul>
+<p>&nbsp;</p>

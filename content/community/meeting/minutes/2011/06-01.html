@@ -1,0 +1,80 @@
+---
+title: "ABI CellML Meeting Minutes, 1st of June, 2011"
+date: "2011-06-01T13:10:00+12:00"
+lastmod: "2011-06-03T13:55:50+12:00"
+url: "/community/meeting/minutes/2011/06.01/"
+weight: 22
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/06.01"
+---
+<p>Present: Dougal Cowan, Tommy Yu, Mike Cooling, David "Andre" Nickerson, Randall Britten, Poul Nielsen</p>
+<h3>Last week's action items:</h3>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Dougal - update the models that Alan has problems with.</p>
+<ul>
+<li>In progress.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 2:</i></span> Dougal - Look at a solution to the imported models lack of descriptions.</p>
+<ul>
+<li>Solution was decided - a change to the default workspace page with more information</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 3:</i></span> Dougal - look at mediawiki as a solution for the ABI software "book".</p>
+<ul>
+<li>MediaWiki appears to provide all the required features.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) HARMONY report</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Tommy: highlight was speaking with Camille from EBI (who is building their new repository software) about PMR2. Had a discussion about user access control issues, and how PMR2 can provide for these requirements.</li>
+<li>Poul: The EBI group is reluctant to use PMR2 because of Python, they use Java.</li>
+<li>There was a discussion about access control features of PMR2.</li>
+<li>Tommy: the SBML hackathon was enlightening. Used libsbml Python bindings to create a simple SBML viewer - libsbml is straightforward to use.</li>
+<li>Randall: we could put SBML models up on PMR2 using a simple SBML viewer.</li>
+<li>Andre: the reactome project has curators for pathways, we could try to get them to help with curating our pathway models. An XML diff tool is being developed by Ron Henkel, University of Rostock, which can be used to filter history. There is a lot of work being done on ontologies, using them to generate SBGN diagrams and pathway merging.</li>
+<li>Andre: it would be good to try to get CellML to be one of the core standards for COMBINE.</li>
+<li>Mike: we should try to have a strong presence at COMBINE in Heidelberg in early September. Mike will go, Poul might be able to attend some of it, and Andre will try to go.</li>
+</ul>
+<p><b>2) CellML API - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: made another release candidate, fixed the missing file issue.</li>
+<li>Mike: the RC works on Windows, but there is an issue with libxml2. A specific Windows dll should be provided, or clear instructions given.</li>
+<li>Randall: some more extensive examples and tests would be good, such as a numerical integration example.</li>
+<li>Andrew: working 10 hours a week on CellML API maintenance.</li>
+<li>Andrew: looked into crashes in Wine.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about Windows testing issues and machines/VMs for this.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: the release should be made, including clear instructions about libxml2.</li>
+</ul>
+<p><b>3) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: working on a spec for uncertain parameters, a way of representing uncertain parameters. Starting on SED-ML support</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about xpath and imports in CellML - only exposing top-level to the SED-ML, vs. using some sort of virtual document or "flattening" method.</li>
+</ul>
+<p><b>4) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: exposure rollover form has been fixed. A bug to do with the description field has been fixed. Broken navigation listing for workspace logs has been fixed.</li>
+</ul>
+<p><b>5) Repository contributions - update<br /></b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Dougal: have been working on the Friel group models, and need some assistance from the team.</li>
+<li>Randall: Peter suggested a classical model section in the repository, with classic ODE examples. These would be a useful teaching resource.</li>
+<li>Randall: Ting has been experimenting with using PMR2 to store the OpenCMISS tests.</li>
+<li>There was a discussion about result storage and numerical comparison.</li>
+<li>Randall: need to store a canonical result set to compare to.</li>
+</ul>
+<p><b>6) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Tommy: demonstrated the new features of PMR2 - the new math view, sub-repo navigation, and the CellML-simulator view.</li>
+</ul>

@@ -1,0 +1,109 @@
+---
+title: "ABI Meeting minutes 2009-01-07"
+date: "2009-01-13T07:44:15+13:00"
+lastmod: "2009-01-13T11:22:08+13:00"
+url: "/community/meeting/minutes/2009/01.07/"
+weight: 1
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/01.07"
+---
+Present: Randall Britten, Dougal Cowan, Andrew Miller, Catherine Lloyd, Justin Marsh, Poul Nielsen, James Lawson, Adam Reeve, Steve Niederer, Jeelean Lim<br />Apologies: Tommy Yu<br /><br />
+<h3>This week's agenda:</h3>
+1) Cell cycle models &amp; SBML events - how can we represent these in CellML?<br />
+<ul>
+    <li>Catherine outlined the issue of repeating models (particularly cell cycle models) and the SBML solution of events.  There is a tracker item discussing this.</li>
+    <li>Andrew stated that we do not want a procedural aspect to CellML</li>
+    <li>Poul thinks we need to brainstorm ways to solve this problem - he is not convinced events are the best way.</li>
+    <li>Randall suggested that the discussion continue on the <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1543">tracker item</a>.</li>
+    <li>Steve suggested the use of boundary conditions.</li>
+</ul>
+Action item 1.) Everyone to think about a solution to the "events" problem.<br />
+<ul>
+    <li>Poul suggested the use of switches, possible in CellML.</li>
+</ul>
+Action item 2.) Poul to forward the paper on motifs to interested parties.<br /><br />2) CellML summer school tutorial - the writing is underway - can we fix a date for this?<br />
+<ul>
+    <li>Catherine said that the writing on this (by herself, James and Mike) is almost done.</li>
+    <li>Catherine asked when this is required by; Poul thinks the first week of March.</li>
+</ul>
+<br />3) CellML Workshop - please register if you haven't already done so.<br />
+<ul>
+    <li>Catherine again asked that everyone register.</li>
+    <li>Catherine will do one more push for registrations.</li>
+    <li>We need to put together a programme for our day.</li>
+</ul>
+<br />4) CellML API and DAEs, Saucerman, IDA, initial_value attribute etc.<br />
+<ul>
+    <li>Several issues relating to improving the support for DAEs in CellML and the CellML-API have been discussed at a few of the recent meetings and break-away meetings.<br /> </li>
+</ul>
+<ul>
+    <li>
+    <p>Randall had a discussion with Steve yesterday, and wanted Steve to mention his views at the meeting.</p>
+    </li>
+    <li>Steve said there are two issues which he would like changed:</li>
+    <ul>
+        <ul>
+            <li>Code differences - very hard to debug!</li>
+            <li>Random number generator in the method.</li>
+        </ul>
+    </ul>
+    <li>
+    <p>Both of these have already been reported and discussed before (Code differences - <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1475">tracker item 1475</a>; extra random guesses - <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1497">tracker item 1497</a>)</p>
+    </li>
+    <li>Randall mentioned that a way may have been found around the problem, experimental code to do with the 99 random guesses.</li>
+    <li>Poul asked why we need the 99 random guesses</li>
+    <li>Andrew explained the need for the solver to have the 99 random guesses.</li>
+    <li>
+    <p>Steve also prefers the use of initial values for algebraic state variables of DAEs, which is one of the approaches suggested in previous discussions. He also thinks that the random number generator should be removed.  He stated that he thinks the user should be able to choose which trajectory the model follows, so that the user can match their experimental results from the range of possible trajectories.  There was an extended discussion around the problems of both the random guess and initial value approaches.<br /></p>
+    </li>
+    <li>Randall asked if people test how sensitive their models are to initial conditions.</li>
+    <li>Randall agrees that picking initial values is the most practical method, but that it is useful to know when a model lacks information.</li>
+    <li>Poul said that he doesn't think the random guesses approach is the way to go.</li>
+    <li>The discussion was halted so that people can think about the problem and discuss it further at next week's meeting.</li>
+</ul>
+<br />5) Repository contributions - update<br />
+<ul>
+    <li>Catherine announced that the Pasek 2008 model is working in PCEnv and COR.  She is waiting for Martin Fink (?) to provide the MATLAB code for the Pasek 2006 model.</li>
+    <li>Jeelean has been working on cell cycle models.</li>
+    <li>Diagrams are being created by the summer students.</li>
+    <li>Poul expressed concern about whether PMR2 will be ready to deploy by the workshop.</li>
+    <li>Randall said that Tommy was starting again in February, but that it is still unclear whether PMR2 will be ready by the workshop.</li>
+</ul>
+<br />6) PCEnv development - update<br />
+<ul>
+    <li>Justin has been fixing bugs, and has been making cosmetic improvements to the Mac OS version.</li>
+    <li>Catherine has run PCEnv on the Mac and has been unable to break it; and there was much rejoicing.</li>
+    <li>Steve suggested features for PCEnv which he has been working on implementations of:</li>
+    <ul>
+        <ul>
+            <li>A tool to take CellML, define variable input and output values, and provide a small set of equations that provide those outputs.  This can be done batchwise to provide large sets of data (data books) for model comparison, comparing numbers of plots.</li>
+            <li>A batch processing sensitivity analysis tool that allows users to perturb chosen parameters by defined amounts.</li>
+        </ul>
+    </ul>
+    <li>Steve also saw the need for a way to rapidly calculate the limit cycle, to more conveniently find the steady state.</li>
+    <li>Steve said he thinks that these kind of powerful new features are needed to provide the incentive to switch to PCEnv.</li>
+</ul>
+Action item 3.) Randall to create tracker items for Steve's ideas.<br />
+<ul>
+    <li>Adam has got the MATLAB code export working with DAEs</li>
+    <li>Catherine wants MATLAB to CellML conversion.</li>
+    <li>Randall wondered if having only CellML to MATLAB might be useful to encourage people to initially code in CellML.</li>
+    <li>James asked if it was planned to export in other languages; Randall said it is.<br /></li>
+</ul>
+<br />7) CellML API - update<br />
+<ul>
+    <li>Andrew has added some missing functions to the Java wrapper.</li>
+    <li>The Java wrapper needs testing by somebody.</li>
+    <li>We could do with some documentation on the Java wrapper.</li>
+    <li>Randall said that people need reminding that the Java wrapper is now available for use.</li>
+</ul>
+Action item 4.) Andrew to add a comment to the Java wrapper tracker item to ask for feedback.<br /><br />8) Website redesign - update<br />
+<ul>
+    <li>Catherine reported that the tutorials are largely written, and will soon be up on the development site for people to have a look at.</li>
+    <li>Catherine asked if everyone could please look at current sections of the website (eg. tools section) that they are responsible for, to see if any updates or changes are required.</li>
+</ul>
+<br />10) SBML to CellML converter prototype - update<br />
+<ul>
+    <li>Andrew continues to work on the prototype, but it is not yet ready for use.</li>
+    <li>Catherine asked if we have been in touch with Nicolas Rodriguez; Andrew said we have not.<br /></li>
+</ul>

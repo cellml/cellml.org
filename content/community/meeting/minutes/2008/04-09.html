@@ -1,0 +1,167 @@
+---
+title: "ABI Meeting Minutes 2008-04-09"
+date: "2008-04-16T11:11:55+12:00"
+lastmod: "2008-04-16T11:11:55+12:00"
+url: "/community/meeting/minutes/2008/04.09/"
+weight: 9
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/04.09"
+---
+<p>
+
+
+	<meta http-equiv="CONTENT-TYPE" content="text/html; charset=utf-8" /><title></title><meta name="GENERATOR" content="OpenOffice.org 2.3  (Linux)" />
+	
+	
+
+
+</p><p>Present: Tommy Yu, James Lawson,
+Randall Britten, Andrew Miller, Catherine Lloyd, Justin Marsh</p>
+<p>Apologies: Peter Hunter, Poul Nielsen</p>
+<p><br />
+</p>
+<h3 class="western">Review of last week's action items:</h3>
+<p><br />
+</p>
+<p>1.) <i>James will email Matt and ask for the Protégé
+files.</i></p>
+<ul><li><p>James emailed Matt, who said that
+	although Mikey Lovell-Smith's work may no longer be particularly
+	relevant to the task at hand, he would find the files and email them
+	to James when he has time.</p>
+</li></ul>
+<p><br />
+</p>
+<p>2.) <i>James will do some research into
+how we should approach this work and come up with a proposal
+suggesting the direction we should be taking.</i></p>
+<ul><li><p>James has started on this task and
+	met with Sarala to discuss her current ontology framework and how to
+	begin experimenting with ontological annotation.</p>
+	</li><li><p>It is possible to import SBO or to
+	simply reference entries in it directly by their URL. Therefore most
+	of the terms within a CellML constrained vocabulary should be terms
+	that can not be found elsewhere. This work is ongoing.</p>
+</li></ul>
+<p><br />
+</p>
+<p>3.) <i>We will have a meeting to
+discuss the future of the graphing and simulation metadata
+specifications while David is still here. </i></p><ul><li><p>Justin, Randall, James and David
+	attended the meeting. Randall felt that the discussion was useful
+	but we did not make any explicit decisions. 
+	</p>
+	</li><li><p>David suggested that while we are
+	now working on CellML 1.2 specification, the draft metadata
+	specification is yet to be officially released. Perhaps we should
+	put more effort into finalising the metadata specification.</p>
+	</li><li><p>James noted that in his
+	investigations into the differences between CellML and SBML for his
+	upcoming talk at the University of Newcastle, it has become apparent
+	that metadata in CellML is essential to their view of the language.</p>
+	</li><li><p>Catherine noted that she would be
+	interested in James's investigations into CellML / SBML comparisons,
+	as she is sure people will ask her about it after her conference
+	talk in Amsterdam. Andrew has also been working on factoring this
+	into his talk in Seattle at the synthetic biology standards
+	workshop. He, Catherine and James should get together and discuss
+	their talks.</p>
+</li></ul>
+<p><br />
+</p>
+<h3 class="western">Agenda for this week:</h3>
+<p><br />
+</p>
+<p><b>1.) Andrew - Review poster for synthetic biology workshop</b></p>
+<ul><li><p>Andrew has solicited input
+	from members of the CellML community on his poster describing the
+	tools and software available for working with CellML.</p>
+	</li><li><p>An issue raised by Randall
+	and James was that of the model Andrew has chosen to show in his
+	repository screenshot. He has chosen a pathway model, but one with
+	only one curation star. It was suggested that he should display a
+	model that has been better curated. James said he would let Andrew
+	know what models might be better to use.<br /><br />
+</p>
+</li></ul>
+
+<p><b>2.) Catherine - CellML website content - feedback and monthly
+meeting</b></p>
+<ul><li><p>Catherine met Mark Gahegan at the
+	CellML Workshop. James and Randall also chatted with him. Mark is a
+	Professor of Geography and has done a lot of work in Geographic
+	Information Systems. 
+	</p>
+	</li><li><p>Mark was particularly interested
+	in the cellml.org website and the CellML project for its strong
+	emphasis on engaging and growing community, and would be happy to be
+	involved in a consultative role in the future development of the
+	site and web-based community.</p>
+	</li><li><p>Catherine had a meeting with
+	Mark, cellml.org webmaster Gareth de Walters and University of
+	Auckland e-research project manager Nick Jones to discuss the design
+	vision for the website.</p>
+	</li><li><p>Gareth suggested that a design
+	committee be created to work on cellml.org and plan its future.</p>
+	</li><li><p>Catherine suggested that the
+	committe meet monthly and the team discussed who might be on this
+	committee. Suggested members were: Tommy, James, Catherine and
+	Gareth.</p>
+	<ul><li><p>David Nickerson is also likely
+		to want to be in the loop on these matters, but usually prefers a
+		typed up summary to joining meetings by conference call from
+		Singapore.</p>
+	</li></ul>
+	</li><li><p>The team then discussed the
+	mandate of this group and consultation via the cellml-discussion
+	mailing list on decisions affecting the community was encouraged.</p>
+</li></ul>
+<p><b>Action Item 1.)</b> <i>Catherine
+will send an email suggesting a time in early May after she and James
+return from overseas for the first meeting.</i></p>
+<p><br />
+</p>
+<p><b>3.) Randall - Discuss "PMR2
+parallel workspace use case": tracker item 371</b></p>
+<ul><li><p>There
+	will be a breakaway meeting to discuss the technical aspects of this
+	issue.</p>
+	</li><li><p>When
+	a user creates a CellML 1.1 model, import URLs that refer to
+	locations on the user's hard disk need to be changed to refer to the
+	appropriate repository URLs when the file is uploaded to the
+	repository.</p>
+	</li><li><p>If
+	nothing is done about this situation, and the model is a tree-like
+	composition of many branches, a great many URLs may need to be
+	changed when the model is uploaded.</p>
+	</li><li><p>The
+	user will also need to predict what the repository URLs will be, and
+	will not be able to test the model from their hard drive after they
+	have changed the URLs but before they upload it. If they are
+	changing many URLs they will almost certainly make errors.</p>
+	</li><li><p>Therefore
+	Tommy and Randall believe that there should be some software based
+	mechanism to alleviate this problem for CellML 1.1 users, lest
+	people find it too much work to upload models to the repository.<br /><br />
+	</p>
+</li></ul>
+<p><b>4.) PCEnv / CellML API</b></p>
+<ul><li><p>Randall
+	has monkey-patched PCEnv to allow the latest snapshot Windows build
+	to display MathML in normal text, rather than Greek.</p>
+	</li><li><p>Mozilla
+	has fixed this bug in their code, but a creating a Linux snapshot of
+	PCEnv that incorporates their latest build is proving difficult. 
+	</p>
+	</li><li><p>Justin has fixed the rendering of incorrect and extraneous lines in graphs in PCEnv. He has completely changed the way sampling for the
+	rendering is done, the trade-off for which is a moderate slowdown in
+	the response to graph panning. 
+	</p>
+	</li><li><p>Andrew
+	will be taking over the project to implement the non-linear solver
+	in the API.</p>
+</li></ul>
+<p><br />
+</p>
+<p></p>

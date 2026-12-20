@@ -1,0 +1,56 @@
+---
+title: "ABI Meeting Minutes 2008-04-16"
+date: "2008-04-21T09:29:19+12:00"
+lastmod: "2008-04-21T09:29:19+12:00"
+url: "/community/meeting/minutes/2008/04.16/"
+weight: 8
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/04.16"
+---
+<p>Present: Tommy Yu, Catherine Lloyd, Andrew Miller, Justin Marsh, Poul Nielsen</p>
+<p>Apologies: Randall Britten<br /></p>
+<p><br /> </p>
+<h3 class="western">Review of last week's action items:</h3>
+<p><br /> </p>
+<ol>
+    <li><span style="font-style: italic;">Catherine to send e-mail to arrange a meeting about the CellML website</span></li>
+</ol>
+<p>Catherine has sent out an e-mail to a few people to organise a meeting to discuss the future of the CellML website. Poul indicated that he would also be interested in attending, so Catherine will forward this to him as well.</p>
+<p><br /></p>
+<h3 class="western">Agenda for this week:</h3>
+<h4>Priorities for work on CellML tools</h4>
+<ul>
+    <li>Andrew has suggested that we go over the priorities for the development of CellML tools.</li>
+    <li>Peter Hunter has expressed a desire to have solving of differential-algebraic models, as required for the Saucerman-McCulloch model, working as soon as possible.</li>
+    <li>The two approaches possible here are to design an algorithm to identify the systems which need to be solved (which doesn't appear to have an obvious efficient algorithm to solve exactly) or to support this by annotating systems of equations using metadata (which is conceptually unclean, and also has the problem of requiring RDF/XML processing at the API side, which would make an RDF/XML parser a prerequisite for this development).</li>
+    <li>Alan Garny has responded to the action item on the mailing list to note that the Kyoto group have a solution to this problem which doesn't require systems to be explicitly annotated, and they didn't like the idea of needing to annotate such systems.</li>
+    <li><span style="font-weight: bold;">Action Item 1</span>: Andrew will contact Alan to get further information about this solution to see if it is applicable to us. He will also send out an e-mail to the CellML discussion mailing list to solicit opinions on this from the wider community.</li>
+    <li>Waiting for this feedback will likely take some time. Until then, Poul noted that working on the RDF/XML processor will be beneficial whichever approach we take. Justin suggested that Andrew work with him doing pair programming to implement this, so Justin is familiar with the solution we end up with. This will mean that Justin will be able to continue working on it if Andrew moves back on to implementing a non-metadata based solver later. There was agreement that this was a good way to move forward.<br /></li>
+    <li>There was a brief discussion of whether Alan Garny might also be able to help out with some of these goals, and Justin explained his understanding of what Alan is currently doing with the YAPE prototype.</li>
+</ul>
+<h4>Assisting imports of modules using sub-modules (embedded workspaces)</h4>
+<ul>
+    <li>Tommy has looked into the Mercurial submodule support, and explained that the extension which provides this doesn't work well with Zope. This is something he plans to eventually look into further.</li>
+    <li>Tommy's main concern now is the complexity of presenting the information in an intuitive way to the user, if users want to create forks of part of the model. Andrew suggested that at first we just require forks of individual subcomponents be made manually.</li>
+    <li>Poul noted that we should have a tracker item for discussing this. Most of the discussion on this has occurred in face-to-face meetings. Tommy is not sure that we have enough ideas to create a tracker item yet. The consensus was that we still want a tracker item on this.</li>
+    <li><span style="font-weight: bold;">Action Item 2</span>: Tommy will check to see if there is already a tracker item on this, and if there isn't, will create one.</li>
+    <li>Tommy has also been working on developing a way for casual web users to browse through models in PMR2.</li>
+</ul>
+<h4>PCEnv and API updates</h4>
+<ul>
+    <li>Andrew has already provided his updates above under the priorities topic.</li>
+    <li>Justin has been working on small bugfixes. He has fixed a regression from the latest Mozilla update, due to the security preferences.</li>
+</ul>
+<h4>PMR2 Progress update</h4>
+<ul>
+    <li>See above under the embedded workspaces agenda item.</li>
+</ul>
+<h4>CellML Spec version 1.2 progress update</h4>
+<ul>
+    <li>Andrew has been working on his talk for the Seattle workshop, which makes some reference to proposed CellML features like data types.</li>
+</ul>
+<h4>Other items</h4>
+<ul>
+    <li>Poul has received some correspondence from David (Andre) Nickerson about the International Conference on Biomedical Engineering (ICBME) in Singapore, which is an conference that has been based in Singapore for the past few sessions, and which focuses mainly on work done in the Asia-Pacific region. Andre noted that we could have a CellML session at this conference if we can get six fee paying speakers to attend. Poul thinks that we should encourage this.</li>
+    <li>Poul has met with Shankar Subramaniam (who heads the Alliance for Cell Signalling) in San Diego. Shankar has expressed an interest in providing input on the CellML repository. Poul thinks that we could be linking into the AfCS databases to get parameters for models, and have models which are updated from the database (in some sense, making the CellML repository part of a bioinformatic pipeline). One approach would be to simply update models manually and have a database link back to the AfCS databases. Another approach would be to automatically update the models, possibly using some sort of language like XSLT to convert AfCS information into models, or by constructing CellML models from an OWL source which can reference AfCS information as well. Shankar has provided a set of notes on the AfCS databases to Poul.</li>
+</ul>

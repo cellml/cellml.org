@@ -1,0 +1,68 @@
+---
+title: "UpdatedCellMLAPIIDL"
+date: "2005-07-21T15:55:38+12:00"
+lastmod: "2005-07-21T15:55:38+12:00"
+url: "/getting-started/wiki/UpdatedCellMLAPIIDL/"
+weight: 85
+ploneType: "Document"
+plonePath: "/getting-started/wiki/UpdatedCellMLAPIIDL"
+---
+<p>Taken from the &lt;a href=&quot;<a class="reference" href="../../../pipermail/cellml-discussion/2005-March/000046.html">http://www.cellml.org/pipermail/cellml-discussion/2005-March/000046.html</a>&quot;&gt;cellml-discussion mailing list message&lt;/a&gt; on March 26, 2005.&lt;br&gt;
+&lt;br&gt;
+&lt;p&gt;This CellML API is based upon the specification at&lt;a href=&quot;apifiles/APIideas.pdf&quot;&gt; apifiles/APIideas.pdf&lt;/a&gt; by Matt Halstead.&lt;br&gt;
+&lt;br&gt;
+It has the following differences:&lt;br&gt;
+1) It is a formulated in IDL instead as in a &quot;more casual approach&quot;.&lt;br&gt;
+2) The naming of some objects has been changed to better fit into the usual way&lt;br&gt;
+of doing things in IDL. For example, mixed case is used to separate words in&lt;br&gt;
+identifiers, instead of underscores. In addition, CellML was appended to a&lt;br&gt;
+number of names, like Component, to avoid conflicts with IDL reserved words.&lt;br&gt;
+Some names were also changed because case-insensitive conflicts of attribute&lt;br&gt;
+and interface names is not allowed in IDL.&lt;br&gt;
+3) As required by IDL, a decision about what attributes were readonly and which&lt;br&gt;
+ones are read-write was made. Furthermore, all methods which take no&lt;br&gt;
+parameters, return no values, and are not expected to have any side effects&lt;br&gt;
+were converted to readonly attributes. Attributes referring to a CollectionOf*&lt;br&gt;
+were all made to be read-only(this doesn't mean you can't do any operations on&lt;br&gt;
+the collection that modify the collection, it just means you can't switch the&lt;br&gt;
+connection itself).&lt;br&gt;
+4) The collection architecture was changed somewhat to accomodate the need for&lt;br&gt;
+immutable collections. There are now ConstCollectionOf* and CollectionOf*&lt;br&gt;
+collections available, related by an inheritance hierarchy. The polymorphic&lt;br&gt;
+inheritance hierarchy chosen may need further study to ensure it is generally&lt;br&gt;
+applicable.&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+This version has Doxygen/Javadoc style comments on every interface(except&lt;br&gt;
+forward definitions), attribute, method, enumeration, and enumeration option.&lt;br&gt;
+&lt;br&gt;
+Things which require further work are flagged with &#64;todo. There are a number of&lt;br&gt;
+these:&lt;br&gt;
+CellMLAttributeString has two &#64;todo flags, one for whose responsibility escaping&lt;br&gt;
+is, and another for the underlying IDL datatype to use.&lt;br&gt;
+&lt;br&gt;
+The model interface has two &#64;todo flags, one because I removed the model manager&lt;br&gt;
+as previously agreed in-person with Matt(but not yet reflected in Matt's spec),&lt;br&gt;
+and this needs further work, and one because the namespace map was removed,&lt;br&gt;
+again based on what Matt and I agreed on in-person.&lt;br&gt;
+&lt;br&gt;
+CellMLImport::fullyInstantiate has a &#64;todo flag to properly define &quot;full&lt;br&gt;
+instantiation&quot;.&lt;br&gt;
+&lt;br&gt;
+ImportComponent::componentRef has a &#64;todo flag to define what happens if&lt;br&gt;
+componentRef is changed after fullyInstantiate() is called.&lt;br&gt;
+&lt;br&gt;
+Group has a &#64;todo flag because I don't understand what&lt;br&gt;</p>
+<blockquote>
+Component get_parent_component_name(component name)&lt;br&gt;
+Component get_children_component_names(component name)&lt;br&gt;</blockquote>
+<p>means.&lt;br&gt;
+&lt;br&gt;
+Best regards,&lt;br&gt;
+Andrew&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+&lt;/p&gt;</p>
+<p>The API specification in IDL: &lt;a href=&quot;apifiles/CellML-1.1-API-2005-03-26.idl/file_view&quot;&gt;apifiles/CellML-1.1-API-2005-03-26.idl&lt;/a&gt;.&lt;br&gt;
+</p>
+

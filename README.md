@@ -1,0 +1,86 @@
+# cellml.org website
+
+The CellML website, built with [Hugo](https://gohugo.io/) and published with
+GitHub Pages. It was migrated from the earlier Plone site in December 2026.
+
+## Layout of this repository
+
+| Path | Contents |
+|---|---|
+| `content/` | Pages. Folders are sections; each section's page is its `_index.html` |
+| `static/` | Files and images, served at the same paths as on the old site |
+| `data/redirects.json` | Old addresses and where they now lead |
+| `data/software_links.json` | Links to old software downloads (see below) |
+| `themes/cellml/` | The look of the site: templates, styles, logo |
+| `hugo.toml` | Site settings |
+| `.github/workflows/pages.yml` | Builds and publishes the site |
+
+Content and design are kept apart. Pages contain only text and their own
+images. Everything about how the site looks is in `themes/cellml/`, and its
+colours, fonts and spacing are set at the top of
+`themes/cellml/assets/css/main.css`.
+
+## Working on the site
+
+Install Hugo (the version is pinned in `.github/workflows/pages.yml`), then
+run:
+
+```sh
+hugo server
+```
+
+and open the address it prints. Changes appear as you save.
+
+To build the site into `public/`:
+
+```sh
+hugo
+```
+
+### Pages from the old site
+
+Pages migrated from the old site are HTML files with a front matter header.
+New pages can be written in Markdown (`.md`). Each migrated page sets its own
+`url`, which keeps its address from the old site; new pages do not need one.
+
+Front matter fields used by the theme:
+
+| Field | Meaning |
+|---|---|
+| `title`, `description` | Heading and summary |
+| `date`, `lastmod` | Publication and last-change dates |
+| `weight` | Order within its section |
+| `navExclude` | Leave out of the section navigation |
+| `menus` | Shown in the main navigation |
+| `items`, `view` | Listing shown by folders without their own text |
+| `image`, `imageCaption` | Picture shown above a news item |
+| `math` | Load MathJax for this page |
+| `ploneType`, `plonePath`, `defaultPage` | Where the page came from on the old site |
+
+### Links
+
+All links are relative, so the site works at any address: a github.io project
+site while it is being prepared, and cellml.org later.
+
+### Redirects
+
+GitHub Pages cannot send real redirects. Instead, the theme writes a small
+forwarding page for every entry in `data/redirects.json`. To redirect an old
+address, add an entry there:
+
+```json
+{"from": "/old/address", "to": "/new/address/", "why": "moved"}
+```
+
+### Old software downloads
+
+The old site's software downloads were not migrated. Links to them lead to
+`/software-unavailable/`. `data/software_links.json` lists every such link and
+its original address, so they can be pointed to a permanent archive later.
+Entries with `"replaced": false` still link to their original address.
+
+## Where the content came from
+
+The content was converted from an export of the old Plone site, using the
+scripts in the separate `cellml-export` project. Only public items were
+copied: private and draft items, and the old Software Center, were left out.

@@ -1,0 +1,57 @@
+---
+title: "ABI CellML Meeting Minutes, 20th of April, 2011 "
+date: "2011-04-20T12:45:00+12:00"
+lastmod: "2011-04-27T11:29:02+12:00"
+url: "/community/meeting/minutes/2011/04.20/"
+weight: 16
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/04.20"
+---
+<p>Present: Andrew Miller, Dougal Cowan, Randall Britten, Poul Nielsen</p>
+<h3>Last week's action items:</h3>
+<p><i>Action item 1: </i>Dougal - follow up with Gareth to get CL &amp; JL removed and Randall added to Google analytics.</p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: the build is getting to the point of producing binary packages for Linux and Mac, as yet it is unknown whether or not these are any good. Valgrind tests are working properly and automatically. Mac builds are all working. There are still problems with the Windows builds.</li>
+<li>Andrew: binary package snapshots are available in SVN:<br /><a href="../../../../../software-unavailable/">https://svn.physiomeproject.org/svn/physiome/snapshots/cellml-api/branches/1.9/</a></li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: is there any way of testing these packages, or do they have examples?</li>
+<li>Andrew: there is no testing infrastructure in place for these packages.</li>
+<li>It was agreed that examples fall under the task of improving documentation, and that the current release will not be delayed in order to add such examples.  After the release, some basic examples will be provided, and possibly an incremental release of the binaries and source provided.</li>
+<li>There was a discussion about providing 64bit binaries in the future. This will be possible once ABI IT provide the required build/test VM.</li>
+</ul>
+<p><b>2) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: looking at creating a skeleton for the secondary specification (working title "DAEs and events" spec)</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>The usual 1.2 breakaway will be held after the meeting, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=47">see tracker item 47 for notes.</a></li>
+</ul>
+<p><br /><b>3) PMR2 development - update</b></p>
+<ul>
+<li>Tommy at HARMONY meeting in New York discussing PMR2 and related issues with overseas collaborators</li>
+</ul>
+<p><b>4) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Dougal: re-exposed some models which were missing diagrams. Fixed the Li Smith exposure for Steve Niederer. Updated the liver volume mesh zinc viewer exposure to use the JSON style viewer, with materials.</li>
+<li>Poul: had a message from [Marcus Owen?] about whether a particular cell differentiation model could be coded up in CellML (Collier et al. 1996), for a meeting on multicellular modelling which Poul will be attending.</li>
+<li>There was a discussion about coding up this model, comparing it with existing models in the repository which use multiple CellML models via imports or scripts.</li>
+<li>Andrew: this model could be done in ModML</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Dougal - look at coding up the Collier et al. 1996 paper into CellML and comment on the practicality of doing this.</p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Poul: we need some example models using infintessimal delays (events), such as cell division models.</li>
+<li>Andrew: this would be much easier with boolean variables to detect thresholds.</li>
+</ul>
+<p>&nbsp;</p>

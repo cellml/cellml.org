@@ -1,0 +1,45 @@
+---
+title: "PMR2 meeting 3/2/2012"
+date: "2012-02-03T13:05:00+13:00"
+lastmod: "2012-02-03T13:31:43+13:00"
+url: "/community/meeting/minutes/PMR2meetings/PMR2_3Feb2012/"
+weight: 2
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/PMR2meetings/PMR2_3Feb2012"
+---
+<p>Present: Dougal Cowan, Gareth de Walters, Mike Cooling, Duane Malcolm, Randall Britten, Tommy Yu, David &quot;Andre&quot; Nickerson, Hugh Sorby, Alan Wu, Edmund Crampin, Peter Hunter</p>
+<div class="section" id="pmr2-update">
+<h3>PMR2 update</h3>
+<ul class="simple">
+<li>Tommy: staging of PMR2 0.5 has been up for a while now. New features include use of the latest CellML API and improved search.</li>
+<li>Randall: the staged instance has been tested and so 0.5 can be deployed.</li>
+<li>Tommy: working on decoupling citations from the models, using webservices to retrieve citations from PubMed etc.</li>
+</ul>
+</div>
+<div class="section" id="discussion-on-pmr2">
+<h3>Discussion on PMR2</h3>
+<ul class="simple">
+<li>Andre: could we have some way to get work done on the staged instances moved to the live repository? Not keen on testing if it means time and effort is wasted.</li>
+<li>There was a discussion about the separation of the Mercurial &amp; PMR2 hosting so that different PMR2 instances could access the same workspaces. Additionally, PMR2 objects that do not exist in the Hg repos would need to be able to be exported/imported, eg. exposures.</li>
+<li>There was a discussion about hosting of large files.</li>
+<li>Randall: large files would need the stable and file-version specific URL that current workspace files provide.</li>
+<li>Andre: large files would need faster hosting than PMR2 is on currently, especially for international users.</li>
+<li>Mike: PMR2 web interface has a range of usability problems. It would be good to have an easy exposure creation interface.</li>
+<li>There was a discussion about usability and UI improvements.</li>
+<li>Andre: We need to promote the collaborative model development advantages of PMR2 rather than as a publishing tool.</li>
+<li>Randall: Can we add SED-ML support to enable display of results?</li>
+<li>Peter: we need to work seriously towards the goal of having a library of components for model building.</li>
+<li>There was a discussion about metadata and annotation issues.</li>
+<li>Peter: we want to move towards being able to show parameter dependence and modification of parameters.</li>
+<li>There was a discussion about modelling tool vs. PMR2 features, specifically with reference to the features of OpenCOR for: creating and working with workspaces, retrieving and uploading models, annotation, and parameter analysis and modification.</li>
+</ul>
+</div>
+<div class="section" id="pmr2-0-6-planning-points">
+<h3>PMR2 0.6 planning points</h3>
+<ul class="simple">
+<li>Clone and synchronize workspaces across different repo hosts (eg Bitbucket, Google Code, etc).</li>
+<li>Exposure export for moving exposures between PMR2 instances.</li>
+<li>Sort out large file issues - test Mercurial solution, then investigate git or other solutions.</li>
+<li>Improvements to advanced search.</li>
+</ul>
+</div>

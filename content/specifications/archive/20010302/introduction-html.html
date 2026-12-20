@@ -1,0 +1,126 @@
+---
+title: "introduction.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:32:03+13:00"
+url: "/specifications/archive/20010302/introduction.html"
+weight: 11
+ploneType: "Document"
+plonePath: "/specifications/archive/20010302/introduction.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;2001/03/02</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20010302/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<span class="activePage">Introduction</span><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/mathematics.html" class="subMenu">Mathematics</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/units.html" class="subMenu">Units</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/grouping.html" class="subMenu">Grouping</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification</a></h1><h1>Draft  &#8212;  2 March 2001</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20010302/introduction.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_introduction">1&nbsp;&nbsp;Introduction</a></h2></p>
+<p><h3><a name="sec_intro_introduction">1.1&nbsp;&nbsp;Introduction to CellML</a></h3></p>
+<p><p class="text">
+This document formally specifies CellML<sup>TM</sup>, an XML-based language for describing and exchanging a wide range of mathematical models of cells and subcellular processes. CellML is being developed by scientists in the Bioengineering Research Group at the University of Auckland and at Physiome Sciences, Inc. The development of CellML is guided by an advisory board drawn from many different areas of biological modelling (see the <a href="http://nohost/cellml/specifications/about/project_team.html">project team</a> page on the CellML website for more information). CellML is being developed as an open standard, and all interested parties are encouraged to send feedback to <a href="mailto:info@cellml.org">info@cellml.org</a>, or to the <a href="../../../mailman/listinfo">cellml-discussion</a> mailing list.
+</p></p>
+<p><h4><a name="sec_intro_purpose_and_scope">1.1.1&nbsp;&nbsp;Purpose and scope of CellML</a></h4></p>
+<p><p class="text">
+CellML is intended to support the definition of any type of model of a cell or subcellular process. Therefore, it uses a very general structure. CellML is also intended to facilitate the re-use of models and parts of models. It accomplishes this by using a component-based architecture. Models are split into logical sub-parts called components. These components are then connected together to form a model.
+</p></p>
+<p><p class="text">
+The scope of CellML is specifically limited to the definition of model structure. All other types of information that modellers need or want to include in a model document are incorporated using other languages. For instance, mathematics is included in CellML documents using <a href="http://www.w3.org/Math/">MathML</a>. Metadata is included as <a href="http://www.w3.org/RDF">RDF</a>, using the <a href="http://purl.org/DC/">Dublin Core's</a> schema wherever possible. 
+</p></p>
+<p><h4><a name="sec_intro_what_is_xml">1.1.2&nbsp;&nbsp;What is XML?</a></h4></p>
+<p><p class="text">
+The CellML language is defined in terms of a meta-language called <a href="http://www.w3.org/XML/">XML</a>, which stands for e<strong>X</strong>tensible <strong>M</strong>arkup <strong>L</strong>anguage. XML is a standard published by the <a href="http://www.w3.org/">World Wide Web Consortium</a>, the organisation responsible for defining many internet-related standards, most notably HTML. XML is essentially a means of adding structure to text documents, allowing machines to unambiguously associate text or binary data with a particular component in a document's data model.
+</p></p>
+<p><p class="text">
+XML is an appropriate medium for CellML because it is both human and machine readable. A model author can create a CellML document with a text editor or with any piece of CellML-compliant software. XML is a well-defined and widely used specification, and many free software utilities and libraries for the processing of XML already exist, simplifying the development of CellML software. XML has also been designed to be usable over the internet, making CellML suitable for the interchange of models between software and databases at different physical locations.
+</p></p>
+<p><p class="text">
+A <a href="http://nohost/cellml/examples/introduction/xml_guide.html">quick introduction to XML</a> is available in the examples section of the CellML website.
+</p></p>
+<p><h4><a name="sec_intro_definition_of_a_model">1.1.3&nbsp;&nbsp;Definition of "<em>model</em>"</a></h4></p>
+<p><p class="text">
+A model is an idealized representation of the rules that govern the behaviour of a system. CellML supports both <em>quantitative</em> and <em>qualitative</em> models. Quantitative models represent these rules using mathematics. Qualitative models represent the relationships between objects in the system, without attempting to define mathematics to represent the behaviour of the objects.
+</p></p>
+<p><p class="text">
+The CellML specification covers three kinds of models: <em>complete</em>, <em>incomplete</em>, and <em>partial</em>. A <em>complete quantitative model</em> is one that can be simulated (i.e., the mathematical equations contained in the model can be solved). A <em>complete qualitative model</em> is one in which all objects of interest in a system are represented. An <em>incomplete model</em> is a work in progress. For instance, an incomplete quantitative model might not contain all of the equations necessary to simulate the behaviour of the system. A <em>partial model</em> is a description of one aspect of the system. Within that portion of the system, the description is complete. However, it still might not be possible to run a simulation of the model.
+</p></p>
+<p><p class="text">
+A <em>valid CellML document</em> may describe a complete, incomplete, or partial model. A <em>valid CellML model</em> must be complete. This specification does not attempt to limit the behaviour of processing software when confronted with invalid documents or models. It is recommended that software report errors to the modeller (at the very least).
+</p></p>
+<p><h3><a name="sec_intro_spec_structure">1.2&nbsp;&nbsp;Structure of the CellML Specification</a></h3></p>
+<p><h4><a name="sec_intro_spec_sections">1.2.1&nbsp;&nbsp;Sections of the CellML specification</a></h4></p>
+<p><p class="text">
+The CellML specification is divided into several sections, each of which discusses a particular aspect of CellML:
+</p></p>
+<p><ul><li>
+<strong>Fundamentals</strong>  &#8212;  This section explains concepts used in all other sections of the specification, such as the definition of a valid CellML name and the use of XML namespaces in CellML.
+</li><li>
+<strong>Model Structure</strong>  &#8212;  This section describes how models are organised in CellML. It includes an explanation of the use of a network of components to define a model and a discussion of variables in CellML.
+</li><li>
+<strong>Mathematics</strong>  &#8212;  This section describes how to define mathematical equations and algorithms in CellML models.
+</li><li>
+<strong>Units</strong>  &#8212;  This section explains the requirements for units in CellML and details how a modeller can define arbitrary sets of units.
+</li><li>
+<strong>Grouping</strong>  &#8212;  This section explains how a model can be organised into logical encapsulation and geometric containment hierarchies by grouping components.
+</li><li>
+<strong>Reactions</strong>  &#8212;  This section introduces the CellML syntax that makes it possible to define the chemical expressions that make up reaction/pathway models without resorting to MathML.
+</li><li>
+<strong>Metadata</strong>  &#8212;  This section describes how to define metadata and associate it with models, model components, and other CellML elements. 
+</li></ul></p>
+<p><p class="text">
+A valid CellML model can be created using nothing beyond the material covered in the fundamentals, basic model structure, mathematics, and units sections of the specification. The concepts in the remaining sections of the specification allow modellers to build more meaningful models.
+</p></p>
+<p><p class="text">
+Each section of the specification is further divided into five subsections:
+</p></p>
+<p><ul><li>
+<strong>Introduction</strong> &#8212;  This subsection explains the purpose of the elements covered in the current section.
+</li><li>
+<strong>Basic Structure</strong> &#8212;  This subsection describes the new elements and attributes introduced in the current section of the specification and how they are combined.
+</li><li>
+<strong>Examples</strong> &#8212;  This subsection provides one or two basic examples of the correct use of the elements and attributes introduced in the current section of the specification. More extensive examples can be found in the <a href="http://nohost/cellml/examples/introduction/index.html">examples section</a> of the CellML website.
+</li><li>
+<strong>Rules for CellML Documents</strong> &#8212;  This subsection provides formal rules for the use of the elements and attributes introduced in the current section to create valid CellML documents. These rules are specified as bulleted lists. Each rule may have an associated explanation, which appears directly after the rule, in square brackets ([]).
+</li><li>
+<strong>Rules for Processor Behaviour</strong> &#8212;  This subsection provides some rules for correct CellML processor behaviour with regards to the elements and attributes introduced in the current section.
+</li></ul></p>
+<p><h4><a name="sec_intro_conformance_levels">1.2.2&nbsp;&nbsp;Levels of CellML conformance</a></h4></p>
+<p><p class="text">
+The rules in the CellML specification can be split into two groups: rules that define the syntax of a CellML document and rules that determine how software processing that document should behave. In the subsequent sections of the specification, the first set of rules are included in subsections titled Rules for CellML Documents, and the second set is in subsections titled Rules for Processor Behaviour.
+</p></p>
+<p><p class="text">
+The rules can also be split into two groups, each representing different <em>levels of conformance</em> to the specification. The majority of the rules in the CellML specification are part of the first level of conformance. Rules that are part of the second level of conformance are indicated as such by the inclusion of the phrase "<em>Level Two</em>" after the rule statement. The meaning of these conformance levels for documents and processing software is discussed below.
+</p></p>
+<p><p class="text">
+The levels of conformance to the CellML specification should not be confused with the features defined in different <em>versions</em> of the specification. As CellML is developed further, future versions of the CellML specification will add new elements to the language, which may add document and behaviour rules that affect both levels of conformance. Features that are expected to be added to CellML are documented in the <a href="http://nohost/cellml/specifications/documentation/future_directions.html">Future Directions</a> part of the CellML website.
+</p></p>
+<p><h4><a name="sec_intro_conformance_level_one">CellML conformance level one</a></h4></p>
+<p><p class="text">
+The first level of CellML conformance is composed of the majority of rules in the CellML specification. Level one document rules generally specify how the different XML elements and attributes that make up the CellML vocabulary may be combined. A typical level one rule for a document is "Both the <code class="xe">&lt;model&gt;</code> and <code class="xe">&lt;component&gt;</code> elements can contain any number of <code class="xe">&lt;units&gt;</code> elements". Level one processor rules generally specify implied behaviour that is not immediately obvious from analysis of the XML. A typical level one rule for processor behaviour defines the scope of a units definition (see <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_units_rules_scope_of_units">Section 5.5.1</a>).
+</p></p>
+<p><p class="text">
+A CellML Document is conformant to level one of the CellML specification if it complies with all level one rules for documents in the CellML specification.
+</p></p>
+<p><p class="text">
+A CellML processor is conformant to level one of the CellML specification if it can validate CellML documents against all level one rules for documents in the CellML specification and it follows all <em>appropriate</em> level one rules for processor behaviour in the CellML specification when interpreting CellML documents. The <em>appropriate</em> rules are those that relate to the intended use of the software (i.e., software that only renders the model need not address the scope of units definitions).
+</p></p>
+<p><h4><a name="sec_intro_conformance_level_two">CellML conformance level two</a></h4></p>
+<p><p class="text">
+The second level of CellML conformance rule is composed of all of the rules from level one plus additional rules that are marked as belonging to level two in the specification. Currently, there are no level two document rules. Level two processor rules generally specify complex interactions between objects defined in different parts of a CellML document. A typical example is the requirement that all mathematics within a model be self-consistent.
+</p></p>
+<p><p class="text">
+A CellML document is conformant to level two of the CellML specification if it complies with all level one and level two rules for documents in the CellML specification.
+</p></p>
+<p><p class="text">
+A CellML processor is conformant to level two of the CellML specification if it can validate CellML documents against all level one and level two rules for documents in the CellML specification and it follows all <em>appropriate</em> level one and level two rules for processor behaviour in the CellML specification when interpreting CellML documents. The <em>appropriate</em> rules are those that relate to the intended use of the software (i.e., software that only renders the model need not address the consistency of mathematics).
+</p></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Sat Mar 03 12:20:00 NZDT 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

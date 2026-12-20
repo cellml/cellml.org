@@ -1,0 +1,72 @@
+---
+title: "ABI CellML Meeting Minutes, 23rd February 2011"
+date: "2011-02-24T10:40:00+13:00"
+lastmod: "2011-03-02T13:10:07+13:00"
+url: "/community/meeting/minutes/2011/02.23/"
+weight: 8
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/02.23"
+---
+<p>Present: Andrew Miller, Dougal Cowan, Poul Nielsen, Tommy Yu</p>
+<p>Apologies: Randall Britten, David "Andre" Nickerson</p>
+<h3>This week's agenda<br /></h3>
+<p><b>1) ABI summer tutorials:CellML tutorial and PMR2 tutorial</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Dougal: Randall has booked the level 4 lab for the tutorials - this has internet access, enabling us to use a hosted PMR2 instance instead of installing VMs.</li>
+</ul>
+<p><b>2) Metadata draft spec - discussion</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Poul: check if Mike is coming to the next meeting. People need reminding that the presentation is happening. [Presentation from Mike is on riday 25th Feb at 9am in the L8 Meeting Room.]</li>
+</ul>
+<p><b>3) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: has migrated exposures to use the new separated workspace storage back-end. Has built the summer tutorial PMR2 virtual machine, which will be backup in case of the online version not being available. Working on removing the final bits of Mercurial from PMR2, authentication is being generalized. This should be complete today.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: is the VM maintained or will it be a one-off?</li>
+<li>Tommy: there is a build-out script, the VM must be manually configured and populated.</li>
+</ul>
+<p><b>4) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Dougal: making new exposures of the Butera et al. II model, trying to get the session file working from the exposure. This apparently works when launched from within the ABI, it is not known where else it works. The session definitely works when loaded from a local copy.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about the issues with the session file.</li>
+<li>Andrew: Opencell has issues referencing graphs not at the top level (imports). Alternatively the browser or ISP might be caching a bad copy of the file. If the bug is with OpenCell, there is probably nothing we can do until Alan releases a new version.</li>
+</ul>
+<p><b>5) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Poul: sent an email about identifiers - a tracker item should probably be created also.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Poul: prefer the simpler approach, consistent with the way units are handled now.</li>
+<li>There was an extensive discussion about using URIs or other methods to identify types and/or units.</li>
+<li>There was a discussion about ways to define types and how many types might initially be required.</li>
+<li>Poul: keen to take a conservative approach, with relatively few types for 1.2.</li>
+<li>There was a discussion about the differences between units and types in terms of user-definition of each.</li>
+<li>Poul: it would be good to use an initial set of built in types to stimulate discussion on whether more or user-defined types are required.</li>
+<li>There was a discussion about representations vs set definitions (eg. doubles vs Reals)</li>
+</ul>
+<p><b>6) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: working on SProS, most of the implementation of constructors is done. </li>
+</ul>
+<p><b>Discussion:<br /></b></p>
+<ul>
+<li>Test suites and debugging are required for SProS. Also need software to use SProS to run simulations based on SED-ML.</li>
+</ul>
+<p><b>7) CellML workshop (Andre)<br /></b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Dougal: Andre would like everyone to register, or if they are not attending, let him know.</li>
+</ul>
+<p>&nbsp;</p>

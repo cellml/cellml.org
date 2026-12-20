@@ -1,0 +1,129 @@
+---
+title: "CellML.org - Meeting Minutes 19 July 2002"
+date: "2005-02-23T17:15:03+13:00"
+lastmod: "2005-04-07T18:08:22+12:00"
+url: "/community/meeting/minutes/archive/20020719_meeting_minutes.html"
+weight: 125
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/archive/20020719_meeting_minutes.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><center><a href="../../public/about/what_is_cellml.html"></a></center></td></tr><tr><td class="menuTitle">Developer&nbsp;Docs</td></tr></table><br><div id="rootMenu"><div class="mainMenu">Fundamentals<br>
+<div class="subMenu"><a class="subMenu" href="../fundamentals/scope.html">Scope</a><br>
+<a class="subMenu" href="../fundamentals/requirements.html">Requirements</a><br>
+</div><br>
+</div><div class="mainMenu">Documentation<br>
+<div class="subMenu"><a class="subMenu" href="../documentation/graphical_notation.html">Graphical&nbsp;Notation</a><br>
+<a class="subMenu" href="../documentation/component_reuse.html">L2&nbsp;XML&nbsp;Re-use</a><br>
+<a class="subMenu" href="../documentation/biological_mls.html">Biological&nbsp;MLs</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="../api/index.html">API&nbsp;Development</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_cellml_spec/index.html">Unstable&nbsp;CellML&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_metadata_spec/index.html">Unstable&nbsp;Metadata&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu">Meeting&nbsp;summaries<br>
+<div class="subMenu"><a class="subMenu" href="20030729_meeting_minutes.html">29&nbsp;July&nbsp;2003</a><br>
+<a class="subMenu" href="20030624_meeting_minutes.html">24&nbsp;June&nbsp;2003</a><br>
+<a class="subMenu" href="20030610_meeting_minutes.html">10&nbsp;June&nbsp;2003</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="20021220_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2002</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20011012_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2001</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20001128_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2000</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../../public/about/what_is_cellml.html">cellml.org&nbsp;(Public&nbsp;Site)</a><br>
+<br>
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">Meeting Minutes 19 July 2002</a></h1><h1>CellML 1.1 Namespaces &amp; Identifier Issues</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a class="printable" href="20020719_meeting_minutes.pdf">Get<br>the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table><div class="version"><p>Author:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Autumn A Cuellar (Bioengineering Institute, University of Auckland)<br>Contributors:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Bullivant (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Catherine Lloyd (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mike Lovell-Smith (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Poul Nielsen (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Nickerson (Bioengineering Institute, University of Auckland)<br></p></div><h2><a name="sec_contents">Contents</a></h2><ul><li>1&nbsp;&nbsp;<a href="#sec_introduction">Introduction</a></li><li>2&nbsp;&nbsp;<a href="#sec_namespace_issue">CellML 1.1 Namespace Issue</a></li><li>3&nbsp;&nbsp;<a href="#sec_dot_notation">CellML 1.1 Identifier Dot Notation</a></li></ul>
+<h2><a name="sec_introduction">1&nbsp;&nbsp;Introduction</a></h2>
+
+<p class="text">
+Still ironing out problems with CellML 1.1 Specification.  Warren had a look at what I'd written up for the new <a href="../unstable_cellml_spec/import_model.html">Importing Models</a> section and had some constructive criticism to offer.  In the following sections we discuss the two main issues concerning the 1.1 Specification that need to be addressed: version information in namespaces and how to identify imported models.  
+</p>
+
+
+<h2><a name="sec_namespace_issue">2&nbsp;&nbsp;CellML 1.1 Namespace Issue</a></h2>
+
+<p class="text">
+Last year Warren consulted the XML community (see the <a href="http://lists.xml.org/archives/xml-dev/200105/msg00037.html">xml-dev discussion group archives</a>) asking for suggestions of how to contain version information in an XML document.  This is a much debated topic, as seen by the number of methods the XML community has come up with to deal with this information.  As Warren points out, the Dublin Core uses different namespaces to represent version changes, the W3C's XSLT language uses a <code class="xa">version</code> attribute on the root element, and the MathML language uses neither of the above.  Practically every method has its advantages and its drawbacks, but since there is no industry standard of how to encapsulate changes to a language, each group is left on its own to solve this messy little problem.
+</p>
+
+<p class="text">
+Warren chose to use the Dublin Core solution: each new version of CellML should belong to its own CellML namespace.  As far as I can tell, his motivation was the vision that CellML libraries could be composed of incomplete XML documents, documents that did not have root elements, generally components of oft used biological compartments, species, etc, that could be re-used and incorporated into full models.  For incomplete XML documents, the standard document type declaration identifying the document to validate against (generally a decent tip to version information on its own) would be inapplicable.  Furthermore, since he anticipated the use of CellML components not contained in a root <code class="xe">&lt;model&gt;</code> element, he wanted to relay the version information without having to tag a <code class="xa">version</code> attribute to every element.
+</p>
+
+<p class="text">
+So how does Warren's decision of last year affect us this year?  Well, it leaves us with the main drawback that people complain about when mentioning the namespaces-as-versioning technique: XPath information gets messed up (yep, that's the technical explanation).  The problem is that namespaces provide a unique name for your elements and attributes so that an application built to understand the CellML 1.0 language not only doesn't understand the newly introduced elements, but it doesn't understand any of the elements because <code class="xe">&lt;http://www.cellml.org/cellml/1.1#connection&gt;</code> is not the same element as <code class="xe">&lt;http://www.cellml.org/cellml/1.0#connection&gt;</code>.  
+</p>
+
+<p class="text">
+The whole point of these ramblings is that we realized we needed to 1) decide if the changes that we had made in the CellML Specification were enough to warrant a namespace update (since we could have made the changes under the same namespace as the MathML folks did) and 2) clarify treatment of new elements under same or other namespace in Specification depending on what we decided.  After some discussion, our conclusions were that the entire CellML language would be redefined under the new 1.1 namespace, but applications that understand CellML 1.1 should also be written to understand 1.0.
+</p>
+
+
+<h2><a name="sec_dot_notation">3&nbsp;&nbsp;CellML 1.1 Identifier Dot Notation</a></h2>
+
+<p class="text">
+Poul has been expressing concern over our proposed use of the dot notation to identify models from which we are importing parts.  He and I recently attended a workshop held by the SBML people, and at this two day meeting, they spent a good deal of time debating on the limitations of the identifiers, which, like ours, consist of only alphanumeric characters and the underscore (_).  I won't go into the details of the debate, but in the end they decided to use two identifiers, one using the current notation to be used by the computer, the other expanded to include any Unicode character to be used by the user. 
+</p>
+
+<p class="text">
+Following these long discussions, Poul became more convinced that if we want to keep our identifier names in line with the SBML group's, the dot notation that we had originally quite liked might cause us difficulty in the future.  His suggestion is to tag a <code class="xa">model</code> attribute to any of the elements that may use an imported feature (or in the case of the connection elements have a <code class="xa">model_1</code> and <code class="xa">model_2</code> attribute) as shown in <a href="#fig_model_attribute">Figure 1</a>.
+</p>
+
+<hr><a name="fig_model_attribute"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;import_model</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">units_vocabulary</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">uri="</code><code class="xac">http://www.example.com/units.xml</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+<br>
+</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">Cm</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microF</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">model="</code><code class="xac">units_vocabulary</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">I_st</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microA_per_microF</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">model="</code><code class="xac">units_vocabulary</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;...<br>
+<br>
+</code><code class="xe">&lt;/component&gt;</code>
+</p>
+<p class="caption"><strong>Figure 1</strong> 
+The use of a <code class="xa">model</code> attribute instead of the formerly proposed "dot notation".  Would obviously have to clarify the meaning of the <code class="xa">model</code> attribute in spec, i.e. the units are from the model <code class="xa">"</code><code class="xac">units_vocabulary</code><code class="xa">"</code>, not the variable.
+</p><hr>
+
+<p class="text">
+I for one am not entirely convinced this is the way to go for two reasons:
+</p>
+
+<ul><li>Poul's argument that we need to remain somewhat consistent with the SBML group has been for the most part rendered invalid because they have chosen to keep an internal identifier that is the same as what we are currently using.  Thus, the <em>dot notation</em> does not find implementation problems in SBML.</li><li>Use of a <code class="xa">model</code> attribute makes it difficult to refer to what I'll call <em>inherited models</em>, models imported by imported models.</li></ul>
+
+<p class="text">
+David B. and I had a brief conversation about how to get around this, and he suggested that there should be some logical way to accomplish what the dot notation did without using the dot.  In other words, instead of <code>a.b.c</code> you have (a, (b, c)) where the brackets indicate placement of XML start and end tags.  See <a href="#fig_inherited_models">Figure 2</a> for an example of how to encode this notation.  If you can think of a better way, please let us know.  
+</p>
+
+<hr><a name="fig_inherited_models"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;import_model</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">complex_units_vocabulary</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">uri="</code><code class="xac">http://www.example.com/units.xml</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+<br>
+</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">Cm</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;model_ref</code><code class="xec">&nbsp;</code><code class="xa">ref="</code><code class="xac">complex_units_vocabulary</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;model_ref</code><code class="xec">&nbsp;</code><code class="xa">ref="</code><code class="xac">simple_units_vocabulary</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microF</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/model_ref&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">I_st</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;model_ref</code><code class="xec">&nbsp;</code><code class="xa">ref="</code><code class="xac">complex_units_vocabulary</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microA_per_microF</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;...<br>
+<br>
+</code><code class="xe">&lt;/component&gt;</code>
+</p>
+<p class="caption"><strong>Figure 2</strong> 
+In this example, the model imported referred to as <code class="xa">"</code><code class="xac">complex_units_vocabulary</code><code class="xa">"</code> itself imports another model referred to by the name <code class="xa">"</code><code class="xac">simple_units_vocabulary</code><code class="xa">"</code>.
+</p><hr>
+
+<p class="text">
+Tune in to the next riveting installment of CellML Meeting Minutes to see which solution we accept.
+</p>
+
+</td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br>Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Mon Feb 02 15:25:02 NZDT 2004</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

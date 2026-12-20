@@ -1,0 +1,63 @@
+---
+title: "ABI CellML Meeting Minutes, 27th of April, 2011 "
+date: "2011-04-27T11:55:00+12:00"
+lastmod: "2011-05-04T12:33:27+12:00"
+url: "/community/meeting/minutes/2011/04.27/"
+weight: 17
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/04.27"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Poul Nielsen</p>
+<p>Apologies: Randall Britten, Tommy Yu, David "Andre" Nickerson</p>
+<h3>Last week's action items:</h3>
+<p><i>Action item 1: </i>Dougal - look at coding up the Collier et al. 1996 paper into CellML and comment on the practicality of doing this.</p>
+<ul>
+<li>Dougal is not confident of being able to code this model up in time for Poul's trip next week. The problem will be referred to Hanne or Andre.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) CellML 1.2: How to deal with locally bound variables (Andrew)</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Discussion of <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2902">tracker item 2902</a>, showing two possibilities of how to implement this.</li>
+<li>Poul: wouldn't be able to use the same bound variable for more than one integral.</li>
+<li>There was a discussion about how to implement bound variables.</li>
+<li>Andrew: possibly a rule in the primary spec that a bound variable cannot have an initial value, and cannot be connected to anything.</li>
+<li>Poul: more important than making life easier is to avoid creation of more concepts.</li>
+</ul>
+<p><b>2) PMR2 development - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Poul: Tommy has staged 0.4. This could do with being tested.</li>
+<li>Dougal: writing documentation for creation of Zinc viewer "FieldML" exposures.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Poul: it may pay to make a list of tests to perform as a matter of routine for PMR2 stagings.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Dougal: will run some simple tests on the staged PMR2 0.4. Perhaps Hanne could do some tests on Mac.</li>
+</ul>
+<p><b>3)&nbsp; Repository contributions - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Dougal: fixing a few broken exposures containing file:// URIs in the session files. It would be good to get Tommy to perform a global search for session files with this problem.</li>
+<li>Dougal: looking at the pattern formation paper (Collier et al.). Will show the paper to Hanne and possibly others to see if they might be able to code it up for Poul.</li>
+</ul>
+<p><b>4) CellML core specs - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: going through the secondary spec, specifying which MathML operators can be used to build expressions. Looked at how to represent uncertainty in models, investigating how it is done in <a href="http://www.mrc-bsu.cam.ac.uk/bugs/">BUGS</a>.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Poul: it would be useful to have pre-defined and user-defined distributions.</li>
+<li>Andrew: uers defined distributions are potentially extremely complex to use, depending on how they are handled. It may be possible to recognise (via pattern matching) distributions.</li>
+<li>There was a discussion about BUGS models and probability density functions.</li>
+</ul>
+<p><b>5) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: working on making a release - the Windows build system is very slow and keeps crashing. Very close to getting a release of the binaries out. Once the binaries have been released, try to get some user feedback. No user testing has been performed.</li>
+</ul>
+<p>&nbsp;</p>

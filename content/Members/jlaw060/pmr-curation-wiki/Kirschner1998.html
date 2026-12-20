@@ -1,0 +1,47 @@
+---
+title: "kirschner_1998"
+date: "2007-08-02T14:11:32+12:00"
+lastmod: "2007-08-02T14:11:32+12:00"
+url: "/Members/jlaw060/pmr-curation-wiki/Kirschner1998/"
+weight: 15
+ploneType: "Document"
+plonePath: "/Members/jlaw060/pmr-curation-wiki/Kirschner1998"
+---
+<div class="section">
+<h2><a id="original-model-status" name="original-model-status">Original Model Status:</a></h2>
+<p>Model is missing values for variables s1 and s2.</p>
+<p>s1 is a treatment term that represents an external source of effector cells such as LAK or TIL cells
+s2 is a treatment term that represents an input of IL2 into the system</p>
+<p>If values of 1.0 are put into the model, it will run in PCEnv and produce output, but not the oscillating spikes shown in the paper.</p>
+<p>From looking at the paper, it appears that the model is more complex than the few ODEs that have been encoded. Some of the paper uses matrices for bifurcation analysis and it is unclear whether this should be incorporated into the core set of ODEs defining the system. Obviously something is amiss.</p>
+</div>
+<div class="section">
+<h2><a id="work-done-on-model" name="work-done-on-model">Work done on model:</a></h2>
+<p><strong>03/08/07:</strong> I have looked at the paper, and come to the above conclusion.
+I have emailed the author (see <a href="../Kirschner1998PanettaEmail/">kirschner_1998_panetta-email</a>) and asked for the original .ode file used for this model. The paper says XPPAUT was used for the bifurcation analysis, although it is not quite clear whether XPPAUT was used for the whole model.</p>
+<p><strong>06/08/07:</strong> On suggestion from the author, recoded model to use non-dimensionalised/scaled set of equations. Model now produces a train of spikes. There are still some parameters that are undefined in the paper which could help the model produce more outputs than just the train of spikes. This is a definite improvement over the previous version, in any case. Non-dimensionalized version uploaded as version 03.</p>
+</div>
+<div class="section">
+<h2><a id="curation-status-of-model" name="curation-status-of-model">Curation status of model:</a></h2>
+<p><strong>03/08/07:</strong> Functional if arbitrary values for s1 and s2 are put into the model. The units for s1 and s2 are 'flux' which does not appear to be correct, given the role of these variables in the biology. I have uploaded a running version of this model into the repository, using values of 1.0 for s1 and 0.1 for s2. This model can be found at <a class="reference" href="http://models.cellml.org/kirschner_panetta_1998_version02/pmr_view_model">http://www.cellml.org/models/kirschner_panetta_1998_version02/pmr_view_model</a></p>
+<p><strong>06/08/07:</strong> Model is now reproducing at least some of the output shown in the figures in the paper. Also meets unit tests because everything is non-dimensionalized -i.e. dimensionless (I have not checked the integrity of this process in the paper...) - therefore model given 2 stars for standard, tentatively COR (because there are few connections and none are duplicated, although testing has not actually been done in COR,) and PCEnv. Uploaded version 3 at <a class="reference" href="http://models.cellml.org/kirschner_panetta_1998_version03/pmr_view_model">http://www.cellml.org/models/kirschner_panetta_1998_version03/pmr_view_model</a></p>
+</div>
+<div class="section">
+<h2><a id="further-work-required" name="further-work-required">Further work required:</a></h2>
+<p>Have emailed the author re: the values of certain parameters. See <a href="../JCarlPanettaCorrespondence/">J_Carl_Panetta_correspondence</a> for transcripts of correspondence with J. Carl Panetta, the co-author of this paper.</p>
+<p>Hopefully Dr Panetta can help me fine tune the output of this model.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Return to <a href="../PMRCurationWiki/">PMR Curation Wiki</a></p>
+<p></p>
+</div>
+
+<div class="subtopics">
+<a name="subtopics"></a>
+<h4>subtopics:</h4>
+<ul class="outline expandable">
+ <li><a href="../Kirschner1998PanettaEmail/" name="Kirschner1998PanettaEmail">kirschner_1998_panetta-email</a></li>
+ <li><a href="../JCarlPanettaCorrespondence/" name="JCarlPanettaCorrespondence">J_Carl_Panetta_correspondence</a></li>
+</ul>
+</div>

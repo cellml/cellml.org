@@ -1,0 +1,23 @@
+---
+title: "Translation utilities"
+date: "2009-06-12T14:15:00+12:00"
+lastmod: "2013-05-29T16:34:51+12:00"
+url: "/tools/translation-utilities/"
+weight: 28
+ploneType: "Document"
+plonePath: "/tools/translation-utilities"
+---
+<p>These tools perform transformations on CellML allowing conversion between versions of CellML, to different languages, or extraction of elements of CellML.</p>
+<h2>CellML version converters</h2>
+<p><a href="../jonathan-cooper-s-cellml-1-1-to-1-0-converter/versionconverter-tar.bz2" target="_self"> <b>CellML 1.1 to CellML 1.0</b></a> — a simple C++ file written by Jonathan Cooper based on the CellML API. It can be used to faciliate the conversion of a CellML 1.1 model into a CellML 1.0 model. An updated version of this code is now available on <a class="external-link" href="https://github.com/nickerso/flattenCellML" target="_self" title="">github</a>.</p>
+<p><b><a href="http://cellml.sourceforge.net/decompose/" target="_self">decompose</a></b>  — (by David Nickerson) is a tool which can be used to "<a href="http://cellml.sourceforge.net/decompose/" target="_self">decompose</a>" a CellML 1.0 model into a CellML 1.1 hierarchy of components. This process also extracts model boundary and initial conditions embedded in the original model into new top level components in the 1.1 model hierarchy.</p>
+<h2>Language translation</h2>
+<p>The CellML API, OpenCell or COR can be used to translate CellML to a number of languages: C, C++, Delphi for Win32, Fortran 77, Java, MatLab, Microsoft Word 2007, Pascal, Python and TeX.</p>
+<p><b><a href="../MatLab2CellML.pm" target="_self">MatLab2CellML </a></b>(written by Steven Niederer, Auckland Bioengineering Institute) — a perl package containing Eqn2Cellml which generates CellML code from an equation written in a single line Matlab format. Eqn2CellML requires a single string input and returns a single string output.</p>
+<p><b><a href="http://cellml.sourceforge.net/" target="_self">CellML2Dot</a></b> — (by David Nickerson, Auckland Bioengineering Institute) — a tool which reads CellML models (1.0 and 1.1) and writes out various configurable parts of the model as dot files suitable for use with the <a href="http://www.graphviz.org/" target="_self">Graphviz</a> (and compatible) graph visualization software. It is an application built on top of the CellML API implementation and was initially developed as a debugging tool for complex CellML 1.1 model hierarchies.</p>
+<p><b><a href="http://www.ebi.ac.uk/compneur-srv/sbml/converters/CellMLtoSBML.html" target="_self">CellML to SBML</a></b> — an XSLT conversion tool developed by the <a href="http://www.biomodels.net/biomodels/">Biomodels Database</a> group.</p>
+<p><b><a href="http://www.ebi.ac.uk/compneur-srv/sbml/converters/SBMLtoCellML.html" target="_self">SBML to CellML</a></b> — an XSLT conversion tool developed by the <a href="http://www.biomodels.net/biomodels/">Biomodels Database</a> group.</p>
+<h2>MathML XSLT</h2>
+<p><b> <a href="../mathml-display-helper" target="_top">MathML display helper</a> </b>— a set of files that gets you started if you want to display some MathML in a web page.</p>
+<p><b><a href="../mathml_to_latex.xsl" target="_top">MathML Renderer</a></b> (written by Autumn Cuellar, Auckland Bioengineering Institute) — an XSLT transform that converts the CellML subset of MathML to a LaTeX file. Save the file to your local harddrive and run with any XSLT processor. You'll also need to download a <a href="../latex_utilities_frag.xsl" target="_top">second file</a> to the same directory. The second file is imported to escape the necessary characters in LaTeX. Further instructions are <a href="../mathml-to-latex-xslt-instructions/" target="_self" title="MathML to LaTeX XSLT instructions">here</a>.</p>
+<p><b><a href="../cellml_equation_extractor.xsl" target="_top">Equation Extractor for Viewing MathML</a></b> (written by Warren Hedley, Auckland Bioengineering Institute) — an XSLT transform that extracts the MathML from a CellML document and formats it in semi-Presentation MathML. Was originally intended for <a href="http://www.alphaworks.ibm.com/formula/techexplorer">IBM's techexplorer</a> plug-in, but may also one day work for Mozilla with a little tweaking. Save the file to your local harddrive and run with any XSLT processor.</p>

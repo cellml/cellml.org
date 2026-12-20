@@ -1,0 +1,54 @@
+---
+title: "ABI CellML Meeting Minutes, 19th of January 2011"
+date: "2011-01-19T12:55:00+13:00"
+lastmod: "2011-01-24T09:32:42+13:00"
+url: "/community/meeting/minutes/2011/01.19/"
+weight: 2
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/01.19"
+---
+<p>(draft)</p>
+<p>Present: Andrew Miller, Lukas Endler, Tommy Yu, Poul Nielsen, Amy You, Mona Zhou, Camille Nicodemus, David 'Andre' Nickerson</p>
+<h2>Last week's action items:</h2>
+<ul>
+<li>Action Item 1: Status unknown - it doesn't look like the survey went out to the SBML list.</li>
+<li>Action Item 2: Discussed under 'API'.</li>
+</ul>
+<h2>This week's agenda</h2>
+<ul>
+<li>CellML API:      
+<ul>
+<li>Progress: Andrew has fixed a number of issues with the Windows build. The code runs cleanly under valgrind on Linux, but RunCellML crashes in the CIS code on Windows. The exact reasons for this crash are being tracked down.</li>
+</ul>
+</li>
+<li>CellML 1.2:      
+<ul>
+<li>Planning: A break-away meeting was held on the status of CellML 1.2. Poul noted that some of this is relevant to the requirements of the IME grant, which is run through the EBI, with Bernard de Bono and Nicholas Le Novere involved alongside Poul.</li>
+</ul>
+</li>
+<li>ModML:      
+<ul>
+<li>Progress: More work has been done on the Tran et. al. model, to re-add the equations that were deleted from the Rice et. al. model so Tran et. al. is expressed as the differences from Rice et. al.</li>
+</ul>
+</li>
+<li>Repository contributions:      
+<ul>
+<li>Progress: Mona and Camille have both been working on models; some of these models have yet to be pushed.</li>
+<li>Planning: There was a discussion on the process for adding figures. Where figures are created anyway, it would be good to add them. Andre should also let Hanne know about changed models so she can do figures where required.</li>
+</ul>
+</li>
+<li>PMR2:      
+<ul>
+<li>Progress: 
+<ul>
+<li>Tommy discovered that roll-over from exposures in non-default containers was broken. He has cleaned up the code to fix the issue and improved the testsuite.</li>
+<li>Tommy also cleaned up other testcases for Mercurial and PMR2 support, to remove mutual dependencies. There is still some additional cleaning up required.</li>
+<li>Tommy has been working towards MathML display, but exactly how this should be done is not clear. One possibility would be to work with the API to rename variables so the mathematics makes sense as a stand-alone description of the model. However, this would require a fair amount of work for Tommy, so might not be a priority.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>HARMONY survey - Andre noted it had not been sent to the list, because it was stuck in the moderation queue. Tommy approved it.</li>
+<li>Fourth year projects - Poul noted the deadline is approaching.</li>
+<li>Article on Distributed Version Control for Repositories has now been published. <b>Action Item 1:</b> Tommy will put out a news release for both repository related papers on the site, and also put up information on how to cite the repository.</li>
+</ul>

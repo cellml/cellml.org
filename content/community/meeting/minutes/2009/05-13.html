@@ -1,0 +1,109 @@
+---
+title: "ABI Meeting minutes 2009-05-13"
+date: "2009-05-15T11:12:02+12:00"
+lastmod: "2009-05-15T11:12:02+12:00"
+url: "/community/meeting/minutes/2009/05.13/"
+weight: 18
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/05.13"
+---
+Present: Dougal Cowan, Randall Britten, Mike Cooling, Andrew Miller, Peter Hunter, Poul Nielsen, James Lawson, Tommy Yu<br />Apologies: Catherine Lloyd<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1) Tommy to remove link to legacy repository (PMR0).</span><br />
+<ul>
+    <li>Done.</li>
+</ul>
+<span style="font-weight: bold;">2) Tommy to change PCEnv instances to OpenCell in PMR2.</span><br />
+<ul>
+    <li>Not done, carries over</li>
+</ul>
+<span style="font-weight: bold;">Action item 1) </span>Tommy to change PCEnv instances to OpenCell in PMR2.<br /><br /><span style="font-weight: bold;">3) Tommy to allow editing of sub-exposure titles</span><br />
+<ul>
+    <li>Functionality finished but not exposed yet.<br /></li>
+</ul>
+<span style="font-weight: bold;">4) Dougal to take Catherine through PMR2 usage (including Mercurial).<br /></span>
+<ul>
+    <li>Done.</li>
+</ul>
+<span style="font-weight: bold;">5) James to complete the migration manifest files.<br /></span>
+<ul>
+    <li>Done.</li>
+</ul>
+<span style="font-weight: bold;">6) Randall to create a tracker item for PMR2 deployment.<br /></span>
+<ul>
+    <li>Done; <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1770">tracker item 1770</a>.</li>
+</ul>
+<br />
+<h3>This week's agenda:</h3>
+<br /><span style="font-weight: bold;">1) Update on Newcastle SAINT-CellML annotation system.</span><br />
+<ul>
+    <li>James would like to see continued collaboration on this and asked if much progress has been made.</li>
+    <li>Mike has received questions on user requirements.</li>
+    <li>Poul reported that Matt has replied to the mailing list.</li>
+    <li>Poul asked how urgent Sarala's reservations are; will taking the initial approach preclude later taking Sarala's approach?</li>
+    <li>James and Poul don't see how the initial approach could preclude Sarala's.</li>
+    <li>Poul suggested waiting for Sarala and then having a discussion about this.</li>
+    <li>There was an extensive discussion about annotation of multiple imports of the same component into CellML 1.1 models.</li>
+    <li>Andrew suggested a possible method where parts of an imported component have generic properties that are annotated in the connection. (?)<br /></li>
+    <li>There was discussion about the ways that imported components might be usefully annotated.</li>
+    <li>Randall said that it would be useful to have a summary of this discussion available.</li>
+    <li>Mike suggested that examples be built of 1.1 models that import such components, to try different annotation scheme on in order to figure out what works.</li>
+    <li>Poul said that Sarala should be updated on ideas from this discussion.</li>
+    <li>Randall said that the Newcastle group seem to have succeeded with the Java bindings.</li>
+    <li>Mike will email Morgan about this.</li>
+    <li>Poul said that there will be a post-grad from UCSD here for 2 months (arriving in 6 weeks) who might be able to work on the Python bindings.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2)</span> Everyone to read Matt's email on the Saint/annotation issue.<br /><br /><span style="font-weight: bold;">2) PMR2 update<br /></span>
+<ul>
+    <li>Tommy reported that release candidate 1 is up on VPSlink.</li>
+    <li>Randall asked if there is a local instance yet - Tommy said no, but he will put one up.</li>
+    <li>Peter said that ITS should be able to provide what we need for PMR2 within a day.</li>
+    <li>Randall suggested that Tommy and Peter S can talk directly.</li>
+    <li>Randall suggested that Tommy set up a stress/load test for PMR2.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) Repository contributions - update</span><br />
+<ul>
+    <li>James has been making a few curation status updates.</li>
+    <li>Peter asked if we have a plan to deal with units updates.</li>
+    <li>James said that he will be fixing models that fail validation due to units issues by hand.</li>
+    <li>Peter said that we should have a plan to deal with this, as it is not good for the reputation of the repository to have the current situation.</li>
+    <li>Randall suggested running the validation script, and fixing the problems that are found.</li>
+    <li>Peter said that we should aim to have the problems dealt with by IUPS. Updating the curation status to say which models have the problems is a good first step.</li>
+    <li>Randall suggested first marking all the models that fail validation, and then hand picking the ones to fix.</li>
+    <li>Peter asked when the new curation flags will be in PMR2.</li>
+    <li>Tommy said that we have not yet defined what the flags will be. The facility for them exists in PMR2, however.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) Website redesign - update</span><br />
+<ul>
+    <li>James reported that Gareth has made available a light CMS (ModX) with static HTML versions of the pages for the new website, in order to enable rapid template development and tweaking.</li>
+    <li>Tommy reported that he has already offered to create Plone 3 skins from Gareth's templates and put them up on the staging instance on James' machine. Tommy can do more work on Plone 3 skins, now that PMR2 is in the RC stage.</li>
+    <li>Peter said that this is a CellML community issue, not an ABI issue - therefore we should take Gareth off the job.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) OpenCell development - update</span><br />
+<ul>
+    <li>Andrew has been refactoring the tree view. There is now a single file that describes the appearance of the tree view, so we can now add things such as metadata editing etc.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) CellML API - update</span><br />
+<ul>
+    <li>Andrew reported that he has been looking at a bug report filed by Alan Garny, where one of Jonna's models runs extremely slowly. This seems to be something we can fix.</li>
+    <li>Randall asked Andrew if it is worth working on this.</li>
+    <li>Andrew said that this would be quite a lot of work, but is possible.</li>
+    <li>Randall is keen to get this fixed, in order to keep Jonna happy as she gives good feedback on OpenCell.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) CellML Specs - update</span><br />
+<ul>
+    <li>James has been working on the metadata specs, and brought up the issue of naming sub-exposure pages. It is possible to use a DC title to name variants, or separate models from the same publication.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) Time permitting - updates or additional items from volunteering attendees</span><br />
+<ul>
+    <li>Peter brought up the need to get working on the IUPS workshop handouts.</li>
+    <li>Randall asked where the handouts from the summer workshop are.</li>
+    <li>Peter suggested that we pull everything we have together and have a meeting about it.</li>
+</ul>
+<span style="font-weight: bold;">Action item 3)</span> Everyone to send their various tutorials to Dougal.<br />
+<ul>
+    <li>Poul asked if Dougal wants his CellML talks - Dougal said yes.</li>
+    <li>James said that we need a place to put posters, presentations, etc - some of these could be made publicly viewable.</li>
+    <li>Poul asked what resources Amir (from UCSD) will need to be able to start building the Python bindings - can he put Amir in touch with Andrew and Justin to see how much assistance he will need?</li>
+</ul>
+<span style="font-weight: bold;">Action item 4)</span> Andrew to write up the requirements for building Python bindings.

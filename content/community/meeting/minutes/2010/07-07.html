@@ -1,0 +1,116 @@
+---
+title: "ABI CellML Meeting Minutes, 7th July 2010"
+date: "2010-07-07T12:20:00+12:00"
+lastmod: "2010-07-12T07:44:28+12:00"
+url: "/community/meeting/minutes/2010/07.07/"
+weight: 27
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/07.07"
+---
+<p>Present: Dougal Cowan, Andrew Miller, David "Andre" Nickerson, Tommy Yu, Justin Marsh</p>
+<p>Apologies: Peter Hunter, Randall Britten</p>
+<p>&nbsp;</p>
+<h3>Last week's action items:</h3>
+<p>1) Randall to e-mail Poul and Peter for input on [new exposure types, such as CellML simulator, for PMR2].</p>
+<ul>
+<li>Unknown.</li>
+</ul>
+<p>2) Andrew will send out a new draft [of the PMR2 paper] incorporating Andre's comments.</p>
+<ul>
+<li>Done. More comments have been provided, and there are probably more comments to come, from Andre and Alan.</li>
+</ul>
+<p>3) Catherine to send more info [on the units checking bug] to Justin.</p>
+<ul>
+<li>Justin received emails from Catherine about this..</li>
+</ul>
+<p>4) Catherine to contact Geoff Nunns about helping with the Saucerman model  again.</p>
+<ul>
+<li>Catherine has emailed Geoff, but has not yet had a response.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) Catherine) Best practice guidelines for naming a model - or an ability in OpenCell to warn the user about case inconsistencies.</b></p>
+<p><b>Discussion:<br /></b></p>
+<ul>
+<li>Justin: There is already a tracker item (2483) about this issue.</li>
+<li>Best practice of using all lower-case and spaces replaced with underscores was suggested.</li>
+<li>Andre: There are already 3 different views on best practice for naming. The tools need to provide warnings or hints.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Justin: After the platform change, it is planned to add these warnings. The platform change needs to be undertaken before a proper implementation is made. A "hacky" version of these warnings might be added to the current OpenCell if it takes less than a day.</li>
+</ul>
+<p><b>2) (Catherine) Automatic conversion of e-notation.&nbsp; According to tracker item 17) this was to be done as part of the 0.3 release.&nbsp; Since the tracker item is still open I am guessing it has not been done.&nbsp; Can I ask please what is the time frame for this?</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: When will this be done - can it be done now?</li>
+<li>The conversion script may alter the formatting of the XML. This may make work difficult for curators.</li>
+<li>Tracker item 1703 was discussed.</li>
+<li>Andrew: A mini XML parser could be created that could recognise what needs changing, and maintain formatting.</li>
+<li>Justin: There are DOM parsers that maintain formatting.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li><span style="color: #800000;"><i>Action item 1</i></span><span style="color: #800000;"><i>: </i></span>Dougal - ask Catherine whether it is worth bulk-converting the e-notation if the XML formatting is changed significantly.</li>
+<li><span style="color: #800000;"><i>Action item 2:</i></span> Justin - test the script on an example model, send to Catherine to show formatting of output.</li>
+</ul>
+<p><b>3) (Andre) Discussion of the style and format of meeting minutes - old vs. new styles.</b></p>
+<p><b>Discussion: </b></p>
+<ul>
+<li>Andre: are the minutes becoming something other than minutes?</li>
+<li>There was a discussion about the minutes as a record of the meeting.</li>
+<li>Andrew: Could people writing progress reports use the tracker as a summary of progress?</li>
+<li>There were no strong objections to the new style as long as it accurately records the meetings.</li>
+</ul>
+<p><b>4) (Alan, via Andre) Units checking in CellML API - which algorithm is used? Why are there so many problems?</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: Are we sure that there are problems? If so, what are they?</li>
+<li>Justin: There have been emails on the subject.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Andre: We need to find more examples and information. Compare what OpenCell, COR and JSim say are right or wrong. We want to be able to justify that something [use of units] is incorrect and why.</li>
+<li><span style="color: #800000;"><i>Action item 3:</i></span> Justin: make a tracker item about Catherine's email, re: units checking.</li>
+</ul>
+<p><b>5) (Sarala, via Andre) What are our plans regarding webservices? Sarala's specific requirement is for querying the model repository.</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: Sarala wants to be able to query the repository for RDF, for example - "give me all the rat cardiac electrophysiology models".</li>
+<li>There was a discussion of RDF and versioning.</li>
+<li>Sarala only wants the RDF from exposures.</li>
+<li>There was a discussion about expiring exposures.</li>
+<li>Tommy: Sarala seems to want an RDF graph per file. A global RDF store would be nice but is difficult and probably slow, and would require more hardware.</li>
+</ul>
+<p><b>6) Repository contributions - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>7) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: Fixed a bug with failed exposure creation. Continued work on the foundation of the new curation flag system.</li>
+<li>Andrew: Sent a new version of the PMR2 manuscript this morning.</li>
+</ul>
+<p><b>8) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew has reviewed a number of tracker items to identify ones  that are out of date, and updated or closed a number of them to reflect  changes made to the API in the interim.</li>
+</ul>
+<p><b>9) OpenCell development</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Justin: Fixed the "current error" issue in the validation pane, tracker item 2508. Has investigated a Mac version that will work on OSX 10.5 and 10.6, but this requires a XULRunner version 1.9.3.x or comm-central, which we want to avoid. The change should be back-ported to the 1.9.2 series some time soon.</li>
+</ul>
+<p><b>10) CellML core specs - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>11) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>12) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Justin: Has looked at Simple Build Tool for Scala. This seems much nicer than Maven or Ivy, and is compatible with both. It will work with buildbot.</li>
+<li>Andrew: It is likely that we will have a Maven repository, and use Simple Build Tool.</li>
+</ul>

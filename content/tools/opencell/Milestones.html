@@ -1,0 +1,194 @@
+---
+title: "milestones"
+date: "2006-12-04T14:08:58+13:00"
+lastmod: "2006-12-04T14:08:58+13:00"
+url: "/tools/opencell/Milestones/"
+weight: 13
+ploneType: "Document"
+plonePath: "/tools/opencell/Milestones"
+---
+<p>Note: This document discusses potential milestones for releases 0.2 and beyond of PCEnv. Unless otherwise stated, these milestones are potential milestones (i.e. items which could be considered for the upcoming releases), and not items which will definitely be in the release.</p>
+<p>= Math editing =
+Status: Completed</p>
+<p>A user should be able to edit mathematical equations in PCEnv, using the linear MathML editing mode.</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Allows CellML models to be created ab initio in PCEnv, without having to edit any XML.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Another week of development time, as well as more time to get feedback from users on the feature.</li>
+</ul>
+</dd>
+</dl>
+<p>= Ability to pan and zoom the graph view with the mouse =
+Status: Completed</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Allows the user to examine their data more easily.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>More actions for a user to learn (especially if we remove the existing context-menu zoom facilities).</li>
+<li>Need to consider keyboard users as well.</li>
+<li>Another week of development time, as well as more time to get feedback from users on the feature.</li>
+</ul>
+</dd>
+</dl>
+<p>= Option to unfreeze models (and throw away the run) =
+Status: Completed</p>
+<p>A user should be able to tweak an integration parameter without going through all the complexity of cloning the model. In order to achieve this, a third option, to discard data and unfreeze the model could be added to the 'model frozen' popup dialog.</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Potentially more efficient user experience.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Up to a day of development time, plus some time required to verify the fix, and to check that the fix didn't create any additional problems.</li>
+</ul>
+</dd>
+</dl>
+<p>= Move New trace button elsewhere =
+Status: Completed</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>More space on the screen can be used for graphs.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Loss of intuitiveness on the user interface. Peter notes that it is not clear what 'New' does anyway, although if we changed it to 'New trace' it would be much clearer than making an iconed button under colour on the tree column header for colour. A right click context menu might not be as bad, but it would still be harder for users to discover.</li>
+<li>Up to a day of development time, plus some time required for user interface feedback, and to check that the fix didn't create any additional problems.</li>
+</ul>
+</dd>
+</dl>
+<p>= Changing graph background colour / grid lines =
+Status: Pending work by Andre on publication graph metadata. Could be a 0.2 milestone if this is available in time.</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Ability to edit a wider range of presentation metadata.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Would take up screen space (unless it is in a context menu, in which case it would be hard to find).</li>
+<li>Several days development time (including time to get the publication graph metadata =&gt; graph control, and vice versa). These times does not include the specification work that Andre has said he will do.</li>
+</ul>
+</dd>
+</dl>
+<p>= Changing line type and thickness =
+Status: Pending work by Andre on publication graph metadata. Could be a 0.2 milestone if this is available in time.</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Ability to edit a wider range of presentation metadata.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Several days development time (including time to get the publication graph metadata =&gt; graph control, and vice versa). These times does not include the specification work that Andre has said he will do.</li>
+</ul>
+</dd>
+</dl>
+<p>= Arbitrary number of graphs in tabs =
+Status: Discuss whether it should be in 0.2.</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Could have more graphs open at the same time.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Performance: Having many canvases around at the same time seems to make XUL reflows slower. The impact of this needs to be measured, and we need to determine if it is still an issue when using tabs.</li>
+<li>Usability: A drop down list on the keys could be more usable, as it allows you to define sets of graphs and then compare any pair (while inter-tab comparisons would be impossible). Need to discuss this further.</li>
+<li>Several days development time, plus time for any issues (usability of otherwise) caused by fixing this to be resolved.</li>
+</ul>
+</dd>
+</dl>
+<p>= Finer granularity of UI updates =
+Status: Discuss</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>More similar to existing software.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Performance hit, batching data means that we can complete the integration faster, and having smaller batches will harm performance (currently we send on the next point if it has been more than 1 second, and we also limit the total number of points batched to meet memory use / packet size considerations).</li>
+<li>Insignificant development time, with relatively low risk of breakage (but we still need to allow time to test any implications this may have).</li>
+</ul>
+</dd>
+</dl>
+<p>= Prevent user from resizing the key relative to the graphs =
+Status: Discuss</p>
+<p>Please don't do this. Resizing all the window panes can be a little annoying at times but I definitely wouldn't want to lose the functionality of being able to resize the key. If this was controlled by the software and not able to be altered it could get frustrating - James Lawson</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>User is presented with less options so is less likely to become confused. The software would automatically resize the key for the user.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>The user has less flexibility, which would stop them from being able to, for example, make the graph take up the whole screen and hide the key, or hide the graph and work on the key. There could also be more items in the key then fit on the screen, and the user would have no control over how much of the screen would be used for each.</li>
+<li>About half a day of development time. We would have to leave it in for a while before making a release (with people testing snapshots during this time) to ensure nothing else breaks as a result of this.</li>
+</ul>
+</dd>
+</dl>
+<p>= Save more data into simulation metadata =
+Status: Complete</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Don't lose data like algorithm and point density.</li>
+<li>Can use data set in PCEnv in other tools which also understand the simulation metadata.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>We need to agree on simulation metadata which can store all this information. The algorithm has proven particularly difficult to specify correctly in the past.</li>
+<li>A day or two of development time, plus stabilisation time.</li>
+</ul>
+</dd>
+</dl>
+<p>= Save CellML models =
+Status: Complete</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Means that edited models can be saved, allowing them to be put into the repository.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>A day or two of development time, plus stabilisation time.</li>
+</ul>
+</dd>
+</dl>
+<p>= Save the complete state of PCEnv =
+Status: Discuss (proposed for 0.2)</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Means that the complete list of open models can be saved. This could occur automatically when the program exited.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Need a way of closing all models or similar as well, otherwise it could be difficult to work with.</li>
+<li>A week of development time, plus stabilisation time.</li>
+</ul>
+</dd>
+</dl>
+<p></p>
+

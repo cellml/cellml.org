@@ -1,0 +1,398 @@
+---
+title: "mozCellML Help"
+description: "User help for mozCellML"
+date: "2005-10-20T17:13:38+13:00"
+lastmod: "2005-12-28T17:04:53+13:00"
+url: "/tools/mozCellML/mozCellMLHelp/"
+weight: 3
+ploneType: "Folder"
+plonePath: "/tools/mozCellML/mozCellMLHelp"
+subjects: ["Usage", "mozCellML", "Help"]
+defaultPage: "/tools/mozCellML/mozCellMLHelp/index_html"
+---
+<ul>
+  <li><a href="./">Main help page</a>
+  <li><a href="technical/">Technical notes and references</a>
+  <li><a href="#installing_mozcellml">Installing mozCellML</a>
+  <li><a href="#getting_started">Getting started</a>
+  <li><a href="#loading_models">Loading CellML models</a>
+  <li><a href="#model_selector">The model selector</a>
+  <li><a href="#general_window">Using general windows</a>
+  <li><a href="#variables_mode">The variables mode</a>
+  <li><a href="#integration_parameters">The integration parameters mode</a>
+  <li><a href="#raw_integration_results">The raw integration results mode</a>
+  <li><a href="#graph_editor">The graph editor mode</a>
+  <li><a href="#graph_mode">The graph mode</a>
+</ul>
+<a name="installing_mozcellml"></a>
+<h2>Installing mozCellML</h2>
+<p>
+  Before you can install mozCellML, you need to install the Firefox browser.
+  Firefox is a Free/Open Source browser based on the Mozilla architecture. You
+  can download it from
+  <a href="http://www.mozilla.com/">http://www.mozilla.com/</a>.
+  You need version Firefox 1.5(although later releases might still work).
+</p>
+<p>
+  In order to install mozCellML, you need to get hold of the latest XPI file
+  (more advanced users might also wish to build mozCellML from source).
+  The XPI(cross-platform installer) file contains prebuilt binaries for
+  everything you need to get mozCellML running(except Firefox). You can
+  download the XPI file at
+  <a href="../../../software-unavailable/">http://www.cellml.org/tools/mozCellML/releases</a>.
+  Start up Firefox, and open the XPI file with it. You will then see a dialog
+  asking if you want to install the package. Click "Agree", and when the install
+  completes, restart Firefox.
+</p>
+<a name="getting_started"></a>
+<h2>Getting Started</h2>
+<p>
+  Start Firefox using the usual method. When the browser window comes up, you can
+  click on Tools(on the menu bar) => CellML. This will bring up the CellML main
+  window, placing you in the mozCellML environment.
+</p>
+<p>
+  mozCellML 0.3 uses a multiple document interface design. This means that you
+  have one main mozCellML window, and inside of this, there are other
+  sub-windows. Each sub-window can be individually dragged around the screen and
+  resized just like any other window. Windows can also obscure other windows(although
+  this is currently not fully supported for graph windows). Clicking on a window
+  brings it to the front. If you lose a window behind another, you can get it back
+  by right clicking on the title-bar. A menu showing all windows will pop up. Click
+  on the window you want to bring to the front.
+</p>
+<p>
+  You can also tile all windows(that is, lay them out as equally sized tiles) on
+  the screen, in either a vertical or a horizontal direction. To do this, select
+  Window => Tile Vertically (or Tile Horizontally, as the case may be).
+</p>
+<p>
+  mozCellML has two main types of MDI windows. One of each type appears when you
+  first start mozCellML. Load model windows let you load models into mozCellML.
+  You can make a new Load Model window appear by clicking File => Models => Load Model.
+  General windows let you view and manipulate other models. You can open a new
+  general window by selecting Window => New Window.
+</p>
+<a name="loading_models"></a>
+<h2>Loading CellML models</h2>
+<p>
+  To load a new model, use a Load model window(see above). The
+  location of a model is specified using a uniform resource
+  locator(URL). The URL can use any protocol supported by your Firefox
+  installation. For example, you could use a http:// URL, or an
+  ftp:// URL, or a file:// URL. If you know the URL, type it in the 
+  textbox at the top of the CellML Main Interface, and then click the
+  button to the right of the textbox, labelled "Load CellML".
+</p>
+<p>
+  Because you will often want to load a model from your filesystem,
+  you can click on "Browse Local Files". You will now get a dialog box
+  prompting you for the location of the file. You can use this box to
+  navigate your filesystem. When the box first comes up, it will show
+  all files with the extension .cml and .xml. You can change this by
+  clicking on the drop-down box labelled "Files of Type" and choosing
+  another option from the list. After you click okay, the file:// URL
+  for the file you selected will appear in the box. You can now click
+  "Load CellML" to load the file.
+</p>
+<a name="model_selector"></a>
+<h2>The model selector</h2>
+<p>
+  You can load more than one model into mozCellML at any one time. You can also
+  create new derivative models from loaded models. In order to switch
+  between different loaded models, you can use the model selector. The model
+  selector resides permanently at the left side of the screen, but can be
+  resized by clicking on the right border and dragging.
+</p>
+<p>
+  The model selector offers several ways to view the loaded models, which can be
+  selected using the view drop-down list. In <em>Latest</em> mode, only the
+  most recent versions of each loaded model can be seen. In
+  <em>Changes(tree)</em> mode, changes can be viewed as a forest of trees, with
+  loaded models being the root of the trees, and derivatives of models nested
+  under the parent from which they were derived. In <em>History List</em> mode,
+  each model is listed in the order they were loaded or created by derivation.
+</p>
+<p>
+  When you click on a model in the model selector window, it will become the
+  active model in all open general windows, except for general windows which
+  are already locked on another model.
+</p>
+<a name="general_window"></a>
+<h2>Using general windows</h2>
+<p>
+  General windows have a checkbox titled "Lock model on window". Clicking this
+  will prevent selections on the model selector affecting this window.
+</p>
+<p>
+  General windows also have a mode selector. This lets you select what sort of
+  task the general window will perform.
+</p>
+<a name="variables_mode"></a>
+<h2>The variables mode</h2>
+<p>
+  The Variables mode is a mode available in any general window. Most of the
+  window is taken up by a listing of all variables. You can view this listing
+  as a tree, in which case variables are nested under the component, which
+  are in turn nested under the imported model from which they were loaded(or
+  Base if they were loaded from the main model). Alternatively, you can view it
+  as a flat list of all variables. To switch between the two ways to view
+  listings, click on the <em>Draw as tree</em> checkbox at the bottom of the window.
+</p>
+<p>
+  If you find that there too many unwanted variables are making it difficult
+  to work with the variables that you are interested in, you can mark the
+  variables you are interested in as important. To do this, select a variable,
+  and click the <em>Important</em> checkbox. Repeat this for all important
+  variables. Once you have done this, click the <em>Hide Unimportant</em>
+  checkbox. Click the checkbox again when you want to see all variables.
+</p>
+<p>
+  You can modify an initial condition by selecting the variable, and then
+  altering the text-field in the lower right-hand corner of the window. When
+  you alter a model(other than a derivative model which has not yet been
+  integrated) a derivate model is automatically created and selected. The
+  change you made is then applied to the derivative model. Derivative models
+  are named after the time when they were created.
+</p>
+<p>
+  If you want to exchange the derivative model with another person, or load it
+  into a different CellML compliant program, you can save it as a CellML model
+  by clicking the <em>Save As CellML</em> button, and entering a filename when
+  prompted.
+</p>
+
+<a name="integration_parameters"></a>
+<h2>The integration parameters mode</h2>
+<p>
+  The Integration Parameters mode is a mode available in any general window.
+  You can set a parameter by editing the text-box next to it. Changes to
+  integration parameters are treated as if they were changes to the model(and
+  so derivative models are automatically created).
+</p>
+<p>
+  You can set the following parameters:
+  <table border="1">
+    <tr>
+      <th>Parameter</th>
+      <th>Function</th>
+    </tr>
+    <tr><td>Starting bound variable</td>
+        <td>The value of the bound variable(e.g. time) at which the specified
+            initial conditions apply. This will be the first output point from
+            the integrator.</td></tr>
+    <tr><td>Stopping bound variable</td>
+        <td>The value of the bound variable(e.g. time) at which the integrator
+            should stop integrating.</td></tr>
+    <tr><td>Grid resolution</td>
+        <td>The spacing(in the units of the bound variable) between points
+            generated by the integrator. Smaller values will result in a larger
+            total number of points.</td></tr>
+    <tr><td>Relative error control</td>
+        <td>The relative error control threshold. Smaller values will result in
+            more accurate results.</td></tr>
+    <tr><td>Absolute error control</td>
+        <td>The absolute error control threshold. Smaller values will result in
+            more accurate results.</td></tr>
+    <tr><td>Maximum step size</td>
+        <td>The maximum step size to be used by the integrator. The integrator
+        uses dynamic step size computation to choose a sensible step size.
+        However, some functions(which are relatively flat but have a
+        sudden peak around a certain range) can cause it to fail. Such functions
+        are common in certain electrophysiological models.</td></tr>
+  </table>
+</p>
+<p>
+  Once you have set the initial conditions and integration parameters to your
+  satisfaction, you can begin to integrate the model. In order to do this, you
+  can click on the <em>Integrate Model</em> button. This will launch the
+  integration process. The button will be replaced by a button to stop the
+  integration. You can use this button the interrupt the integration process.
+  Once the integration has completed, the button will disappear altogether.
+</p>
+
+<a name="raw_integration_results"></a>
+<h2>The raw integration results mode</h2>
+<p>
+  The Raw Integration Results mode is a mode available in any general window,
+  provided that the model has already been integrated. If the model has not
+  been integrated, the general window will switch to the Integration Parameters
+  mode.
+</p>
+<p>
+  The raw integration results mode contains a tree view much like the variables
+  mode. The <em>Draw As Tree</em> and <em>Hide Unimportant</em> features from
+  the variables mode are also available in this mode. However, neither the
+  bound variable nor constant variables are visible in this view.
+</p>
+<p>
+  The mode features a box in which you can type bound variable values. The
+  results around this value will then be displayed in the tree view. You can
+  also scroll through the results using the up and down arrows beside the
+  textbox.
+</p>
+<p>
+  You can also save the results as a comma-separated value(CSV) file. This
+  data can then be loaded into another program, such as a statistical program,
+  or a spreadsheet. Click on the <em>Save As CSV</em> button, and you will be
+  prompted for a filename to save to.
+</p>
+<a name="graph_editor"></a>
+<h2>The graph editor mode</h2>
+<p>
+  The graph editor mode lets you define new types of graph, or edit existing
+  ones. These graphs can then be viewed in the integration results graph mode.
+</p>
+<p>
+  Graphs are shared between all models derived from the same loaded graph.
+  Therefore, you can set up a graph once, and then switch between derived
+  models to see the same graph for different parameter sets.
+</p>
+<p>
+  The first thing you will want to do is create a new graph. To do this, click
+  on the <em>New</em> button on the line beginning with <em>Graph:</em>. You
+  will be prompted to enter a name for the graph. Once you have created a
+  graph, you can make changes to it, or you can delete it, by clicking on the
+  <em>Delete</em> button on the same line.
+</p>
+<p>
+  One graph consists of a single pair of axes, with one or more traces on it.
+  Each trace consists of an X-axis variable and a Y-axis variable. Where there
+  is more than one trace in a graph, all of the variable choices for a particular
+  axis must be in the same units. mozCellML will prevent you from choosing
+  incompatible units by removing illegal choices from the list of variables.
+</p>
+<p>
+  To add a new trace to a graph, select the graph on the <em>Graph:</em> line,
+  then select <em>New</em> in the drop-down box on the <em>Trace:</em> line.
+  Next choose an X-axis variable and a Y-axis variable from the boxes, and
+  select a colour. The trace will now be created and added to the drop-down
+  box.
+</p>
+<p>
+  To edit a new trace, select the graph and trace to edit, and then click on a
+  new X-axis or Y-axis variable, or select a new colour.
+</p>
+
+<a name="graph_mode"></a>
+<h2>The graph mode</h2>
+<p>
+  In graph mode, you can view graphs of the integration results. You need to
+  have created at least one graph before you can do this(otherwise you will
+  be redirected to the graph editor mode). You also need to have integrated the
+  model, or you will be redirected to the integration results graph mode.
+</p>
+<p>
+  You can select a graph to plot from the drop-down box at the top of the mode
+  content, on the same line as the <em>Graph:</em> text.
+</p>
+<p>
+  You can then use the graph area to view the data. You can pan the data
+  by holding down the middle mouse button, and dragging with the mouse. You can
+  zoom in and out by holding down the right mouse button, and dragging with the
+  mouse. Note that the axes do not cross at the origin by default, but are
+  instead fixed at one position in the window.
+</p>
+<!-- This feature is not in the UI, keeping text in case it is later added.
+<a name="clone_results"></a>
+<h2>Making a new model from the integration results</h2>
+<p>
+You can also create a new CellML model, by putting the integration
+results as the boundary conditions for the new model. To do this,
+select the point on the bound variable by using the slider or the
+textbox to the right of the slider in the "CellML integration results"
+window, and then click on the "Clone Model At Time" button.
+A new "CellML Model Viewer" window will open, containing the new
+model. You can now <a href="#saving_models">save this model</a>, or
+continue the integration from this point.</p>
+<p>
+Bear in mind that the boundary conditions have been set to values
+at a specific point on the bound variable. Therefore, if you wish to
+continue the integration from the point at which it stopped using the
+new model, you should start the time interval at the same time at
+which you previously stopped it.
+</p> -->
+<!-- This feature is not in the UI, keeping text in case it is needed.
+<a name="fit_model"></a>
+<h2>Fitting experimental data to the model</h2>
+<p>
+You can use the fitter to determine model parameters using
+experimental measurements. To bring up the fitter dialog, click on
+To do this, <a href="#loading_models">load the model</a>, and then
+click on the "Fitter" button in the "CellML Model Viewer" window. A
+tabbed dialog called "Fit Experimental Data" will appear.
+</p>
+<p>
+The next step is to enter the parameters for the model. To add a
+parameter, click on the variable drop-down list, and select the
+variable to add. You must also enter an a priori estimate for the
+parameter. These should, at least, be able to give rise to a working
+model. mozCellML will attempt to refine your estimate to give better
+agreement with the data. When you have selected the correct variable
+and intial value, click on "Add Parameter". You can also remove
+parameters using the "Remove Parameter" button. Once you have removed
+a parameter, the details for that parameter are copied down to the
+boxes at the bottom. Clicking on "Add Parameter" will re-add the
+parameter unchanged.
+</p>
+<p>
+To enter the measurements you have taken, click on the "Measured
+Values" tab in the fitter dialog. You have several options for data
+entry. Measurements must be at a certain point on the bound axis, and
+may be of either a differential variable or a mathematical expression
+in the model derived from differentials, constants, and other such
+mathematical expressions.
+</p>
+<p>
+The simplest way is to manually add every measurement. To do this,
+enter the value of the bound variable, select the variable that was
+measured from the drop down list, and enter the value. Click on "Add
+Measurement" when you have finished with that measurement. Repeat for
+all measurements.
+</p>
+<p>
+If you have a large number of measurements, you may wish to import
+them from a spreadsheet or statistical package. To do this, export the
+data as CSV from your package. You must lay out the file so that it
+has a heading row listing all the variables that have been
+measured(including the bound variable), and down the columns it has
+the measurements. Make sure that the names used for the columns match
+the names used in the CellML model. If you did not measure a certain variable at a
+certain time,  leave that field blank. If you took two measurements of
+the same variable at the same time, create two rows with the same
+time. To load this CSV file into mozCellML, enter the filename into
+the textbox on the same row as the "Load CSV" button, and then press
+the "Load CSV" button. You can also use the "Browse" button on the
+same row to browse for files.
+</p>
+<p>
+If you have entered your measurements into the user interface and you
+wish to save the measurements in a CSV format suitable for loading
+back into mozCellML, you can enter the filename into the text-box on
+the same row as the "Save CSV" button. You can also use the "Browse"
+button to select the filename. Once the filename has been entered or
+selected, click on the "Save CSV" button to save the measurements.
+</p>
+<p>
+Once you have entered your measurements and parameters, you can click
+on the "Model Fitter" tab, and then click on "Compile Fitter". Once
+you have compiled the fitter, you can change model constants,
+parameters, and measurements without recompiling the fitter. Click on
+"Start Fit" to begin the fitting process.
+</p>
+<a name="using_fitted_variables"></a>
+<h2>Using fitted variables</h2>
+<p>
+Once you have fitted the data to the model, a new window appears with
+the estimated parameters.
+</p>
+<p><b>You should <i>NOT</i> rely on these parameters without first
+  integrating the model and confirming the output is satisfactory.</b>
+  The reason for this is that mozCellML will give parameters even if
+  there is a large residual. If mozCellML gives poor results, it may
+  be that your experimental data is inconsistant with the model, or
+  mozCellML may have found a local minimum. You should fit the model
+  several times using different a priori parameter estimates to get
+  better results.</p>
+<p>To create a new model from your fitted variables(which can be saved
+  or integrated), click on the "Make CellML Model" button.</p> -->

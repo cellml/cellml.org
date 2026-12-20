@@ -1,0 +1,103 @@
+---
+title: "ABI CellML Meeting minutes 2009-06-10"
+date: "2009-06-10T14:58:46+12:00"
+lastmod: "2009-06-12T08:29:53+12:00"
+url: "/community/meeting/minutes/2009/06.10/"
+weight: 22
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/06.10"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Mike Cooling, David &quot;Andre&quot; Nickerson, James Lawson, Julian Eden, Tommy Yu, Randall Britten, Abhishek Tiwari, Peter Hunter, Matt Halstead, Poul Nielsen</p>
+<p>Apologies: Catherine Lloyd, Justin Marsh</p>
+<p><br /></p>
+<h3>Last week's action items:</h3>
+1) Catherine will contact the Newcastle group and will request input from Sarala and Matt.<br />
+<ul>
+    <li>Catherine has contacted the Newcastle group.<br /></li>
+</ul>
+2) James to promote IUPS workshop - email attendees, organizers, mailing list, and create a workshop web page.<br />
+<ul>
+    <li>James has sent an email.</li>
+    <li>Randall suggested revisiting the content of the workshop, suggesting a presented introduction to CMGUI and CellML, and then having the attendees choose which of these they wish to have a practical tutorial on.</li>
+    <li>Peter said that splitting the attendees into CellML and CMGUI groups sounds fine.</li>
+    <li>Randall asked whether we should recruit more of the ABI IUPS attendees to help at the workshop. Peter said yes, everyone from ABI at IUPS should be there.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1)</span> James to get the IUPS website information on the workshop updated.<br /><br />
+<h3>This week's agenda:</h3>
+<br /><span style="font-weight: bold;">1) Bangalor workshop, 19-21 November - update</span><br />
+<ul>
+    <li>Randall said that Andre is probably going to be the ABI member going to the conference.</li>
+</ul>
+<br /><span style="font-weight: bold;">2) IUPS preparation</span><br />
+<ul>
+    <li>James thought that we should organize a meeting to sort out the tutorial.</li>
+    <li>Peter emphasized the need for good handouts.</li>
+    <li>James mentioned that he is making a resource web page for the tutorial - links, tools, information.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) Units validation - which is right?</span><br />
+<ul>
+    <li>James asked which is correct on units validation, COR or OpenCell (ValidateCellML)?</li>
+    <li>James said that he has tried using JSim for unit validation, but that too many of the models do not load in JSim.</li>
+    <li>Andre suggested that ValidateCellML might be useful as a fully standalone product.</li>
+    <li>James reported discrepancies in the errors/warnings given by different versions of ValidateCellML, that is the API version vs. OpenCell.</li>
+    <li>Andrew said that a nightly build of OpenCell would provide the latest ValidateCellML.</li>
+    <li>Andre said that a stable build is required for curation.</li>
+    <li>Randall suggested that the repository could be annotated with the errors, and with a note saying that the errors reported by the software are incorrect.</li>
+    <li>Andrew said that the difference between OpenCell and COR should be resolved. He suggested that we discuss what the validator should do in these cases under scrutiny by James.</li>
+    <li>There was a discussion about what should be done in various cases where units were multiplied, such as;<br /> </li>
+</ul>
+<img height="0" width="0" alt="Should OpenCell give a warning for these equations?" src="../equationsinquestion.png" /><img height="126" width="226" alt="Should OpenCell give a warning for these equations?" src="../equationsinquestion.png" /><br />Should OpenCell give a warning for these equations?
+<div style="text-align: center;">
+<div style="text-align: left;">
+<ul>
+    <li>Mike said that people often do this by accident, and a warning could be useful.</li>
+    <li>Matt suggested that this sort of thing will occur frequently with imports.</li>
+    <li>There was a discussion about what is valid or correct when multiplying units.</li>
+    <li>It was generally agreed that COR is correct, and that OpenCell should be changed.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) PMR2 update</span><br />
+<ul>
+    <li>Tommy has PMR2 staged, and hosting is now available.</li>
+    <li>Tommy is creating mappings for migration, and will try to finish migration to workspaces by the end of the day.</li>
+    <li>Randall suggested that upon starting the sanity check for migration, that PMR1 be frozen, assuming deployment of PMR2 within 2 days of the check starting.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) Website redesign - update</span><br />
+<ul>
+    <li>James reported that at the meeting yesterday, it was decided to deploy with the new content instead of having the old content in place at launch.</li>
+    <li>Poul said that there were some questions on hosting reliability with internal hosting.</li>
+    <li>Peter said that he has seen no evidence of low uptime - he requested the logs of this information.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2)</span> James to get the logs of cellml.org uptime for Peter.<br />
+<ul>
+    <li>Randall asked if it is possible to run both cellml.org and PMR2 on the same ITS server?</li>
+    <li>Tommy said yes, although we may need more storage at some point.</li>
+    <li>Randall said that we should just go ahead and host both separate Plone instances on the same server.</li>
+    <li>Tommy reported that Plone content version tracking is fixed in the latest version.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) Repository contributions - update</span><br />
+<ul>
+    <li>James is still curating and updating statuses, updating e-notations one by one.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) CellML Specs - update</span><br />
+<ul>
+    <li>At last week's CellML specifications meeting, it was agreed that we  would not assign Andrew or anyone else to working on the  functional-programming derived language for models, as that would take  away time from more short-term activities. This could be a PhD project  for someone, and might be sufficiently different to be called something  other than CellML. Instead, we will work on ad hoc incremental changes  for the time being.</li>
+    <li>Peter asked if any of Andrew's ideas could be used for FieldML. Randall said that the functional programming derived approach could form a new language which achieves the goals of both FieldML and CellML. </li>
+    <li>James said that metadata has largely stalled, due to time constraints as well as Tommy wanting a better representation of the metadata for PMR2. This might have to wait until after PMR2 0.1.</li>
+    <li>Randall called a breakaway on the core spec.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) CellML API - update</span><br />
+<ul>
+    <li>Andrew has been working on setting up a new build system for the  CellML API and OpenCell, using buildbot. He has created a buildmaster  configuration, which Andrew Cantell has installed at  <a class="moz-txt-link-freetext" href="http://autotest.bioeng.auckland.ac.nz:8010/">http://autotest.bioeng.auckland.ac.nz:8010/</a> . There was some discussion  about where the buildslaves would be. Andrew said that they are  currently running on his development machine, but the plan is, once the  buildslave VMs are set up, to run them on there. Randall noted that he  had a discussion with Andrew Cantell about the Windows buildslave boxes,  and due to high Windows licensing costs, the plan is now to use old  desktop systems (which already have Windows licenses) rather than using  a VM as for Linux. There was some discussion over whether we could  cross-compile for Win32 to avoid these issues, but that raises questions  about how different our test environment is to the end user's environment&quot;. </li>
+    <li>The buildbot buildmaster is configured for API, OpenCell, and Java  builds, although not all build types have build bots set up to run them yet.</li>
+    <li>Randall suggested that we might want to look at doxygen; this is set up for CMISS and could be done for CellML.</li>
+    <li>Randall is trying to sort out a Windows build slave with Andrew Cantell.</li>
+    <li>Sarala has started writing documentation for the Java wrappers of the API.</li>
+</ul>
+<br /><span style="font-weight: bold;">9) OpenCell depvelopment - update</span><br />
+<ul>
+    <li>Andrew said that Alan has been making commits of his progress towards the COR-text perspective.</li>
+    <li>Andrew noted that Alan was currently using the W3C DOM API, rather than  the CellML API proper, to generate the output, because he wants to  preserve features in the XML, like comments and the order of elements.  This is not provided by the CellML API, because it is irrelevant to the  meaning of CellML models. Andre has noted that since order isn't  important to the model, it would be better not to preserve it, and this  would mean the text view matches the model tree view. Peter noted that  it was important that we had a process to reach consensus on important  technical decisions. Andrew said that in this case, not everyone has  made up their mind about which approach is best - there are arguments  for or against either approach.</li>
+</ul>
+</div>
+<div style="text-align: left;">&nbsp;</div>
+</div>

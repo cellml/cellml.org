@@ -1,0 +1,50 @@
+---
+title: "Moving PMR to SCM backend"
+date: "2007-10-24T12:00:53+13:00"
+lastmod: "2007-10-24T12:00:54+13:00"
+url: "/Members/tommy/moving-pmr-to-scm-backend/"
+weight: 6
+ploneType: "Document"
+plonePath: "/Members/tommy/moving-pmr-to-scm-backend"
+---
+
+<h2 class="Heading">Best practices for svn/git CellML repository</h2>
+<h4 class="western">Terms:</h4>
+<p>Repository – the root of everything</p>
+<p>Project – the first level directory of the repository. It can be
+considered synonymous with workspace (for now anyway). Perhaps even a
+unit of work.</p>
+<p>Model – Could be anything that exists within a project. Could be
+components themselves.</p>
+<h4 class="western">Best Practices: (?)</h4>
+<ul><li><p>Repository can have a number of projects, they will be stored
+	as subdirectories of the root of repository</p>
+	</li><li><p>Projects subdirectories should have standard directory types
+	(trunk, branch, tag)</p>
+	</li><li><p>Projects will have models</p>
+	</li><li><p>Models must belong to a project</p>
+	</li><li><p>Models within a project is synonymous with source files
+	within a software project</p>
+	</li><li><p>Models within a project can import (reference) any other file
+	within the same project with relative paths.</p>
+	</li><li><p>Models requiring external components must import them with
+	absolute path including revision number/identifier</p>
+	</li><li><p>To make a "release" of a project, the Models (or
+	other files) to be released will be "tagged", or copy to a
+	tag subdirectory of the project (or elsewhere?). All relative
+	internal references should be consistent. All other references
+	within the same repository but external to the project should have
+	existed already.</p>
+	</li><li><p>A packaged release may require all dependencies be bundled
+	together into a single file, with references updated to reflect
+	that.</p>
+	</li><li><p>References external to the repository will need some more
+	thought, as they cannot be guaranteed to exist.</p>
+	</li><li><p>No need for naming convention for projects. Let users choose
+	sensible names (numbers and names of people who wrote the paper
+	alone don't mean much)</p>
+	</li><li><p>However, publishing the model to the website may require some
+	sort of naming format.</p>
+	</li><li><p>The website will list packages and the location each packages
+	were derived from (which revision from which repository).</p>
+</li></ul>

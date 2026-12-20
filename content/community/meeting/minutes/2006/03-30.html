@@ -1,0 +1,73 @@
+---
+title: "Meeting Minutes 30 March 2006"
+date: "2006-03-23T12:51:23+12:00"
+lastmod: "2006-04-06T12:23:08+12:00"
+url: "/community/meeting/minutes/2006/03.30/"
+weight: 33
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2006/03.30"
+---
+Present: Carey Stevens, David(Andre) Nickerson, Poul Nielsen, Dong Zhang, Steve McKeever (from Oxford), Shane Blackett, Peter Villiger, Sarala Dissanayake, Andrew Miller<br /><br />Andre: Queried whether our &quot;planning&quot; document will be used by the CMISS group, and if so, whether they should be informed.<br />
+<ul>
+    <li>Poul suggested that it would be good if CMISS would use CellML decisions, and vice-versa. He would be happy for others with an interest in the document to add to the document.</li>
+    <li>There was consensus that we should send a post to the CMISS mailing list, informing them of the &quot;planning&quot; document.</li>
+</ul>
+<br />Carey: Noted that there was debate about who our tools are targeted at: people at the institute, or lay biologists.<br />
+<ul>
+    <li>Poul thinks that our work should be aimed at those within the institute, but we could accept work from outside.</li>
+</ul>
+<br />Poul: Believes that some level of integration between tools is important in the long term.<br /><br />Andre: Queried whether we should be developing our own in-house tools, or working with external software vendors to encourage them to support CellML.<br />
+<ul>
+    <li>Poul thinks that this wouldn't work for CellML editors, because CellML concepts like imports are absent from other specifications.</li>
+    <li>Poul was concerned we might lose control of the functionality(for example, to integrate Sarala's work) if we have to work through vendors to get changes accepted.</li>
+    <li>Andre suggested that we do not have the resources to help all vendors, and suggests we consider COR.</li>
+    <li>Carey noted that currently most software at the institute is developed in-house, and so this would diverge from the precedent.</li>
+    <li>Andrew noted that most of this software is closed source, and so if we don't provide an open source implementation, there will be no open source implementation.</li>
+    <ul>
+        <li>Consensus was that most users don't care if it is closed source, given that most tools currently in use are closed source, and that higher adoption is more important.</li>
+    </ul>
+    <li>Poul noted that if we have no implementation experience, we will have difficulty helping third parties.</li>
+    <ul>
+        <li>Shane suggested that we should use the CellML API from CMISS as soon as possible.</li>
+        <li>Andrew suggested that we should make service/libraries providing functionality(such as code generation), so that tools are only a thin wrapper around these. Consensus was reached on this, and that Andrew and Andre should work together to write CellML to C/FORTRAN code. Some discussion of how much of the code can be shared between languages.</li>
+    </ul>
+</ul>
+<br />Shane: Expressed concern about the idea of starting fresh on the CellML editor, given the past work put into it.<br />
+<ul>
+    <li>Poul noted that starting fresh could allow us to avoid past design mistakes.</li>
+</ul>
+<br />Dong: Noted that there were differences in the asthetic look between Java and Mozilla, and stated that he prefered the Java look.<br />
+<ul>
+    <li>Andrew disagreed, because Mozilla's default look is to emulate the platform on which it is hosted, which is a good thing, but can be configured for different styles. Andrew doesn't believe that asthetics are very important in the decision.</li>
+    <li>Carey and Poul agreed that asthetics are unimportant in the decision process.<br /></li>
+</ul>
+<br />Poul: Noted that he believes we should use the CellML API internally, as we want to demonstrate to others outside the institute that it is usable, and our use(or non-use) of it internally will affect the credibility of that claim.<br /><br />Poul: Queried the meaning of Carey's comments in the &quot;planning&quot; document about browser independence(in response to Andre's comments).<br />
+<ul>
+    <li>Carey noted that the decision to use the Mozilla toolkit means that we can easily switch to XULRunner, and so we are not tied in to using the browser. Therefore, he doesn't believe that the browser independence issue is a long-term &quot;con&quot;.</li>
+</ul>
+<br />Shane: Asked whether there will be any difficulty synchronising the Javascript user-interface and the C++ backend.<br />
+<ul>
+    <li>Andrew noted that mozCellML currently has the same separation, and currently minor UI changes don't need Javascript changes, while minor fixes to the backend don't change the interface. Larger changes need changes in both the back and frontends.</li>
+</ul>
+<br />Poul: Asked why the document claims that the Javascript code for the editor would be shorter than the current Java code.<br />
+<ul>
+    <li>Andrew and Dong noted that syntactic differences, the fact that Javascript is weakly typed language, while Java is strongly typed, and the fact that Mozilla allows event handlers to be set on SVG documents, all mean that the Javascript code will be shorter.</li>
+</ul>
+<br />Shane: Suggested that we should have more information on the costs of development, with time estimates on how long the changes will take.<br /><br />Poul: Queried what the &quot;virtual deskop&quot; was exactly.<br />
+<ul>
+    <li>Andrew: It is code written in Javascript, built on top of HTML, which provides windowing facilities inside another window. Java provides similar facilities with Swing.</li>
+    <li>Dong noted that Swing is supported as part of Java, whereas we need to support the virtual desktop code ourselves.</li>
+</ul>
+<br />Poul: Asked about how bad the SVG really is:<br />
+<ul>
+    <li>Andrew noted that SVG requires an underlying DOM representation, which is expensive for representing large amounts of data.<br /></li>
+    <li>Carey noted that Mozilla's SVG is currently very slow compared to other SVG implementations.</li>
+    <li>Andre and Shane suggested that users may produce many points, and should not have to calibrate their options to get a sufficiently small number of points.</li>
+</ul>
+<br />Poul: Asked about the OpenGL section of the document, and whether it was just for 3D drawing, or for 2D as well:<br />
+<ul>
+    <li>Andrew noted that it could be used for both, but we currently don't do 3D graphs.</li>
+    <li>Carey noted that canvas will likely use OpenGL eventually, via Cairo.</li>
+    <li>Shane noted that it would still be more efficient to have more direct access to things like display lists.</li>
+</ul>
+<br />Poul: Stated that we should make the decisions at next week's meeting, in order to get more feedback from Matt and Peter Hunter.

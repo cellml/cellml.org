@@ -1,0 +1,108 @@
+---
+title: "ABI Meeting minutes 2009-02-11"
+date: "2009-02-16T09:39:55+13:00"
+lastmod: "2009-02-16T16:24:39+13:00"
+url: "/community/meeting/minutes/2009/02.11/"
+weight: 6
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/02.11"
+---
+Present: Randall Britten, Dougal Cowan, Adam Reeve, Andrew Miller, Catherine Lloyd, Poul Nielsen, Justin Marsh, James Lawson, Jeelean Lim, Jonna Terkildsen, Tommy Yu, Peter Hunter, Mike Cooling<br /><br />
+<h3>Last week's action items:</h3>
+1.) Catherine and James to draft a model request submission form.<br />
+<ul>
+    <li>Catherine has created a news item asking for model request submissions.</li>
+    <li>James has created a form.</li>
+</ul>
+<br />
+<h3>This week's agenda:</h3>
+1) PCEnv/COR name. Update.<br />
+<ul>
+    <li>There was a discussion of the voting results between Andrew and Peter; it was noted that there were no votes from Oxford.</li>
+    <li>Peter Hunter wanted a list of the "top 5" names as voted for so far, so that there can be another vote on this reduced list of names.</li>
+    <li>Andrew did not see the purpose of a reduced list, due to the voting system employed.</li>
+    <li>Catherine and Randall suggested that people may be tired of the whole process, and that a large list of names can be fatiguing to vote on.</li>
+    <li>Mike suggested that we could use this vote as a dry run to decide the final process.</li>
+    <li>Peter Hunter suggested the name "CYTOSS", and said that Alan doesn't mind this name.</li>
+    <li>Catherine said that if all of the developers are content with the name CYTOSS that we could perhaps just go with that as a final name.</li>
+    <li>Andrew asked what hits CYTOS has - as it is a biomedical company, Andrew thinks this is a strong objection to the name.  It was also suggested by Poul that it would be hard to spell CYTOSS with one s.</li>
+    <li>Poul thinks that OpenCell is fine, but that the domain ownership issue is a big problem.</li>
+    <li>Peter sees a reasonably clear majority in favour of OpenCell.</li>
+    <li>James suggested (in light of the low voter turnout) that we might need to look at the way we engage the community with these decisions to improve participation.</li>
+    <li>Poul said that we need to know the reasons for people not participating, rather than just presenting a process and saying that "they've had their chance" if they do not take part.  Poul also said that there are people who we definitely need to have involved, and if they don't get involved then the process has failed.</li>
+    <li>Randall suggested that we move on and return to this item later.</li>
+    <li>Peter wants a few more days before a decision is made.</li>
+</ul>
+<br />2) SBML to CellML converter  - update.<br />
+<ul>
+    <li>Catherine suggested that Andrew call Nicolas Rodriguez.</li>
+    <li>Andrew reported that the model provided by Catherine exposed some bugs in the converter, and is also very slow (minutes).</li>
+    <li>Catherine's model is a very new glycolysis model, currently only available in SBML, from the Manchester group.</li>
+    <li>Andrew has been working on bug fixes and optimization for speed.</li>
+    <li>Randall explained that slowness is a major problem for development as it makes testing very laborious.</li>
+    <li>Andrew is almost ready to give Catherine a CellML model from the SBML model she provided.</li>
+</ul>
+<br />3) Website redesign - update<br />
+<ul>
+    <li>Catherine reported that there was no meeting this week.</li>
+    <li>James has been migrating content and re-writing old content.</li>
+</ul>
+<br />4) PMR2 update<br />
+<ul>
+    <li>Tommy has been finishing the text transformation to exposures, and working on exposure deprecation by new exposures.  There will be explicit relationships between old and new exposures.</li>
+    <li>James asked if it is going to be possible to branch exposures; Randall explained that you will be able to make multiple exposures and explore the exposure history.</li>
+    <li>Tommy mentioned <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1589">tracker item 1589</a>.</li>
+    <li>James said that we need to develop use-cases.</li>
+    <li>Randall said that people should look at the tracker item - he expects a lot of discussion on this tracker item, especially from Andre.</li>
+    <li>There was an extensive discussion on the versioning and exposure capabilities of PMR2.</li>
+    <li>James brought up the idea of some kind of page that documents collections of models and variants.</li>
+    <li>Randall stated the importance of keeping the scope of PMR2 such that Tommy can finish by the workshop - he suggested a breakaway meeting to discuss PMR2 features.</li>
+</ul>
+<br />5) PCEnv development - update<br />
+<ul>
+    <li>Justin reported that Litmus testing is currently happening.</li>
+    <li>Catherine has found bugs in the Mac version.  She reported a bug that prevents scrolling in an expanded tree view.</li>
+    <li>Peter Hunter asked what the new features are for 0.6.</li>
+    <li>Justin mentioned Mac support and the new preferences functions.</li>
+    <li>Randall mentioned the MATLAB and Python code export functions.</li>
+    <li>Peter asked if anyone is using Protege editor to edit annotations, and asked people to think more about metadata editing.</li>
+    <li>James said that you need Sarala's tool to export OWL for editing in Protege - he asked if Sarala has done any more work on this. Poul said that she probably hasn't, as she has been writing papers.</li>
+    <li>Peter asked to have a meeting within the next week after people have revised their knowledge of metadata editing.</li>
+</ul>
+<br />6) CellML API - update<br />
+<ul>
+    <li>Adam is working on the CeLEDS export service.</li>
+    <li>Andrew has been working on bug fixes - pretty much ready for release now.</li>
+    <li>Randall brought up the issue of the mis-named function.</li>
+    <li>Andrew is reluctant to change it to avoid breaking things.</li>
+    <li>It was generally agreed that now is the best time to change it if it is going to be changed; Randall suggested having both the mis-named and re-named functions in first, then deprecating the old one.</li>
+    <li>Randall suggested a breakaway on the renaming of the function.</li>
+    <li>Poul mentioned students coming from UCSD to check out the Java API so that they can update the continuity support of CellML.<br /></li>
+    <li>Mike mentioned that the testing of the Java wrappers is very slow; he is currently setting up the build environment and has limited time to work on it.</li>
+    <li>Andrew asked if Mike is planning to document the process; Mike says definitely!</li>
+    <li>Jonna brought up the issue of one of her models failing on first attempt after 10 to 15 minutes of taking random guesses (after the 99 random guesses fix).  She wants to be able to set initial conditions, and would also like a status message along the lines of "Taking random guesses for initial values" so that the user knows what is going on.</li>
+    <li>Randall suggested that we need to provide more detailed feedback on the integration process.</li>
+    <li>Andrew asked if we are going to branch soon; Justin wants to wait for the Litmus results.</li>
+    <li>Jonna asked how the additional random guesses are being scaled; Andrew said by number of variables.</li>
+    <li>Randall proposed a breakaway on choosing the scaling factor.</li>
+</ul>
+<br />7) CellML specs - update<br />
+<ul>
+    <li>James is starting to write up the specs in the form of the current (old) specs, in a largely informative style.</li>
+    <li>James asked if he has to use git to version the specs?</li>
+    <li>Randall stressed the importance of a version history, whatever system is used.  James said he will probably use git in this case.</li>
+    <li>James asked about the updated graphing and simulation metadata.</li>
+    <li>Randall said that the scope for PCEnv 0.7 has not yet been decided.</li>
+</ul>
+8)  Repository contributions - update<br />
+<ul>
+    <li>Catherine has fixed the Pasek 2006 model.</li>
+    <li>Pulasthi has been doing diagrams, Linda has been making sessions.</li>
+    <li>Jeelean has been working on cell cycle sessions.</li>
+    <li>James is going to give another session on session making.</li>
+</ul>
+<br />9) Updates or additional items<br />
+<ul>
+    <li>Catherine suggested that before the workshop, everybody get some background knowledge on BIOPAX, MIASE, SBML, SBGN etc.  She suggested a meeting at 11am on the 18th of February for this purpose.</li>
+    <li>Peter showed some <a href="http://www.vph-noe.eu/">VPH NoE</a> newsletters, that contain an announcement about the workshop.<br /></li>
+</ul>

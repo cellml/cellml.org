@@ -1,0 +1,250 @@
+---
+title: "fundamentals.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:28:25+13:00"
+url: "/specifications/archive/metadata/20011102/fundamentals.html"
+weight: 9
+ploneType: "Document"
+plonePath: "/specifications/archive/metadata/20011102/fundamentals.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/archive/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">Metadata&nbsp;2001/11/02</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">Metadata&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/metadata/20011102/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/cellml_metadata_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/standards.html" class="subMenu">Standards</a><br />
+<span class="activePage">Fundamentals</span><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/general.html" class="subMenu">General</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/citations.html" class="subMenu">Citations</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/appendices.html" class="subMenu">Appendices</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/specification/index.html" class="mainMenu">CellML&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/specification/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">The CellML Metadata 1.0 Specification</a></h1><h1>Working Draft - 2 November 2001</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/metadata/20011102/fundamentals.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_fundamentals">3&nbsp;&nbsp;Fundamentals</a></h2></p>
+<p><p class="text">
+Metadata is defined within an <code class="xe">&lt;rdf:RDF&gt;</code> element as shown in <a href="#fig_metadata_example">Figure 1</a>. The recommended best practice is to define the RDF namespace and any namespaces used by the enclosed metadata on the <code class="xe">&lt;rdf:RDF&gt;</code> element, even if these namespaces are already defined on the ancestor elements of the <code class="xe">&lt;rdf:RDF&gt;</code> element. This increases the re-usability of the RDF block. Furthermore, RDF processing software that does not recognise the CellML namespace can still parse a CellML document, extract the RDF blocks, and perhaps provide useful functionality with the information described in the RDF.
+</p></p>
+<p><hr /><a name="fig_metadata_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec">&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#some_element_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;...<br />
+&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 1</strong> An example of a metadata definition.  The metadata about the element referenced by <code class="xa">"</code><code class="xac">some_element_id</code><code class="xa">"</code> has been left out for now.</p><hr /></p>
+<p><p class="text">
+An <code class="xe">&lt;rdf:RDF&gt;</code> element typically contains one or more <code class="xe">&lt;rdf:Description&gt;</code> elements, each of which defines an <code class="xa">rdf:about</code> attribute. The value of the <code class="xa">rdf:about</code> attribute must be a valid <a href="http://www.ietf.org/rfc/rfc2396.txt">Uniform Resource Identifier</a> (URI). Metadata may be associated with the <em>document</em> it is defined in by assigning the <code class="xa">about</code> attribute an empty value (<code class="xa">"</code><code class="xac"></code><code class="xa">"</code>). Metadata may be associated with an element in the current document by defining an attribute of type ID on that element and assigning the <code class="xa">about</code> attribute on the <code class="xe">&lt;rdf:Description&gt;</code> element a value equal to the value of that attribute preceded by a hash (#).  In CellML, the attribute referred to is the <code class="xa">cmeta:id</code> attribute on any element.
+</p></p>
+<p><p class="text">
+RDF is processed as triplets.  A <em>resource</em> is assigned a <em>property</em> of a certain <em>value</em>.  For instance, in <a href="#fig_rdf_triplets">Figure 2</a>, the resource, the element referenced by <code class="xa">"</code><code class="xac">Wilma_Flintstone</code><code class="xa">"</code>, is assigned a property of <code class="xe">&lt;spouse&gt;</code> with a value of <code class="xec">Fred Flintstone</code>. 
+</p></p>
+<p><hr /><a name="fig_rdf_triplets"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:toon="</code><code class="xnsc">http://www.cartoon_times.com/what_namespace</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#Wilma_Flintstone</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:spouse</code><code class="xe">&gt;</code><code class="xec">Fred&nbsp;Flintstone</code><code class="xe">&lt;/toon:spouse&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 2</strong> An example of an RDF triple, in which the element referred to by <code class="xa">"</code><code class="xac">Wilma_Flintstone</code><code class="xa">"</code> is the resource, <code class="xe">&lt;spouse&gt;</code> is the property describing the resource, and <code class="xec">Fred Flinstone</code> is the property value.</p><hr /></p>
+<p><p class="text">
+If you wanted to also indicate that Wilma's husband (resource) has a favourite hobby (property) of bowling (value), you could add an <code class="xa">rdf:id</code> attribute to the <code class="xe">&lt;toon:spouse&gt;</code> element and create another triple using a second <code class="xe">&lt;rdf:Description&gt;</code> element, as shown in <a href="#fig_two_rdf_triplets">Figure 3</a>.  
+</p></p>
+<p><hr /><a name="fig_two_rdf_triplets"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:toon="</code><code class="xnsc">http://www.cartoon_times.com/what_namespace</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#Wilma_Flintstone</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:spouse</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:id="</code><code class="xac">spouse</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">Fred&nbsp;Flintstone</code><code class="xe">&lt;/toon:spouse&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#spouse</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:favourite_hobby</code><code class="xe">&gt;</code><code class="xec">bowling</code><code class="xe">&lt;/toon:favourite_hobby&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 3</strong> A set of two RDF triplets, in which the second <code class="xe">&lt;rdf:Description&gt;</code> element describes Wilma's spouse, as indicated by the second <code class="xa">rdf:about</code> attribute. </p><hr /></p>
+<p><p class="text">
+<a href="#fig_alt_two_rdf_triplets">Figure 4</a> shows an alternate method to describe the two triplets shown in <a href="#fig_two_rdf_triplets">Figure 3</a>.
+The second <code class="xe">&lt;rdf:Description&gt;</code> element is embedded in the <code class="xe">&lt;toon:spouse&gt;</code> element to indicate that it is a new resource.
+</p></p>
+<p><hr /><a name="fig_alt_two_rdf_triplets"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:toon="</code><code class="xnsc">http://www.cartoon_times.com/what_namespace</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#Wilma_Flintstone</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:spouse</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">Fred&nbsp;Flintstone</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:favourite_hobby</code><code class="xe">&gt;</code><code class="xec">bowling</code><code class="xe">&lt;/toon:favourite_hobby&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/toon:spouse&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 4</strong> A set of two RDF triplets, as in <a href="#fig_two_rdf_triplets">Figure 3</a>.  This example shows that a new resource can be created by embedding the <code class="xe">&lt;rdf:Description&gt;</code> element in the element it is describing.</p><hr /></p>
+<p><p class="text">
+<a href="#fig_two_rdf_triplets_w_parseType">Figure 5</a> shows yet another way to describe the two triplets.  This example uses the <code class="xa">rdf:parseType</code> attribute with a value of <code class="xa">"</code><code class="xac">Resource</code><code class="xa">"</code> to introduce a new resource (instead of the <code class="xe">&lt;RDF:Description&gt;</code> element used in the previous example).  The CellML Metadata Specification uses this method frequently because it is less verbose than the methods described in the previous two examples.
+</p></p>
+<p><hr /><a name="fig_two_rdf_triplets_w_parseType"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:toon="</code><code class="xnsc">http://www.cartoon_times.com/what_namespace</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#Wilma_Flintstone</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:spouse</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:value</code><code class="xe">&gt;</code><code class="xec">Fred&nbsp;Flintstone</code><code class="xe">&lt;/rdf:value&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:favourite_hobby</code><code class="xe">&gt;</code><code class="xec">bowling</code><code class="xe">&lt;/toon:favourite_hobby&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/toon:spouse&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 5</strong> The <code class="xa">rdf:parstType</code> attribute with a value of <code class="xa">"</code><code class="xac">resource</code><code class="xa">"</code> is another way to introduce a new resource.  In this case the new resource is <code class="xe">&lt;toon:spouse&gt;</code>.</p><hr /></p>
+<p><h3><a name="sec_containers">3.1&nbsp;&nbsp;Containers</a></h3></p>
+<p><p class="text">
+RDF provides the ability to indicate a sequence with the use of containers.  The containers <code class="xe">&lt;rdf:Bag&gt;</code>, <code class="xe">&lt;rdf:Seq&gt;</code>, and <code class="xe">&lt;rdf:Alt&gt;</code>, denote an unordered sequence, an ordered sequence, and alternative choices, respectively. <a href="#fig_bag">Figure 6</a> demonstrates the use of the <code class="xe">&lt;rdf:Bag&gt;</code> element.  Each family member of the Jetsons is an equal member of the family.  They are grouped together using the <code class="xe">&lt;rdf:Bag&gt;</code> element to show that they all belong to the same family. 
+</p> </p>
+<p><hr /><a name="fig_bag"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:toon="</code><code class="xnsc">http://www.cartoon_times.com/what_namespace</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#Jetsons</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:family_member</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Bag</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">George</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Jane</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Judy</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Elroy</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Astro</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Rosie</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Bag&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/toon:family_member&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 6</strong> The <code class="xe">&lt;rdf:bag&gt;</code> element demonstrates that each person listed is an equal member of the same family.
+</p><hr /></p>
+<p><p class="text">
+The <code class="xe">&lt;rdf:Seq&gt;</code> element indicates that the members are in a specified order.  In the example shown in <a href="#fig_seq">Figure 7</a> the <code class="xe">&lt;rdf:Seq&gt;</code> element is used to list the relative ages of each person.  
+</p></p>
+<p><hr /><a name="fig_seq"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:toon="</code><code class="xnsc">http://www.cartoon_times.com/what_namespace</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#Jetsons</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:age</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Seq</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">George</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Jane</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Judy</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Elroy</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Astro</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Rosie</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Seq&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/toon:age&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 7</strong> The <code class="xe">&lt;rdf:Seq&gt;</code> element implies that those listed are in order based on their age.
+</p><hr /></p>
+<p><p class="text">
+The <code class="xe">&lt;rdf:Alt&gt;</code> element indicates that any of the listed items may be chosen, and, generally, the first item listed is the preferred value.  <a href="#fig_alt">Figure 8</a> shows an example in which a choice is given of two supply companies: <code class="xec">Spacely's Space Sprockets</code> and <code class="xec">Cogswell's Coggs</code>.  
+</p></p>
+<p><hr /><a name="fig_alt"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:toon="</code><code class="xnsc">http://www.cartoon_times.com/what_namespace</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#companies</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;toon:supply</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">Resource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Alt</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Spacely's&nbsp;Space&nbsp;Sprockets</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:li</code><code class="xe">&gt;</code><code class="xec">Cogswell's&nbsp;Coggs</code><code class="xe">&lt;/rdf:li&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Alt&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/toon:supply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 8</strong> The <code class="xe">&lt;rdf:Alt&gt;</code> element implies that any one of the listed values is valid.
+</p><hr /></p>
+<p><h3><a name="sec_dcmes_and_dcq">3.2&nbsp;&nbsp;Dublin Core Elements and Qualifiers</a></h3></p>
+<p><p class="text">
+The Dublin Core Metadata Elements and their corresponding qualifiers are listed in Table 2.
+</p></p>
+<p><hr /><a name="dc_and_dcq_list"></a><div class="center"><table cellpadding="5" border="1"><tr><th class="left">DC Metadata Element</th><th class="left">Element Refinement(s)</th><th class="left">Element Encoding Scheme(s)</th></tr><tr><td class="left">Title</td><td class="left">Alternative</td><td class="left">-</td></tr><tr><td class="left">Creator</td><td class="left">-</td><td class="left">-</td></tr><tr><td class="left">Subject</td><td class="left">-</td><td class="left">
+        LCSH <br />
+        MeSH <br />
+        DDC <br />
+        LCC <br />
+        UDC 
+      </td></tr><tr><td class="left">Description</td><td class="left">
+        Table of Contents <br />
+        Abstract 
+      </td><td class="left">-</td></tr><tr><td class="left">Publisher</td><td class="left">-</td><td class="left">-</td></tr><tr><td class="left">Contributor</td><td class="left">-</td><td class="left">-</td></tr><tr><td class="left">Date</td><td class="left">
+        Created  <br />
+        Valid <br />
+        Available <br />
+        Issued <br />
+        Modified 
+      </td><td class="left">
+        DCMI Period <br />
+        W3C-DTF
+      </td></tr><tr><td class="left">Type</td><td class="left">-</td><td class="left">DCMI Type Vocabulary</td></tr><tr><td class="left">Format</td><td class="left"><table><tr><td>Extent</td></tr> 
+        <tr><td>Medium</td></tr></table>
+      </td><td class="left"><table><tr><td>-</td></tr><tr><td>IMT</td></tr></table>
+      </td></tr><tr><td class="left">Identifier</td><td class="left">-</td><td class="left">URI</td></tr><tr><td class="left">Source</td><td class="left">-</td><td class="left">URI</td></tr><tr><td class="left">Language</td><td class="left">-</td><td class="left">
+        ISO 639-2 <br />
+        RFC 1766
+      </td></tr><tr><td class="left">Relation</td><td class="left">
+        Is Version Of <br />
+        Has Version <br />
+        Is Replaced By <br />
+        Replaces <br />
+        Is Required By <br />
+        Requires <br />
+        Is Part Of <br />
+        Has Part  <br />
+        Is Referenced By <br />
+        References <br />
+        Is Format Of <br />
+        Has Format
+      </td><td class="left">URI</td></tr><tr><td class="left">Rights</td><td class="left">-</td><td class="left">-</td></tr><tr><td class="left">Coverage</td><td class="left">
+        <table><tr><td>Spatial</td></tr>
+        <tr><td>Temporal</td></tr></table>
+      </td><td class="left"><table>
+        <tr><td>DCMI Point <br />
+        ISO 3166 <br />
+        DCMI Box <br />
+        TGN</td></tr>
+        <tr><td>DCMI Period <br />
+        W3C-DTF</td></tr></table>
+      </td></tr></table></div><hr /></p>
+<p><p class="text">
+Each Dublin Core Element is given its own element in the Dublin Core namespace, as shown in <a href="#fig_dc_elements">Figure 9</a>.  The CellML Metadata Specification covers how to use the Dublin Core Qualifiers in later sections.
+</p></p>
+<p><hr /><a name="fig_dc_elements"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">http://purl.org/dc/elements/1.1/</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:rdf:about="</code><code class="xac">#toon_times</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:title</code><code class="xe">&gt;</code><code class="xec">Toonville&nbsp;Times</code><code class="xe">&lt;/dc:title&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xe">&gt;</code><code class="xec">R.J.&nbsp;Gopher</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:date</code><code class="xe">&gt;</code><code class="xec">2001-10-18</code><code class="xe">&lt;/dc:date&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 9</strong> Each Dublin Core Metadata Element is its own element in the Dublin Core namespace.</p><hr /></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Fri Nov 02 17:34:19 NZDT 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

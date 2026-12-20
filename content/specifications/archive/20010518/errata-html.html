@@ -1,0 +1,404 @@
+---
+title: "CellML.org - 18 May 2001 CellML 1.0 Specification Errata"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:31:38+13:00"
+url: "/specifications/archive/20010518/errata.html"
+weight: 18
+ploneType: "Document"
+plonePath: "/specifications/archive/20010518/errata.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><center><a href="../../about/what_is_cellml.html"></a></center></td></tr><tr><td class="menuTitle">CellML&nbsp;2001/05/18</td></tr></table><br><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br>
+<div class="subMenu"><a class="subMenu" href="./">Overview</a><br>
+<a class="subMenu" href="cellml_specification.html">Entire&nbsp;Specification</a><br>
+<a class="subMenu" href="introduction.html">Introduction</a><br>
+<a class="subMenu" href="fundamentals.html">Fundamentals</a><br>
+<a class="subMenu" href="model_structure.html">Model&nbsp;Structure</a><br>
+<a class="subMenu" href="mathematics.html">Mathematics</a><br>
+<a class="subMenu" href="units.html">Units</a><br>
+<a class="subMenu" href="grouping.html">Grouping</a><br>
+<a class="subMenu" href="reactions.html">Reactions</a><br>
+<a class="subMenu" href="metadata.html">Metadata&nbsp;Framework</a><br>
+<a class="subMenu" href="appendices.html">Appendices</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="../../metadata/index.html">Metadata&nbsp;Specification</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../index.html">Other&nbsp;Specifications</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../../about/what_is_cellml.html">cellml.org&nbsp;(Main&nbsp;Site)</a><br>
+<br>
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">18 May 2001 CellML 1.0 Specification Errata</a></h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a class="printable" href="errata.pdf">Get<br>the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table><div class="version"><p></p></div>
+<h2><a name="sec_introduction">1&nbsp;&nbsp;Introduction</a></h2>
+
+<p class="text">
+This document records known errors in the 18 May 2001 Final Draft of the CellML 1.0 specification, which is available at the following URI:
+</p>
+
+<div class="center"><p class="text">
+<a href="cellml_specification.html">http://www.cellml.org/public/specification/20010518/cellml_specification.html</a>
+</p></div>
+
+<p class="text">
+The errors listed below have been fixed in the developer's "unstable" version of the CellML 1.0 specification, which is available at the following URI:
+</p>
+
+<div class="center"><p class="text">
+<a href="../../../private/unstable_cellml_spec/cellml_specification.html">http://www.cellml.org/private/unstable_cellml_spec/cellml_specification.html</a>
+</p></div>
+
+<p class="text">
+The latest stable version of the CellML 1.0 specification is available at the following URI:
+</p>
+
+<div class="center"><p class="text">
+<a href="../index.html">http://www.cellml.org/public/specification/index.html</a>
+</p></div>
+
+
+<h2><a name="sec_known_errors">2&nbsp;&nbsp;Known Errors</a></h2>
+
+
+
+
+
+<h3><a name="sec_20010802_errors">2.1&nbsp;&nbsp;Known errors as of 10 August 2001</a></h3>
+
+<ul><li><a href="cellml_specification.html">Specification Wide</a>
+  <ul><li>The description of how metadata content is to be included within CellML elements needs to be changed document-wide from "metadata framework elements, as described in Section 8" to "<code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace".</li><li>Where a CellML element may only contain metadata content, the "which may appear in any order" clause should be removed from the contentm model rule.</li></ul>
+</li><li><a href="cellml_specification.html#sec_intro_spec_structure">Section 1.2: Structure of the CellML Specification</a>
+  <ul><li>The description of the Mathematics section should be changed to "This section describes how mathematical expressions are defined in CellML documents using MathML, and defines the CellML subset of MathML elements."</li><li>The last sentence, regarding the list of changes, should be removed from the description of the Appendices.</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_examples">Section 2.3: Examples</a>
+  <ul><li>In the cpation for Figure 2, "electro-physiological" shouldn't be hyphenated.</li><li>In Figure 3, the order of the namespace declarations on the <code class="xe">&lt;model&gt;</code> element should be changed so that <code class="xns">cellml</code> appears before <code class="xns">app</code>.</li><li>In the caption for Figure 3, the word "URI" should be added to the second sentence, giving: "The extension namespace URI was invented for demonstration purposes only."</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_component_element">Section 3.2.2: Definition of components</a>
+  <ul><li>In the second sentence of the first paragraph, "electro-physiological" shouldn't be hyphenated.</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_variable_element">Section 3.2.3: Definition of variables</a>
+  <ul><li>In the first sentence of the paragraph after the bulleted list, "set" should be changed to "sets", giving: "... so the value of the <code class="xa">initial_value</code> attribute sets the starting condition for a simulation ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_connection_element">Section 3.2.4: Definition of connections</a>
+  <ul><li>In paragraph two, the fourth sentence ("It is not necessary ...") should be removed. The "However" at the start of the fifth sentence should be removed, giving: "The interface attributes ..."</li><li>The sentence deleted from paragraph two should be added to paragraph five, along with the clause "although this will typically be the case", giving: "It is not necessary for the variables that are to be mapped to each other to have the same name, although this will typically be the case."</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_examples">Section 3.3: Examples</a>
+  <ul><li>In the first sentence, "encoding" should be changed to "description", giving: "Figure 4 contains a portion of the CellML description of the Hodgkin-Huxley squid axon model ..."</li><li>In the second sentence of the second paragraph, the word "belons" is not a new term, so should not be emphasised. It should remain in double quotes however, giving: "It has a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, which indicates that the variable "belongs" to this component ..."</li><li>In Figure 4, the <code class="xe">&lt;plus&gt;</code> element in the MathML block should actually be a <code class="xe">&lt;minus&gt;</code> element.</li><li>In Figure 4, the value of the <code class="xa">id</code> attribute on the first <code class="xe">&lt;apply&gt;</code> element in the MathML block should be <code class="xa">"</code><code class="xac">membrane_voltage_diff_eq</code><code class="xa">"</code>.</li><li>In the caption for Figure 4, "definition" should be changed to "description", giving: "A small portion of the CellML description of the Hodgkin-Huxley squid axon model ..."</li><li>In paragraph four, the third sentence "The full set of equations ..." should be removed. In the latest version of the Hodgkin-Huxley model, the equation in the example is the only equation in the membrane component.</li><li>In Equation (1), the numerator on the RHS should have a minus sign in front.</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_spec_rules_model_element">Section 3.4.1: The <code class="xe">&lt;model&gt;</code> element</a>
+  <ul><li>In the first rule, the ordering of the list of the elements in the CellML namespace that are valid children should be changed to "<code class="xe">&lt;units&gt;</code>, <code class="xe">&lt;component&gt;</code>, <code class="xe">&lt;group&gt;</code>, and <code class="xe">&lt;connection&gt;</code> elements"</li><li>In the explanation for the first rule, "Recommended practice" should be changed to "The recommended best practice".</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_spec_rules_component_element">Section 3.4.2: The <code class="xe">&lt;component&gt;</code> element</a>
+  <ul><li>In the explanation for the first rule, "Recommended practice" should be changed to "The recommended best practice".</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_behaviour_rules_mapping">Section 3.5.1: Mapping of variables</a>
+  <ul><li>The text of this section defined the semantics of the <code class="xe">&lt;connection&gt;</code>, <code class="xe">&lt;map_components&gt;</code> and <code class="xe">&lt;map_variables&gt;</code> elements. Element semantics have already been defined in the discussion section, and should not be defined in the processor behaviour section. This section can be used to introduce the topic of units conversion however, with the following text: "For interoperability, CellML processing software should take into account the units definitions referenced by any two variables that are mapped together. If the units references are not equivalent, as defined in Appendix C.2.1, then a conversion may be required. An algorithm for performing this conversion is proposed in Appendix C.3.5."</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_bs_definition_of_mathematics">Section 4.2.1: Definition of mathematics</a>
+  <ul><li>In the second sentence, "A <code class="xe">&lt;mathml:math&gt;</code> element ..." should be changed to read "<code class="xe">&lt;mathml:math&gt;</code> elements ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_presentation_vs_content">Section 4.2.2: MathML's presentation and content markup elements</a>
+  <ul><li>The third sentence in the second paragraph should be re-arranged for clarity, giving: "There is one exception: model authors may associate rendering information with a particular expression by placing MathML presentation markup elements inside a <code class="xe">&lt;mathml:annotation-xml&gt;</code> element."</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_scripting">Section 4.2.7: Definition of scripts</a>
+  <ul><li>In the last bullet point, all instances of the word "should" should be replaced with the word "must", giving: "Functions must be side-effect free. That is, a function must not assign values to variables that are not local to that function. In particular, functions must not alter the values of their arguments or global variables."</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_rules_treatment_of_annotations">Section 4.5.3: Treatment of annotations</a>
+  <ul><li>The first and second sentences should be switched to give better right-margin justification in the PDF version.</li></ul>
+</li><li><a href="cellml_specification.html#sec_units_user_defined_units">Section 5.2.2: User defined units</a>
+  <ul><li>In the first sentence of the last paragraph, "The <code class="xa">offset</code> attribute ..." should be changed to "An <code class="xa">offset</code> attribute ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_basic_structure">ection 7.2: Basic Structure</a>
+  <ul><li>In the sixth sentence of paragraph three, "must only" should be changed to "may", giving: "The optional <code class="xa">direction</code> attribute may be used on <code class="xe">&lt;role&gt;</code> elements in reversible reactions."</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_role_element">Section 7.4.3.1: Allowed use of the <code class="xe">&lt;role&gt;</code> element</a>
+  <ul><li>In the second bullet, "<code class="xa">delta_variable</code>" and "<code class="xa">direction</code>" should be switched to give better right-margin justification in the PDF version.</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_role_element">Section 7.4.3.3: Proper use of the <code class="xa">role</code> attribute</a>
+  <ul><li>The wording of the first rule should be re-arranged to give: "A <code class="xe">&lt;reaction&gt;</code> element must contain no more than one <code class="xe">&lt;variable_ref&gt;</code> element with a <code class="xe">&lt;role&gt;</code> element with a <code class="xa">role</code> attribute with a value of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>."</li><li>In the third rule, the comma after "<code class="xa">delta_variable</code>" should be removed.</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_role_element">Section 7.4.3.5: Proper use of the <code class="xa">direction</code> attribute</a>
+  <ul><li>The wording of the first rule is confusing and should be changed to: "A <code class="xa">direction</code> attribute on a <code class="xe">&lt;role&gt;</code> element that is inside a <code class="xe">&lt;reaction&gt;</code> element with a <code class="xa">reversible</code> attribute value of <code class="xa">"</code><code class="xac">no</code><code class="xa">"</code> must have a value of <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>."</li><li>The second rule should start with "A <code class="xa">direction</code> attribute ...", not "The <code class="xa">direction</code> attribute ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_role_element">Section 7.4.3.8: Proper use of the <code class="xa">delta_variable</code> attribute</a>
+  <ul><li>The first rule should start with "A <code class="xa">delta_variable</code> attribute ...", not "The <code class="xa">delta_variable</code> attribute ..."</li><li>The last sentence of the explanation for the second rule should be re-arranged to give better right-margin justification in the PDF version, giving: "If the <code class="xa">stoichiometry</code> attribute is absent, the relationship between the variable assigned the role of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code> and the variable named in the <code class="xa">delta_variable</code> attribute must be defined using MathML."</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_implied_math">Section 7.5.5: Math implied by the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes</a>
+  <ul><li>In the first paragraph, a clause should be added explaining the expected value of the rate variable, giving: "The use of the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes on a <code class="xe">&lt;role&gt;</code> element implies the following mathematical relationship between the declared delta variable and the rate variable (where the variable representing the reaction rate will have a negative value when the reaction is proceeding in the forward direction)".</li><li>In the second sentence of the last paragraph, "cannot" should be replaced with "must not", giving: "Therefore, a modeller must not declare ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_use_of_math">Section 7.5.6: Meaning of mathematics in reactions</a>
+  <ul><li>The following sentence should be added to the first bullet describing reaction rate: "Conventionally, the variable representing the reaction rate will have a negative value when the reaction is proceeding in the forward direction."</li></ul>
+</li><li><a href="cellml_specification.html#sec_cellml_1_0_dtd">Appendix A.6: The CellML 1.0 DTD</a>
+  <ul><li>The content models for the <code class="xe">&lt;connection&gt;</code> and <code class="xe">&lt;group&gt;</code> elements indicate an ordering of sub-elements, where the specification specifically states that they may appear in any order. These should be changed to:
+    
+<p class="embedded-dtd">
+<br>
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;connection&nbsp;(map_components&nbsp;|&nbsp;map_variables)+&gt;</code><br>
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;group&nbsp;(relationship_ref&nbsp;|&nbsp;component_ref)+&gt;</code><br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+</li></ul>
+</li><li><a href="cellml_specification.html#sec_units_rules_restrictions_on_the_use_of_mathml_operators">Appendix C.3.2: Units-based restrictions on the use of MathML operators</a>
+  <ul><li>The "Note that" should be removed from the start of the second sentence in the second paragraph to give better right-margin justification in the PDF version.</li></ul>
+</li></ul>
+
+
+
+
+
+
+
+<h3><a name="sec_20010802_errors">2.2&nbsp;&nbsp;Known errors as of 2 August 2001</a></h3>
+
+<ul><li><a href="cellml_specification.html#sec_cellml_1_0_dtd">Appendix A.6: The CellML 1.0 DTD</a>
+  <ul><li>In the header comment of the CellML 1.0 DTD, the line starting "<code>PUBLIC IDENTIFIER</code>" should be removed, and the line starting "<code>COPYRIGHT</code>" be changed to "<code>COPYRIGHT : (2001) Bioengineering Research Group, University of Auckland</code>". The comment and URI folloiwing "<code>DESCRIPTION</code>" should be changed to reflect the "10 August 2001 Specification for CellML 1.0", available at "http://www.cellml.org/public/specification/20010810/index.html".</li><li>In the CellML 1.0 DTD, the "<code>mathml_dtd_path</code>" entity should be changed to the online URI for the MathML 2.0 DTD, so that it need not be reset by users of the CellML 1.0 DTD. This gives:
+      
+<p class="embedded-dtd">
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;mathml_dtd_path<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-quoted">"'http://www.w3.org/TR/MathML2/dtd/mathml2.dtd'"</code><code class="dtd">&gt;</code>
+</p>
+
+    </li><li>In the CellML 1.0 DTD, the attribute list for the units element is wrong. The base_units attribute should be added, giving:
+      
+<p class="embedded-dtd">
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;units<br>
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br>
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br>
+&nbsp;&nbsp;base_units&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(yes|no)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br>
+&gt;</code>
+</p>
+
+    </li><li>In the CellML 1.0 DTD, the content model for the <code class="xe">&lt;variable_ref&gt;</code> element is wrong. <code class="xe">&lt;math&gt;</code> elements may not be placed inside <code class="xe">&lt;variable_ref&gt;</code> elements, and this should be removed from the content model, giving:
+      
+<p class="embedded-dtd">
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;variable_ref&nbsp;(role+)&gt;</code>
+</p>
+
+    </li></ul>
+</li><li><a href="cellml_specification.html#sec_dtd_use_of_mathml">Appendix A.4: Use of MathML within CellML</a>
+  <ul><li>By changing the value of the "<code>mathml_dtd_path</code>" entity to point directly to the MathML 2.0 DTD (see below) we need to expand the first paragraph to include an example demonstrating how the MathML 2.0 DTD can be referenced on the W3C website, as follows:
+    
+<p class="quoted">
+The CellML 1.0 DTD can be used in conjunction with the <a href="http://www.w3.org/TR/MathML2/dtd/mathml2.dtd">MathML 2.0 DTD</a> to validate any MathML content within a CellML document. The CellML DTD contains a reference to the MathML 2.0 DTD, which is maintained at the <a href="http://www.w3.org/">World Wide Web Consortium's website</a>, inside a conditional section, which by default is not included in the CellML DTD. CellML document authors may cause the conditional section to be included by setting the value of the "<code>use_mathml_dtd</code>" entity to "<code>INCLUDE</code>" inside the internal subset of their CellML document, as shown below:
+</p>
+
+
+<p class="embedded-dtd">
+<code class="dtd">&lt;</code><code class="dtd-typedef">!DOCTYPE</code><code class="dtd">&nbsp;model&nbsp;</code><code class="dtd-keyword">SYSTEM</code><code class="dtd">&nbsp;</code><code class="dtd-quoted">"http://www.cellml.org/cellml/cellml_1_0.dtd"</code><code class="dtd"></code>&nbsp;<code class="dtd-square-brackets">[</code><br>
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;use_mathml_dtd&nbsp;</code><code class="dtd-quoted">"INCLUDE"</code><code class="dtd">&gt;</code><br>
+<code class="dtd-square-brackets">]</code><code class="dtd">&gt;</code>
+</p>
+
+
+<p class="quoted">
+If copies of both the CellML 1.0 DTD and the MathML 2.0 DTD are available on the local filesystem, it is possible to conveniently override the reference to the MathML 2.0 DTD by setting the value of the "<code>mathml_dtd_path</code>" entity to the appropriate relative path from the CellML DTD to the MathML DTD, as shown below:
+</p>
+
+
+<p class="embedded-dtd">
+<code class="dtd">&lt;</code><code class="dtd-typedef">!DOCTYPE</code><code class="dtd">&nbsp;model&nbsp;</code><code class="dtd-keyword">SYSTEM</code><code class="dtd">&nbsp;</code><code class="dtd-quoted">"/my/local/copy/of/the/cellml_1_0.dtd"</code><code class="dtd"></code>&nbsp;<code class="dtd-square-brackets">[</code><br>
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;mathml_dtd_path&nbsp;</code><code class="dtd-quoted">"'relative/path/to/mathml2.dtd'"</code><code class="dtd">&gt;</code><br>
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;use_mathml_dtd&nbsp;</code><code class="dtd-quoted">"INCLUDE"</code><code class="dtd">&gt;</code><br>
+<code class="dtd-square-brackets">]</code><code class="dtd">&gt;</code>
+</p>
+
+    </li></ul>
+</li></ul>
+
+
+
+
+
+
+<h3><a name="sec_20010801_errors">2.3&nbsp;&nbsp;Known errors as of 1 August 2001</a></h3>
+
+<ul><li><a href="cellml_specification.html#sec_intro_spec_structure">Section 1.2: Structure of the CellML Specification</a>
+  <ul><li>At the end of this section, the statement about all elements being in the CellML namespace unless otherwise stated from Section 3.2.1 should be inserted. This sentence should read: "Throughout the CellML specification, all XML elements and attributes that occur in the text are in the CellML namespace unless explicitly stated otherwise."</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_introduction">Section 2.1: Introduction</a>
+  <ul><li>There is a superfluous comma in the first sentence of this ection. The sentence should read: "This section of the CellML specification introduces some concepts that are used throughout the entire language and defines rules that apply to all or many of the other parts of the specification."</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_basic_structure">Section 2.2.1 Definition of a valid CellML identifier</a>
+  <ul><li>In the second paragraph, the third and fourth sentences both contain superfluous commas. Those sentences should read: "For this reason CellML identifiers must consist of only alphanumeric characters and the underscore character ("_"), and are subject to some additional constraints outlined below. These names will generally not be the most effective way of identifying the object to humans working with CellML models as it is not possible to include whitespace or formatting."</li><li>The last paragraph should be removed as it might be misinterpreted to mean that if the definition of SBML changes, the definition of CellML would change.</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_namespaces">Section 2.2.2: Namespaces in CellML</a>
+  <ul><li>In the third paragraph, the fourth sentence contains a superfluous comma and should read: "MathML is particularly important to CellML because content in this namespace is considered as fundamental as content in the CellML namespace."</li><li>In the third paragraph, the fifth sentence has two superfluous commas and needs to specifically state that it is an <code class="xa">id</code> attribute that links metadata to a CellML object. It should read: "Metadata is defined using elements in the RDF namespace and linked to CellML elements using an <code class="xa">id</code> attribute in the CellML Metadata namespace as described in Section 8."</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_extending_cellml">Section 2.2.3: Extending CellML documents</a>
+  <ul><li>In the first paragraph, the last sentence has a superfluous comma, and should read: "Extension elements and extension attributes may appear anywhere in a CellML document as long as the result is well-formed XML."</li><li>In the second paragraph, no comma is needed in the first sentence after "For interoperability". The complete sentence should read: "For interoperability CellML processing software should respect the extension elements and attributes of other applications."</li><li>In the second paragraph, adding the word "then" before the second "application B" makes the sentence read easier. The complete sentence should read: "If a model is created in application A, which adds its own extension elements, and is subsequently edited in application B, then application B should attempt to include application A's extension elements in its output, even if these extension elements are now invalid."</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_examples">Section 2.3: Examples</a>
+  <ul><li>In the second paragraph, the second sentence should read "The root element sets the default namespace to the CellML namespace URI and explicitly maps the CellML namespace URI to the <code class="xns">cellml</code> prefix."</li><li>In Figure 3, the namespace URI mapped to the <code class="xns">app</code> prefix should be changed to <code class="xns">"</code><code class="xnsc">http://www.physiome.org.nz/cellml_processor</code><code class="xns">"</code>. A namespace URI in the <code class="xns">"</code><code class="xnsc">software.com</code><code class="xns">"</code> domain is probably not a good idea.</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_processor_rules_extension_namespaces">Section 2.5.3: Treatment of extension namespaces</a>
+  <ul><li>In the first rule, the second sentence of the explanation has a superfluous comma and should read: "Polite software should attempt to store non-CellML data so that it can write it out again when it exports the document."</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_model_element">Section 3.2.1: Definition of a model</a>
+  <ul><li>In the first paragraph, the second sentence, which deals with all elements being in the CellML namespace unless stated otherwise, should be moved into the introduction, as it actually applies for the entire document, and not just this section.</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_variable_element">Section 3.2.3: Definition of variables</a>
+  <ul><li>In the first paragraph, the words "investigate" and "biological" should be substituted in place of "simulate" and "physiological", respectively, giving: "Models are usually developed to investigate the behaviour of a number of variables that have biological significance."</li><li>The bullet point relating to the <code class="xa">initial_value</code> attribute should be changed to read: 
+<ul><li><code class="xa">initial_value</code>  &#8212;  This attribute provides a convenient means for specifying the value of a scalar real variable when all independent variables in the model have a value of 0.0. Independent variables are those with respect to which another variable is differentiated or integrated.</li></ul></li><li>Immediately after the bulleted list, the following paragraph explaining the <code class="xa">initial_value</code> attribute in more detail should be added:
+      <p class="quoted">
+        The name of the <code class="xa">initial_value</code> attribute derives from the fact that, in a model with only one independent variable, this would generally correspond to time, and so the value of the <code class="xa">initial_value</code> attribute set the starting condition for a simulation which progressed from time equals 0.0. The initial values of variables need not be set in the model definition at all. When multiple simulations are to be run using the same model, initial and boundary conditions are most conveniently set in an external simulation configuration file loaded separately by CellML processing software.
+      </p></li><li>In the last paragraph, the word "singular" in the last sentence should be changed to read "scalar real", giving: "At the present time, all variables must have scalar real values."</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_connection_element">Section 3.2.4: Definition of connections</a>
+  <ul><li>In the first paragraph, the second, third, and fourth sentences should be run together into the following sentence: "The mapping of variables involves the transfer of a variable's value from one component to another, a process which may involve a conversion to ensure the units match."</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_examples">Section 3.3: Examples</a>
+  <ul><li>In Figure 4 the following comment regarding units definitions should be added before the first <code class="xe">&lt;component&gt;</code> element: "Units definitions which could be referenced from the <code class="xe">&lt;variable&gt;</code> elements would typically be inserted here. Units are discussed in Section 5."</li><li>As Figure 4 is now quite long, the last sentence ("See the text for more information") should be removed from the caption.</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_introduction">Section 4.1: Introduction</a>
+  <ul><li>In the first paragraph, specifying should be specify in the first sentence, giving: "CellML allows modellers to unambiguously specify the underlying mathematics of a cellular model."</li><li>In the first sentence, a "2.0" should be added after "Mathematical Markup Language" in the first sentence.</li><li>In the second paragraph, the full history of MathML should be omitted, as too much mention of MathML 1.0 is likely to confuse people. Only the first and last sentences need be retained.</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_cellml_subset">Section 4.2.4: Ordering of expressions</a>
+  <ul><li>The first draft of this paragraph has been judged long-winded and innaccurate, and should be changed to the following:
+      <p class="quoted">
+        The mathematics in a model defined using CellML 1.0 consist of a static system of expressions, which are distributed over a network of components. CellML does not define the order of evaluation of equations, as this is simulation information rather than model information.
+      </p>
+    </li></ul>
+</li><li><a href="cellml_specification.html#sec_math_cellml_subset">Section 4.2.5: Scope of expressions</a>
+  <ul><li>An introductory section should be added after Section 4.2.4 entitled "Scope of expressions" with the following content:
+      <p class="quoted">
+        Within a CellML model, all expressions are assumed to have unlimited scope with respect to the independent variables unless explicitly stated using MathML's <code class="xe">&lt;piecewise&gt;</code> construct or some other form of conditional expression. This means that if the initial conditions for a variable, the value of which is determined by a differential equation, are to be specified using an equality, the two equations should have their scope limited so that they do not contradict each other.
+      </p>
+    </li></ul>
+</li><li><a href="cellml_specification.html#sec_math_rules_order_of_calculations">Section 4.5.1: Ordering of expressions</a>
+  <ul><li>The second sentence should be removed from this section, as it hints at a particular implementation.</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_rules_order_of_calculations">Section 4.5.2: Scope of expressions</a>
+  <ul><li>A new CellML processing software rule needs to be added after Section 4.5.1 entitled "Scope of expressions" with the following content:
+      <p class="quoted">
+        CellML processing software must make no assumptions about the scope or domain of a mathematical expression defined within a model. Unless explicitly stated, all expressions hold for any and all combinations of independent variables.
+      </p>
+    </li></ul>
+</li><li><a href="cellml_specification.html#sec_units_user_defined_units">Section 5.2.2: User defined units</a>
+  <ul><li>In Table 3 the symbol columns (the 3rd and 6th columns) should be removed as they don't add anything and most likely to confuse people into thinking they can use the symbols listed in place of the full prefix. The last sentence of the caption, which discusses the symbol columns, should also be removed.</li></ul>
+</li><li><a href="cellml_specification.html#sec_grouping_introduction">Section 6.1: Introduction</a>
+  <ul><li>A sentence should be added to the end of the first paragraph to indicate that CellML's grouping mechanism can be used for non-hierarchical grouping. Something like: "This grouping scheme is general enough that it can be used within CellML documents to specify non-hierarchical grouping relationships between components."</li><li>In the second paragraph, the last sentence incorrectly states that "a component must only appear once within a given hierarchy". This should be changed to read: "a component must only appear once within a set of hierarchies of a given type ...".</li><li>In the second paragraph, the following sentence should be appended to ease the transition to the third paragraph: "CellML defines two types of relationship for use within the grouping scheme: <em>encapsulation</em> and <em>containment</em>."</li><li>In the last paragraph, the word "anonymous" should be used in place of "imaginary".</li></ul>
+</li><li><a href="cellml_specification.html#sec_grouping_bs_syntax">Section 6.2.1: Definition of groups</a>
+  <ul><li>In the last paragraph, the phrase "not be useful" is too vague and should be replaced with "be an error", giving: "... it would generally be an error for an encapsulating component to be physically inside one of its encapsulated child components."</li></ul>
+</li><li><a href="cellml_specification.html#sec_grouping_bs_encapsulation">Section 6.2.2: The <em>encapsulation</em> relationship type</a>
+  <ul><li>In the second paragraph, the word "anonymous" should be used in place of "imaginary".</li><li>In the body and caption of Table 4, the word "anonymous" should be used in place of "imaginary".</li></ul>
+</li><li><a href="cellml_specification.html#sec_grouping_bs_containment">Section 6.2.3: The <em>containment</em> relationship type</a>
+  <ul><li>In the last sentence, "restrict" should be replaced with "influence", giving: "Containment relationships do not influence any aspect of model definition or behaviour."</li></ul>
+</li><li><a href="cellml_specification.html#sec_grouping_spec_rules_relationship_ref_element">Section 6.4.2.1: Allowed use of the <code class="xe">&lt;relationship_ref&gt;</code> element</a>
+  <ul><li>In the second sentence of the explanation after the second rule, the unclear antecedent "this" should be changed to "This restriction has been included to", giving: "This restriction has been included to prevent conflicts with future versions of the CellML specification ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_introduction">Section 7.1: Introduction</a>
+  <ul><li>In the third sentence, "It will always be" should be replaced with "It is", giving: "It is possible to specify a model purely in terms of mathematics, ..."</li><li>In the fourth sentence, "in reducing" should be changed to "when reducing", giving: "... information is lost when reducing the model to pure mathematics."</li><li>The second sentence should be split into tow, and the unnecessary word "rather" removed, giving: "Therefore, its basic structure is general. Models are primarily specified by explicitly defining mathematics using MathML."</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_qualitative_models">Section 7.1.2: Qualitative vs. quantitative pathway models</a>
+  <ul><li>The title of this section should be changed to "Qualitative and quantitative pathway models"  &#8212;  this isn't a competition.</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_role_element">Section 7.4.3.2: Allowed values of the <code class="xa">role</code> attribute</a>
+  <ul><li>In the second sentence of the <code class="xa">"</code><code class="xac">catalyst</code><code class="xa">"</code> bullet point, the comma is superfluous and should be removed, giving: "In biochemical pathways such a species will almost always be an enzyme ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_role_element">Section 7.4.3.3: Proper use of the <code class="xa">role</code> attribute</a>
+  <ul><li>The fourth rule and its explanation should be deleted. It was decided that a species may act as both a reactant and product within the same reaction.</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_role_element">Section 7.4.3.5: Proper use of the <code class="xa">direction</code> attribute</a>
+  <ul><li>The second rule and its explanation should be changed to the following: "The <code class="xa">direction</code> attribute on a <code class="xe">&lt;role&gt;</code> element for which the <code class="xa">role</code> attribute has a value of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code> must have a value of <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>. [&nbsp;Variables representing the reaction rate, a reactant or a product should always be labelled as such in the forward direction. To do otherwise would cause the implicit mathematics defined by the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes on the reactant and product variables to be erroneous.&nbsp;]"</li><li>The third rule should be deleted. It is poorly written, and in any case completely unnecessary given the second rule.</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_implied_math">Section 7.5.5: Math implied by the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes</a>
+  <ul><li>In Figure 15, the CellML is incorrect: the <code class="xe">&lt;math&gt;</code> elements should be inside the <code class="xe">&lt;role&gt;</code> elements. The separation between the two examples if highlighted by adding comments, and removing excess whitespace.</li></ul>
+</li><li><a href="cellml_specification.html#sec_metadata_examples">Section 8.3: Examples</a>
+  <ul><li>In the last comment in Figure 16, "a" should be changed to "an", giving: "Some metadata content, such as an annotation describing limitations of this representation of the membrane".</li></ul>
+</li><li><a href="cellml_specification.html#sec_dtd_doctype_declaration">Appendix A.2: The CellML DOCTYPE declaration</a>
+  <ul><li>The text makes it sound like all CellML documents should contain DOCTYPE declarations of the form shown. This should be changed to read: "CellML documents may reference the version of the CellML 1.0 DTD maintained on the CellML website with a DOCTYPE declarations of the following form:"</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_use_of_ecmascript">Appendix B.4: Preferred scripting language</a>
+  <ul><li>In the first paragraph, "when" should be changed to "if" in the second sentence, giving: "It is anticipated that, if scripting functionality is officially endorsed by a future version of CellML,  ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_execution_of_scripts">Appendix B.6: Effects of scripts</a>
+  <ul><li>All instances of the word "should" should be replaced with the word "must", giving: "Functions must be side-effect free. That is, a function must not assign values to variables that are not local to that function. In particular, functions must not alter the values of their arguments or global variables."</li></ul>
+</li><li><a href="cellml_specification.html#sec_units_rules_restrictions_on_the_use_of_mathml_operators">Appendix C.3.2: Units-based restrictions on the use of MathML operators</a>
+  <ul><li>In the bottom-right cell of Table 5, the operand is wrongly defined. The definition should be removed, and the first two sentences condensed into one, giving: "The operand of this operator and the value of the <code class="xe">&lt;bvar&gt;</code> qualifier element, if present, may have any units."</li></ul>
+</li><li><a href="cellml_specification.html#sec_units_rules_applying_operators_to_units_definitions">Appendix C.3.3: Applying operators to units definitions</a>
+  <ul><li>In the bottom-right cell of Table 6, the terms in the quotient are in the wrong order. These should be reversed, giving: "The result of this operator has units that are the quotient of the units of the operand over the units of the term in the <code class="xe">&lt;bvar&gt;</code> qualifier element ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_units_rules_conversion_between_units_definitions">Appendix C.3.5: Conversion between units definitions</a>
+  <ul><li>In the second paragraph, there is a duplicate "the", which should be removed, giving: "... then there is a one-to-one mapping between the variable's value in both components."</li></ul>
+</li></ul>
+
+
+
+
+
+
+<h3><a name="sec_20010629_errors">2.4&nbsp;&nbsp;Known errors as of 29 June 2001</a></h3>
+
+<ul><li><a href="cellml_specification.html#sec_fundamentals_document_rules">Section 2.4: Rules for CellML Documents</a>
+  <ul><li>The 18 May 2001 Final Draft did not restrict model authors from defining plain text inside CellML elements. Without proper specification, it is not clear what CellML processing software should do when it encounters this. The simplest approach is to make documents containing CellML elements that contain text nodes invalid. We add the following rule and explanation, entitled "2.4.4 Text nodes within CellML elements" with text:
+      <p class="quoted">Any characters that occur immediately within elements in the CellML namespace must be either space (<code>#x20</code>) characters, carriage returns (<code>#xA</code>), line feeds (<code>#xD</code>), or tabs (<code>#x9</code>).</p>
+      <p class="quoted">[&nbsp;All of the elements in the CellML 1.0 namespace contain no text content. The characters listed above correspond to the definition of whitespace given in <a href="http://www.w3.org/TR/2000/REC-xml-20001006#sec-common-syn">Section 2.3 of the XML 1.0 Recommendation</a>. Text content may still be included in extension elements inside CellML elements.&nbsp;]</p>
+    </li></ul>
+</li><li><a href="cellml_specification.html#sec_math_spec_rules_mathml:math_element">Section 4.4.1: The <code class="xe">&lt;mathml:math&gt;</code> element</a>
+  <ul><li>The first rule in this section states that "The <code class="xe">&lt;mathml:math&gt;</code> element must only appear as a child of <code class="xe">&lt;cellml:component&gt;</code> or <code class="xe">&lt;cellml:role&gt;</code> elements." This is a duplication of the content model definitions for <code class="xe">&lt;cellml:component&gt;</code> and <code class="xe">&lt;cellml:role&gt;</code>, and does not allow the <code class="xe">&lt;mathml:math&gt;</code> element to appear within extension elements. This rule should be amended to read as follows: "The <code class="xe">&lt;mathml:math&gt;</code> element must only appear as a child of the following elements in the CellML namespace: <code class="xe">&lt;cellml:component&gt;</code> and <code class="xe">&lt;cellml:role&gt;</code>." The following sentence should be added to the explanation to clarify this: "The <code class="xe">&lt;mathml:math&gt;</code> element may appear inside elements in the RDF and CellML Metadata namespaces if permitted by the relevant specifications, and may be used inside extension elements. When MathML elements occur within extension elements, CellML processing software is free to ignore them."</li><li>The sentence regarding the CellML subset of MathML elements in the explanation after the second bullet point should be removed and made its own bullet point. This lends the MathML subset a bit more importance, and the use of "For interoperability" and "should" ensures that the rule should really be regarded more as a recommendation. The full text of this bullet should read "For interoperability, all elements in the MathML namespace that are within a <code class="xe">&lt;mathml:math&gt;</code> element, and not within a <code class="xe">&lt;mathml:annotation&gt;</code> or <code class="xe">&lt;mathml:annotation-xml&gt;</code> element should be taken from the CellML subset of MathML content markup elements defined in Figure 5. [&nbsp;The CellML subset is discussed further in Section 4.2.3. Note that this is an interoperability recommendation and not a firm rule.&nbsp;]"</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_spec_rules_mathml:cn_element">Section 4.4.3.2: Allowed values of the <code class="xa">cellml:units</code> attribute</a>
+  <ul><li>The CellML namespace prefix should be added to the three CellML elements mentioned in the bullet point, giving: "The value of the <code class="xa">cellml:units</code> attribute must be taken from the standard dictionary of units given in Section 5.2.1, or be the value of the <code class="xa">name</code> attribute on a <code class="xe">&lt;cellml:units&gt;</code> element defined in the current <code class="xe">&lt;cellml:component&gt;</code> or <code class="xe">&lt;cellml:model&gt;</code> element."</li></ul>
+</li><li><a href="cellml_specification.html#sec_grouping_spec_rules_relationship_ref_element">Section 2.4.2: The <code class="xe">&lt;relationship_ref&gt;</code> element</a>
+  <ul><li>The specification does not currently prevent the model author from referencing the same relationship type more than once within the same group element. Rather than specify software behaviour when encountering this, it should just be outlawed. So the following text should be added under the section heading "6.4.2.5 Proper use of the <code class="xa">relationship</code> and <code class="xa">name</code> attributes":
+      <p class="text">[&nbsp;The following rules together prevent the model author from referencing the same hierarchy more than once within a given <code class="xe">&lt;group&gt;</code> element.&nbsp;]</p>
+      <ul><li>A <code class="xe">&lt;group&gt;</code> element must not contain two or more <code class="xe">&lt;relationship_ref&gt;</code> elements that define a <code class="xa">relationship</code> attribute in a common namespace with the same value and that have the same <code class="xa">name</code> attribute value.</li><li>A <code class="xe">&lt;group&gt;</code> element must not contain two or more <code class="xe">&lt;relationship_ref&gt;</code> elements that define a <code class="xa">relationship</code> attribute in a common namespace with the same value and do not define <code class="xa">name</code> attributes.</li></ul>
+    </li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_role_element">Section 7.4.3.5: Proper use of the <code class="xa">direction</code> attribute</a>
+  <ul><li>There is no reason why modellers shouldn't be able to define <code class="xa">direction</code> attributes with a value of <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code> (the default value) on <code class="xe">&lt;role&gt;</code> elements with a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>. The third bullet point should read: "". The second rule in Section 7.4.3.5 should then be changed to read: "The <code class="xa">direction</code> attribute on a <code class="xe">&lt;role&gt;</code> element for which the <code class="xa">role</code> attribute has a value of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code> must have a value of <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>.".
+    </li><li>There is no reason why modellers shouldn't be able to define <code class="xa">direction</code> attributes with a value of <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code> (the default value) inside reactions which are not reversible. The first rule in this section should thus be changed to read: "A <code class="xa">direction</code> attribute must only have a value of <code class="xa">"</code><code class="xac">reverse</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">both</code><code class="xa">"</code> if defined on a <code class="xe">&lt;role&gt;</code> element contained in a <code class="xe">&lt;reaction&gt;</code> element on which the <code class="xa">reversible</code> attribute has a value of <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code>."</li></ul>
+</li></ul>
+
+
+
+
+<h3><a name="sec_20010622_errors">2.5&nbsp;&nbsp;Known errors as of 22 June 2001</a></h3>
+
+<ul><li><a href="cellml_specification.html#sec_fundamentals_rules_namespaces">Section 2.4.3: Extension namespaces</a>
+  <ul><li>The word "set" should be deleted, giving: "For interoperability, elements in the CellML namespace should not be defined inside extension elements."</li><li>A third rule should be added to this section to make it clear that CellML attributes may (but should not) be defined on extension elements. The text should be: "For interoperability, attributes in the CellML namespace should not be defined on extension elements."</li></ul>
+</li></ul>
+
+
+
+
+<h3><a name="sec_20010619_errors">2.6&nbsp;&nbsp;Known errors as of 20 June 2001</a></h3>
+
+<ul><li><a href="cellml_specification.html#sec_intro_purpose_and_scope">Section 1.1.1: Purpose and scope of CellML</a>
+  <ul><li>In paragraph two, sentence two, it is not clear what "the links between models, operating systems and programming languages" really are. This should be rewritten as: "This makes a model independent of a particular operating system or programming language, and allows modellers to easily integrate parts of other peoples' models into their own models."</li><li>In paragraph two, sentence three, the first clause ends with a preposition. This clause should be changed to read: "CellML also allows the generation of equations for publishing from the same definition upon which the solution method is based, [...]".</li></ul>
+</li><li><a href="cellml_specification.html#sec_intro_terminology">Section 1.1.3: Terminology</a>
+  <ul><li>In paragraph one, "various useful model classifications" should be "two useful model classifications".</li><li>In the definition of error, "It is recommended that software make information about errors [...]" should be changed to "The recommended best practice is for software to make information about errors [...]".</li><li>"CellML compliant software" should be "CellML conformant software". The use of both terms was considered confusing.</li></ul>
+</li><li><a href="cellml_specification.html#sec_intro_spec_structure">Section 1.2: Structure of the CellML Specification</a>
+  <ul><li>The description of Section 7 (Reactions) should read: "This section introduces CellML syntax that allows the modeller to classify the involvement of the participants in the chemical expressions that make up reaction/pathway models."</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_namespaces">Section 2.2.2: Namespaces in CellML</a>
+  <ul><li>In paragraph one, in sentence two, a comma should be added after the word "allowing" to make the sentence read better, giving: "XML namespaces add a second level of naming to elements and attributes, allowing processing software to distinguish between elements and attributes from different languages."</li><li>In paragraph one, the fourth sentence should be split into two shorter sentences for clarity, giving: "The value of a namespace URI need have nothing to do with the XML document that uses it. However, it typically points to a document that defines the rules for the language."</li><li>In paragraph four, an extra "the" should be removed: "For interoperability, the root element of any CellML document should set the default namespace and map the <code class="xns">cellml</code> prefix ..."</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_extending_cellml">Section 2.2.3: Extending CellML documents</a>
+  <ul><li>In paragraph one, the third sentence should read: "Any attribute in an extension namespace is an <em>extension attribute</em>."</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_rules_identifiers">Section 2.4.1: Valid CellML identifiers</a>
+  <ul><li>The first sentence of the explanation should become the rule itself, as it is simple and in plain English. The EBNF definition should be retained but demoted to secondary status. In the EBNF fragment, <code>name</code> (which was borrowed from SBML) should be replaced with <code>identifier</code>. The section should thus have the following content:
+      <p class="quoted">A valid CellML identifier must consist of only letters, digits and underscores, and must contain at least one letter or digit. This can be written using Extended Backus-Naur Form (EBNF) notation as follows:</p>
+      <pre class="code">
+letter     ::= 'a'...'z','A'...'Z'
+digit      ::= '0'...'9'
+identifier ::= ('_')* ( letter | digit ) ( letter | '_' | digit )*
+      </pre>
+      <p class="quoted">[&nbsp;The variant of EBNF used above is defined in <a href="http://www.w3.org/TR/2000/REC-xml-20001006#sec-notation">Section 6 of the XML 1.0 Recommendation</a>.&nbsp;]</p>
+    </li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_rules_namespaces">Section 2.4.3: Extension namespaces</a>
+  <ul><li>In the explanation of the second bullet point, "that" should be changed to "which", giving: "Specifically, applications should not define [...] information within extension elements, which other applications are free to ignore."</li></ul>
+</li><li><a href="cellml_specification.html#sec_fundamentals_processor_rules_extension_namespaces">Section 2.5.3: Treatment of extension namespaces</a>
+  <ul><li>The second bullet point should be changed to read: "CellML processing software may ignore the attributes and content of extension elements." The XML specification uses the phrase "element content" rather than "element contents".</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_model_element">Section 3.2.1: Definition of a model</a>
+  <ul><li>In paragraph one, "recommended method" should be changed to "recommended best practice".</li><li>In paragraph three, sentence two, "recommended practice" should be changed to "recommended best practice".</li><li>In the bulleted list, it is stated that "each component contains variables [...] and mathematics [...]", suggesting that this is required. This should be changed to "each component may contain variables [...] and/or mathematics [...]".</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_component_element">Section 3.2.2: Definition of components</a>
+  <ul><li>In paragraph four, sentence two, "recommended practice" should be changed to "recommended best practice".</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_connection_element">Section 3.2.4: Definition of connections</a>
+  <ul><li>In the last sentence of paragraph two, the word "following" is used twice. The first instance should be changed to "tracing".</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_examples">Section 3.3: Examples</a>
+  <ul><li>In the second sentence of the last paragraph, the "which" should be changed to "since this", giving: "The value of the <code class="xa">variable_1</code> attribute on each <code class="xe">&lt;map_variables&gt;</code> element references the corresponding variable in the <code class="xeln">membrane</code> component, since this is the component referenced by the <code class="xa">component_1</code> attribute on the <code class="xe">&lt;map_components&gt;</code> element."</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_spec_rules">Section 3.4: Rules for CellML Documents</a>
+  <ul><li>An "and" and an "elements" should be deleted from the single sentence in this section. The sentence should read: "The following are the rules for using the <code class="xe">&lt;model&gt;</code>, <code class="xe">&lt;component&gt;</code>, <code class="xe">&lt;variable&gt;</code>, <code class="xe">&lt;connection&gt;</code>, <code class="xe">&lt;map_components&gt;</code>, and <code class="xe">&lt;map_variables&gt;</code> elements."</li></ul>
+</li><li><a href="cellml_specification.html#sec_structure_spec_rules_component_element">Section 3.4.2.1: Allowed use of the <code class="xe">&lt;component&gt;</code> element</a>
+  <ul><li>A <code class="xe">&lt;component&gt;</code> element may contain <code class="xe">&lt;reaction&gt;</code> elements in the CellML namespace. The first sub-bullet under the first bullet should have the text: "<code class="xe">&lt;units&gt;</code>, <code class="xe">&lt;variable&gt;</code> and <code class="xe">&lt;reaction&gt;</code> elements in the CellML namespace,".</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_introduction">Section 4.1: Introduction</a>
+  <ul><li>In the first sentence of paragraph one, "is aimed at" should be replaced with "allows modellers to", giving: "CellML allows modellers to unambiguously specifying the underlying mathematics of a cellular model."</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_bs_definition_of_mathematics">Section 4.2.1: Definition of mathematics</a>
+  <ul><li>In paragraph one, the last sentence should include "<code class="xe">&lt;cellml:reaction&gt;</code>" in the list of elements introduced in Section 7. Also "first introduced" should be changed to "described in detail"  &#8212;  technically, those elements are first introduced in that sentence. The result is: "The <code class="xe">&lt;cellml:role&gt;</code>, <code class="xe">&lt;cellml:variable_ref&gt;</code> and <code class="xe">&lt;cellml:reaction&gt;</code> elements mentioned in this section are described in detail in Section 7 of this specification."</li><li>In paragraph two, in the frist sentence, "in terms of" should be "relating", giving: "[...] arbitrary expressions relating the variables [...]".</li></ul>
+</li><li><a href="cellml_specification.html#sec_presentation_vs_content">Section 4.2.2: MathML's presentation and content markup elements</a>
+  <ul><li>In paragraph one, sentence two, "are oriented towards describing" should be changed to "describe", giving: "The presentation markup elements describe the visual rendering of [...]".</li><li>In paragraph one, sentence three, "aim to capture" should be changed to "specify", giving: "The content markup elements specify the underlying meaning of [...]".</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_cellml_subset">Section 4.2.3: The CellML subset of MathML content elements</a>
+  <ul><li>In paragraph one, sentence one, "follow" should be "follows". That sentence should read: "<em>Valid CellML documents</em> may contain any MathML content markup elements within a <code class="xe">&lt;mathml:math&gt;</code> element, as long as the arrangement of these elements follows the rules defined in the <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221">MathML 2.0 Recommendation</a>."</li><li>In paragraph one, in the last sentence, "compliant" should be "conformant". The last sentence should read: "CellML processing software may only call itself <em>CellML conformant</em> if it is able to correctly interpret all of the MathML elements in the CellML subset according to the semantics defined in the MathML 2.0 Recommendation."</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_scripting">Section 4.2.5: Definition of scripts</a>
+  <ul><li>In paragraph one, sentence one, "any means with" should be changed to "a standard method by", giving: "CellML 1.0 does not define a standard method by which model authors can embed scripts in CellML documents in a portable way.".</li><li>In paragraph one, sentence three, the sentence should start with "However" as it's a change of direction from the previous sentence, giving: "However, the use of scripts in CellML is strongly discouraged.".</li><li>In the final bullet point, it is not clear if the second sentence is an explanation of "side-effect free" or some additional requirement. That bullet point should be changed to read as follows: "Functions should be side-effect free. That is, a function should not assign values to variables that are not local to that function. In particular, functions should not alter the values of their arguments or global variables."</li></ul>
+</li><li><a href="cellml_specification.html#sec_sec_math_spec_rules_mathml:math_element">Section 4.4.1: Allowed use of the <code class="xe">&lt;mathml:math&gt;</code> element</a>
+  <ul><li>In the final bullet point, "contents" should be changed to "content", giving: "The content of a <code class="xe">&lt;mathml:math&gt;</code> element must conform to [...]". (The XML specification uses content in the singular.)</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_rules_order_of_calculations">Section 4.5.1: Ordering of expressions</a>
+  <ul><li>It is currently not clear what the behaviour of processing software should be with regard to the ordering of equations, a topic currently only dealt with in Section 4.5.1. The following sentence should be added: "It is recommended that CellML processing software evaluate expressions in an order which minimises the number of unknown variables in each expression." A new introductory section should be added after Section 4.2.3 entitled <strong>Ordering of expressions</strong> with the following content:
+      <p class="quoted">
+        The mathematics in a model defined using CellML 1.0 consist of a static system of expressions, which are distributed over a network of components. CellML provides no facilities for specifying the order in which these expressions should be evaluated, as this is simulation information rather than model information. CellML processing software must not assume that the ordering of expressions within a component or within a CellML document has any significance, and may evaluate equations in any order when running simulations. For interoperability, it is recommended that CellML processing software evaluate expressions in an order which minimises the number of unknown variables in each expression.
+      </p>
+    </li></ul>
+</li><li><a href="cellml_specification.html#sec_math_rules_treatment_of_annotations">Section 4.5.2: Treatment of annotations</a>
+  <ul><li>In both the first and second sentences, the word "contents" should be replaced with "content". This means that, in the second sentence, "define" should be changed to "defines". The total text is thus: "CellML processing software may ignore the content of <code class="xe">&lt;mathml:annotation&gt;</code> and <code class="xe">&lt;mathml:annotation-xml&gt;</code> elements. CellML processing software must assume that the content of the first child of a <code class="xe">&lt;mathml:semantics&gt;</code> element defines an expression describing the mathematical behaviour of the model.".</li></ul>
+</li><li><a href="cellml_specification.html">Section 5.2.2: User defined units</a>
+  <ul><li>In paragraph four, the word "can" should be replaced with "may" giving: A <code class="xe">&lt;units&gt;</code> element may contain a set of <code class="xe">&lt;unit&gt;</code> elements [...]</li><li>In paragraph five, "has no content" should be replaced with "must not contain any elements in the CellML namespace," giving: "A <code class="xe">&lt;unit&gt;</code> element may not contain any elements in the CellML namespace, but may have up to five attributes."</li></ul>
+</li><li><a href="cellml_specification.html#sec_units_spec_rules_unit_element">Section 5.4.2.2: Allowed values of the <code class="xa">units</code> attribute</a>
+  <ul><li>In the explanation after the second bullet point, "the base SI units" should be changed to read "SI and user-defined base units".</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_basic_structure">Section 7.2: Basic Structure</a>
+  <ul><li>In paragraph one, sentence five should be "However, this makes it difficult to re-use the individual reactions, and is therefore not the recommended best practice."</li><li>In paragraph two, sentence two, "recommended practice" should be "recommended best practice".</li><li>In paragraph three, the word "empty" should be removed from the first sentence. The second sentence should be changed to read: "A <code class="xe">&lt;role&gt;</code> element must not contain any elements in the CellML namespace, but may have up to four attributes."</li><li>In paragraph four, sentence two, "recommended practice" should be "recommended best practice".</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_spec_rules_reaction_element">Section 7.4.1.1: Allowed use of the <code class="xe">&lt;reaction&gt;</code> element</a>
+  <ul><li>In the explanation on bullet point two, "recommended practice" should be "recommended best practice".</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_implied_math">Section 7.5.5: Math implied by the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes</a>
+  <ul><li>In paragraph two, "recommended practice" should be "recommended best practice".</li><li>In paragraph four, "recommended practice" should be "recommended best practice".</li><li>In the caption of Figure 15, "recommended method" should be "recommended best practice".</li></ul>
+</li><li><a href="cellml_specification.html#sec_rxn_inconsistencies">Section 7.5.7: Resolution of inconsistencies</a>
+  <ul><li>In paragraph three, "CellML-compliant" should be "CellML conformant".</li></ul>
+</li><li><a href="cellml_specification.html#sec_metadata_basic_structure">Section 8.2: Basic Structure</a>
+  <ul><li>In paragraph four, "recommended practice" should be "recommended best practice".</li></ul>
+</li><li><a href="cellml_specification.html#sec_metadata_spec_rules_rdf:RDF_element">Section 8.4.2.1: Allowed use of the <code class="xe">&lt;rdf:RDF&gt;</code> element</a>
+  <ul><li>In the explanation after the first bullet point, "recommended practice" should be "recommended best practice".</li></ul>
+</li><li><a href="cellml_specification.html#sec_dtd_introduction">Appendix A.1: Introduction</a>
+  <ul><li>In paragraph one, "CellML compliant" should be "CellML conformant".</li></ul>
+</li><li><a href="cellml_specification.html#sec_math_execution_of_scripts">Appendix B.6: Effects of scripts</a>
+  <ul><li>It is not clear if the second sentence is an explanation of "side-effect free" or some additional requirement. The complete text should be changed to read as follows: "Functions should be side-effect free. That is, a function should not assign values to variables that are not local to that function. In particular, functions should not alter the values of their arguments or global variables."</li></ul>
+</li><li><a href="cellml_specification.html#20010302_changes">Appendix D.1: Changes between 2 March 2001 Draft and the 18 May 2001 Final Draft</a>
+  <ul><li>A fullstop should be added to the end of the <strong>Namespaces</strong> paragraph.</li><li>Whitespace should be added after the third link in the <strong>Mathematics</strong> paragraph.</li><li>Whitespace should be added after the third link in the <strong>Grouping</strong> paragraph.</li><li>A spelling mistake should be corrected (amd, and) in <strong>Conformance Levels</strong> and <strong>Terminology</strong> paragraph.</li><li>In the <strong>Conformance Levels</strong> and <strong>Terminology</strong> paragraph, "CellML compliant" should be "CellML conformant".</li></ul>
+</li></ul>
+
+
+
+
+</td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br>Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Tue Nov 27 15:25:15 NZDT 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

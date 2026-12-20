@@ -1,0 +1,102 @@
+---
+title: "ABI CellML Meeting Minutes, 21st September 2011"
+date: "2011-09-21T12:40:00+12:00"
+lastmod: "2011-09-23T14:01:16+12:00"
+url: "/community/meeting/minutes/2011/09.21/"
+weight: 38
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/09.21"
+---
+<p>Present: Dougal Cowan, Tommy Yu, David "Andre" Nickerson, Alan Garny, Randall Britten, Peter Hunter, Caton Little</p>
+<h3>Last week's action items:</h3>
+<p><i>Action item 1:</i>&nbsp;Dougal - make a news item for PMR2 staging, take down nominations item.</p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><strong>1) Status on rule-based modelling in CellML - Alan</strong></p>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Alan:&nbsp;<span>Elisavet Soumaka (from Daryl Shanley's team in Newcastle)</span>&nbsp;has indirectly asked if it is possible to do rule-based modelling with CellML.</li>
+<li>Andrew: it is possible in 1.1 using&nbsp;<span>infinitesimal&nbsp;</span>delays.</li>
+<li>Randall: this has not been fully tested.</li>
+<li>There was a discussion about test cases for rule-based modelleing and what the Newcastle group is using to run CellML models.</li>
+<li>Peter: it is well worth keeping in touch with them as an important user group, keeping up to date with what they want to do.</li>
+<li>Alan: will get back to them with the current situation - that this should be possible with the API at the moment, or they could wait for OpenCOR.</li>
+</ul>
+<p><strong>2) CellML website front page</strong></p>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>News items have been added for the PMR2 staging and API release.</li>
+</ul>
+<p><strong>3) CellML core specs - update</strong></p>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Randall: has anyone read Andrew's 1.2 draft?</li>
+<li>There was a discussion about the draft.</li>
+<li>Andrew: has looked at how the API for 1.2 could be prototyped, looked into a Haskell prototype.</li>
+<li>Peter: what is the timeframe of the 1.2 API?</li>
+<li>Andrew: it is a major re-write.</li>
+<li>Peter: will stochastic support be added to 1.1 or do we wait for 1.2?&nbsp;Andrew: already implemented in 1.1 but not widely tested.</li>
+<li>Alan: could stochastic modelling be done in 1.0, which many people are using? Andrew: yes.</li>
+<li>There was a discussion about Andrew's uncertainty paper.</li>
+<li>There was a discussion about the major features of CellML 1.2.</li>
+</ul>
+<p><strong>4) CellML API - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Andrew: 1.10 has been released, and a fix made where the install file needed updating for CMake.</li>
+<li>Andrew: cleaning up documentation. Will eventually move all Plone-based docs to doxygen to prevent duplication for easier maintenance. Doxygen has been split out by API version.</li>
+<li>Alan &amp; Andre: we need a doxygen page for "latest" that always shows the latest trunk docs.</li>
+<li>There was a discussion about documentation links.</li>
+<li>Andrew: cleaning up old tracker items. Python exceptions issue (tracker item 3054) is fixed.</li>
+<li>Andrew: have been helping Alan get the API working.</li>
+<li>Alan: The API now works in OpenCOR&nbsp;on all three platforms&nbsp;.</li>
+</ul>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>There was a discussion about what Alan plans to develop in OpenCOR over the next four weeks.</li>
+<li>Alan: probably to open, run, and graph output of a CellML model.</li>
+<li>Peter: keep in touch with Herbert Sauro about SED-ML developments.</li>
+<li>Randall: what are the most important features of OpenCOR in Alan's view?</li>
+<li>Alan:</li>
+<ul>
+<li>editing - first the raw XML, then COR-like view, then some other views.</li>
+<li>simulation - probably the first goal for OpenCOR while in Auckland.</li>
+<li>analysis - requiring libraries created by other groups such as Jim Bassingthwaighte's.</li>
+<li>metadata annotation - using ontologies. A lot of work.</li>
+</ul>
+<li>Peter: we need to be working with Bernard de Bono and Sarala etc on this. Also, we need to incorporate existing annotation tools such as Saint and or SemSim.</li>
+<li>Andre: ideally we should be building models from the annotations, rather than annotating models.</li>
+<li>Alan: will come up with a road map for OpenCOR development.</li>
+<li>Randall: OpenCell is the only tool that can currently use the SVG sessions. Andre pointed out that if SVG diagrams used annotation rather that OpenCell specific JavaScript, it would be easier to support them in other software systems.</li>
+<li>There was a discussion about future SVG session support or replacement.</li>
+<li>Andre: the metadata spec is available, we just need someone to annotate some models using it.</li>
+<li>Peter: Alan should talk to Mike Cooling about the metadata spec.</li>
+</ul>
+<p><strong>5) PMR2 development - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Tommy: more testing, fixed bug where raw code was being rendered with decorations. Have been playing with the Python bindings, and created a buildout using the API.</li>
+</ul>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Tommy: when should the 0.4 release happen?</li>
+<li>There was a discussion about testing of the staging and the release.</li>
+<li>Alan: comments on the PMR2 - categories could be split into 3 columns. Number of models in each category would be useful. User download counts for models would be nice. It would be good to have user comments and ratings for models.</li>
+<li>There was a discussion about PMR2 improvements.</li>
+<li>Alan: would like to try the basics of webservices in OpenCOR while in Auckland.</li>
+<li>Alan: there are Mercurial plugins for Qt.</li>
+<li>There was a discussion about Hg issues, PMR2 security, etc.</li>
+</ul>
+<p><i>Action item 1:</i> Tommy - follow up with Gareth about getting a certificate.</p>
+<ul>
+<li>Alan: what happened to curation flags to replace stars?</li>
+<li>Tommy: this stalled after Catherine and James left. There are some documents including some models Catherine flagged to test the system.</li>
+</ul>
+<p><i>Action item 2:</i>&nbsp;Tommy - add mailto link to Dougal to the curation portlet on exposure pages for reporting model problems.</p>
+<p><strong>6) Repository contributions - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Andre: fixed Luo Rudy 1994.</li>
+</ul>

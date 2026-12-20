@@ -1,0 +1,80 @@
+---
+title: "ABI CellML Meeting Minutes, 26th January 2011 "
+date: "2011-01-26T13:05:00+13:00"
+lastmod: "2011-01-28T10:08:07+13:00"
+url: "/community/meeting/minutes/2011/01.26/"
+weight: 3
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/01.26"
+---
+<p style="text-align: left;">Present: Dougal Cowan, David "Andre" Nickerson, Amy You, Andrew Miller, Lukas Endler, Tommy Yu, Randall Britten, Poul Nielsen</p>
+<h3 style="text-align: left;">Last week's action items:</h3>
+<p style="text-align: left;">0) Dougal to send an email asking Mike Hucka if it is appropriate to send  the survey email to the SBML mailing list. Then send a reminder email to  the appropriate list(s), with deadline of max 2 weeks.</p>
+<ul>
+<li>Mike would prefer if the survey was sent to the sysbio mailing list. Dougal will send the survey out again.</li>
+</ul>
+<p style="text-align: left;">1) Tommy will put out a news release for both  repository related papers on the site, and also put up information on  how to cite the repository.</p>
+<ul>
+<li>Tommy has put the information on the site, and will create a news item soon.</li>
+</ul>
+<h3 style="text-align: left;">This week's agenda</h3>
+<p style="text-align: left;"><b>1) PMR2 development - update</b></p>
+<p style="text-align: left;"><b>Progress:</b></p>
+<ul>
+<li>Tommy: more refactoring, cleaned up user authentication for the protocol  level access of workspaces to make it more generic. Test cases still  need to be made. More work on migration scripts for v0.4. </li>
+<li>Refer to tracker item 2745 (<a class="moz-txt-link-freetext" href="https://tracker.physiomeproject.org/show_bug.cgi?id=2745">https://tracker.physiomeproject.org/show_bug.cgi?id=2745</a>). </li>
+</ul>
+<p>Discussion:</p>
+<ul>
+<li>Randall: 0.4 will most be to do with working out how to implement dynamic exposures, working with Andre. It would be useful to have an outline by next week. There will also be some futher work on FieldML support.</li>
+<li>Andre: should be still be creating workspaces in the workspaces folder, or in our username folders? Should the "personal workspaces" be renamed or changed?</li>
+<li>Randall: we might want to turn off the ability to create workspaces outside your username folder. Do we even need the global workspace listing?</li>
+<li>There was a discussion about removal of the workspace listing from the main navigation, and other workspace listing and display issues.</li>
+<li>Randall: There is a need to improve the user specific listing of workspaces. </li>
+<li>Andrew: Perhaps a listing of all the workspaces that users have greater than default access to would be useful.</li>
+<li>Randall: there are two separate tasks: give users a listing of workspaces that they have some non-default access to, and to enforce that workspaces are always created in the username folder.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Tommy - check that there is proper disaster recovery (usable backup) for PMR2.</p>
+<p><span style="color: #800000;"><i>Action item 2:</i></span> Tommy - remove global workspaces list link from main navigation bar.</p>
+<p style="text-align: left;"><b>2) Repository contributions - update</b></p>
+<p style="text-align: left;"><b>Progress:</b></p>
+<ul>
+<li>Andre: Mona has workspaces where she is separating models by common mathematics, and Andre needs to have a look at these soon.</li>
+</ul>
+<p style="text-align: left;"><b>3) CellML API - update</b></p>
+<p style="text-align: left;"><b>Progress:</b></p>
+<ul>
+<li>Andrew: still working on trying to get the Windows build working. Has made various fixes to the test suite. Fixed an issue with a missing file for TeLICeMS. Tracker items <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2813">2813</a>, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2798">2798 </a>and <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2811">2811 </a>fixed. Working on interfaces for SED-ML processing service. Helping to get RunCellML working on Windows for Amy &amp; Andre.</li>
+<li>Randall: Alan Garny is planning a command-line mode for OpenCOR.</li>
+<li>Andrew: suggested to Shoro a way that he could get his model running with CellML and imports.</li>
+<li>There was a discussion about the requirements of Shoro's model.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: is the build targetted at Windows 7 64bit?</li>
+<li>Andrew: only has Windows Vista and XP 32bit VMs.</li>
+<li>There was a discussion about the API and build system on Windows.</li>
+<li>Randall: how broken is OpenCell without all the recent API fixes?</li>
+<li>Andre: most of the models Mona is working on are underconstrained but not able to be debugged with OpenCell 0.8.</li>
+<li>There was a discussion about how to debug these models.</li>
+<li>A workaround will be tried: using Windows command line test tools, e.g. CellML2C. </li>
+</ul>
+<p style="text-align: left;"><b>4) CellML core specs - update</b></p>
+<p style="text-align: left;"><b>Progress:</b></p>
+<ul>
+<li> Poul: there was a meeting about CellML 1.2 last week. It seems that typing will need to be introduced to CellML 1.2 to handle things like breakpoints and events. A minimal set of types has been briefly discussed, but needs further discussion.</li>
+<li>Randall: still planning to look at IDA's root-finding.</li>
+<li>Andrew: a workaround for the problem with certain resets was found: using two versions of the same root finding condition for each condition, one for equals, one for less-than-or-equals.</li>
+<li>Andrew: given up on the ModML version of Tran et al for the time being.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: do we want to use Andrew's PhD writing on ModML as the basis for another document? This could also probably be a paper.</li>
+<li>There was discussion about how to publish Andrew's work on ModML.</li>
+</ul>
+<p style="text-align: left;"><b>5) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Poul: Andre has put forward a part 4 project for software engineering students. There are now many projects available, so getting a project description up soon is important.</li>
+<li>Randall: there will be another introductory course to CellML &amp; CellML tools soon. We could possibly use the PKPD tutorial that Dougal is preparing.</li>
+</ul>
+<p>&nbsp;</p>

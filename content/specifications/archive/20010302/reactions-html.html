@@ -1,0 +1,444 @@
+---
+title: "reactions.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:32:12+13:00"
+url: "/specifications/archive/20010302/reactions.html"
+weight: 15
+ploneType: "Document"
+plonePath: "/specifications/archive/20010302/reactions.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;2001/03/02</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20010302/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/mathematics.html" class="subMenu">Mathematics</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/units.html" class="subMenu">Units</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/grouping.html" class="subMenu">Grouping</a><br />
+<span class="activePage">Reactions</span><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification</a></h1><h1>Draft  &#8212;  2 March 2001</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20010302/reactions.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_reactions">7&nbsp;&nbsp;Reactions</a></h2></p>
+<p><h3><a name="sec_rxn_introduction">7.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+CellML is intended to be used to represent many different types of models. Therefore, its basic structure is rather general, and models are primarily specified by explicitly defining mathematics using MathML. It will always be possible to specify a model purely in terms of mathematics, without using any of the elements defined in this section of the specification. However, in some types of models, information is lost in reducing the model to pure mathematics. For instance, in biochemical pathway models it will not always be straightforward, or even possible, to unambiguously determine from the mathematical rate laws which variables represent inhibitors or activators in the reactions. Therefore, some additional elements were needed in CellML to fully capture the information in biochemical pathway models.
+</p></p>
+<p><h4><a name="sec_rxn_representations">7.1.1&nbsp;&nbsp;Pathway model representations supported by CellML</a></h4></p>
+<p><p class="text">
+Three fundamental representations of reaction/pathway models must be supported by CellML:
+</p></p>
+<p><ul><li>
+<strong>Mathematical Equations</strong>: these are any valid mathematical equations that describe the model. For example, they may be ordinary differential equations that define kinetic reaction rate laws and the rate of change of the concentration of species participating in the modelled reactions. 
+</li><li>
+<strong>Chemical Expressions</strong>: these are the stoichiometric expressions (such as <code>A&nbsp;+&nbsp;B&nbsp;&lt;-&gt;&nbsp;2C&nbsp;+&nbsp;D</code>) used by chemists to represent reactions.
+</li><li>
+<strong>Pathway Diagrams</strong>: these are the stylised drawings commonly used by biochemists and cell biologists to represent interactions among participants in reactions. Some examples of pathway diagrams are shown in <a href="#sec_rxn_examples">Section 7.3</a>.
+</li></ul></p>
+<p><p class="text">
+It is important that CellML be able to store the information needed to unambiguously reproduce any of these representations of a model. It is also important to minimise duplication of information within the model definition, because duplication can lead to inconsistencies. Therefore, we must integrate the information needed to support the three types of model representation.
+</p></p>
+<p><p class="text">
+The integration process has resulted in the introduction of a CellML syntax that implies a mathematical relationship between variables in the current component. In this section of the specification, <em>explicit</em> mathematics refers to equations defined using MathML, and <em>implicit</em> mathematics refers to equations implied from the CellML syntax.
+</p></p>
+<p><h4><a name="sec_rxn_qualitative_models">7.1.2&nbsp;&nbsp;Qualitative vs. quantitative pathway models</a></h4></p>
+<p><p class="text">
+CellML supports both quantitative and qualitative pathway models. Many types of models are commonly referred to as "qualitative". Some of these are mathematically specified, while others are not. For the purposes of this specification, <em>qualitative pathway models</em> consist solely of information about how the different chemical species in the pathway relate, and contain no mathematics. However, the stoichiometry of the reactions may be known. In other words, there is no mathematical representation of the model, but there may still be a pathway diagram and chemical expressions that represent the model. Because there is no mathematics in a qualitative model, CellML processing software is not required to be able to run a simulation using a qualitative model. However, some software may support simple simulations using such models.
+</p></p>
+<p><p class="text">
+Any model in which the change of concentration of a chemical species participating in a reaction is implicitly or explicitly defined is quantitative. All others are qualitative. 
+</p></p>
+<p><h3><a name="sec_rxn_basic_structure">7.2&nbsp;&nbsp;Basic Structure</a></h3></p>
+<p><p class="text">
+The <code class="xe">&lt;reaction&gt;</code> element is used to store information associated with a single reaction. It may only appear inside of a <code class="xe">&lt;component&gt;</code> element. Examples of the <code class="xe">&lt;reaction&gt;</code> element are shown in <a href="#sec_rxn_examples">Section 7.3</a>. It is possible for a single <code class="xe">&lt;component&gt;</code> element to contain more than one <code class="xe">&lt;reaction&gt;</code> element. However, this practice makes it more difficult to re-use the individual reactions, and is therefore not recommended. The <code class="xe">&lt;reaction&gt;</code> element may define a <code class="xa">reversible</code> attribute, the value of which indicates whether or not the reaction is reversible. The default value of the <code class="xa">reversible</code> attribute is <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code>. 
+</p></p>
+<p><p class="text">
+The reaction element contains multiple <code class="xe">&lt;variable_ref&gt;</code> components, each of which references one of the variables that participates in the reaction. The recommended practice is to create a <code class="xe">&lt;variable_ref&gt;</code> element for each variable representing the concentration of a chemical species that participates in a reaction, as well as one for the variable representing the rate of the reaction. The required <code class="xa">variable</code> attribute is the only attribute on the <code class="xe">&lt;variable_ref&gt;</code> element. Its value is the name of the referenced variable. This variable must be declared in the current <code class="xe">&lt;component&gt;</code> element.
+</p></p>
+<p><p class="text">
+Each <code class="xe">&lt;variable_ref&gt;</code> element contains one or more empty <code class="xe">&lt;role&gt;</code> elements. There are four possible attributes on the <code class="xe">&lt;role&gt;</code> element. The required <code class="xa">role</code> attribute specifies the way in which the variable participates in the reaction. There are currently seven values allowed for this attribute: <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">catalyst</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">activator</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">inhibitor</code><code class="xa">"</code>,  <code class="xa">"</code><code class="xac">modifier</code><code class="xa">"</code>, and <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>. These are defined in <a href="#sec_rxn_document_rules">Section 7.4</a>. The optional  <code class="xa">direction</code> attribute should only be used on <code class="xe">&lt;role&gt;</code> elements in reversible reactions. It may have values of <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">reverse</code><code class="xa">"</code>, or <code class="xa">"</code><code class="xac">both</code><code class="xa">"</code> and indicates the direction of the reaction for which the role is relevant. It has a default value of <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>. The optional <code class="xa">delta_variable</code> attribute indicates which variable is used to store the change in concentration of the species represented by the variable referenced by the current <code class="xe">&lt;variable_ref&gt;</code> element. The optional <code class="xa">stoichiometry</code> attribute stores the stoichiometry of the current variable relative to the other reaction participants. <a href="#sec_rxn_document_rules">Section 7.4</a> contains detailed rules for the use of these attributes.
+</p></p>
+<p><p class="text">
+The <code class="xe">&lt;role&gt;</code> elements may also contain <code class="xe">&lt;math&gt;</code> elements, which define equations using MathML. Although it is not required, it is recommended practice to store all of the equations that relate to a reaction inside the appropriate <code class="xe">&lt;role&gt;</code> elements in the <code class="xe">&lt;reaction&gt;</code> element. This makes the <code class="xe">&lt;reaction&gt;</code> element more re-usable. In addition, defining mathematics inside a <code class="xe">&lt;role&gt;</code> element has the effect of associating the equations with the variable referenced by the containing <code class="xe">&lt;variable_ref&gt;</code> element, in the role defined by the <code class="xe">&lt;role&gt;</code> element. This enables CellML processing software to present the equations in a more meaningful context. For instance, it might group all of the relationships between the rate variable and the delta variables for all of the reactants and products, or it might display these equations in a different color. (Note that CellML processing software is not <em>required</em> to provide such additional functionality.) 
+</p></p>
+<p><p class="text">
+There are three uses for equations inside <code class="xe">&lt;role&gt;</code> elements:
+</p></p>
+<p><ul><li>
+If the <code class="xa">role</code> attribute value is <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>, any enclosed equations calculate the kinetic rate law (i.e., calculate the value of the referenced variable) and the value of intermediate variables used in the rate law equation.
+</li><li>
+If the <code class="xa">role</code> attribute value is <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code>, the equations calculate the relationship between the general reaction rate and the rate of change of the species represented by the referenced variable (i.e., calculate the value of the variable named in the <code class="xa">delta_variable</code> attribute), and calculate any intermediate variables used in this relationship.
+</li><li>
+In all other cases, the equations relate an intermediate variable used in the rate calculation to the variable referenced by the containing <code class="xe">&lt;variable_ref&gt;</code> element. For instance, it would be appropriate to calculate an effective concentration of a catalyst inside the <code class="xe">&lt;role&gt;</code> element contained by the <code class="xe">&lt;variable_ref&gt;</code> element that references the variable representing the actual concentration of the catalyst.
+</li></ul></p>
+<p><p class="text">
+Note that CellML processing applications are not required to be able to deduce the stoichiometry of a reaction from explicit mathematics. Therefore, it is strongly recommended that the <code class="xa">stoichiometry</code> and <code class="xa">delta_variable</code> attributes be used instead of explicit mathematics if the concentration change is simply the reaction rate multiplied by the stoichiometry. (The rules for deriving this mathematical relationship from the <code class="xa">stoichiometry</code> attribute are defined in <a href="#sec_rxn_implied_math">Section 7.5.3</a>.)
+</p></p>
+<p><h3><a name="sec_rxn_examples">7.3&nbsp;&nbsp;Examples</a></h3></p>
+<p><p class="text">
+This section contains two examples demonstrating the recommended use of the  <code class="xe">&lt;reaction&gt;</code> and <code class="xe">&lt;role&gt;</code> elements to define two basic reactions. The mathematics defining the reaction rate have been omitted in these examples. See the <a href="http://nohost/cellml/examples/examples/signal_transduction_models/index.html">reaction model examples</a> section of the CellML website for further examples. 
+</p></p>
+<p><p class="text">
+ <a href="#fig_reversible_reaction_picture">Figure 13</a> shows a pathway diagram representation of the following reversible reaction:
+</p></p>
+<p><div class="center"><p class="text">
+<code>A + B &lt;-&gt; 2C + D</code>
+</p></div></p>
+<p><p class="text">
+<a href="#fig_reversible_reaction_example">Figure 14</a> demonstrates the use of CellML to define this reaction. There are five <code class="xe">&lt;variable_ref&gt;</code> elements in the <code class="xe">&lt;reaction&gt;</code> element: one for each variable representing the concentration of a chemical species participating in the reaction, and one for the variable representing the general reaction rate. Note that the <code class="xa">stoichiometry</code> attribute has a value of <code class="xa">"</code><code class="xac">2</code><code class="xa">"</code> for the variable representing the chemical species <code class="xeln">C</code>, since this species appears with a stoichiometry of 2 in the chemical expression. The <code class="xa">reversible</code> attribute on the <code class="xe">&lt;reaction&gt;</code> element and the <code class="xa">direction</code> attributes on the <code class="xe">&lt;variable_ref&gt;</code> elements have their default values (<code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>, respectively) and therefore could have been omitted. They are included for clarity.
+</p></p>
+<p><hr /><a name="fig_reversible_reaction_picture"></a><div class="center"><img src="http://nohost/cellml/specifications/archive/20010302/images/ar_br_cp_dp.gif" alt="reaction picture" title="" /></div><p class="caption"><strong>Figure 13</strong> 
+A typical pathway diagram representation of the simple reversible reaction <code>A&nbsp;+&nbsp;B&nbsp;&lt;-&gt;&nbsp;2C&nbsp;+&nbsp;D</code>.
+</p><hr /></p>
+<p><hr /><a name="fig_reversible_reaction_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;reaction</code><code class="xec">&nbsp;</code><code class="xa">reversible="</code><code class="xac">yes</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">A</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">role="</code><code class="xac">reactant</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">direction="</code><code class="xac">forward</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">delta_A</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">B</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">role="</code><code class="xac">reactant</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">direction="</code><code class="xac">forward</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">delta_B</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">C</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">role="</code><code class="xac">product</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">direction="</code><code class="xac">forward</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">delta_C</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">2</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">D</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">role="</code><code class="xac">product</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">direction="</code><code class="xac">forward</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">delta_D</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">r</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">rate</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;reaction&nbsp;rate&nbsp;math&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/role&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/reaction&gt;</code>
+</p>
+<p class="caption"><strong>Figure 14</strong> 
+The CellML definition of the simple reversible reaction <code>A + B &lt;-&gt; 2C + D</code>. See text for more details.
+</p><hr /></p>
+<p><p class="text">
+<a href="#fig_irreversible_reaction_picture">Figure 15</a> shows the pathway diagram for the following irreversible, catalyzed reaction, which exhibits product-inhibition:
+</p></p>
+<p><div class="center"><p class="text">
+<code>A + B -&gt; D</code> (catalyzed by <code>C</code>, inhibited by <code>D</code>)
+</p></div></p>
+<p><p class="text">
+The CellML definition of this reaction is shown in <a href="#fig_irreversible_reaction_example">Figure 16</a>.
+</p></p>
+<p><hr /><a name="fig_irreversible_reaction_picture"></a><div class="center"><img src="http://nohost/cellml/specifications/archive/20010302/images/ar_br_cc_dpi.gif" alt="reaction picture" title="" /></div><p class="caption"><strong>Figure 15</strong> 
+A typical pathway diagram representation of the irreversible reaction <code>A + B -&gt; D</code> (catalyzed by <code>C</code>, inhibited by <code>D</code>).
+</p><hr /></p>
+<p><hr /><a name="fig_irreversible_reaction_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;reaction</code><code class="xec">&nbsp;</code><code class="xa">reversible="</code><code class="xac">no</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">A</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">reactant</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">delta_A</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">B</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">reactant</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">delta_B</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">C</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">catalyst</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">D</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">product</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">delta_D</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">inhibitor</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">r</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">rate</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;reaction&nbsp;rate&nbsp;math&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/role&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;/reaction&gt;</code>
+</p>
+<p class="caption"><strong>Figure 16</strong> 
+The CellML definition of the irreversible reaction <code>A + B -&gt; D</code> (catalyzed by <code>C</code>, inhibited by <code>D</code>). See text for more details.
+</p><hr /></p>
+<p><p class="text">
+The <code class="xe">&lt;variable_ref&gt;</code> element that references the variable representing the concentration of species <code class="xeln">D</code> now contains two <code class="xe">&lt;role&gt;</code> elements, one with information about <code class="xeln">D</code> as a product and the other with information about <code class="xeln">D</code> as an inhibitor. In this example, <code class="xeln">D</code> has the same stoichiometry in both roles, but this would not necessarily need to be the case.
+</p></p>
+<p><h3><a name="sec_rxn_document_rules">7.4&nbsp;&nbsp;Rules for CellML Documents</a></h3></p>
+<p><h4><a name="sec_rxn_spec_rules_reaction_element">7.4.1&nbsp;&nbsp;The <code class="xe">&lt;reaction&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;reaction&gt;</code> element</strong>
+<ul><li></p>
+<p>      A <code class="xe">&lt;component&gt;</code> element may contain any number of <code class="xe">&lt;reaction&gt;</code> elements. </p>
+<p>      [&nbsp;The use of multiple <code class="xe">&lt;reaction&gt;</code> elements within a single <code class="xe">&lt;component&gt;</code> element is discouraged, but is not illegal.&nbsp;]
+    </li><li></p>
+<p>      A <code class="xe">&lt;reaction&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li>
+            <code class="xe">&lt;variable_ref&gt;</code> elements in the CellML namespace,
+          </li><li>metadata framework elements, as described in <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_metadata">Section 8</a>.</li></ul></p>
+<p>      [&nbsp;The recommended practice is to define one <code class="xe">&lt;variable_ref&gt;</code> element for each variable representing a chemical species that participates in the reaction, and one <code class="xe">&lt;variable_ref&gt;</code> element for the variable representing the rate of the reaction.&nbsp;]
+    </li><li></p>
+<p>      The <code class="xe">&lt;reaction&gt;</code> element may define a <code class="xa">reversible</code> attribute.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">reversible</code> attribute</strong>
+<ul><li></p>
+<p>      If present, the <code class="xa">reversible</code> attribute must have a value of <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">no</code><code class="xa">"</code>.</p>
+<h2>    </li><li></h2>
+<p>      If not present, its value defaults to <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code>. </p>
+<p>      [&nbsp;It is recommended to always explicitly define the value of this attribute.&nbsp;]
+    </li></ul></li><li><strong>Proper use of the <code class="xe">&lt;reaction&gt;</code> element in encapsulating components</strong>
+<p class="text">[&nbsp;It is often convenient to include a <code class="xe">&lt;reaction&gt;</code> element in a component that is encapsulating several intermediate reactions (see <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_grouping">Section 6</a> for more information about encapsulation). The encapsulating component represents an overall, or total, reaction, which can be represented by a <code class="xe">&lt;reaction&gt;</code> element. This total reaction is effectively qualitative, because any mathematics representing the progression of the total reaction is defined in the components representing the intermediate reactions.&nbsp;]</p><ul><li></p>
+<h3> A <code class="xe">&lt;reaction&gt;</code> element in an encapsulating component may not contain <code class="xa">delta_variable</code> attributes on the <code class="xe">&lt;role&gt;</code> elements or explicit mathematics defining the overall reaction rate or the changes in concentration of the species that participate in the total reaction. </h3>
+<p>   [&nbsp;A valid CellML model must not define an inconsistent set of equations. Therefore, one should not introduce explicit or implicit mathematics in an encapsulating component that duplicates or contradicts mathematics (either explicit or implicit) defined in the encapsulated components.&nbsp;]
+  </li></ul></li></ol></p>
+<p><h4><a name="sec_rxn_spec_rules_variable_ref_element">7.4.2&nbsp;&nbsp;The <code class="xe">&lt;variable_ref&gt;</code> element within a <code class="xe">&lt;reaction&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;variable_ref&gt;</code> element within a <code class="xe">&lt;reaction&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;variable_ref&gt;</code> element in a <code class="xe">&lt;reaction&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li><code class="xe">&lt;role&gt;</code> elements in the CellML namespace,
+          </li><li>metadata framework elements, as described in <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_metadata">Section 8</a>.</li></ul></p>
+<h2>    </li><li></h2>
+<p>      Each <code class="xe">&lt;variable_ref&gt;</code> element within a <code class="xe">&lt;reaction&gt;</code> element must contain at least one <code class="xe">&lt;role&gt;</code> element.</p>
+<p>      [&nbsp;The recommended best practice is to define one <code class="xe">&lt;role&gt;</code> element for each role assumed by the chemical species represented by the referenced variable.&nbsp;]
+    </li><li></p>
+<p>      Each <code class="xe">&lt;variable_ref&gt;</code> element within a <code class="xe">&lt;reaction&gt;</code> element must define a <code class="xa">variable</code> attribute.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">variable</code> attribute</strong>
+<ul><li></p>
+<p>      The value of the <code class="xa">variable</code> attribute on a <code class="xe">&lt;variable_ref&gt;</code> element within a <code class="xe">&lt;reaction&gt;</code> element must equal the value of the <code class="xa">name</code> attribute on a <code class="xe">&lt;variable&gt;</code> element defined inside the current <code class="xe">&lt;component&gt;</code> element.</p>
+<h3>    </li><li></h3>
+<p>      The value of the <code class="xa">variable</code> attribute must be unique across all <code class="xe">&lt;variable_ref&gt;</code> elements contained within the parent <code class="xe">&lt;reaction&gt;</code> element.</p>
+<p>      [&nbsp;A variable may only be referenced once in a single reaction.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h4><a name="sec_rxn_spec_rules_role_element">7.4.3&nbsp;&nbsp;The <code class="xe">&lt;role&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;role&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;role&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li>
+            <code class="xe">&lt;math&gt;</code> elements in the MathML namespace,
+          </li><li>metadata framework elements, as described in <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_metadata">Section 8</a>.</li></ul></p>
+<p>      [&nbsp;Some rules for the use of mathematics in <code class="xe">&lt;role&gt;</code> elements are provided below, and rules for the <code class="xe">&lt;math&gt;</code> element and its children are given in <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_mathematics">Section 4</a>.&nbsp;]
+    </li><li></p>
+<p>      Each <code class="xe">&lt;role&gt;</code> element must define a valid <code class="xa">role</code> attribute value. It may also define <code class="xa">direction</code>, <code class="xa">delta_variable</code>, and <code class="xa">stoichiometry</code> attributes, subject to the constraints specified in the subsequent sections.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">role</code> attribute</strong>
+<ul><li></p>
+<p>      The <code class="xa">role</code> attribute must take one of the following seven values:
+      <ul><li>
+          <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code>: the species represented by the referenced variable is one of the species consumed or transformed by the reaction (in the forward direction). Reactants are also often called substrates.
+        </li><li>
+          <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code>: the species represented by the referenced variable is one of the species produced by the reaction (in the forward direction).
+        </li><li>
+          <code class="xa">"</code><code class="xac">catalyst</code><code class="xa">"</code>: the species represented by the referenced variable catalyzes the reaction. In biochemical pathways, such a species will almost always be an enzyme and will almost always occur with a <code class="xa">stoichiometry</code> attribute value of <code class="xa">"</code><code class="xac">1</code><code class="xa">"</code>. 
+        </li><li>
+          <code class="xa">"</code><code class="xac">activator</code><code class="xa">"</code>: the species represented by the referenced variable enhances the reaction. Activators can occur with any stoichiometry. An activator will usually be a small molecule that increases the activity of an enzyme catalyzing the reaction. However, the detailed reaction representing this activation of the enzyme may not be included in the model. Instead, the activator may be represented as directly affecting the kinetics of the catalyzed reaction.
+        </li><li>
+          <code class="xa">"</code><code class="xac">inhibitor</code><code class="xa">"</code>: the species represented by the referenced variable inhibits the reaction. Inhibitors can occur with any stoichiometry. An inhibitor will usually be a species that inhibits the activity of an enzyme catalyzing the reaction. However, the detailed reaction representing this inhibition of the enzyme may not be included in the model. Instead, the inhibitor may be represented as directly affecting the kinetics of the catalyzed reaction.
+        </li><li>
+          <code class="xa">"</code><code class="xac">modifier</code><code class="xa">"</code>: the species represented by the referenced variable modifies the reaction in some unspecified way. 
+        </li><li>
+          <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>: the referenced variable represents the rate of the reaction. 
+        </li></ul></p>
+<p>    </li></ul></li><li><strong>Proper use of the <code class="xa">role</code> attribute</strong>
+<ul><li></p>
+<p>      Only one <code class="xe">&lt;variable_ref&gt;</code> element in a given <code class="xe">&lt;reaction&gt;</code> element can contain a <code class="xe">&lt;role&gt;</code> element with a <code class="xa">role</code> attribute with a value of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;There may only be one rate variable per reaction.&nbsp;] 
+    </li><li></p>
+<p>      A <code class="xe">&lt;variable_ref&gt;</code> element that contains a <code class="xe">&lt;role&gt;</code> element with a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code> must not contain other <code class="xe">&lt;role&gt;</code> elements.</p>
+<p>      [&nbsp;The variable assigned the <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code> role may not be assigned any other roles.&nbsp;]
+    </li><li></p>
+<p>      A <code class="xe">&lt;role&gt;</code> element with a <code class="xa">role</code> attribute of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code> may not also define <code class="xa">direction</code>, <code class="xa">delta_variable</code>, or <code class="xa">stoichiometry</code> attributes.</p>
+<p>      [&nbsp;The reaction rate should always be defined in the forward direction. To do otherwise will cause the implicit mathematics defined by the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes of the reactant and product roles to be erroneous. The <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes have no meaning for a rate variable.&nbsp;]
+    </li><li></p>
+<p>      If a <code class="xe">&lt;role&gt;</code> element has a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code>, there must be no other <code class="xe">&lt;role&gt;</code> element within the same parent <code class="xe">&lt;variable_ref&gt;</code> element with a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;A species may not be explicitly defined to be both a product and a reactant, although this is implied by a reversible reaction.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">direction</code> attribute</strong>
+<ul><li></p>
+<p>      If present, the <code class="xa">direction</code> attribute must take one of the following three values:
+      <ul><li>
+          <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>: the value of the <code class="xa">role</code> attribute is the role of the referenced variable in the reaction when running in the "favoured" direction. The favoured direction is the one in which the the reactants are being consumed (i.e., the time-derivatives of their concentrations are negative), as defined by the kinetic rate law.
+        </li><li>
+          <code class="xa">"</code><code class="xac">reverse</code><code class="xa">"</code>: the value of the <code class="xa">role</code> attribute is the role of the referenced variable in the reaction when running opposite to the "favoured" direction. In this direction, the reactants (as defined by the kinetic rate law) are being produced.
+        </li><li>
+          <code class="xa">"</code><code class="xac">both</code><code class="xa">"</code>: the value of the <code class="xa">role</code> attribute is the role of the referenced variable in both directions of the reaction.
+        </li></ul></p>
+<h2>    </li><li></h2>
+<p>      If not present, the value of the <code class="xa">direction</code> attribute defaults to <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Proper use of the <code class="xa">direction</code> attribute</strong>
+<ul><li></p>
+<p>      A <code class="xa">direction</code> attribute must only be defined on <code class="xe">&lt;role&gt;</code> elements contained in a <code class="xe">&lt;reaction&gt;</code> element on which the <code class="xa">reversible</code> attribute has a value of <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;Only reversible reactions may occur in two directions.&nbsp;]
+    </li><li></p>
+<p>      The <code class="xa">direction</code> attribute on a <code class="xe">&lt;role&gt;</code> element for which the <code class="xa">role</code> attribute has a value of <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code> must only have a value of <code class="xa">"</code><code class="xac">forward</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;This prevents the definition of inconsistent chemistry that could occur if a species could be explicitly defined as both a reactant and a product.&nbsp;]
+    </li><li></p>
+<p>      The <code class="xa">direction</code> attribute must only assume the value of <code class="xa">"</code><code class="xac">both</code><code class="xa">"</code> on <code class="xe">&lt;role&gt;</code> elements with a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">catalyst</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">activator</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">inhibitor</code><code class="xa">"</code>, or <code class="xa">"</code><code class="xac">modifier</code><code class="xa">"</code>. </p>
+<p>      [&nbsp;It is not chemically sensible to say that a species is a <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> in both directions. Nor does it make sense to declare that a species is a <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code> in both directions.&nbsp;]
+    </li><li></p>
+<p>      Each <code class="xe">&lt;role&gt;</code> element contained in a given <code class="xe">&lt;variable_ref&gt;</code> element must have a unique combination of values for the <code class="xa">role</code> and <code class="xa">direction</code> attributes.</p>
+<p>      [&nbsp;Defining two <code class="xe">&lt;role&gt;</code> elements with the same <code class="xa">role</code> and <code class="xa">direction</code> attribute values would allow the definition of inconsistent stoichiometries or multiple delta variables for a single variable. Both of these situations would create invalid CellML.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">stoichiometry</code> attribute</strong>
+<ul><li></p>
+<p>      If present, the value of the <code class="xa">stoichiometry</code> attribute must be a real number.</p>
+<p>      [&nbsp;In most cases, the value will be an integer. However, a valid CellML model may use fractional stoichiometries.&nbsp;]
+    </li><li></p>
+<p>      The absence of a <code class="xa">stoichiometry</code> attribute formally implies nothing.</p>
+<p>      [&nbsp;The absence of a stoichiometry value specifically does <strong>not</strong> imply a stoichiometry of <code class="xa">"</code><code class="xac">1</code><code class="xa">"</code>. Instead, it would usually mean that the stoichiometry of the reaction is unknown.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">delta_variable</code> attribute</strong>
+<ul><li></p>
+<p>      If present, the value of the <code class="xa">delta_variable</code> attribute must equal the <code class="xa">name</code> attribute on a <code class="xe">&lt;variable&gt;</code> element defined inside the current <code class="xe">&lt;component&gt;</code> element.</p>
+<h3>    </li><li></h3>
+<p>      The absence of the <code class="xa">delta_variable</code> attribute implies nothing.</p>
+<h4>    </li><li></h4>
+<p>       The value of the <code class="xa">delta_variable</code> attribute must be unique across all <code class="xe">&lt;role&gt;</code> elements contained within the parent <code class="xe">&lt;component&gt;</code> element.</p>
+<p>      [&nbsp;One variable cannot represent the rate of change in concentration of more than one species. The value of the <code class="xa">delta_variable</code> attribute must be unique across the entire <code class="xe">&lt;component&gt;</code> element because it is legal (but not recommended) to include more than one <code class="xe">&lt;reaction&gt;</code> element in a single component.&nbsp;]
+    </li></ul></li><li><strong>Proper use of the <code class="xa">delta_variable</code> attribute</strong>
+<ul><li></p>
+<p>      The <code class="xa">delta_variable</code> attribute may only appear on <code class="xe">&lt;role&gt;</code> elements in which the <code class="xa">role</code> attribute equals <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;It is only in these roles that a chemical species may undergo a change in concentration.&nbsp;]
+    </li><li></p>
+<h5>     A <code class="xe">&lt;role&gt;</code> element on which a <code class="xa">delta_variable</code> attribute is declared must also either declare a <code class="xa">stoichiometry</code> attribute or include at least one <code class="xe">&lt;math&gt;</code> element in the MathML namespace.</h5>
+<p>      [&nbsp;The combination of the <code class="xa">delta_variable</code> attribute and the <code class="xa">stoichiometry</code> attribute implies a mathematical relationship between the variable referenced in the <code class="xa">delta_variable</code> attribute and the variable assigned the role of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>, as defined in <a href="#sec_rxn_implied_math">Section 7.5.3</a>. If the <code class="xa">stoichiometry</code> attribute is absent, the relationship between the variable named in the <code class="xa">delta_variable</code> attribute and the variable assigned the role of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code> must be defined using MathML.&nbsp;]
+    </li><li></p>
+<p>      A <code class="xe">&lt;role&gt;</code> element on which the <code class="xa">stoichiometry</code> and <code class="xa">delta_variable</code> attributes are both defined must not also include <code class="xe">&lt;math&gt;</code> elements in the MathML namespace. </p>
+<p>      [&nbsp;The equations in a <code class="xe">&lt;math&gt;</code> element inside a <code class="xe">&lt;role&gt;</code> element for which the <code class="xa">role</code> attribute is <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code> must relate the variable named in the <code class="xa">delta_variable</code> attribute to the variable assigned the role of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>. Such equations would contradict the relationship implied by the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes, as defined in <a href="#sec_rxn_implied_math">Section 7.5.3</a>.&nbsp;]
+    </li><li></p>
+<p>      If the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes are both declared on any single reaction participant, a <code class="xe">&lt;variable_ref&gt;</code> element must be provided for the variable that represents the reaction rate. This <code class="xe">&lt;variable_ref&gt;</code> must contain exactly one <code class="xe">&lt;role&gt;</code> element, with a <code class="xa">role</code> attribute equal to <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>. </p>
+<p>      [&nbsp;Note that the reverse is not true: a variable may be assigned a role of <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code> even if the <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code> variables do not define <code class="xa">delta_variable</code> attributes. In this case, the modeller may choose to provide explicit mathematics relating the <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code> variable to the change in concentration of the various chemical species.&nbsp;]
+    </li></ul></li><li><strong>Proper use of a <code class="xe">&lt;math&gt;</code> element inside a <code class="xe">&lt;role&gt;</code> element</strong>
+<ul><li></p>
+<p>      A <code class="xe">&lt;math&gt;</code> element in the MathML namespace inside a <code class="xe">&lt;role&gt;</code> element must define equations that are relevant to the variable referenced by the containing <code class="xe">&lt;variable_ref&gt;</code> element, acting in the role defined by the <code class="xa">role</code> attribute on the <code class="xe">&lt;role&gt;</code> element.</p>
+<p>      [&nbsp;The meaning of "relevant" in this context is discussed in <a href="#sec_rxn_use_of_math">Section 7.5.4</a>.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h3><a name="sec_rxn_processor_rules">7.5&nbsp;&nbsp;Rules for Processor Behaviour</a></h3></p>
+<p><h4><a name="sec_rxn_reversible_attribute">7.5.1&nbsp;&nbsp;Implications of the <code class="xa">reversible</code> attribute on the <code class="xe">&lt;reaction&gt;</code> element</a></h4></p>
+<p><p class="text">
+If the <code class="xa">reversible</code> attribute has a value of <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code>, it is assumed that all reactants in the forward direction are products in the reverse direction and vice versa. Similarly, all products in the forward direction are assumed to be reactants in the reverse direction and vice versa. 
+</p></p>
+<p><h4><a name="sec_rxn_stoich_meaning">7.5.2&nbsp;&nbsp;Chemical information implied by the <code class="xa">stoichiometry</code> attribute</a></h4></p>
+<p><p class="text">
+The value of the <code class="xa">stoichiometry</code> attribute on a <code class="xe">&lt;role&gt;</code> element is defined to be the stoichiometry of the chemical species whose concentration is represented by the variable referenced by the containing <code class="xe">&lt;variable_ref&gt;</code> element. This stoichiometry can be used to produce the chemical expression representation of the model.
+</p></p>
+<p><h4><a name="sec_rxn_implied_math">7.5.3&nbsp;&nbsp;Math implied by the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes</a></h4></p>
+<p><p class="text">
+The use of the <code class="xa">delta_variable</code> and <code class="xa">stoichiometry</code> attributes on a <code class="xe">&lt;role&gt;</code> element implies the following mathematical relationship between the declared delta variable and the rate variable:
+</p></p>
+<p><ul><li>
+For reactants: <code>delta_variable = (stoichiometry)(rate)</code>
+</li><li>
+For products: <code>delta_variable = -(stoichiometry)(rate)</code>
+</li></ul></p>
+<p><p class="text">
+The two reactions shown in <a href="#fig_reactions_implied_math">Figure 17</a> are mathematically equivalent. The representation in the first reaction in <a href="#fig_reactions_implied_math">Figure 17</a> is the recommended practice, because processing applications are not required to be able to extract the stoichiometry from an explicit MathML definition such as the one shown in the second reaction. 
+</p></p>
+<p><p class="text">
+Explicit mathematics should only be used in cases where the implicit formulation would be inappropriate. Some examples of such cases are:
+</p></p>
+<p><ul><li>
+If the stoichiometry of a reaction is unknown, but the modeller still wishes to relate the rate of change of a particular chemical species to the general reaction rate. Defining the <code class="xa">stoichiometry</code> attribute implies that the stoichiometry is known to equal the value of that attribute.
+</li><li>
+If the modeller wishes to experiment with the stoichiometry of a species in different simulations using the model. (In this case, it might be easier if the stoichiometry is defined as a variable.)
+</li><li>
+If the math implied from the recommended formulation would be incorrect, i.e., in the rare cases when a more complex function is needed to relate the change in concentration of a species to the reaction rate. 
+</li></ul></p>
+<p><p class="text">
+In all of these cases, it is recommended practice to put the mathematical expression used to define the change in concentration of a species inside the <code class="xe">&lt;role&gt;</code> element contained in the <code class="xe">&lt;variable_ref&gt;</code> element referring to the variable representing the concentration of that species.
+</p></p>
+<p><hr /><a name="fig_reactions_implied_math"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;reaction</code><code class="xec">&nbsp;</code><code class="xa">reversible="</code><code class="xac">yes</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">A</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">role="</code><code class="xac">reactant</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">direction="</code><code class="xac">forward</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">delta_A</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">stoichiometry="</code><code class="xac">1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;...<br />
+&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">r</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">rate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;reaction&nbsp;rate&nbsp;math&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/reaction&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;reaction</code><code class="xec">&nbsp;</code><code class="xa">reversible="</code><code class="xac">yes</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">A</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">role="</code><code class="xac">reactant</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">direction="</code><code class="xac">forward</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">delta_variable="</code><code class="xac">A</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;delta_A&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">dimensionless</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;1.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;r&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec">&nbsp;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;...<br />
+&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable_ref</code><code class="xec">&nbsp;</code><code class="xa">variable="</code><code class="xac">r</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">rate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;reaction&nbsp;rate&nbsp;math&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/variable_ref&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/reaction&gt;</code>
+</p>
+<p class="caption"><strong>Figure 17</strong> 
+The top <code class="xe">&lt;reaction&gt;</code> element shows the recommended method for defining the change in concentration <code>delta_A</code> of a chemical species <code>A</code> with respect to the reaction rate <code>r</code>. The second <code class="xe">&lt;reaction&gt;</code> element shows an equivalent representation using an explicit MathML definition. Use of this formulation is not recommended. The MathML blocks defining the rate laws are omitted. 
+</p><hr /></p>
+<p><p class="text">
+It is an error to explicitly declare mathematics that conflicts with or duplicates implied mathematics. Therefore, a modeller cannot declare a <code class="xa">stoichiometry</code> attribute and <code class="xa">delta_variable</code> attribute in addition to explicit math relating the change in concentration of the referenced species to the reaction rate.
+</p></p>
+<p><h4><a name="sec_rxn_use_of_math">7.5.4&nbsp;&nbsp;Meaning of mathematics in reactions</a></h4></p>
+<p><p class="text">
+Equations defined in <code class="xe">&lt;math&gt;</code> elements in the MathML namespace inside a <code class="xe">&lt;role&gt;</code> element must be relevant to  the the variable referenced by the parent <code class="xe">&lt;variable_ref&gt;</code> element, acting in the role defined by the value of the <code class="xa">role</code> attribute. This means that:
+</p></p>
+<p><ul><li>
+If the <code class="xa">role</code> attribute value is <code class="xa">"</code><code class="xac">rate</code><code class="xa">"</code>, the equations must calculate the kinetic rate law (i.e., calculate the value of the referenced variable). Intermediate calculations related to the calculation of the rate are also allowed.
+</li><li>
+If the <code class="xa">role</code> attribute value is <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">product</code><code class="xa">"</code>, the equations must calculate the relationship between the general reaction rate and the rate of change of the species represented by the referenced variable (i.e., calculate the value of variable named in the <code class="xa">delta_variable</code> attribute). Intermediate calculations related to the calculation of the delta variable are also allowed.
+</li><li>
+In all other cases, the equations must relate an intermediate variable used in the rate calculation to the variable referenced by the containing <code class="xe">&lt;variable_ref&gt;</code> element. For example, it would be appropriate to calculate an effective concentration of an inhibitor or catalyst in the <code class="xe">&lt;role&gt;</code> element contained in the <code class="xe">&lt;variable_ref&gt;</code> element that references the variable representing the actual concentration of that species. 
+</li></ul></p>
+<p><h4><a name="sec_rxn_inconsistencies">7.5.5&nbsp;&nbsp;Resolution of inconsistencies</a></h4></p>
+<p><p class="text">
+Duplication of information is avoided as much as possible. However, because modellers must be free to define arbitrary rate laws, it was not possible to eliminate all information duplication. For instance, we cannot expect software to be able to deduce all information about a reaction from kinetic laws of arbitrary form, even though most information is in fact represented in these laws. Therefore, there is a possibility that the information in the mathematics and the information in the <code class="xe">&lt;reaction&gt;</code> element may be inconsistent. 
+</p></p>
+<p><p class="text">
+It is anticipated that most modellers will define CellML models using some sort of processing software, which can reasonably be expected to write consistent CellML. However, since CellML is a text-based format, modellers may also create or edit models by hand, and in doing so risk creating inconsistent models.
+</p></p>
+<p><p class="text">
+The following rules govern the required behavior of CellML-compliant processing software in the event that information in the mathematics and the information in the reaction element do not agree:
+</p></p>
+<p><ul><li>
+Preference is given to mathematics explicitly defined using MathML when <strong>running</strong> a simulation with the model.
+</li><li>
+CellML processing software is free to determine which information to use in <strong>representing</strong> the model. Software is free to ignore the mathematics when creating a pathway diagram or chemical expression rendering of the model. However, software should clearly document which information is used to create representations of the model.
+</li><li>
+Processing software may check for inconsistencies between the mathematics and the information in the <code class="xe">&lt;reaction&gt;</code> element. However, it is not required to do so, and it is left to the processing software to determine what to do if an inconsistency is found.
+</li></ul></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Sat Mar 03 12:20:00 NZDT 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

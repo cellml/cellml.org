@@ -1,0 +1,104 @@
+---
+title: "Part 1"
+date: "2008-06-03T13:00:00+12:00"
+lastmod: "2013-04-09T17:41:12+12:00"
+url: "/getting-started/tutorials/COR-tutorial/part-1/"
+weight: 6
+ploneType: "Document"
+plonePath: "/getting-started/tutorials/COR-tutorial/part-1"
+---
+<p>The easiest way to get started with CellML is to build and run a model in       Cellular Open Resource (COR), an open source tool which provides the       ability to write a model in a pascal-esque language, which it then translates into CellML. COR is available here: <a href="http://cor.physiol.ox.ac.uk/Download/">http://cor.physiol.ox.ac.uk/Download/</a></p>
+<p>Downloaded, installed and run, it looks like this:</p>
+<p><img src="../COR_tutorial_p1image1.png" /></p>
+<p>To open a new model click the icon circled in red above.</p>
+<h3>Model Structure</h3>
+<p>Let's begin with defining a simple model with some equations in a single       component.</p>
+<p>COR will have populated the new model with the following:</p>
+<pre><b>def model</b> MyModel1 <b>as</b><br /><b>enddef;</b><br /></pre>
+<p>You can change the 'MyModel1' to something else, for example 'tutorial1',       and that becomes the name of your model. You write the rest of your model       between the <b>def</b> and <code><b>enddef</b></code> statements.</p>
+<p>All Cellml equations occur within components, which allows the models to       be modular. In the case of this simple model we will construct a single       component to provide a location for our example equations:</p>
+<pre><b>def model</b> MyModel1 <b>as</b><br /><b>def comp</b> firstComponent <b>as</b><br /><b>enddef;</b><br /><b>enddef;</b><br /></pre>
+<p>Here I've added a component called 'firstComponent'. Components contain       variables and equations.</p>
+<h3>Model Variables and Equations</h3>
+<p>Let's suppose I want to express the following reaction:</p>
+<p><img src="../COR_tutorial_p1image2.png" /></p>
+<p>Using Mass Action kinetics we might model this as:</p>
+<p><img src="../COR_tutorial_p1image3.png" /></p>
+<p><img src="../COR_tutorial_p1image4.png" /></p>
+<p><img src="../COR_tutorial_p1image5.png" /></p>
+<p><img src="../COR_tutorial_p1image6.png" /></p>
+<p>For this we need 3 variables; one each for A, B and C. We also define two       parameters k<sub>f</sub> and k<sub>b</sub> which will be included as two       more variables. We define an additional variable to hold the flux J.       Finally we define a last variable 't' to give the model a sense of time.</p>
+<p>Here are some basic variable definitions made between the <code><b>def comp</b></code> and it's corresponding <code><b>enddef</b></code> statement:</p>
+<pre><b>var</b> t: second;<br /><b>var</b> A: uM <i>{init: 2}</i>;<br /><b>var</b> B: uM <i>{init: 3}</i>;<br /><b>var</b> C: uM <i>{init: 0}</i>;<br /><b>var</b> kf: per_uM_per_second <i>{init: 0.15}</i>;<br /><b>var</b> kb: per_second <i>{init: 0.5}</i>;<br /><b>var</b> J: uM_per_second;<br /></pre>
+<p>Notice I have provided units and, as appropriate, some initial values for       the species A, B and C. I have also provided values for the two reaction       rate constants.</p>
+<p>We define the equations above in the following way:</p>
+<pre>J = kf * A * B - kb * C;<br /><b>ode</b>(A,t) = -J;<br /><b>ode</b>(B,t) = -J;<br /><b>ode</b>(C,t) = J;<br /></pre>
+<p>The entire code for this model therefore looks like this:</p>
+<p><img src="../COR_tutorial_p1image7.png" /></p>
+<h3>Model Units</h3>
+<p>In its current state this model is not valid CellML and it won't run       because we haven't defined what our units mean. There are several base       units 'built-into' COR (such as 'second') which roughly correlate to SI       standard units, but otherwise we are expected to define our units. This       may add a bit of work to the creation of a basic model but it provides us       with a great flexibility and it also allows tools such as COR to check       that our model equations have consistent units. This can help us to find       mistakes in our model before it is published and/or someone else does!</p>
+<p>Units are defined by <code><b>units</b></code> statements, and can appear       anywhere between <code><b>def model</b></code> and the associated       <code><b>enddef</b></code> tags. We generally place such statements at       the top of the model definition.</p>
+<p>As an example, here we include a new unit 'per_second', defined as being       1 over a second:</p>
+<pre><b>def unit</b> per_second <b>from</b><br />    <b>unit</b> second <i>{expo: -1}</i>;<br /><b>enddef;</b><br /></pre>
+<p>Notice the use of the 'expo' keyword. Another keyword is 'prefix' that       allows us to define SI scalings of units, such as <i>micro</i>molar:</p>
+<pre><b>def unit</b> uM <b>from</b><br />    <b>unit</b> mole <i>{pref: micro}</i>;<br />    <b>unit</b> liter <i>{expo: -1}</i>;<br /><b>enddef;</b><br /></pre>
+<p>This says that a micromolar (uM) is a micromole, divided by a liter.</p>
+<p>We can define new complex units in terms of other units that we have       previously defined. For example:</p>
+<pre><b>def unit</b> uM_per_second <b>from</b><br />    <b>unit</b> uM;<br />    <b>unit</b> per_second;<br /><b>enddef;</b><br /></pre>
+<p>Which is defined in terms of the previous two units.</p>
+<p>See <a href="../../../../specifications/cellml_1.0/#sec_units">the specifications</a> for a list of available units, and further down in that document for a       list of supported prefixes.</p>
+<p>Can you define the units for 'per_uM_per_second'?</p>
+<p>&nbsp;</p>
+<h3>Completed Model</h3>
+<p>Once all the units are defined, we have a complete, runnable CellML file.       Rendered in COR, it looks like this:</p>
+<p><img src="../COR_tutorial_p1image8.png" /></p>
+<p>You will be able to save your model to disk (such as the Desktop) by       clicking on the 'Save' icon in the toolbar and filling out the dialog       box.</p>
+<p>To run the model, click on the green play button as circled above. This       takes us to the simulation screen of COR.</p>
+<p>&nbsp;</p>
+<h3>Simulating the Model</h3>
+<p><img src="../COR_tutorial_p1image9.png" /></p>
+<p>In the simulation screen, set the 'Duration' to 8000ms as shown, and       select the 'C' species. Then hit the green play button in the toolbar.       The graph on the right should populate with a growth curve for the 'C'       species as it is made from A and B according to the maths we defined.</p>
+<p><img src="../COR_tutorial_p1image10.png" /></p>
+<p>The actual values of the species are given on the left. You could run the       model for a further 8000ms (or any duration) by clicking the play button       again - it will run from the last simulated point. To get back to the       'beginning' of the simulation, click on the 'recycle' arrows in the       toolbar. You can also experiment further by selecting more variables on       the left, and with the CSV option in the toolbar, it is a good way to get       time-course data from the model into something that can be analysed (such       as your favourite spreadsheet).</p>
+<p>To return to the model editing window from the simulation screen, hit the       red stop sign button in the toolbar.</p>
+<h3>COR Limitations, CellML 1.1 models and PCEnv</h3>
+<p>At the time of writing, COR is limited to CellML 1.0 models, which means       that one cannot produce multi-file CellML 1.1 models using the       <i>import</i>CellML keyword. Personally, I tend to develop my models in       COR in one big file, then edit the text file to produce a set of network       of imported CellML files (as per CellML v1.1). COR cannot run CellML 1.1       models, so once my models are at that stage I run them in <a href="../../../../tools/opencell/">OpenCell</a>, another       freely available, open source tool which can be used for building and       running CellML models. This tool       will be covered in a little more detail in Tutorial 3.</p>
+<p>Therefore it is still useful and occasionally necessary to understand the       CellML itself, irrespective of the more human-readable language offered       by COR.</p>
+<h3>The CellML Language</h3>
+<p>Open the saved CellML file in your favourite text editor (hint -       Notepad++ is a nice one to use under Windows!). Here we compare some of       the COR-language constructs with the generated CellML.</p>
+<p>After some comments and header information the model will begin with a       model definition tag like this:</p>
+<pre>&lt;model<br />    name="MyModel1"<br />    cmeta:id="MyModel1"<br />    xmlns="http://www.cellml.org/cellml/1.0#"<br />    xmlns:cellml="http://www.cellml.org/cellml/1.0#"<br />    xmlns:cmeta="http://www.cellml.org/metadata/1.0#"&gt;<br /></pre>
+<p>For now this detail can be ignored, it will only be edited if we later       decide to upgrade this CellML 1.0 model to a CellML 1.1 model (using       modular imports) or extend the CellML we are using in some way (such as       adding metadata other than that supported by the above 'cmeta'       namespace).</p>
+<p>The units definitions come next, which look something like this:</p>
+<p>&nbsp;</p>
+<pre>&lt;units xmlns="http://www.cellml.org/cellml/1.0#" name="uM"&gt;<br />  &lt;unit units="mole" prefix="micro"/&gt;<br />  &lt;unit units="liter" exponent="-1"/&gt;<br />&lt;/units&gt;<br /></pre>
+<p>Compare these tags to the COR definition above, and note the       correspondence.</p>
+<p>After the units comes the component we defined:</p>
+<pre>&lt;component xmlns="http://www.cellml.org/cellml/1.0#" name="firstComponent"&gt;<br /></pre>
+<p>Which contains variables:</p>
+<pre>&lt;variable name="kf" units="per_uM_per_second" initial_value="0.15"/&gt;<br /></pre>
+<p>All of which should be recognisable given the work we did in COR above.</p>
+<p>After the variables of a component come the mathematics defining the       equations. CellML uses a subset of <a href="http://www.w3.org/Math/">MathML</a> to define the       relationships between variables in the models.</p>
+<p>Like the rest of CellML, MathML is an XML-based language. All MathML       within a CellML document is enclosed in <code>&lt;mathml&gt;</code> tags:</p>
+<pre>&lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;<br />&lt;/math&gt;<br /></pre>
+<p>MathML uses <a href="http://en.wikipedia.org/wiki/Polish_notation">polish notation</a>.       This means that operators come before their operands. This makes it easy       for the computer to process, but a little harder at first for people to       read.</p>
+<p>The first chunk of CellML is:</p>
+<pre>&lt;apply&gt;<br />  &lt;eq/&gt;<br />  &lt;ci&gt;J&lt;/ci&gt;<br />  &lt;apply&gt;<br />    &lt;minus/&gt;<br />    &lt;apply&gt;<br />      &lt;times/&gt;<br />      &lt;ci&gt;kf&lt;/ci&gt;<br />      &lt;ci&gt;A&lt;/ci&gt;<br />      &lt;ci&gt;B&lt;/ci&gt;<br />    &lt;/apply&gt;<br />    &lt;apply&gt;<br />      &lt;times/&gt;<br />      &lt;ci&gt;kb&lt;/ci&gt;<br />      &lt;ci&gt;C&lt;/ci&gt;<br />    &lt;/apply&gt;<br />  &lt;/apply&gt;<br />&lt;/apply&gt;<br /></pre>
+<p>The <code>&lt;apply&gt;</code> tag means to apply an operator to       something. The first operator is <code>&lt;eq&gt;</code> which means '='.       This is applied to J, and another apply which means the second operand of       '=' is itself composed of at least one operator and operand set.</p>
+<p>If you think of 'apply' tags as being like brackets, you could rewrite       the above CellML in the following way:</p>
+<pre>= J (- (* kf A B) (* kb C) )<br /></pre>
+<p>In English, it is sometimes easier to find the innermost level of bracket       and work out. For example, at the bottom level we have kb* C and kf * A *       B ('*' can take multiple operands, which it multiplies together). These       two elements are being subtracted, which overall gives us: (kf * A * B) -       (kb * C). Unlike '*', the order for '-' is important, here the second       operand is always subtracted from the first operand. This is the second       operand of '=', the first operand of which is J. In English this means</p>
+<pre>J = (kf * A * B) - (kb * C)</pre>
+<p>. Here we have our expression for the flux J       described above.</p>
+<p>&nbsp;</p>
+<p>The next equation is:</p>
+<pre>&lt;apply&gt;<br />  &lt;eq/&gt;<br />  &lt;apply&gt;<br />    &lt;diff/&gt;<br />    &lt;bvar&gt;<br />      &lt;ci&gt;t&lt;/ci&gt;<br />    &lt;/bvar&gt;<br />    &lt;ci&gt;A&lt;/ci&gt;<br />  &lt;/apply&gt;<br />  &lt;apply&gt;<br />    &lt;minus/&gt;<br />    &lt;ci&gt;J&lt;/ci&gt;<br />  &lt;/apply&gt;<br />&lt;/apply&gt;<br /></pre>
+<p><code>&lt;diff&gt;</code>means a differential equation, and       <code>&lt;bvar&gt;</code>defines the 'bound variable', in this case t       (time). This cellml could be rewritten as</p>
+<pre>= (d (by t) A) (- J)<br /></pre>
+<p>The first operand of '=' goes to the left hand side in English, yielding</p>
+<pre>dA/dt = -J<br /></pre>
+<p>For details on what operators and constructs of MathML are supported by       CellML, please see the CellML specification (at the time of writing, the       best reference for this is <a href="../../../../specifications/cellml_1.0/#sec_mathematics">in the specifications</a>).</p>
+<p>This model finishes with closing the component and model (since there is       only one component) with the following XML tags:</p>
+<pre>&lt;/component&gt;<br />&lt;/model&gt;<br /></pre>
+<p>This completes Tutorial 1.</p>
+<p><a href="../part-2/" title="Tutorial 2">Tutorial 2</a> will introduce a       second component and the concept of variable interfaces and connections       to allow communication between components.</p>

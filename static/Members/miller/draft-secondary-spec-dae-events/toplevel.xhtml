@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CellML Secondary Specification for Differential Algebraic Equations with Events : Unofficial working draft</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1" /></head><body><div class="article" lang="en" xml:lang="en"><div class="titlepage"><div><div><h1 class="title"><a id="idp1600"></a>CellML Secondary Specification for Differential Algebraic Equations with Events : Unofficial working draft</h1></div></div><hr /></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#idp1424">1. CellML Secondary Specification - DAEs with Optional Resets</a></span></dt><dd><dl><dt><span class="section"><a href="#idp41552">1.1. Preliminary matters</a></span></dt><dt><span class="section"><a href="#idp48400">1.2. Requirements for compliant models</a></span></dt><dt><span class="section"><a href="#real-constraint-equations">1.3. Meaning of real constraint equations</a></span></dt><dt><span class="section"><a href="#realequiv">1.4. OpenMath STS types equivalent to CellML type real</a></span></dt><dt><span class="section"><a href="#low-complexity-subset">1.5. Rules for low complexity subset expressions</a></span></dt><dt><span class="section"><a href="#toplevel-piecewise-rules">1.6. Rules for top-level piecewise expressions</a></span></dt><dt><span class="section"><a href="#generalList">1.7. Generally Available List</a></span></dt><dt><span class="section"><a href="#specificList">1.8. Specific Uses List</a></span></dt></dl></dd></dl></div><div class="abstract"><p class="title"><b>Abstract</b></p><p>
+This document is an unofficial working draft. The below describes the intended
+status of the specification, and not the current status right now.
+  </p><p>
+This document is the CellML Secondary Specification for Differential-Algebraic Equations with Events. It provides additional constraints on top of those specified in the CellML 1.2 specification; to be compliant with this secondary specification, processing software MUST be able to correctly process every model that is compliant with this specification.
+  </p><p>
+This is the <span class="emphasis"><em>normative</em></span> specification of a secondary specification. It is intended to
+provide the minimum amount of information needed to accurately describe the class of models allowed by this secondary specification.
+  </p></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="idp1424"></a>1. CellML Secondary Specification - DAEs with Optional Resets</h2></div></div></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h3 class="title"><a id="idp41552"></a>1.1. Preliminary matters</h3></div></div></div><div class="orderedlist"><ol type="1"><li><p>
+        This specification is a secondary specification to the CellML 1.2 Specification, and so should be read together with the CellML 1.2 specification. It acts to further narrow the CellML 1.2 specification. Models and software implementations must comply with the CellML 1.2 specification to comply with this specification.
+      </p></li><li><p>
+        The rules provided in this specification are against the MathML 3 Strict form; the rules in this document apply to content MathML after all possible transformations to strict MathML defined in the MathML 3 specification have been applied.
+      </p></li><li><p>
+        Except where stated otherwise, references to variables in this specification refer to model variables, and not to individual variable element information items.
+      </p></li></ol></div></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h3 class="title"><a id="idp48400"></a>1.2. Requirements for compliant models</h3></div></div></div><div class="orderedlist"><ol type="1"><li><p>
+        Compliant models MUST NOT contain any variables, constants, or expressions unless the type is either real or boolean, except where explicitly stated otherwise in this specification.
+      </p></li><li><p>
+        Every child of a math element information item in the MathML namespace must comply with one of following rules:
+        </p><div class="orderedlist"><ol type="a"><li><p>The child of the MathML math element information item is an apply element information item, and the first MathML element information item child of that apply element is a symbol from the relation1 content dictionary.</p></li><li><p>The rules described in <a href="#toplevel-piecewise-rules" title="1.6. Rules for top-level piecewise expressions">Section 1.6, “Rules for top-level piecewise expressions”</a>, where a child of the MathML math element is an apply element information item, and the first MathML element information child of that apply element is the piecewise symbol from the piece1 content dictionary.</p></li></ol></div><p>
+      </p></li><li><p>
+        All csymbol elements in the model must have a cd attribute and text child
+        value matching a symbol on either the Generally Available List given in
+        <a href="#generalList" title="1.7. Generally Available List">Section 1.7, “Generally Available List”</a> or the Specific Uses list given in
+        <a href="#specificList" title="1.8. Specific Uses List">Section 1.8, “Specific Uses List”</a>. In this section, rules about the type of the result of an application
+        also apply to type of a symbol that takes no arguments.
+      </p></li><li><p>
+        Symbols defined in <a href="#generalList" title="1.7. Generally Available List">Section 1.7, “Generally Available List”</a> MAY be used anywhere where the use is not inconsistent with other rules in this specification or the primary specification.
+      </p><p>
+        Symbols defined in <a href="#specificList" title="1.8. Specific Uses List">Section 1.8, “Specific Uses List”</a> MUST NOT be used anywhere except where specifically allowed in this specification.
+      </p></li><li><p>
+        Where an OpenMath symbol takes an argument of STS type Boolean, the CellML type of that argument MUST be boolean.
+      </p></li><li><p>
+        Where the application of an OpenMath symbol produces a result of STS type Boolean, the CellML type of that result SHALL be boolean.
+      </p></li><li><p>
+        Where an OpenMath symbol takes an argument of an STS type given in <a href="#realequiv" title="1.4. OpenMath STS types equivalent to CellML type real">Section 1.4, “OpenMath STS types equivalent to CellML type real”</a>, the CellML type of that argument MUST be real.
+      </p></li><li><p>
+        Where the application of an OpenMath symbol produces a result of an STS type given in <a href="#realequiv" title="1.4. OpenMath STS types equivalent to CellML type real">Section 1.4, “OpenMath STS types equivalent to CellML type real”</a>, the CellML type of that result SHALL be real.
+      </p></li><li><p>
+        The piece symbol in content dictionary piece1 shall produce a result of type piece-real if given a first argument of type real, and a result of type piece-boolean if given a first argument of type boolean.
+      </p></li><li><p>
+        The otherwise symbol in content dictionary piece1 shall produce a result of type piece-real if given an argument of type real, and a result of type piece-boolean if given an argument of type boolean.
+      </p></li><li><p>
+        The types piece-bool and piece-real MUST NOT be used anywhere in the model (not as a variable type, a constant type, or as the inferred type of expressions) except where explicitly allowed in this specification.
+      </p></li><li><p>
+        All arguments to an application of the piecewise symbol in content dictionary piece1 MUST be of the same type, and that type must be either piece-real or piece-boolean. Where the type is piece-real, the result of the application SHALL be of type real. Where the type is piece-boolean, the result of the application SHALL be of type boolean.
+      </p></li><li><p>
+        Both arguments to an application of the eq or neq symbol in the relation1 content dictionary SHALL be of the same type.
+      </p></li><li><p>
+        Let n be the number of variables of type real in the model. For a model to be valid under this secondary specification, it MUST be possible to divide up the variables of type real into one independent variable and <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML"><mml:mrow><mml:mi>n</mml:mi><mml:mo>-</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:math> dependent variables. There must be precisely <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML"><mml:mrow><mml:mi>n</mml:mi><mml:mo>-</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:math> real constraint equations (as defined in section <a href="#real-constraint-equations" title="1.3. Meaning of real constraint equations">Section 1.3, “Meaning of real constraint equations”</a> that do not contain initial value expressions (as defined later in this section).
+      </p></li><li><p>
+        There MUST NOT be any subset of the real constraint equations that do not contain initial value expressions, of size greater than some i, but which collectively only involve i real variables (not counting references to variables where the reference occurs inside infinitesimally delayed expressions).
+      </p></li><li><p>
+        Application of the oriented_interval symbol in content dictionary interval1 MUST take two real arguments, and SHALL produce a value of type oriented-real-interval. The type oriented-real-interval MUST NOT be used anywhere in the model (not as a variable type, a constant type, or as the inferred type of expressions) except where specifically allowed in this specification.
+      </p></li><li><p>
+        Binding to the lambda symbol in content dictionary fns1 MUST be over an expression of type real, the bound variable introduced SHALL be of type real, and the binding SHALL produce a value of type real-real-lambda. The type real-real-lambda MUST NOT be used anywhere in the model (not as a variable type, a constant type, or as the inferred type of expressions) except where specifically allowed in this specification.
+      </p></li><li><p>
+        The defint symbol in content dictionary calculus1 MAY be applied to a first argument of type oriented-real-interval, and a second argument of type real-real-lambda.
+      </p></li><li><p>
+        The diff symbol in content dictionary calculus1 MAY be applied to a first argument of type real-real-lambda, giving a value of type real-real-lambda-applyonly.
+      </p></li><li><p>
+        The nthdiff symbol in content dictionary calculus1 MAY be applied to a first argument of type real, and a second argument of type real-real-lambda, giving a value of type real-real-lambda-applyonly. The first argument MUST be defined using the Low Complexity Subset defined in <a href="#low-complexity-subset" title="1.5. Rules for low complexity subset expressions">Section 1.5, “Rules for low complexity subset expressions”</a>, and MUST have a value that is a positive integer.
+      </p></li><li><p>
+        Values of type real-real-lambda-applyonly MUST only occur as the operator to a MathML apply expression, and the second argument MUST be a ci reference to the independent variable. Such an expression (application of the independent variable to the diff or nthdiff of a lambda) is referred to as a derivative in this specification.
+      </p></li><li><p>
+        The evaluatedAt symbol in the content dictionary cellml1 MUST NOT be used, except as explicitly allowed in this specification.
+      </p></li><li><p>
+        The evaluatedAt operator MAY be used in an arbitrary number of expressions where the first argument is a reference to the independent variable, the second argument is a low complexity subset expression, and the third argument is a dependent variable, or an application of the diff or nthdiff symbol to a dependent variable. The second argument MUST evaluate to the same value each time this rule is relied upon. The term initial value expression SHALL refer to this form of expression.
+      </p></li><li><p>
+
+        The evaluatedAt operator MAY be applied as the first argument of a binding of the lambda symbol in content dictionary fns1, where the first argument of the evaluatedAt operator is the independent variable, and the second is an application of the plus operator from arith1 with the first argument to plus being the independent variable, and the second being bound variable of the lambda binding. The lambda binding MUST be the third argument of an application of the limit operator from limit1, with the first argument to the limit being a constant zero, and the second argument being the symbol below from limit1. Such expressions SHALL be referred to as infinitesimally delayed expressions within this specification.
+      </p></li><li><p>
+        An equation containing initial value expression MUST NOT involve the diff or nthdiff symbols from the calculus1 content dictionary other than within initial value expressions.
+      </p></li><li><p>
+        Where an initial value expression is used in a model, the model MUST also contain a top-level equation or top-level piecewise expression that involves the dependent variable or derivative (as the case may be) from the initial value expression, or which involves the first derivative of that dependent variable or derivative, but which does not contain any initial value expressions. Note: to avoid doubt, for the purposes of this rule, an initial value expression which involves the derivative of a dependent variable SHALL be taken to involve the derivative but to not involve the dependent variable.
+      </p></li><li><p>
+        Let n be the number of real variables in the model, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>k</mi> <mi>i</mi></msub></math> be the highest degree of differentiation found in the model for the ith real variable (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>k</mi> <mi>i</mi></msub><mo>=</mo><mn>0</mn></math> if no derivatives are found). Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>d</mi> <mn>0</mn></msub><mo>=</mo><msubsup><mo lspace="thinmathspace" rspace="thinmathspace">∑</mo> <mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow> <mi>n</mi></msubsup><mrow><msub><mi>k</mi> <mi>i</mi></msub></mrow></math>. Then the total number of real constraint equations in the model MUST equal <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>d</mi> <mn>0</mn></msub></math>.
+      </p></li><li><p>
+        Let t be the independent variable, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi> <mi>i</mi></msub></math> be the ith variable, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><msub><mi>v</mi> <mn>1</mn></msub><mo>,</mo><mfrac><mrow><msub><mi>dv</mi> <mn>1</mn></msub></mrow><mi>dt</mi></mfrac><mo>,</mo><mfrac><mrow><msup><mi>d</mi> <mn>2</mn></msup><msub><mi>v</mi> <mn>1</mn></msub></mrow><mrow><msup><mi>dt</mi> <mn>2</mn></msup></mrow></mfrac><mo>,</mo><mo>.</mo><mo>.</mo><mo>.</mo><mo>,</mo><mfrac><mrow><msup><mi>d</mi> <mrow><msub><mi>k</mi> <mn>1</mn></msub></mrow></msup><msub><mi>v</mi> <mn>1</mn></msub></mrow><mrow><msup><mi>dt</mi> <mrow><msub><mi>k</mi> <mn>1</mn></msub></mrow></msup></mrow></mfrac><mo>,</mo><mo>.</mo><mo>.</mo><mo>.</mo><mo>,</mo><msub><mi>v</mi> <mi>n</mi></msub><mo>,</mo><mfrac><mrow><msub><mi>dv</mi> <mi>n</mi></msub></mrow><mi>dt</mi></mfrac><mo>,</mo><mo>.</mo><mo>.</mo><mo>.</mo><mo>,</mo><mfrac><mrow><msup><mi>d</mi> <mrow><msub><mi>k</mi> <mi>n</mi></msub></mrow></msup><msub><mi>v</mi> <mi>n</mi></msub></mrow><mrow><msup><mi>dt</mi> <mrow><msub><mi>k</mi> <mi>n</mi></msub></mrow></msup></mrow></mfrac><mo stretchy="false">}</mo></math>. There MUST NOT be any subset of the real constraint equations, of size greater than some i, but which collectively only involve i members of S (not counting references to members of S that occur inside infinitesimally delayed expressions)).
+      </p></li><li><p>
+        For every boolean variable in the model, there MUST be an eq relation with a reference to the boolean variable as the first argument, and an arbitrary boolean expression as the second argument.
+      </p></li><li><p>
+        There MUST be an ordering of boolean variables such that the expression for each boolean variable only uses boolean variables earlier in the ordering.
+      </p></li></ol></div></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h3 class="title"><a id="real-constraint-equations"></a>1.3. Meaning of real constraint equations</h3></div></div></div><p>
+    A top-level equality SHALL be real constraint equation if the two parts being equated are of type real.
+  </p><p>
+    A top-level piecewise SHALL be a real constraint equation.
+  </p><p>
+    No other expressions in the model SHALL be considered real constraint equations.
+  </p></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h3 class="title"><a id="realequiv"></a>1.4. OpenMath STS types equivalent to CellML type real</h3></div></div></div><div class="orderedlist"><ol type="1"><li><p>
+        For the purposes of this secondary specification, the following OpenMath STS types SHALL correspond to the CellML type real:
+        </p><div class="orderedlist"><ol type="a"><li><p>OrderedSet</p></li><li><p>NumericalValue in the sts content dictionary</p></li><li><p>SemiGroup</p></li><li><p>AbelianSemiGroup</p></li><li><p>AbelianGroup</p></li><li><p>PositiveInteger</p></li><li><p>C in the setname1 content dictionary</p></li><li><p>R in the setname1 content dictionary</p></li><li><p>Z in the setname1 content dictionary</p></li><li><p>N in the setname1 content dictionary</p></li></ol></div><p>
+      </p></li></ol></div></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h3 class="title"><a id="low-complexity-subset"></a>1.5. Rules for low complexity subset expressions</h3></div></div></div><p>
+    The following rules apply only to expressions that are required to be expressed in the low complexity subset:
+    </p><div class="orderedlist"><ol type="1"><li><p>
+          Variables MUST NOT be referenced within a low complexity subset expression unless there is a top-level eq operator in the model equating that variable to a low complexity subset expression.
+        </p></li><li><p>
+          A low complexity subset expression which does not refer to any variables SHALL be defined to be a level 0 low complexity subset expression.
+        </p></li><li><p>
+          It MUST be possible to assign each low complexity subset expression a non-negative level i such that every low complexity subset expression only refers to variables that have been equated to a low complexity subset expression of a lower level.
+        </p></li><li><p>
+          Symbols from the calculus1 content dictionary MUST NOT be used within a low complexity subset expression.
+        </p></li><li><p>
+          The evaluatedAt symbol MUST NOT be used in a low complexity subset expression.
+        </p></li></ol></div><p>
+  </p></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h3 class="title"><a id="toplevel-piecewise-rules"></a>1.6. Rules for top-level piecewise expressions</h3></div></div></div><div class="orderedlist"><ol type="1"><li><p>
+        Each top-level piecewise expression MUST have exactly two piece-boolean arguments.
+      </p></li><li><p>
+        Within the rules in this section, the value of a piece SHALL mean the only argument of an application of otherwise from the piece1 content dictionary, and the first argument of an application of piece from the piece1 content dictionary.
+      </p></li><li><p>
+        The value of each piece MUST consist of an application of the eq symbol from content dictionary relation1.
+      </p></li><li><p>
+        One piece MUST contain one or more instances of a derivative of exactly one dependent variable, such that the derivative (or any derivative of the same variable to a higher degree) does not appear anywhere else in the model (other than as a descendant of an evaluatedAt application), and the derivative to one degree less (the dependent variable itself in the case of first-order differentiation) appears in the other piece.
+      </p></li></ol></div></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h3 class="title"><a id="generalList"></a>1.7. Generally Available List</h3></div></div></div><p>
+    The Generally Available List of symbols is enumerated below, by naming the content dictionary, and then specifying which of symbols in the content dictionary that are on the Generally Available List:
+    </p><div class="orderedlist"><ol type="1"><li><p>logic1 - all symbols in the logic1 content dictionary</p></li><li><p>piece1 - all symbols in the piece1 content dictionary</p></li><li><p>relation1 - all symbols in the relation1 content dictionary except approx</p></li><li><p>arith1 - all symbols in the arith1 content dictionary except product or sum</p></li><li><p>transc1 - all symbols in the transc1 content dictionary</p></li><li><p>rounding1 - all symbols in the rounding1 content dictionary</p></li><li><p>nums1 - the symbols e, gamma, and pi in the nums1 content dictionary</p></li><li><p>integer1 - all symbols in the integer1 content dictionary</p></li></ol></div><p>
+  </p></div><div class="section" lang="en" xml:lang="en"><div class="titlepage"><div><div><h3 class="title"><a id="specificList"></a>1.8. Specific Uses List</h3></div></div></div><p>
+    The Specific Uses List of symbols is enumerated below, by naming the content dictionary, and then specifying which of symbols in the content dictionary that are on the Specific Uses List:
+    </p><div class="orderedlist"><ol type="1"><li><p>cellml1 - the symbol evaluatedAt</p></li><li><p>limit1 - the symbols limit and below</p></li><li><p>calculus1 - the symbols defint, diff, and nthdiff</p></li><li><p>interval1 - the symbol oriented_interval</p></li><li><p>fns1 - the symbol lambda</p></li></ol></div><p>
+  </p></div></div></div></body></html>

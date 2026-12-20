@@ -1,0 +1,128 @@
+---
+title: "OpenCell basic model building tutorial"
+description: "A basic tutorial discussing how to build CellML models using OpenCell"
+date: "2009-06-18T13:15:00+12:00"
+lastmod: "2010-08-02T09:54:24+12:00"
+url: "/getting-started/tutorials/opencell-model-building-tutorial/"
+weight: 21
+ploneType: "Document"
+plonePath: "/getting-started/tutorials/opencell-model-building-tutorial"
+subjects: ["featured"]
+---
+<h2>About this tutorial</h2>
+<p>This tutorial is based on the Getting started with CellML tutorial by Mike Cooling, in which <a href="http://cor.physiol.ox.ac.uk/">COR</a> is used to build a simple CellML model. In this tutorial, <a href="../../../tools/opencell/">OpenCell</a> will be used to build a very similar model. This tutorial also contains material written by Catherine Lloyd and James Lawson.</p>
+<p>By following this tutorial you will learn how to create a simple, functional CellML model from scratch using a CellML editing and simulation environment called <a href="../../../tools/opencell/">OpenCell</a>, and how to display the results of simulating this model on a graph.</p>
+<h2>Creating a new model</h2>
+<p>We'll begin by defining some equations and parameters that we would like to use CellML to describe. Let's say we want to model the simple chemical reaction shown below:</p>
+<p><br /> <img alt="reaction" src="../reaction1.png" style="display: block; text-align: center; margin-left: auto; margin-right: auto" /></p>
+<p>Using mass action kinetics, we might model this as:</p>
+<p>&nbsp;</p>
+<p><img alt="equation1" src="../equation1.png" style="display: block; text-align: center; margin-left: auto; margin-right: auto" /></p>
+<p><img alt="equation2" src="../equation2.png" style="display: block; text-align: center; margin-left: auto; margin-right: auto" /></p>
+<p><img alt="equation3" src="../equation3.png" style="display: block; text-align: center; margin-left: auto; margin-right: auto" /></p>
+<p><img alt="equation4" src="../equation4.png" style="display: block; text-align: center; margin-left: auto; margin-right: auto" /></p>
+<p>Where:</p>
+<p>[A], [B] and [C] are the concentrations of the reaction species, k<sub>f</sub> and k<sub>b</sub> are rate constants and <i>J</i> is a flux.</p>
+<p>To create this model in CellML, we will use two <i>components</i>: an <i>environment</i> component to contain the <i>time</i> variable, and a <i>flux</i> component to contain the reaction. We will use seven variables: <i>time</i>, the reaction species <i>A, B,</i> and <i>C</i>, the rate constants k<sub>f</sub> and k<sub>b</sub>, and the flux <i>J</i>. There will be a connection between the two components to pass the <i>time</i> variable.</p>
+<p>Although the best description of elements within a CellML model can be found within the <a href="../../../specifications/cellml_1.1/">CellML 1.1 Specification,</a> a brief comment on components and connections is in order here.</p>
+<p>Every variable in a CellML model is defined within a component. These components allow a modeller to organize and group variables and equations into modules. There is no ordained way to do this, so a modeller may in fact choose to create only one component and put everything in the model within it, but usually the components represent discrete processes or entities within the model, such as protein interactions in a signal transduction model. This is useful both because it keeps the model neat and aids conceptualization and because it facilitates the creation of reusable modules.</p>
+<p>Connections allow the modeller to map variables within different components to each other. This means that a variable may be defined by an equation in one component and mapped to another component to be used. Because the derivative of each ODE in this model needs to be taken with respect to time, the variable that tracks time needs to be defined once and mapped to each component.</p>
+<p>When you first load OpenCell, it will look something like this (depending on your operating system and monitor resolution):</p>
+<p style="text-align: center;"><img alt="OpenCell window" src="../opencell1.png" /></p>
+<p>The window is divided into four sections; the model selector pane, tree view pane, interaction pane, and the graph pane. For more information about the OpenCell interface, refer to the <a href="http://cellml-opencell.sourceforge.net/manual.html">manual</a> - also available from the <i>Help</i> menu from within OpenCell.</p>
+<p>&nbsp;</p>
+<h3>Create a model</h3>
+<p>Click on the first button on the toolbar (<i>new model</i>) or go to the <i>File</i> menu and select <i>New</i>. A window titled <i>Create new model</i> will appear, asking for a name and a CellML version for your new model. Type in <code>tutorial_model</code>, and select <i>CellML 1.1</i> for the <i>CellML version</i>. Press enter, or click on <i>OK</i>. You will now have a model called <i>tutorial_model</i> visible in the model selector pane.</p>
+<p><img alt="Complete Model Structure view of a new model" class="image-right" src="../opencell_completemodelstructureview.png" /></p>
+<p>Now switch to the <i>show complete model structure</i> view in the <i>tree view pane</i>, using the second button on the tree view pane toolbar. This view is the main view you will use to edit models in OpenCell.</p>
+<p>You will see a list of items in the tree view pane; <i>Components, Groups, Connections, Units,</i> and <i>Imports</i>.</p>
+<p>Click on the <i>Save</i> button (the diskette icon) or select <i>Save</i> from the <i>File</i> menu. Give your file the name <code>tutorial_model.cellml</code> and save it in your chosen folder. Save regularly during this tutorial.</p>
+<p>&nbsp;</p>
+<h3>Making new components</h3>
+<p><img alt="Naming a component" class="image-right" src="../opencell_namingcomponent.png" /></p>
+<p>You are going to create two components; one called <i>environment</i> to contain the global variable <i>time</i>, and another called <i>flux</i> to contain the variables and equations for the reaction.</p>
+<p>To create a new component, right click on the green icon labelled <i>Components</i>, and select <i>New</i> from the context menu. A component called <i>New_component</i> will appear below <i>Components</i> - select the name of this component, type in <code>environment</code> (in place of <code>New_component</code>) and press enter. Now create another component, and rename it to <code>flux</code>.</p>
+<p>&nbsp;</p>
+<h3>Creating variables</h3>
+<p>You will now create the variables for the model, within the appropriate components. First create the <i>time</i> variable: right click on the <i>environment</i> component's icon in the tree view (the green rectangle with a C, labelled <i>environment</i>) and select <i>New variable</i> from the context menu. Re-name the variable from <i>New_variable</i> to <code>time</code>.</p>
+<p><br /> The other six variables should be created in the flux component. Create the variables <i>A, B, C, kf, kb</i> and <i>J</i> under the <i>flux</i> component. Some of these variables will require <i>initial values</i>. These can be entered in the <i>Value</i> field of the tree view. Enter values of <code>2</code>, <code>3</code>, and <code>0</code> for the variables <i>A, B</i>, and <i>C</i> respectively. These values are the initial concentrations of these three species. The rate constant variables <i>kf</i> and <i>kb</i> should be given values of <code>0.15</code> and <code>0.5</code>.</p>
+<p style="text-align: center;"><img alt="creating variables" src="../opencell_creatingvariables.png" /></p>
+<p>You will also need to create the variable <i>time</i> in the flux component, which will later be connected to the <i>time</i> variable in the <i>environment</i> component. Variables that are connected must appear in both of the connected components.</p>
+<p>&nbsp;</p>
+<h3>Defining units</h3>
+<p>All variables and numbers in a CellML model must be associated with units. OpenCell has a library of pre-defined units, which includes all base and derived SI units. First, associate the unit <i>second</i> with the <i>time</i> variable - click on the <i>Units</i> field of the <i>time</i> variable in the tree view, and select <i>second</i> from the list of pre-defined units.</p>
+<p style="text-align: center;"><img alt="select unit" src="../opencell_selectunit.png" /></p>
+<p>The other units used in this model will have to be defined, as they do not appear in the list of pre-defined units. The concentration of the three reaction species are in units of micromoles per litre, or micromolar; the flux will be in units of micromolar per second. The two reaction rates will have units of per micromolar per second (for <i>kf</i>) and per second (for <i>kb</i>).</p>
+<p>These units are made up of combinations of SI units, modified by <i>prefixes, multipliers, offsets</i>, and <i>exponents</i>. For example, the unit micromolar is made up of <i>mole</i> with a prefix of -6 (micro) combined with <i>litre</i> with an exponent of -1; micromoles per litre.</p>
+<p>To define the unit micromolar, right click on the <i>Units</i> icon in the tree view and select <i>New unit</i> from the context menu. Rename this unit <code>uM</code>, and make sure that the type of unit is <i>Derived</i>. Now right click on the icon for <i>uM</i> and select <i>New unit</i> again from the context menu. Select <i>mole</i> from the list of units next to the yellow triangular unit node icon. To make these micromoles, enter a value of <code>-6</code> into the <i>Prefix</i> text field, or select <i>micro</i> from the list of prefixes. Right click again on the <i>uM</i> icon, and select <i>New unit</i> again. For this new unit, select <i>litre</i> from the list of pre-defined units. To make this <i>per litre</i>, enter a value of <code>-1</code> into the <i>exponent</i> field of the litre unit.</p>
+<p style="text-align: center;"><img alt="create units" src="../opencell_createunits1.gif" /></p>
+<p>To define the remaining units follow the procedure above, using the components of each unit.</p>
+<ul>
+<li>The <i>per_second</i> unit is defined as a <i>second</i> unit with an exponent of <code>-1</code> . </li>
+<li> <i>uM_per_second</i> is defined using <i>uM</i> combined with the <i>second</i> unit with an exponent of <code>-1</code>. </li>
+<li> <i>per_uM_per_second</i> is defined using <i>uM</i> with an exponent of <code>-1</code>, combined with the second unit with an exponent of <code>-1</code>. </li>
+</ul>
+<p>This will give you the following unit definitions:</p>
+<p style="text-align: center;"><img alt="other units" src="../opencell_otherunits.png" /></p>
+<p>Now that you have defined all the required units, you can associate them with the variables. Click on the <i>units</i> field of each variable, and select the appropriate unit for each of the variables.</p>
+<p>A: uM</p>
+<p>B: uM</p>
+<p>C: uM</p>
+<p>kf: per_uM_per_second</p>
+<p>kb: per_second</p>
+<p>J: uM_per_second</p>
+<p style="text-align: center;"><img alt="applying the remaining units" src="../opencell_applyunits2.png" /></p>
+<p>&nbsp;</p>
+<h3>Creating equations</h3>
+<p>Now you will enter the model equations. These are created within the appropriate component, in this case the <i>flux</i> component. Right click on the icon for the component in the tree view, and select <i>New maths</i> from the context menu. An icon labelled <i>Mathematics</i> will appear; right click on it and select <i>New equation</i> from the context menu. Do this four times to create four equations.</p>
+<p>Click on the first equation, and in the text box (which will initially read <i>&lt;no operator yet&gt;</i>) enter the following equation:</p>
+<p><code>J = kf * A * B - kb * C</code></p>
+<p style="text-align: center;"><img alt="edit equation 1" src="../opencell_editequation1.png" /></p>
+<p>For the second, third, and fourth equations, enter:</p>
+<p><code>d(A)/d(time)=-J</code></p>
+<p><code>d(B)/d(time)=-J</code></p>
+<p><code>d(C)/d(time)=J</code></p>
+<p>After you have entered the equation, selecting it will cause a formatted version of the equation to appear in the interaction pane below the tree view. This will only if you have entered an equation in a way that OpenCell is able to interpret. The input format is an editable form of MathML and is similar to the format for a basic command-line calculator tool.</p>
+<p style="text-align: center;"><img alt="view equation" src="../opencell_editequation2.png" /></p>
+<p>&nbsp;</p>
+<h3>Creating connections</h3>
+<p>Finally, you will need to create a <i>connection</i> between the two components, to pass the <i>time</i> variable from the <i>environment</i> component to the <i>flux</i> component. As we mentioned previously, connections allow variables which have been defined in one component to be used within another component. To create a connection, right click on the red <i>Connections</i> icon in the tree view, and select <i>New</i> from the context menu. Expanding the newly created connection will show you two items named <i>Component 1</i> and <i>Component 2</i>. Select <i>environment</i> and <i>flux</i> respectively from the drop-down menus.</p>
+<p style="text-align: center;"><img alt="create a connection" src="../opencell_connections1.png" /></p>
+<p>Now, right click on the connection labelled <i>environment, flux</i> and select <i>New variable mapping</i> from the context menu. Expanding the new variable mapping will show you two items labelled <i>Variable 1</i> and <i>Variable 2</i>. You want to map the variable <i>time</i> from the <i>environment</i> component onto <i>time</i> from the <i>flux</i> component, so select time in both of the fields.</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><img alt="mapping a variable" src="../opencell_connections2.png" /></p>
+<p>For this connection to function, you must also set the <i>Public Interface</i> of the time variables correctly in for each component. Do this by first expanding the <i>time</i> variable in the <i>environment</i> component, and then selecting <i>Out</i> from the <i>Public Interface</i> drop-down menu.</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><img alt="Public interface direction" src="../opencell_connections3.png" /></p>
+<p>In the same way, change the <i>Public interface</i> of the <i>time</i> variable in the <i>flux</i> component to <i>In.</i></p>
+<p><i><br /></i></p>
+<h3>Validating the model</h3>
+<p><img alt="no errors" class="image-right" src="../opencell_validate0.png" /></p>
+<p>Validating the model will help you to identify and locate any errors you might have made in building your model.</p>
+<p>To validate the model, right click on the model name in the model selector panel on the left, and select <i>Validate</i> from the context menu. If there are no errors, a message will appear in the far right hand pane of the OpenCell window, the <i>graph pane</i>.</p>
+<p>&nbsp;</p>
+<p><img alt="errors" class="image-left" src="../opencell_validate1.png" /></p>
+<p>If there were errors, messages will appear describing the errors found. Double-clicking on the error messages will take you to the part of the model where the error was detected. Take note that you must be in the <i>complete model structure view</i> for this error highlighting function to work correctly. Here is an example of what these error messages might look like: Here is an example of what these error messages might look like:</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2>Running a simulation</h2>
+<p>Our model is now validated and ready to simulate. Save the model now, and then click on the <i>Display integration pane</i> button (the last button on the toolbar, with the letters <i>dt</i>,) to make the integration pane visible. You have to close and re-load the model before the integration pane becomes available. The integration pane should look something like this:</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><img alt="Integration pane" src="../opencell_integrationpane.png" /></p>
+<p>&nbsp;</p>
+<p>Click on the large <i>Integrate</i> button, and wait until the message <i>Integration complete</i> appears in the integration pane. The <i>Integrate</i> button will change to the <i>Export CSV</i> button. This button allows you to save the results of the simulation as comma separated values, for loading into other applications. You now have results for the model which you can display in the graph pane.</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><img alt="New Trace" class="image-inline" src="../opencell_graph1.png" /></p>
+<p>Right click in the graph trace control area in the grap pane, and select <i>New Trace</i> from the context menu.</p>
+<p>A new trace entry will appear in the listing. Click on the <i>X</i> column where it says <i>(click to select)</i> and select <i>environment, time</i> from the cascading menu. Do the same for the <i>Y</i> column and select <i>flux, A</i>.</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><img alt="Select variables" src="../opencell_graph2.png" /></p>
+<p>A graph should now appear above, showing the concentration of <i>A</i> decaying over time to its equilibrium value.</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><img alt="A vs time" src="../opencell_graph3.png" /></p>
+<p>Add more traces to the graph; right click in the graph controls and select <i>New Trace</i> to create three more traces. The new traces will automatically have <i>time</i> selected as the X axis variable, although you can of course change this if you wish by clicking on it and selecting a different variable. Select <i>B, C,</i> and <i>J</i> as the other three Y variables for the other traces. You should now have a graph that looks something like this:</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><img alt="All four traces" src="../opencell_graph4.png" /></p>
+<p>You can change the colour of individual traces by clicking on the coloured block in the graph controls and selecting a colour from the pop up palette.</p>
+<p>This concludes the tutorial. Please refer to the manual and other tutorials for more information.</p>

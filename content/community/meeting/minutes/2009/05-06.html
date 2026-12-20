@@ -1,0 +1,94 @@
+---
+title: "ABI Meeting minutes 2009-05-06"
+date: "2009-05-07T16:21:25+12:00"
+lastmod: "2009-05-08T07:40:02+12:00"
+url: "/community/meeting/minutes/2009/05.06/"
+weight: 17
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/05.06"
+---
+Present: Dougal Cowan, Andrew Miller, Mike Cooling, Randall Britten, Tommy Yu, Poul Nielsen, Matt Halstead, Catherine Lloyd<br />Apologies: Justin Marsh, Peter Hunter<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1) </span><span style="font-weight: bold;"> Sarala will send an email to Allyson about [CellML support in Saint]</span><br />
+<ul>
+    <li>Not yet done, but Matt has offered to contact Allyson and Morgan on this subject.</li>
+</ul>
+<span style="font-weight: bold;">2) Tommy will speak to Gareth about getting Apache configured to redirect the legacy repository to the root of PMR. This can happen ASAP.<br /></span>
+<ul>
+    <li>Done.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1)</span> Tommy to remove link to legacy repository (PMR0).<br /><br /><span style="font-weight: bold;">3) Andrew will add a tracker item about [refactoring tree view]<br /></span>
+<ul>
+    <li>Done.</li>
+</ul>
+<span style="font-weight: bold;">4) <span style="font-weight: bold;"> Andrew will add a tracker item about [alternative graphical platforms]<br /></span></span>
+<ul>
+    <li>Andrew has done this, and there has been some discussion on the tracker  about the issue, including from David Nickerson, Alan Garny, and Carey  Stevens. </li>
+</ul>
+<span style="font-weight: bold;">5) James &amp; Randall will talk to Gareth about migrating the content to Plone 3 fairly soon.<br /></span>
+<ul>
+    <li>The website working group have decided to decouple PMR2 from the content site. There was a discussion about migrating old content to a new Plone 3 site as an interim measure.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<span style="font-weight: bold;">1) PMR2 update<br /></span>
+<ul>
+    <li>Tommy has been tidying up various things, and has added workspace creation.</li>
+    <li>James started a discussion on various aspects of&nbsp; the testing of PMR2.</li>
+    <li>Dougal reported that the PMR2 tutorial is awaiting a few features of PMR2 to be usable.</li>
+    <li>Mike asked whether he would be able to publish a paper next week with public and persistent PMR2 links - Randall and Tommy said that this should be possible.</li>
+    <li>Randall asked whether Dougal could finish the PMR2 tutorial by the end of today.&nbsp; Dougal said this was possible if the workspace creation is now working.&nbsp; Dougal also suggested that he go through the use of PMR2 with Catherine while she is still here.</li>
+    <li>James likes the command-line interface of Mercurial, and will probably continue to use it even when Mercurial access is available through the website.</li>
+    <li>James highlighted the need for unique sub exposure names/links - require the use of a metadata tag?</li>
+    <li>Andrew suggested annotating the workspace to label the separate cellml files.</li>
+    <li>Mike asked whether you can make multiple exposures from one workspace - Tommy said that you can.</li>
+    <li>There was an extensive discussion about workspace/exposure heirarchy and what workspaces are tied to (publication or other).</li>
+</ul>
+<span style="font-weight: bold;">Action item 2)</span> Tommy to change PCEnv instances to OpenCell in PMR2.<br />
+<ul>
+    <li>Randall said that there will be other kinds of exposure in the future - at the moment PMR2 0.1 only has PMR1 style exposures.</li>
+    <li>Mike asked: if you wanted to create say six exposures from a workspace that are all &quot;equal&quot;; is this possible? Tommy said yes.</li>
+    <li>Catherine would like to be able to manually rename the sub exposure titles.</li>
+    <li>Matt suggested that we need &quot;title&quot; metadata; we will need a separate model title anyway, for unpublished models which have no citation title.</li>
+</ul>
+<span style="font-weight: bold;">Action item 3)</span> Tommy to allow editing of sub-exposure titles<br /><span style="font-weight: bold;">Action item 4) </span>Dougal to take Catherine through PMR2 usage (including Mercurial).<br />
+<ul>
+    <li>There was an extensive discussion about migration, including the need for the manifest files to be finished in order that all variants will have useful names in PMR2.</li>
+</ul>
+<span style="font-weight: bold;">Action item 5)</span> James to complete the migration manifest files.<br />
+<ul>
+    <li>It was decided to make the staging site have the default Plone skin with the CellML logo - as seen on the current cellml.org site. This is what the initial deployment will look like.</li>
+    <li>Randall said that front (index) pages need to be added to guide users.</li>
+    <li>Mike asked how testing is handled - who organizes it, who to report to?</li>
+    <li>Randall suggested a meeting on Friday to discuss the testing. Randall will organize this.</li>
+    <li>Randall said that efforts should be made to make the staging site as close as possible in appearance to the initial deployment.</li>
+    <li>James asked whether PMR2 0.2 will have an interface redesign - aye, say all!</li>
+</ul>
+<span style="font-weight: bold;">Action item 6)</span> Randall to create a tracker item for PMR2 deployment.<br />
+<ul>
+    <li>There was a discussion about the search function, which currently lists the names of Plone objects (not a useful results list). James suggested that the function simply be removed in favour of a compete listing of exposures/workspaces that can then be text searched in the browser window.</li>
+</ul>
+<br style="font-weight: bold;" /><span style="font-weight: bold;">2) Website redesign - update</span><br />
+<ul>
+    <li>Dougal reported that it was decided at the meeting to completely decouple PMR2 from the content site. Work continues on the skin and front-facing content for the new site.</li>
+</ul>
+<span style="font-weight: bold;">3) Repository contributions - update<br /></span>
+<ul>
+    <li>James has been updating curation status.</li>
+    <li>Catherine has completed the Moss et al. 2009 Kidney Model - the first model which &quot;attempts&quot; to use vectors (admitted there is no tool support for this yet).</li>
+</ul>
+<span style="font-weight: bold;">4) CellML specs - update<br /></span>
+<ul>
+    <li>No update</li>
+</ul>
+<span style="font-weight: bold;">5) OpenCell development - update</span><br />
+<ul>
+    <li>James mentioned the model title issue again.</li>
+    <li>Mike talked about MIASE.<br /></li>
+    <li>Andrew mentioned that he had been looking into some of the options for  the graphical platform.&nbsp;</li>
+    <li>Andrew has also continued with the work on refactoring the model tree view  so that the metadata support can be implemented more easily. <br /> </li>
+</ul>
+<span style="font-weight: bold;">6) CellML API - update</span><br />
+<ul>
+    <li>Randall mentioned that there has been some discussion on the tracker about Java bindings.</li>
+    <li>Mike suggested trying the build on a clean Linux install to try to isolate the problem/s with the build.</li>
+</ul>

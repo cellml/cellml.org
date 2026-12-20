@@ -1,0 +1,206 @@
+---
+title: "fundamentals.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:31:36+13:00"
+url: "/specifications/archive/20010518/fundamentals.html"
+weight: 17
+ploneType: "Document"
+plonePath: "/specifications/archive/20010518/fundamentals.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;2001/05/18</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20010518/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/introduction.html" class="subMenu">Introduction</a><br />
+<span class="activePage">Fundamentals</span><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/mathematics.html" class="subMenu">Mathematics</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/units.html" class="subMenu">Units</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/grouping.html" class="subMenu">Grouping</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010518/appendices.html" class="subMenu">Appendices</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/metadata/index.html" class="mainMenu">Metadata&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification</a></h1><h1>Final Draft  &#8212;  18 May 2001</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20010518/fundamentals.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_fundamentals">2&nbsp;&nbsp;Fundamentals</a></h2></p>
+<p><h3><a name="sec_fundamentals_introduction">2.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+This section of the CellML specification introduces some concepts that are used throughout the entire language, and defines rules that apply to all or many of the other parts of the specification. These include the definition of names and use of namespaces in CellML.
+</p></p>
+<p><h3><a name="sec_fundamentals_basic_structure">2.2&nbsp;&nbsp;Basic Structure</a></h3></p>
+<p><h4><a name="sec_fundamentals_identifiers">2.2.1&nbsp;&nbsp;Definition of a valid CellML identifier</a></h4></p>
+<p><p class="text">
+The most common use of a CellML identifier is the <code class="xa">name</code> attribute required on many basic elements in CellML. The value of this attribute can be used to reference that element from elsewhere in the model definition or from another model definition altogether. An object's name can generally be thought of as a unique identifier for that object. Although the XML specification defines a mechanism for specifying that the value of an attribute is unique across an entire document (with the ID attribute type), this functionality is not used in CellML 1.0 because an object's name need only be unique across its own class of objects.
+</p></p>
+<p><p class="text">
+The generation of computer code for running simulations is one of the target applications for CellML. The value of an object's <code class="xa">name</code> attribute is intended to be a suitable name for the same object when it is represented in computer code. For this reason, CellML identifiers must consist of only alphanumeric characters and the underscore character ("_"), and are subject to some additional constraints outlined below. These names will generally not be the most effective way of identifying the object to humans working with CellML models, as it is not possible to include whitespace or formatting. More human readable names can be defined and associated with CellML objects using the metadata functionality introduced in <a href="http://nohost/cellml/specifications/archive/20010518/cellml_specification.html#sec_metadata">Section 8</a>.
+</p></p>
+<p><p class="text">
+The XML specification is based on the Unicode standard, which defines a scheme for 16 bit character encoding. Thus it is possible to include, for instance, Japanese characters in a valid XML document. In the interests of making the code generation process as convenient as possible for those using mainstream programming languages, CellML identifiers are subject to the following constraints:
+</p></p>
+<p><ul><li>An identifier must consist only of alphanumeric characters from the US-ASCII character set and underscore characters,</li><li>An identifier must contain at least one alphanumeric character.</li></ul></p>
+<p><p class="text">
+Convenient code generation is also the reason why colons, periods, and hyphens may not appear in CellML identifiers. CellML identifiers are case sensitive: a variable with an identifier of <code class="xeln">ABC</code> is different from a variable with an identifier of <code class="xeln">abc</code>.
+</p></p>
+<p><p class="text">
+The specification of a valid CellML identifier is identical to the definition of a valid object name in <a href="http://www.cds.caltech.edu/erato/">SBML</a>. This should simplify the process of translating model definitions between the two languages.
+</p></p>
+<p><h4><a name="sec_fundamentals_namespaces">2.2.2&nbsp;&nbsp;Namespaces in CellML</a></h4></p>
+<p><p class="text">
+<a href="http://www.w3.org/TR/1999/REC-xml-names-19990114/">Namespaces in XML</a> is a companion specification to the <a href="http://www.w3.org/TR/2000/REC-xml-20001006">XML 1.0 specification</a>. XML namespaces add a second level of naming to elements and attributes allowing processing software to distinguish between elements and attributes from different languages. A namespace is identified by a <a href="http://www.ietf.org/rfc/rfc2396.txt">Uniform Resource Identifier</a> (URI), which has the feature of being unique. The value of a namespace URI need have nothing to do with the XML document that uses it, but typically points to a document that defines the rules for the language. The URI may be mapped to a prefix, which may then be used in front of element and attribute names, separated by a colon. If not mapped to a prefix, the URI sets the default namespace for the current element and all of its children.
+</p></p>
+<p><p class="text">
+The CellML 1.0 specification defines a small number of elements and attributes and a namespace with which they must be associated. Putting CellML elements and attributes in the CellML namespace allows them to be distinguished from elements and attributes from other vocabularies with which CellML syntax might be combined in a CellML document. For instance, CellML makes use of the MathML vocabulary for the definition of equations, and all MathML elements must be placed in the MathML namespace in order for CellML processing software to recognise those elements. The use of namespaces also allows processing software to distinguish elements and attributes from different versions of the CellML specification. Applications that store their own proprietary data within a CellML document must define their own namespaces, and associate their own elements and attributes with those namespaces, as discussed in <a href="#sec_fundamentals_extending_cellml">Section 2.2.3</a>.
+</p></p>
+<p><p class="text">
+This specification is primarily concerned with the rules and semantics that relate to the elements and attributes in the CellML namespace, which are used in the definition of model structure. It is an error if documents contain elements and attributes in the CellML namespace that are not defined in this specification. This specification also defines how elements and attributes in the MathML, RDF and CellML Metadata namespaces can be combined with elements and attributes in the CellML namespace, and how processing software should deal with content in those namespaces. MathML is particularly important to CellML, because content in this namespace is considered as fundamental as content in the CellML namespace. Metadata is defined using elements in the RDF namespace, and linked to CellML elements using an attribute in the CellML Metadata namespace, as described in <a href="http://nohost/cellml/specifications/archive/20010518/cellml_specification.html#sec_metadata">Section 8</a>. Any CellML element may contain elements and attributes in other namespaces, which CellML processing software is free to ignore.
+</p></p>
+<p><p class="text">
+<a href="#tab_fundamentals_namespace_list">Table 1</a> lists the names, URIs and recommended prefixes of the namespaces referenced in this specification. For interoperability, the root element of any CellML document should set the default namespace and the map the <code class="xns">cellml</code> prefix to the CellML 1.0 namespace URI. The latter simplifies the association of elements and attributes with the CellML namespace in regions of the document where the default namespace is not the CellML namespace. For instance, the MathML elements used to define equations are typically placed inside a <code class="xe">&lt;math&gt;</code> element that changes the default namespace to the MathML namespace. A <code class="xa">cellml:units</code> attribute in the CellML namespace can then be added to each of MathML's <code class="xe">&lt;cn&gt;</code> elements without having to redeclare the CellML namespace every time it is used.
+</p></p>
+<p><hr /><a name="tab_fundamentals_namespace_list"></a><table cellpadding="5" class="center" border="1"><tr><th class="left">Namespace Name</th><th class="left">Namespace URI</th><th class="left">Recommended Prefix</th></tr><tr><td class="left">CellML</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code></td><td class="left"><code class="xns">cellml</code></td></tr><tr><td class="left">CellML Metadata</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code></td><td class="left"><code class="xns">cmeta</code></td></tr><tr><td class="left">MathML</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code></td><td class="left"><code class="xns">mathml</code></td></tr><tr><td class="left">RDF</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code></td><td class="left"><code class="xns">rdf</code></td></tr></table><p class="caption"><strong>Table 1</strong> 
+The names, URIs and recommended prefixes of the namespaces referenced in this specification. See text for more details.
+  </p><hr /></p>
+<p><h4><a name="sec_fundamentals_extending_cellml">2.2.3&nbsp;&nbsp;Extending CellML documents</a></h4></p>
+<p><p class="text">
+Any namespace with a URI not defined in <a href="#tab_fundamentals_namespace_list">Table 1</a> is an <em>extension namespace</em>. Any element in an extension namespace is an <em>extension element</em>. Any attribute in an <em>extension attribute</em> is an extension attribute. 
+Model authors and CellML processing software may store information not covered by the CellML specification in a CellML document by defining their own extension elements and extension attributes. When authors and implementors define extension namespaces, it is recommended that they use URIs under their jurisdiction. Extension elements and extension attributes may appear anywhere in a CellML document, as long as the result is well-formed XML.
+</p></p>
+<p><p class="text">
+For interoperability, CellML processing software should respect the extension elements and attributes of other applications. If a model is created in application A, which adds its own extension elements, and is subsequently edited in application B, application B should attempt to include application A's extension elements in its output, even if these extension elements are now invalid. Applications will need to validate their own extension data if a CellML document is read in from a non-trusted location.
+</p></p>
+<p><p class="text">
+The namespace extension mechanism provides a convenient way to associate a small amount of application-specific information with a model defined in CellML. However, it is recommended that applications needing to store large amounts of information, such as rendering or simulation information, do so in a separate document. This will make CellML documents easier to exchange, and will prevent the loss of application-specific information if the model is passed through applications unaware of the extensions.
+</p></p>
+<p><h3><a name="sec_fundamentals_examples">2.3&nbsp;&nbsp;Examples</a></h3></p>
+<p><p class="text">
+<a href="#fig_fundamentals_identifier_example">Figure 1</a> contains some example CellML elements, each of which defines a <code class="xa">name</code> attribute. The values of the <code class="xa">name</code> attribute on the first three elements are valid CellML identifiers. The values of the <code class="xa">name</code> attribute on the last two elements are invalid identifiers.
+</p></p>
+<p><hr /><a name="fig_fundamentals_identifier_example"></a>
+<p class="embedded-xml">
+<code class="xc">&lt;!--<br />
+&nbsp;&nbsp;The&nbsp;following&nbsp;elements&nbsp;have&nbsp;name&nbsp;attributes&nbsp;with&nbsp;valid&nbsp;values.<br />
+--&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">my_favorite_component</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">_ca2_conc</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millimolar</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;model</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">model1345</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xc">&lt;!--<br />
+&nbsp;&nbsp;The&nbsp;following&nbsp;elements&nbsp;have&nbsp;name&nbsp;attributes&nbsp;with&nbsp;invalid&nbsp;values.<br />
+&nbsp;&nbsp;Names&nbsp;may&nbsp;not&nbsp;consist&nbsp;purely&nbsp;of&nbsp;underscores&nbsp;or&nbsp;contain&nbsp;colons.<br />
+--&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">___</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">my_model:my_component</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code>
+</p>
+<p class="caption"><strong>Figure 1</strong> 
+XML elements defining <code class="xa">name</code> attributes. Valid and invalid CellML identifiers are shown, as noted in the comments.
+</p><hr /></p>
+<p><p class="text">
+<a href="#fig_fundamentals_namespace_example">Figure 2</a> contains portions of a typical CellML document that demonstrate the recommended use of namespaces. The root element sets the default namespace to the CellML namespace URI and also explicitly maps the CellML namespace to the <code class="xns">cellml</code> prefix. The <code class="xe">&lt;math&gt;</code> element that encloses a set of equations inside a component element resets the default namespace to the MathML namespace. The <code class="xa">units</code> attribute on the <code class="xe">&lt;cn&gt;</code> element (which is in the MathML namespace) is placed in the CellML namespace by using the previously-defined <code class="xns">cellml</code> prefix.
+</p></p>
+<p><hr /><a name="fig_fundamentals_namespace_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;model</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">simple_electrophysiological_model</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cellml="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;...<br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">extra_cellular_space</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;...<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;diff</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;bvar</code><code class="xe">&gt;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;time&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xe">&lt;/bvar&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;Na&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">dimensionless</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;-1.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;I_Na&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec">&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;...<br />
+<br />
+</code><code class="xe">&lt;/model&gt;</code>
+</p>
+<p class="caption"><strong>Figure 2</strong> 
+A CellML fragment demonstrating the recommended use of namespaces in a CellML document. This fragment is taken from the <a href="http://nohost/cellml/examples/examples/electrophysiological_models/basic_ep_models/basic_ep_model_doc.html">simple electro-physiological model</a> example on the CellML website.
+</p><hr /></p>
+<p><p class="text">
+<a href="#fig_fundamentals_extensions_example">Figure 3</a> demonstrates how software can embed its own information inside a valid CellML document using XML namespaces. The <code class="xe">&lt;model&gt;</code> element sets the default namespace to the CellML namespace, and maps the <code class="xns">app</code> prefix to an extension namespace (i.e., one not defined in <a href="#tab_fundamentals_namespace_list">Table 1</a>). The <code class="xns">app</code> prefix is then used to define an <code class="xe">&lt;app:component_rendering_information&gt;</code> element and two attributes on a <code class="xe">&lt;component&gt;</code> element.
+</p></p>
+<p><hr /><a name="fig_fundamentals_extensions_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;model</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">cellml_model_with_extensions</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:app="</code><code class="xnsc">http://www.software.com/cellml_processor</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cellml="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;app:component_rendering_information</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;cell&nbsp;:&nbsp;blue<br />
+&nbsp;&nbsp;&nbsp;&nbsp;membrane&nbsp;:&nbsp;yellow<br />
+&nbsp;&nbsp;&nbsp;&nbsp;channel&nbsp;:&nbsp;red<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/app:component_rendering_information&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">cell</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">app:component_type="</code><code class="xac">cell</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">app:render_corners="</code><code class="xac">100, 100, 400, 400</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;/model&gt;</code>
+</p>
+<p class="caption"><strong>Figure 3</strong> 
+A CellML document demonstrating the use of XML namespaces to embed application specific data inside a CellML document. The extension namespace was invented for demonstration purposes only.
+</p><hr /></p>
+<p><h3><a name="sec_fundamentals_document_rules">2.4&nbsp;&nbsp;Rules for CellML Documents</a></h3></p>
+<h2><h4><a name="sec_fundamentals_rules_identifiers">2.4.1&nbsp;&nbsp;Valid CellML identifiers</a></h4><ul><li></h2>
+<p>      The following is definition of a valid CellML identifier using a Extended Backus-Naur Form (EBNF) notation: <br />
+      <pre class="code">
+    letter ::= <code>a</code>...<code>z</code>,<code>A</code>...<code>Z</code>
+    digit  ::= <code>0</code>...<code>9</code>
+    name   ::= (<code>_</code>)* ( letter | digit ) ( letter | <code>_</code> | digit )*
+      </pre></p>
+<p>    [&nbsp;A valid CellML identifier must consist of only letters, digits or underscores, and must contain at least one letter or digit. The variant of EBNF used above is defined in <a href="http://www.w3.org/TR/2000/REC-xml-20001006#sec-notation">Section 6 of the XML 1.0 Recommendation</a>.&nbsp;]
+  </li></ul></p>
+<h2><h4><a name="sec_fundamentals_rules_cellml_namespace">2.4.2&nbsp;&nbsp;Proper use of the CellML namespace</a></h4><ul><li></h2>
+<p>      A document must not contain elements or attributes in the CellML namespace that are not defined in this specification.</p>
+<p>    [&nbsp;Documents containing unknown elements or attributes in the CellML namespace are not valid CellML documents. Rules regarding the use of elements in the other namespaces defined in <a href="#tab_fundamentals_namespace_list">Table 1</a> are given in the appropriate sections. Note that attributes without an explicit prefix declaration are assumed to be in the same namespace as their parent element.&nbsp;]
+  </li></ul></p>
+<h2><h4><a name="sec_fundamentals_rules_namespaces">2.4.3&nbsp;&nbsp;Extension namespaces</a></h4><ul><li></h2>
+<p>     Although not explicitly stated throughout this specification, a document author may add extension elements and extension attributes to any CellML element in a CellML document without affecting the validity of the document.</p>
+<p>    [&nbsp;Note that attributes without an explicit prefix declaration are assumed to be in the same namespace as their parent element.&nbsp;]
+  </li><li></p>
+<p>      For interoperability, elements in the CellML namespace set should not be defined inside extension elements.</p>
+<p>    [&nbsp;Specifically, applications should not define important model structure, mathematics or metadata information within extension elements, that other applications are free to ignore.&nbsp;]
+  </li></ul></p>
+<p><h3><a name="sec_fundamentals_processor_rules">2.5&nbsp;&nbsp;Rules for Processor Behaviour</a></h3></p>
+<h2><h4><a name="sec_fundamentals_processor_rules_identifiers">2.5.1&nbsp;&nbsp;Treatment of CellML identifiers</a></h4><ul><li></h2>
+<p>      CellML processing software must handle identifiers in a case-sensitive manner.</p>
+<p>    [&nbsp;Two CellML elements of the same type may be defined with identifiers of <code class="xeln">A</code> and <code class="xeln">a</code>. Processing software is expected to match the identifiers in a case-sensitive manner when those elements are referenced at other places in the document.&nbsp;]
+  </li></ul></p>
+<h2><h4><a name="sec_fundamentals_rules_attribute_namespaces">2.5.2&nbsp;&nbsp;Treatment of attribute namespaces</a></h4><ul><li></h2>
+<p>      CellML processing software must treat attributes without an explicit namespace declaration as if they were in the same namespace as their parent element.</p>
+<p>  </li></ul></p>
+<h2><h4><a name="sec_fundamentals_processor_rules_extension_namespaces">2.5.3&nbsp;&nbsp;Treatment of extension namespaces</a></h4><ul><li></h2>
+<p>      CellML processing software may ignore extension elements and extension attributes.</p>
+<p>    [&nbsp;If the namespace is unrecognised, then software should probably alert the user to its presence. Polite software should attempt to store non-CellML data, so that it can write it out again when it exports the document. Software should validate its own non-CellML data carefully when reading documents from a non-trusted location.&nbsp;]
+  </li><li></p>
+<p>      CellML processing software may ignore the contents of extension elements.</p>
+<p>  </li></ul></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Sat May 19 00:36:14 NZST 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

@@ -1,0 +1,104 @@
+---
+title: "ABI CellML Meeting Minutes, 11th August 2010"
+date: "2010-08-11T12:35:00+12:00"
+lastmod: "2010-08-13T10:58:32+12:00"
+url: "/community/meeting/minutes/2010/08.11/"
+weight: 32
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/08.11"
+---
+<p>Present: Dougal Cowan, David "Andre" Nickerson, Tommy Yu, Mike Cooling, Justin Marsh, Andrew Miller</p>
+<p>Apologies: Randall Britten, Peter Hunter</p>
+<h3>Last week's action items:</h3>
+<p>1) Tommy: <span style="color: #000000;">Look into a script to find models that require fixing.</span></p>
+<ul>
+<li><span style="color: #000000;">Not yet done.<br /></span></li>
+</ul>
+<p><span style="color: #000000;">1) Tommy: give push access to the Saucerman workspace to Justin.</span></p>
+<ul>
+<li><span style="color: #000000;">Done. Justin has put the model up on PMR2. The model has been shown to work with IDA, but it still does not contain a stimulus. The output matches the MATLAB with stimulus switched off.<br /></span></li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>0) (Justin) OpenCell 0.8 release process - final release of current codebase<br /></b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Justin: Can anyone think of anything which is still blocking the release? Examples might be COR text view or further IDA validation.</li>
+<li>Andre: COR text is probably too much work to include in this release. Would like to see further IDA testing.</li>
+<li>There was discussion of IDA validation.</li>
+<li>Mike: Does releasing without COR text support delay COR text support being available. There was a discussion about development of COR text support, and its usefulness to students starting in November.</li>
+<li>Andrew: Does the renaming of base_uri to baseURI need to be done before release?</li>
+<li>There was a discussion about this renaming.</li>
+</ul>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: IDA support has been tested on some test models with analytic solutions, as well as a number of the existing repository models.</li>
+</ul>
+<p><b>1) (Catherine) Licence terms - how do we plan to handle 1.1 model building? For example, if I am creating a large heart cell model made up of 20 smaller models do I have to cite each of them individually? Or at this point is the model sufficiently different that I can just licence it as one new model?</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: suggest that the emails from Catherine about this are copied or summarised in a new tracker item.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Dougal: Get in touch with Catherine about this issue.</p>
+<p><b>2) (Alan) COR view in OpenCell - is this going to be fully tested and made available in 0.8 or not?</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Justin: It might be possible to make the COR text view usable in 0.8; the major  problem that was stopping testing was the incredible brokenness of the  XULRunner editor component. If that is not an issue with our current  version of XULRunner, then we should be able to properly test the COR  view, and hopefully include it in 0.8.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Justin: Look at the new XULRunner text editor and other issues. If the COR text view will be relatively usable, it might be able to be included in the 0.8 release.</li>
+</ul>
+<p><b>3) Repository contributions - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Justin: updated the Saucerman model with the version from Geoff's VM that matches output with the MATLAB. Merged the working version with Catherine's properly annotated version. Also put up the scripts used to generate the comparative graphs.</li>
+<li>Catherine: Coded up Hai and Murphy 1988 from new and curated Mijailovich, Butler  and Fredburg, 2000, and Westermark and Lansner 2003.&nbsp; Catherine has also  added category keywords to about 40 models which weren't coming up  under any category (Tommy found them by running a script).&nbsp; Note there  are still a handful of models with no category keywords.&nbsp; These include  Poul's units model and all the rest are 1.1 models which form parts of  an importing model (which does have a category keyword).&nbsp; Question - is  this going to be a problem when we build the 1.1 model library - i.e.  lots of small models with no metadata!</li>
+<li>Hanne: Has created many OpenCell session files and is down to the last 3 sections of the repository. </li>
+</ul>
+<p><b>4) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: Has been caught up with upgrade issues to do with Plone 4 and its dependencies. The CellML skin has been fixed up for Plone 4.</li>
+<li>Tommy: Some progress made on the curation module.</li>
+<li>Justin: Has tested the converter script on the a1 workspace. It seems to work  well, with the caveat that all unescaped entities that need to be  escaped, will be in the output. Most of the models in the a1 workspace  contain some unescaped entities that do need to be escaped.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Andre: We need to find out how many models need fixing for e-notation and xml:base before we do anything else.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 2:</i></span> Justin: Write script to identify all models that require e-notation or  xml:base fixes, and then run the script on the entire repository.</p>
+<ul>
+<li>Andrew: No major changes are required to either the DVCS or application note papers, and these should be able to be submitted soon.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 3:</i></span> Tommy and Andrew: Send out final versions of papers for approval for submission.</p>
+<p><b>5) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: Has been working on the Python bindings for the CellML API. Good progress has been made.</li>
+</ul>
+<p><b>6) OpenCell development</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>7) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: has been working on ModML reaction mapping, a module to model reactions. This will involve a database of processes.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Mike: Will there be a version of ModML that can be used by students by November?</li>
+<li>Andrew: Probably not, although there may be enough written up that students could work from that.</li>
+</ul>
+<p><b>8) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Mike: Currently looking through a large number of ideas and issues</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: Is it still the plan to have a core spec and write extensions to this spec as required?</li>
+<li>Mike: This will probably be the way it is done.</li>
+<li>There was a discussion about RDF and the problems it might cause.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 4:</i></span> Justin: Email Mike a link to James' work on the metadata spec.</p>

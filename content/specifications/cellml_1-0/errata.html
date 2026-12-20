@@ -1,0 +1,55 @@
+---
+title: "Errata"
+date: "2005-02-16T14:50:00+13:00"
+lastmod: "2009-07-23T12:55:35+12:00"
+url: "/specifications/cellml_1.0/errata/"
+weight: 2
+ploneType: "Document"
+plonePath: "/specifications/cellml_1.0/errata"
+---
+<div class="version"><dl> <dt>This version:</dt> <dd><a class="archive-link" href="#">http://www.cellml.org/public/specification/20010810/errata.html</a></dd> <dd><a class="archive-link" href="#">http://www.cellml.org/public/specification/20010518/errata.html</a></dd> </dl></div>
+<h2><a name="sec_introduction">1  Introduction</a></h2>
+<p class="text">This document records known errors in the 10 August 2001 Recommendation of the CellML 1.0 specification, which is available at the following URI:</p>
+<div class="center">
+<p><a href="#">http://www.cellml.org/public/specification/20010810/cellml_specification.html</a></p>
+</div>
+<p class="text">The latest version of the CellML 1.0 specification is available at the following URI:</p>
+<div class="center">
+<p><a href="../">http://www.cellml.org/specifications/cellml_1.0</a></p>
+</div>
+<h2><a name="sec_known_errors">2  Known Errors</a></h2>
+<h3><a name="sec_20021106_errors">2.1  Known errors as of 6 November 2002</a></h3>
+<ul>
+<li><a href="#">Section 3.3: Examples</a> 
+<ul>
+<li>The MathML equation in Figure 4 is incorrect.  The MathML <code class="xe">&lt;minus&gt;</code> element is a unary or binary operator, and not an n-ary operator as used here. Furthermore, the MathML equation does not match equation 1 shown in the text.</li>
+</ul>
+</li>
+</ul>
+<h3><a name="sec_20020424_errors">2.2  Known errors as of 24 April 2002</a></h3>
+<ul>
+<li><a href="#">Section 3.4.6: The <code class="xe">&lt;map_variables&gt;</code> element</a> 
+<ul>
+<li>A variable with a <code class="xa">private_interface</code> attribute of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> <i>must</i> be mapped to a single variable owned by a component in the encapsulated set, provided the target variable has a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>.</li>
+</ul>
+</li>
+</ul>
+<h3><a name="sec_20020225_errors">2.3  Known errors as of 26 February 2002</a></h3>
+<ul>
+<li><a href="#">Section 4.3: Examples</a> 
+<ul>
+<li>Figure 6 has <i>three</i> units definitions, not two.</li>
+</ul>
+</li>
+<li><a href="#">Section 5.2.7: Equation dimension checking</a> 
+<ul>
+<li>Spelling error: interoperability.</li>
+</ul>
+</li>
+<li><a href="#">Section 8: Metadata Framework</a> 
+<ul>
+<li>The W3C RDF Core Working Group published a new document in December of 2001 updating RDF syntax (<a href="http://www.w3.org/TR/rdf-syntax-grammar/">RDF/XML Syntax Specification (Revised)</a>). The new working draft recommends that all attributes belonging to the RDF namespace be clarified with the prefix associated with the RDF namespace (with the <code class="xns">rdf</code> prefix in CellML).  Thus, all <code class="xa">about</code> attributes mentioned should have the <code class="xns">rdf</code> prefix.</li>
+<li>Minor grammatical errors in Sections 8.4.1 and 8.4.2.</li>
+</ul>
+</li>
+</ul>

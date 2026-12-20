@@ -1,0 +1,90 @@
+---
+title: "ABI CellML meeting minutes 2010-02-10"
+date: "2010-02-10T12:10:00+13:00"
+lastmod: "2010-02-17T13:26:56+13:00"
+url: "/community/meeting/minutes/2010/02.10/"
+weight: 6
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/02.10"
+---
+<p>Present: Randall Britten, Catherine Lloyd, David "Andre" Nickerson, Poul Nielsen, Justin Marsh, Mark Hanna, Ethan Cho, Tommy Yu, Dougal Cowan, Tessa Paris, Andrew Miller, Mike Cooling</p>
+<p>Apologies: Peter Hunter</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Tommy to add a "how to cite" link to the PMR2 list.</b></p>
+<ul>
+<li>Not done.</li>
+</ul>
+<p><b>2) Catherine to create a tracker item about connection creation.</b></p>
+<ul>
+<li>Done. Alan and Justin have commented on the <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2409">tracker item (2409)</a>.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) (Dagmar) Model URL inconsistency is causing a problem when trying to cite particular models in a paper manuscript</b></p>
+<ul>
+<li>Catherine reported that this URL inconsistency has been fixed. There is a call from users for a simpler URL scheme, as requested by Peter.</li>
+</ul>
+<p><b>2) (Dougal) What information do we want in the CellML tutorial at the workshop?</b></p>
+<ul>
+<li>Catherine said that we need to discuss and decide what to do for the workshop CellML tutorial. This could be a very simple OpenCell tutorial, and then a PMR2 tutorial.</li>
+<li>Andrew suggested checking the list of attendees, as maybe this tutorial will not be relevant to them.</li>
+<li>There was a discussion about who might attend the tutorial.</li>
+<li>Andre suggested using the same tutorial as was used at IUPS in Kyoto.</li>
+<li>Mike said that he is happy to do his simple tutorial.</li>
+<li>There was a discussion about the workshop, time spent on tutorials, etc.</li>
+<li>Andrew asked if we have any idea about working groups for the hackathon.</li>
+<li>Mike asked if it is worth putting a slot in to cover issues discussed at meetings with Sarala - Poul said he could cover these in his talk.</li>
+</ul>
+<p><b>3) CellML core specs - update</b></p>
+<ul>
+<li>Andrew continues to work on the converter, from base ModML into IDA code. It is nearly at a stage where models could be written in base ModML.</li>
+<li>Andrew said he will need to talk to Mike about his work.</li>
+<li>Randall asked if ModML will require a new API. Andrew said that the demo will have its own API, but that does not mean we're stuck with this.</li>
+<li>Mike asked if there could be a demo for the workshop. Andrew said that it will only really be possible to cover the concepts at the workshop.</li>
+<li>There was a discussion about finite delays, and the possibility of getting a student to work on this as a project.</li>
+</ul>
+<p><b>4) Metadata specifications (general, citations, graphing, simulation, other)</b></p>
+<ul>
+<li>Randall again mentioned the need to look at SEDML for OpenCell 0.8.</li>
+</ul>
+<p><b>5) cellml.org update</b></p>
+<ul>
+<li>Only the workshop pages have been updated.</li>
+</ul>
+<p><b>6) OpenCell development update</b></p>
+<ul>
+<li>Justin has been working on the keyboard tree navigation, which is largely fixed with a new version of xulrunner - however this introduces other problems.</li>
+<li>Justin reported that the CSV export now gives full paths for variables.</li>
+<li>Andrew has been working on the Windows build environment installer. He has started work on this using NSIS instead of Ruby Shoes.</li>
+<li>A breakaway was called to discuss the Windows build environment installer.</li>
+</ul>
+<p><b>7) CellML API - update</b></p>
+<ul>
+<li>Andrew reported that Alan has made some minor changes, which now need to be approved by the other authors.</li>
+<li>There was a discussion about changes to the paper.</li>
+</ul>
+<p><b>8) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has the cmgui demo done for Peter, which should be hosted tomorrow.</li>
+<li>Tommy continues work on github (user-prefixed) style URLs.</li>
+<li>Tommy has been refactoring PMR2 code.</li>
+</ul>
+<p><b>9) Repository contributions update</b></p>
+<p><b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1. Models</b></p>
+<ul>
+<li>Catherine has been working on endocrine models, going through the whole list.</li>
+<li>Tessa is working on immunology models; she has made a T cell and a couple of cancer models.</li>
+<li>Ethan has finished off a Rong model, and was working on another one that required a distribution and can't be done in CellML.</li>
+<li>Randall asked what the distribution was doing in this model - it was randomly setting a variable to 1 according to a normal distribution.</li>
+<li>There was a discussion about use of distributions in models.</li>
+<li>Poul said that this has cropped up before, about whether CellMl can handle variables that are stochastic.</li>
+<li>There was a discussion about including probability distributions in CellML, where to include these, as inputs or functions, etc.</li>
+<li>Randall asked if papers the CellML repository models are based on specify uncertainty for variable values, and whether it could be useful to capture these uncertainties with distributions.</li>
+<li>Poul said that it might be useful to have structured types - it would be nice to be able to specify a variable that is tied to a distribution, for example.</li>
+</ul>
+<p><b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2. Sessions</b></p>
+<ul>
+<li>Mark, Hanne and Dougal have created a number of SVG sessions for electrophysiology models.</li>
+<li>Randall asked about progress on including Mark's JavaScript template in OpenCell. There has been no further progress on this.</li>
+</ul>
+<p><b>Action item 1) </b>Dougal to talk to Justin about how to include Mark's JavaScript template in the OpenCell installer.</p>
+<p>&nbsp;</p>

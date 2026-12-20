@@ -1,0 +1,26 @@
+---
+title: "PMR2 0.4 released - CellML Model Repository upgraded"
+date: "2011-10-05T13:40:00+13:00"
+lastmod: "2012-04-02T07:20:37+12:00"
+url: "/about/news/PMR204/"
+weight: 59
+ploneType: "News Item"
+plonePath: "/about/news/PMR204"
+subjects: ["Software"]
+---
+<p><a href="http://models.cellml.org/">The CellML Model Repository</a> is now upgraded to the latest release of PMR2, v0.4.  Please file any issues you may find with this release on the <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=3071.">PMR2 0.4 tracker item.</a></p>
+<p>Notable features include:</p>
+<p>General:</p>
+<p><ul>
+<li>Much code refactoring has been done to make PMR2 easier to extend.</li>
+</ul></p>
+<p>In Workspaces:</p>
+<p><ul>
+<li>Customized renderer for various file types - images and other file types can now show up in-line in the standard file page. This is achieved using the plugin system, which also allows other specific file renderers to be added directly to the workspace, thus potentially saving the time and effort required to create an exposure to generate the same view if more such dynamic views are built.</li>
+<li>Ability to browse embedded workspaces from the standard file browsers more easily as they are now listed on top of every directory listing if they are present.</li>
+<li>Storage back-end generalized, allowing the possibility of support for other version control systems or specialized storage engines.</li>
+</ul></p>
+<p>In Exposures:</p>
+<p><ul>
+<li>CellML Mathematics view improved - CellML 1.1 models now have all their maths rendered as the generation process now uses CellML API instead of XSLT for the extraction.  Also, all modern browsers should be able to view the maths even without native MathML plugin/viewer as <a href="http://www.mathjax.org/">MathJAX</a> is used for the client side display.</li>
+</ul></p>

@@ -1,0 +1,83 @@
+---
+title: "ABI CellML Meeting Minutes, 23rd June 2010"
+date: "2010-06-23T12:15:00+12:00"
+lastmod: "2010-06-25T14:35:06+12:00"
+url: "/community/meeting/minutes/2010/06.23/"
+weight: 24
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/06.23"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Randall Britten, David "Andre" Nickerson, Tommy Yu, Poul Nielsen, Justin Marsh</p>
+<p>Apologies: Peter Hunter, Catherine Lloyd</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Justin to e-mail Catherine to ask her to update the curation guidelines.  Justin also to add a tracker item to remind us to improve error  messages in OpenCell.</b></p>
+<ul>
+<li>Done, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2619">tracker item 2619</a>.</li>
+</ul>
+<p><b>1a) </b><b>Justin to create tracker item for Mac OS X 10.5 issue</b></p>
+<ul>
+<li>Done, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2618">tracker item 2618</a>.</li>
+</ul>
+<p><b>2) Tommy to send the application note around to all authors who haven't  seen it yet.</b></p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3>This week's agenda:<br /></h3>
+<p><b>1) Repository contributions - update</b></p>
+<ul>
+<li>Poul has been working on updating the constants co-data model, including many radical changes, such as MathML equalities instead of initial values, and the addition of uncertainties. This model will be updated as required, with a whole new model being created when new values are published.</li>
+<li>Poul would like some feedback on the style of the CellML, from Catherine etc.</li>
+<li>Randall said that it is worthwhile encouraging the use of this model for imports.</li>
+<li>Hanne has been pushing a large number of SVG session files for cardiac models.</li>
+</ul>
+<p><b>2) (Andre) Use of model provenance outside PMR2/Mercurial.</b></p>
+<ul>
+<li>Andre said that as BioModels are importing 100+ CellML models, and all the Mercurial information will be lost, we need to think about how to maintain this provenance information.</li>
+<li>Andre puts a lot of provenance/change information directly into the XML of the model file, annotating the changes as they are made. This is not lost when the models are taken out of Mercurial.</li>
+<li>Andrew said that it should be up to the people who are working with models outside Mercurial to maintain the provenance information, and that we should always encourage the use of Mercurial with CellML.</li>
+<li>Randall said that direct annotation of CellML elements in the XML still has its advantages.</li>
+<li>There was an extensive discussion about the problems of tracking changes via Mercurial or XML annotations.</li>
+</ul>
+<p><b>3) PMR2 development - update</b></p>
+<ul>
+<li>Tommy reported that PMR2 0.3 is now live on models.cellml.org. He has since had to make a small point release to fix an issue with exposure creation.</li>
+<li>Randall asked if there is any FieldML on the live site - Tommy reported that there is not.</li>
+<li>There was a discussion about FieldML exposures/workspaces.</li>
+<li>Randall said that the FieldML exposures should be added. There should also be a note explaining that currently field models are being represented using the cmgui exnode/exelem format rather than FieldML, since work is still in progress on FieldML and the supporting tools.</li>
+<li>Tommy has been working on a metadata editor for MIRIAM flags (curation).</li>
+<li>Randall asked what the goals are for 0.4. Important goals for 0.4 seem to be improving the search, curation flags, and considering revising the way exposures work.</li>
+<li>Andre suggested that curation flags rely on a different exposure type, one that can reproduce the results that the curation flags report as being matched.</li>
+<li>Randall said that we need to involve Catherine in any exposure/curation discussion.</li>
+<li>There was a short discussion about bugs in 0.3 that have been reported by Mike Cooling.</li>
+</ul>
+<p><b>4) CellML API - update</b></p>
+<ul>
+<li>Andrew has made some fixes to code generation, and has fixed the crashing bug on Windows.</li>
+<li>Andrew is working on the buildbot issues, which possibly involve another timeout problem.</li>
+</ul>
+<p><b>5) OpenCell development</b></p>
+<ul>
+<li>Justin has been working on IDA support.</li>
+</ul>
+<p><b>6) CellML core specs - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>7) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<ul>
+<li>Mike has sent an email saying that he will be working on the metadata spec. It is not known if he will be working based off James Lawson's initial work, or starting from scratch.</li>
+</ul>
+<p><b>8) (Dougal) Discussion of content for the CellML tutorial at EMBC 2010.</b></p>
+<ul>
+<li>There was a discussion about who will be at the tutorial. Poul will probably not be there. </li>
+<li>Randall suggested that we may need to send another member of the CellML team.</li>
+<li>Andre said that it would be good to see the proposal.</li>
+</ul>
+<p><b>Action item 1)</b> Dougal to find out about what was contained in the proposal.</p>
+<p><b>9) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Justin gave a presentation of his metadata editor, which is currently usable for editing author metadata in CellML models.</li>
+</ul>
+<p><img class="image-inline" src="../Screenshot20100624at12.48.39PM.png" data-scale="preview" /></p>
+<ul>
+</ul>

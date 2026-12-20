@@ -1,0 +1,138 @@
+---
+title: "ABI Meeting Minutes 2008-05-07"
+date: "2008-05-09T13:49:46+12:00"
+lastmod: "2008-05-09T13:49:46+12:00"
+url: "/community/meeting/minutes/2008/05.07/"
+weight: 5
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/05.07"
+---
+<p>Present: Randall
+Britten, Sarala Dissanayake, Michael Cooling, Catherine Lloyd, Justin
+Marsh, Andrew Miller, Poul Nielsen, Tommy Yu</p>
+<p>Apologies: Peter Hunter, James Lawson<br /></p>
+<p><b>Action items from previous meeting:</b></p>
+<ul><li><p><b>Item 1</b>: Justin sent the
+	email regarding the RDF parser</p>
+	</li><li><p><b>Item 2</b>:
+	Justin built the new PCEnv snapshot on Windows, now has prettier
+	content MathML renderings.</p>
+	</li><li><p><b>Item 3</b>:
+	Java bindings have been deferred as the effort required will be
+	significant. This item created a lengthy discussion:</p>
+	<ul><li><p>The
+		bindings have been deferred as the priorities were for PCEnv,
+		namely a systems of algebraic equation solver that the Japanese
+		group have added that Justin is looking into, and having some
+		features that were in COR that will be added to PCEnv by Alan
+		Garny.</p>
+		</li><li><p>Also
+		the need to put the plan together for YAPE. A discussion between
+		Alan, Andrew, Justin and Randall was proposed for some time over
+		this coming week to discuss the future for COR/PCEnv/YAPE, and so
+		there will be something from there to bring to the table for next
+		meeting.</p>
+		</li><li><p>Peter's
+		input will be required on this (Java bindings, and other things) to
+		learn whether the grants received has allocation for this kind of
+		work.</p>
+		</li><li><p>Need
+		to decide how to tackle this Java issue, as many groups elsewhere
+		(such as the Newcastle groups) use Java rather extensively.</p>
+		</li><li><p>Sarala
+		pointed out that there is a Java API that she uses, and it handles CellML fine but is not as complete as the current API, e.g. does not simulate models.</p>
+		</li><li><p>Poul pointed out that Nimrod (software that solves optimization problems) developers are interested to have support for CellML, it is open
+		source but likely not GPL.</p>
+		</li><li><p>Randall
+		sugested that we apply for a grant for the development and
+		maintenance of the Java CellML API as there may be a number of interested parties with ties to possible funding sources for this.<br /></p>
+	</li></ul>
+	</li><li><p><b>Item 4</b>:
+	Tracker items for having symbols and sub and super 
+scripts in the MathML display have been added.</p></li></ul><p><b>Agenda for this week:</b></p>
+<p>Catherine went to
+the conference in Amsterdam and gave a keynote on CellML. It was well
+received and many questions were asked. It appears to be much
+interests generated. Catherine has this list of items to discuss.</p>
+<p><i>Request for PCEnv release</i></p>
+<ul><li><p>Catherine
+	has curated models against the latest PCEnv snapshots, and she used
+	that to give some models in the repository two stars.</p>
+	</li><li><p>However,
+	this means that some models may not actually work in the current
+	release of PCEnv, as there are some bugs that were fixed in the
+	snapshot that may have made those models work.</p>
+	</li></ul>
+<p><i>Extension of CellML files
+downloaded from Repository</i></p>
+<ul><li><p>The extension
+	should be .cellml, but in Opera this somehow doesn't work.</p>
+</li></ul>
+<p><i>Site rendering problems in Opera
+and MSIE</i></p>
+<ul><li><p>The
+	curation box do not show up in Opera, and it looks funny in MSIE.</p>
+	</li><li><p>Randall
+	pointed out that Opera's user base is not as major as the other
+	browsers, and given the resources we have, we may not be able to
+	test this on all browsers.</p>
+</li></ul>
+<p><i>Best practice guidelines would be
+nice for model annotation</i></p>
+<ul><li><p>There
+	is a need to define how to best annotate models, including usage of
+	any ontologies.</p>
+	</li><li><p>Sarala
+	noted that James is adding to the ontology framework she created to
+	aid in annotation.</p>
+	</li><li><p>We
+	will have to define some of our own identifiers to define some of
+	the things in order to avoid ambiguities, as certain components have
+	different identifiers by different groups.</p>
+	</li><li><p>Catherine
+	has notes from Martin Fink regarding this and will pass them onto
+	us.</p>
+	</li><li><p>Andre
+	has a model decomposition tool, it will separate CellML files into
+	different components, despite the caveats that are present, it does
+	it job. This can help us in splitting out the parts that need
+	annotation, and can help us in converting our current repository of
+	1.0 models into 1.1 and store them into PMR2 when it's ready.</p>
+</li></ul>
+<p><i>FAQ needs update</i></p>
+<ul><li><p>As
+	progress has been made, new information could be put up there.</p>
+	</li><li><p>Alan
+	Garny has some things to add, but he was unable to as he didn't have
+	permission.</p>
+	<ul><li><p><b>Action item 1</b>:
+		Tommy will give Alan the permission to edit that page.</p>
+	</li></ul>
+	</li><li><p>Catherine,
+	Gareth, James and Tommy will be having a meeting about the content,
+	design and layout of the CellML website next Monday and they will be
+	discussing this.</p>
+</li></ul><p>That was all from
+Catherine, we now have Andrew.</p>
+<p><i>Summary of CellML related
+discussions at the standards &amp; specifications in synthetic
+biology workshop</i></p>
+<ul><li><p>Andrew's
+	talk was somewhat rushed and there was not enough time for examples
+	and discussions.</p>
+	</li><li><p>Most
+	people have been using SBML, and would like to keep using it until
+	its limitations are hit, then they might use CellML</p>
+	</li><li><p>He
+	had a discussion with Mike Hucka and Eric Butterworth.</p></li><li>There was discussion about how Matlab integration would be helpful. The easiest initial start on this would be to add code generation for Matlab, similar to COR. Tracker item already exists.  Regarding reversing Matlab code into CellML, some Matlab expressions could be pasted into the equation editing text box, but having to place units on number literals makes this harder.  Some users currently work this way with COR.<br /></li></ul>
+<p>Now
+the standard agenda items</p>
+<p><i>PCEnv/CellML API Progress Update</i></p>
+<ul><li><p>See Action Item 2 from previous meeting.<br /></p>
+</li></ul>
+<p><i>PMR 2 Update</i></p>
+<ul><li><p>Tommy
+	finished up getting RDFLib to work on getting metadata from CellML
+	files to populate the Zope schema for searching. Basic searching
+	works, and he will be working on generating a search result page
+	similar to what we have on PMR1.</p></li><li>Tommy also building a VMWare image that will run PMR1, for demos and for staging.<br /></li></ul>

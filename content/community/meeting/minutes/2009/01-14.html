@@ -1,0 +1,116 @@
+---
+title: "ABI Meeting minutes 2009-01-14"
+date: "2009-01-21T11:27:02+13:00"
+lastmod: "2009-01-21T11:27:02+13:00"
+url: "/community/meeting/minutes/2009/01.14/"
+weight: 2
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/01.14"
+---
+Present: Randall Britten, Dougal Cowan, Andrew Miller, Michael Backhaus, Justin Marsh, Poul Nielsen, James Lawson, Adam Reeve, Peter Hunter, Jeelean Lim, Julian Eden<br />Apologies: Tommy Yu, Catherine Lloyd<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1.) Everyone to think about a solution to the &quot;events&quot; problem.<br /></span>
+<ul>
+    <li>Andrew commented on <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1543">tracker item 1543</a>, in which he has posted some piecewise equation examples of implementing &quot;events&quot;.</li>
+    <li>James asked if it was possible to have event functionality that imported different modules; Andrew said it was possible to have an imported switch (?).</li>
+    <li>Andrew commented that it is more difficult to have multiple resets; you would need to use multiple piecewise equations.</li>
+    <li>A breakaway meeting was called on the events problem.</li>
+</ul>
+<span style="font-weight: bold;">2.) Poul to forward the paper on motifs to interested parties.<br /></span>
+<ul>
+    <li>Poul has forwarded the paper.</li>
+    <li>James would like to code up some of these models.</li>
+    <li>Randall asked if Jeelean should take a look at some of these models; Poul thinks this would be a good idea.</li>
+</ul>
+<span style="font-weight: bold;">3.) </span> <span style="font-weight: bold;">Randall to create tracker items for Steve's ideas.<br /></span>
+<ul>
+    <li>Not yet&nbsp; - this item to carry over.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1.)</span> Randall to create tracker items for Steve's ideas.<br /><br /><span style="font-weight: bold;">4.)  Andrew to add a comment to the Java wrapper tracker item to ask for feedback.<br /></span>
+<ul>
+    <li>Andrew has done this, and Abhishek has replied.</li>
+    <li>
+    <p wrap="">Randall suggested creating a MATLAB interface to CellML using MATLAB's built-in Java interface via the Java wrapper, whereby the CellML api could be used from MATLAB to generate MATLAB code for a CellML model.  This could be part of a MATLAB package that made it easy to run simulations of CellML models from MATLAB.</p>
+    </li>
+    <li>Peter Hunter asked if a Python wrapper is on the agenda.&nbsp; Randall commented that it would possibly make Tommy's job easier and may be worth considering.</li>
+    <li>Peter Hunter suggested it might be worth getting Andrew to assess the work involved in getting a Python wrapper working.</li>
+</ul>
+<br />
+<h3>This week's agenda:</h3>
+<span style="font-weight: bold;">1) CellML-API and DAEs, Saucerman, IDA, initial_value attribute etc (continued)</span><br />
+<ul>
+    <li>
+    <p wrap="">With regards to the use of the initial_value attribute for initial values (IVs) of algebraic state variables (ASVs), Randall has been looking at the more literature on initial value problem (IVP) DAEs; literature consistently formulates DAEs such that all dependent variables (both state variables (SVs) and ASVs) have IVs.  This adds further support to the proposal that using initial_value for ASVs needs to be supported, rather than being used to indicate constant parameters.  Randall described again his proposal that CCGS should support the use of the initial_value attribute for ASVs.  Cases where using initial_value for both ASVs and constants is ambiguous can be easily resolved by using a math equation for constants. This will allow handling of ASV IVs using the existing CellML specification, i.e there is no need to wait for a modified CellML specification, or for a metadata specification.</p>
+    </li>
+    <li>James suggested that many people would have initial values, from lab data.</li>
+    <li>Andrew raised the issue of where initial values are set but other imported components are meant to be able to affect them (?).</li>
+    <li>
+    <p wrap="">Andrew reiterated his objection that he feels that providing initial values is more like a procedural approach and not within the goals of CellML for declaratively describing a mathematical model.  He feels that constraints should be used to eliminate the spurious solutions that the current CCGS/CIS non-linear solver finds when solving for initial values of ASVs.<br /><br />Randall explained that it is not merely a procedural approach, but is also declarative, since the mathematical question that it describes is 'given this starting value, what trajectory is followed?' The view that specifying IVs for ASVs is merely a numerical hint rather than a first class part of the mathematical description of a DAE IVP is peculiar only to the specific numerical technique currently used by CCGS/CIS.<br /><br />Peter highlighted that often models do not include all physical mechanisms, but have empirical devices that are effectively&nbsp; equivalent.  Both reset rules (discussed earlier), and the use of specific IVs rather than constraints, are an example of this.<br /><br />Randall: we will need to support both having constraints to control computation of IVs; as well as directly specifying IV's.  However, the direct specification of IVs is needed first.</p>
+    </li>
+    <li>
+    <p wrap="">Peter, Poul and Randall support the proposal of using the initial_value attribute for ASVs as well.</p>
+    </li>
+    <li>
+    <p wrap="">Discussion continued at a break-away meeting after the main meeting.</p>
+    </li>
+</ul>
+<span style="font-weight: bold;">2) A new name for PCEnv/COR: Should we set up a voting system? We've had plenty of feedback and ideas but very little agreement! Majority rule? Or executive decision by Peter and Poul?</span><br />
+<ul>
+    <li>Peter thought there was majority support for &quot;OpenCell&quot; on the mailing lists.&nbsp; Given a reasonable consensus, he would suggest going with &quot;OpenCell&quot;.</li>
+    <li>Andrew raised the issue of the &quot;Cell&quot; part - the software is not limited to cellular modelling.</li>
+    <li>Peter doesn't see a problem with the cell part; it is consistent with CellML and the cell can be thought of as any contained packet.</li>
+    <li>Andrew raised the issue of Google results being obscured by other hits, and also that OpenCell is already trademarked.</li>
+    <li>Justin would prefer an acronym or nonsense name; a unique identifier.</li>
+    <li>Peter suggested the issue be given one more week.</li>
+</ul>
+<span style="font-weight: bold;">3) New tutorials for the CellML website... in particular, CellML 1.1. Can I get everyone's ideas and thoughts please? Should this be based on Sarala's work? Or should it be merged with a &quot;how-to&quot; regarding PMR2? And who to write this?</span><br />
+<ul>
+    <li>James talked about the new tutorials going up on the development site.&nbsp; Input is needed on how integrated the CellML 1.1 tutorial should be with the PMR2 tutorial.</li>
+</ul>
+<span style="font-weight: bold;">4) Skipped.</span><br /><br /><span style="font-weight: bold;">5) CellML AGM - what, why, how, where, when? Consideration for inclusion in the CellML Workshop schedule.</span><br />
+<ul>
+    <li>James asked whether the steering group might be elected at the Workshop during a short AGM.</li>
+    <li>Andrew mentioned that we would need nominations prior to the AGM.</li>
+    <li>Poul suggested that any proposals to be voted on would require wide circulation prior to the AGM.</li>
+    <li>James asked how to handle absentee voting; proxy votes or post-in votes?&nbsp; Randall thought that post-in votes would make sense.</li>
+    <li>Justin raised the issue of &quot;takeover&quot; by parties not central to the CellML effort if the voting is publicly open.</li>
+    <li>Poul suggested votes by proxy from attendees.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2.)</span> James to post about the AGM to the discussion list; propose that we hold the AGM at the Workshop, and discuss how we organize voting.<br /><br /><span style="font-weight: bold;">6) Skipped.</span><br /><br /><span style="font-weight: bold;">7) Repository contributions - update</span><br />
+<ul>
+    <li>Jeelean has been working on cell cycle models; has curated 12 models, a mix of new and old.</li>
+</ul>
+<span style="font-weight: bold;">8) PCEnv development - update</span><br />
+<ul>
+    <li>Justin has been preparing for the 0.6 release.</li>
+    <li>Justin needs Mac testers; Edmund, Catherine and Poul were suggested.</li>
+    <li>Adam has been working on MATLAB and Python export. MATLAB to CellML conversion could be next, but there are other tasks that might be more appropriate, and this still needed to be decided.</li>
+    <li>
+    <p wrap="">Peter noted that MATLAB to CellML converter would be very valuable, and many users would be likely to use it.</p>
+    </li>
+    <li>Peter wondered if these efforts will lead to cut-and-paste-able code display of CellML models from PMR2; he thinks this is required.</li>
+</ul>
+<span style="font-weight: bold;">9) CellML API - update</span><br />
+<ul>
+    <li>No updates.</li>
+</ul>
+<span style="font-weight: bold;">10) Website redesign - update</span><br />
+<ul>
+    <li>James mentioned that we are now putting the new tutorials up on the development site.</li>
+    <li>The workflows need to be worked out; we need to talk to Gareth or Tommy</li>
+    <li>James said that some kind of PMR2 interface needs to be designed</li>
+    <li>There was a discussion about migration to the new repository; <br /></li>
+    <li>Andrew suggested this be automated and done as quickly as possible.</li>
+    <li>James mentioned that the last automated process required a lot of manual cleaning up, and advocated an entirely manual migration that would ensure accuracy.</li>
+</ul>
+<span style="font-weight: bold;">11) CellML Specs - update</span><br />
+<ul>
+    <li>James said that he hopes to standardize as much as possible of the metadata spec into Dublin Core.</li>
+</ul>
+<span style="font-weight: bold;">12) SBML to CellML converter prototype - update</span><br />
+<ul>
+    <li>Andrew has done a lot of work on this this week.</li>
+    <li>All SBML except events and most MathML is now converted.</li>
+    <li>Major work is required to apply units via inference code.</li>
+    <li>James asked if Andrew had been in touch with Nicolas Rodriguez yet; Andrew has not yet.</li>
+</ul>

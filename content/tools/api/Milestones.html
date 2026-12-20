@@ -1,0 +1,111 @@
+---
+title: "milestones"
+date: "2006-12-04T13:13:48+13:00"
+lastmod: "2006-12-04T13:13:48+13:00"
+url: "/tools/api/Milestones/"
+weight: 8
+ploneType: "Document"
+plonePath: "/tools/api/Milestones"
+---
+<p>Note: This document discusses potential milestones for releases 1.01 and 1.1 of the CellML API. Unless otherwise stated, these milestones are potential milestones (i.e. items which could be considered for the upcoming releases), and not items which will definitely be in the release.</p>
+<p>= Support for more language bindings =</p>
+<p>== Non-CORBA XPCOM binding ==
+Status: Complete.</p>
+<dl class="docutils">
+<dt>=== Benefits ===</dt>
+<dd><ul class="first last simple">
+<li>PCEnv will be able to include a faster and smaller binding for the API.</li>
+<li>Other software using the CellML API from Mozilla will also benefit from this option.</li>
+<li>The code to get this binding will also benefit other software useful to the physiome project, such as the mozCmgui project.</li>
+</ul>
+</dd>
+<dt>=== Costs ===</dt>
+<dd><ul class="first last simple">
+<li>A week or more of development time to get the initial implementation (note: this figure is a guess, more research is needed to get a more accurate figure).</li>
+<li>This change would create significant risk of introducing bugs (affecting programs currently using XPCORBA for access to the API). At least a month of intervening stabilisation time (with testing from third parties) should be allowed between finishing the change and releasing the API.</li>
+<li>Aside from PCEnv, we don't have many users of the CORBA binding. Not regularly testing it could result in this functionality decaying, especially if XPCORBA is changed to support mozCmgui, and the CellML API has new features added to it which are not used by any real world application.</li>
+</ul>
+</dd>
+</dl>
+<p>== Non-CORBA JNI (Java) Binding ==
+Status: Deferred to allow more work on PCEnv.</p>
+<dl class="docutils">
+<dt>=== Benefits ===</dt>
+<dd><ul class="first last simple">
+<li>Allows Java developers access to the CellML API through a nice API (the current CORBA binding would be difficult to use due to the need for explicit reference counting calls).</li>
+</ul>
+</dd>
+<dt>=== Costs ===</dt>
+<dd><ul class="first last simple">
+<li>Three weeks of development time to get the initial implementation (note: this figure is a guess, more research is needed to get a more accurate figure).</li>
+<li>This change would need significant testing from Java. At least a month of intervening stabilisation time (with testing from third parties) should be allowed between finishing the change and releasing the API.</li>
+</ul>
+</dd>
+</dl>
+<p>= Support for more languages in the CCGS =
+Status: Under consideration for 1.01 or 1.1</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Allows a range of projects to convert CellML models into languages they can compile into their native frameworks.</li>
+<li>Would allow the website to offer code downloads in more language.</li>
+<li>Would help the uptake of CellML into the community, by allowing better integration with currently popular tools, e.g. MATLAB.</li>
+<li>Would force the language specific parts of the CCGS to be better separated from the logic (conceptually better code). This process has already been partially completed.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>At least one week of development time to get the initial implementation (note: this figure is a guess, more research is needed to get a more accurate figure).</li>
+<li>This change carries a moderate risk of introducing bugs into the CCGS portion of the CellML API. At least two weeks of intervening stabilisation time (with feedback from external users during this period) would be needed before a release.</li>
+</ul>
+</dd>
+</dl>
+<p>= Thread-safe implementation =
+Status: Under consideration for 1.01 or 1.1</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Could avoid crashes currently happening when using the API across CORBA (because CORBA makes calls on more than one thread).</li>
+<li>Could allow multi-threaded applications to safely call the CellML API from any thread.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>A week or two of development time.</li>
+<li>We need to check carefully for re-entrancy and mutex ordering problems, to ensure that the CellML API does not lock up under any circumstances. If Helgrind is working again with a recent valgrind, we could use this. Running the current tests concurrently in several threads, and repeating thousands of times might be another way to catch any uncaught issues.</li>
+</ul>
+</dd>
+</dl>
+<p>= Port to MSVC7 and MSVC8 =
+Status: Complete for MSVC8. MSVC7 might need additional work.</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>MSVC8 support would help PCEnv, if we decide to put the CellML API implementation in-process with Mozilla.</li>
+<li>MSVC7 support would help at least one other group considering the CellML API, and so increase adoption of the API.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Depending on how easily it compiles with MSVC7/8 could take several weeks of development time. Past attempts to get code compiling on Windows has shown problems due to limited standards compliance of MSVC and the libraries, and due to the limited development tools available on Win32 and lack of access to system source code, these problems are often very difficult to debug. More time trying this out would let us determine if it was a major undertaking or not (however, past experience has shown that this is difficult to estimate, as it is an issue of resolving unexpected issues which often are only visible after the previous one has been fixed).</li>
+<li>If there are significant problems due to deficiencies in C++ standard support in particular MSVC versions, code readability could be harmed by having to pollute the code with workarounds for MSVC problems.</li>
+</ul>
+</dd>
+</dl>
+<p>= Repository of examples =
+Status: Needs discussion.</p>
+<dl class="docutils">
+<dt>== Benefits ==</dt>
+<dd><ul class="first last simple">
+<li>Increased adoption of the CellML API.</li>
+</ul>
+</dd>
+<dt>== Costs ==</dt>
+<dd><ul class="first last simple">
+<li>Time required to develop the examples (depends on how many examples wanted).</li>
+<li>There is some redundancy with the test-suite (another option would be to clean up the test-suite so they serve as examples).</li>
+</ul>
+</dd>
+</dl>
+<p></p>
+

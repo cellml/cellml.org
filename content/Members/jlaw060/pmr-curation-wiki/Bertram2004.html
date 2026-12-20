@@ -1,0 +1,100 @@
+---
+title: "bertram_2004"
+date: "2007-08-01T13:07:18+12:00"
+lastmod: "2007-08-01T13:07:18+12:00"
+url: "/Members/jlaw060/pmr-curation-wiki/Bertram2004/"
+weight: 37
+ploneType: "Document"
+plonePath: "/Members/jlaw060/pmr-curation-wiki/Bertram2004"
+---
+<p><strong>Calcium and Glycolysis Mediate Multiple Bursting Modes in Pancreatic Islets
+- Bertram, Satin, Zhang, Smolen, Sherman - 2004</strong>
+==================================================================================</p>
+<div class="section">
+<h2><a id="original-model-status" name="original-model-status">Original model status:</a></h2>
+<p>Not curated, does not run in PCEnv simulator.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="section">
+<h3><a id="model-analysis" name="model-analysis">Model Analysis:</a></h3>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Compared with XPPAUT .ode file, has some differently named variables, also has some equations which aren't in the .ode file and others which are different. Recoding the model to match the .ode file is required before asking for any help from the authors - the best help possible is available: the original source code.</p>
+<p>Have tried to identify how the model code fits with what is in the .ode file and have failed. Most likely easier and faster to simply recode the model based on the .ode file.</p>
+<ul class="simple">
+<li><strong>PCEnv Error:</strong></li>
+</ul>
+<p><strong>Error: Model is underconstrained.</strong></p>
+<dl class="docutils">
+<dt>The following variables couldn't be defined:</dt>
+<dd><ul class="first last simple">
+<li>fraction_state</li>
+<li>W00000</li>
+<li>W11100</li>
+<li>ATP4</li>
+<li><a href="#id1" name="id2"><span class="problematic" id="id2">g_K_ATP_</span></a></li>
+<li>O_infinity_ADP_ATP</li>
+<li>sum_state</li>
+<li>R_PFK</li>
+<li>ATP</li>
+<li>AMP</li>
+</ul>
+</dd>
+<dt>Following variables are defined in (out) component <em>&quot;glycolysis&quot;</em>:</dt>
+<dd><ul class="first last simple">
+<li>fraction_state</li>
+<li>W00000</li>
+<li>w11100</li>
+<li>sum_state</li>
+<li>glycolysis</li>
+</ul>
+</dd>
+<dt>Following variables are defined in component <em>&quot;nucleotide_sensitive_potassium_current&quot;</em>:</dt>
+<dd><ul class="first last simple">
+<li>ATP4</li>
+<li><a href="#id3" name="id4"><span class="problematic" id="id4">g_K_ATP_</span></a></li>
+<li>O_infinity_ADP_ATP</li>
+</ul>
+</dd>
+<dt>Following variables are defined in (out) component <em>&quot;adenine_nucleotides&quot;</em>:</dt>
+<dd><ul class="first last simple">
+<li>ATP</li>
+<li>AMP</li>
+</ul>
+</dd>
+</dl>
+</div>
+</div>
+<div class="section">
+<h2><a id="work-done-on-model" name="work-done-on-model">Work done on model:</a></h2>
+<p><a href="../Bertram2004XPPAUTOdeFile/">Bertram2004_XPPAUT .ode file</a></p>
+<p>Attempted to translate the .ode file into CellML. For some reason PCEnv is telling me that the model is overconstrained, and is pointing to one of the math elements involved in the iterative calculation of PFK (phosphofructokinase).
+File works on XPPAUT...</p>
+<p>Will send this issue to the mailing list to see if anyone can help.</p>
+<p>Update: Andre pointed out an error, which has allowed me to fix the model. It now integrates and produces nice output. For some reason, however, the integrator refuses to go past a certain point.</p>
+<p>Having fixed the model tt now produces the correct output for one cycle of bursting. After once cycle all of the parameters that are not constants suddenly turn into NaN's. We suspected this might be something to do with the few square roots that are in the model, so we change the equation to root the absolute value of the variable (fbp) being rooted. This worked in that the integrator was now no longer stopping, but then after a few cycles of bursting, the output went totally awry. No idea how to fix this, will probably leave it for later.</p>
+</div>
+<div class="section">
+<h2><a id="curation-status" name="curation-status">Curation Status:</a></h2>
+<p>Model is running and producing the right output. However PCEnv is having trouble integrating it and only one cycle of bursting is being produced. Version 01 Variant 01 replaced with working model.
+Version 01 Variant 02 has been uploaded, with the sqrt(abs(fbp)) addition, allowing a few bursting cycles to be simulated before the system breaks down.</p>
+</div>
+<div class="section">
+<h2><a id="futher-work-required" name="futher-work-required">Futher work required:</a></h2>
+<p>Find out why output is turning chaotic after several cycles.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Return to <a href="../PMRCurationWiki/">PMR Curation Wiki</a></p>
+<p></p>
+</div>
+
+<div class="subtopics">
+<a name="subtopics"></a>
+<h4>subtopics:</h4>
+<ul class="outline expandable">
+ <li><a href="../Bertram2004XPPAUTOdeFile/" name="Bertram2004XPPAUTOdeFile">Bertram2004_XPPAUT .ode file</a></li>
+</ul>
+</div>

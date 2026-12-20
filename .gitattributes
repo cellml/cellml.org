@@ -1,0 +1,5 @@
+# Text files are stored with LF line endings
+* text=auto eol=lf
+
+# Files from the old site are kept byte for byte
+static/** -text

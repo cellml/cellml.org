@@ -1,0 +1,50 @@
+---
+title: "ABI CellML Meeting Minutes, 31st August, 2011"
+date: "2011-08-31T11:20:00+12:00"
+lastmod: "2011-09-02T13:55:50+12:00"
+url: "/community/meeting/minutes/2011/08.31/"
+weight: 35
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/08.31"
+---
+<p>Present: Andrew Miller, Dougal Cowan, Randall Britten, Caton Little, Tommy Yu</p>
+<p>Apologies: David "Andre" Nickerson</p>
+<h3>Last week's action items:</h3>
+<p><i>Action item 1:</i>&nbsp;Andrew to send slides to Andre.</p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: updated document based on discussions in meetings and on the tracker. Noticed some unresolved issues - connection directionality and attribute names.</li>
+<li>Randall: read the uncertainty paper, have some minor feedback for Andrew.</li>
+</ul>
+<p><b>2) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: working on Java and Python, getting the automated testing working. Java automated testing is working on all platforms, Python soon will be. Updated some documentation on how to use the Java and Python.</li>
+<li>Randall: is it ready for release?</li>
+<li>Andrew: as soon as automated testing is working for Python, a release candidate can be made.</li>
+<li>Andrew: zip files of the Win32 API available.</li>
+</ul>
+<p><b>3) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Dougal: Andre has put up and exposed Steve Niederer's latest ORd human ventricular action potential model.&nbsp;<a href="http://models.cellml.org/e/71/">http://models.cellml.org/e/71/</a>. Andre has added SED-ML which runs through the SED-ML web tools to produce an action potential.</li>
+</ul>
+<p><b>4) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: staged version of 0.4 had broken push. Took a while to track down the cause of this.&nbsp;</li>
+<li>Tommy: core of the OAuth plugin is done. Now need to limit scope f access to Plone site.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was an extensive discussion about OAuth, administrator, user, and consumer access management.</li>
+<li>There was a discussion about use-cases for OAuth.</li>
+<li>Randall: need to add use case(s) to the OAuth tracker item.</li>
+<li>Randall: Tommy now should focus on getting CellML API accessible via read only webservices processing publicly visible models, and defer work on OAuth to later.  Specifically this includes meeting requirements from VPH Share for accessing CellML API support for uncertainty.</li>
+</ul>
+<i>Action item 1:</i> Randall to try and get more details from VPH Share partners as to how they plan to use the webservices.

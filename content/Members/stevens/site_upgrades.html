@@ -1,0 +1,10 @@
+---
+title: "Plone Zope upgrading"
+date: "2005-10-11T11:53:06+13:00"
+lastmod: "2005-10-11T15:45:01+13:00"
+url: "/Members/stevens/site_upgrades/"
+weight: 4
+ploneType: "Document"
+plonePath: "/Members/stevens/site_upgrades"
+---
+<p>install zope 2.8.2</p><p>===============================================================</p><p>create a zope instance<br /></p><p>[stevens@bioeng3]2&gt; sudo /opt/Zope-2.8.1/bin/mkzopeinstance.py<br />Please choose a directory in which you'd like to install<br />Zope "instance home" files such as database files, configuration<br />files, etc.<br /><br />Directory: /internet/bioeng_test/physiome<br />Please choose a username and password for the initial user.<br />These will be the credentials you use to initially manage<br />your new Zope instance.<br /><br />Username: stevens<br />Password:<br />Verify password:<br />===============================================================<br /></p><p><br /></p><p>On site to upgrade:<br /></p><p>Uninistall cellmlSkin and physiomeSkin products</p><p>stop zope</p><p>take a copy of Data.fs</p><p>restart zope</p><p>put skins back<br /></p><p>================================================================</p><p>put the Data.fs in the var dir of the new zope instance<br /></p><p>sudo chown -R zope.zope  var</p><p> sudo chown -R zope.zope  log</p><p>set the effective user in $instance/etc/zope.conf to zope, might want to turn on debugging here too<br /></p><p>Populate the Products directory with matching products. For Zope 2.8 CMF must be &gt;=1.5 which means plone must be &gt;=2.1<br /></p><p>seem to need to remove sudo rm -rf Products/FileSystemSite, must find out what this effects....</p><p>for testing, stop the site root redirecting to the live site. setenv SUPPRESS_SITEROOT "1"<br /></p><p>start zope<br /></p><p>=================================================================<br /></p><p><br /></p><p><br /></p><p><br /></p>

@@ -1,0 +1,65 @@
+---
+title: "ABI CellML Meeting Minutes, 22nd of June, 2011"
+date: "2011-06-22T15:15:00+12:00"
+lastmod: "2011-06-24T17:20:42+12:00"
+url: "/community/meeting/minutes/2011/06.22/"
+weight: 25
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/06.22"
+---
+<p>Present: Tommy Yu, David Nickerson, Randall Britten, Andrew Miller, Mike Cooling, Poul Nielsen</p>
+<p><strong>1)&nbsp;</strong><strong>Should we rename the CellML API implementation to reflect a broader scope for the project? Tracker item 2955 (Andrew)</strong></p>
+<p>Discussion was merged below.</p>
+<p><strong>2) CellML API</strong></p>
+<p><strong>Progress:</strong></p>
+<p>Andrew: SEDML running service development is in progress</p>
+<p><strong>Discussion:</strong></p>
+<p>Randall: Queries about the architecture of the service and consistency of components, particularly if the number of running services increases.</p>
+<p>Andrew: where elements should behave similarly then in fact they already do.</p>
+<p>Queries about the value of providing a CellML API integration service when a SEDML integration service exists. Decided this links back to last week's discussion on the scope of the CellML API. Deferred.</p>
+<p><strong>Progress:</strong></p>
+<p>Andrew is now planning to build the MingW binaries for the API on the new Windows virtual machine IT has provisioned, rather than by continuing work on getting cross-compiled builds]]]]]] working</p>
+<p><strong>Discussion:</strong></p>
+<p>Randall: Try it with a Qt environment before making it available to Alan</p>
+<p><em><span style="color: #800000;">Action Item 1:</span></em> Andrew to make a small test program using a dll from the Qt creator environment (check handles raised exceptions, etc).</p>
+<p><strong>Progress:</strong></p>
+<p>Andrew: Updating the installer for Windows to make use of MSVC10. Aiming for two build slaves 1) MSVC10 and 2) MinGW</p>
+<p><strong>Discussion:</strong></p>
+<p>Andrew: Think next should be 64 bit Linux for Allyson Lister and Alan Garny. Request also appeared for PowerPC.</p>
+<p>Poul, Randall: PowerPC support not critical for now as identified user numbers too low to justify the development effort.</p>
+<p>David: Should check implications of non PowerPC support for Antimony CellML support?</p>
+<p>Randall: 32bit versus 64 bit Mac?</p>
+<p>Alan requests 64 Mac OS, suggest to support that after 64 bit Linux</p>
+<p>Andrew: Fat or single target binaries for Mac?</p>
+<p>Deferred decision on that pending investigation</p>
+<p>Andrew: cmake?</p>
+<p>Extensive discussion on cmake, standaradisations and how people might prefer to build things</p>
+<p>Andre: Can things be simplified by building intermediate source code once in Linux then shipping that with Windows source code?</p>
+<p>Discussion on pros and cons of that idea</p>
+<p>David: Have you seen the bug I logged this week with Telicem? It's blocking me</p>
+<p><em><span style="color: #800000;">Action Item 2:</span></em> Andrew to investigate/resolve said bug, then work on Windows build support</p>
+<p><strong>3) Core Specs</strong></p>
+<p><strong>Discussion:</strong></p>
+<p>Breakaway for later called to discuss this</p>
+<p><strong>4) Repository Contributions</strong></p>
+<p><strong>Progress:</strong></p>
+<p>Mike: Added a set of models for the Virtual Bacterial Photography paper (Voigt lab) to assist with an educational initiative in the US. &nbsp;Developed largely&nbsp;by a summer student with a little bit of polishing.</p>
+<p><strong>Discussion:</strong></p>
+<p>There was an extensive discussion about modelling tools and techniques, possible use of ModML and ontological-based methods for the construction of&nbsp;large, complex models.</p>
+<p><strong>5) PMR2 Development</strong></p>
+<p><strong>Progress:</strong></p>
+<p>Tommy: Investigating web service support. SOAP in Plone will be OK, REST support is iffy.</p>
+<p><strong>Discussion:</strong></p>
+<p>There was a discussion about what kind of users would like to use which technologies. General upshot is that REST is likely to be the technology of choice</p>
+<p><em><span style="color: #800000;">Action Item 3:</span></em> Tommy to email the discussion list for comments, and also bounce ideas off Duane Malcolm and Alan Garny</p>
+<p><strong>6) Additional Items</strong></p>
+<p><strong>Progress:</strong></p>
+<p>Possibility of hosting the 2012 CellML Workshop in Brisbane</p>
+<p><em><span style="color: #800000;">Action Item 4:</span></em> Mike to follow up on that possibility</p>
+<p><strong>Discussion:</strong></p>
+<p>Attendances at upcoming conferences (Combine, ICSB, ECMB) discussed.</p>
+<p>Supplementary information:</p>
+<p>EMBC (Boston) - Aug 30 - Sep 3 [<a href="http://embc2011.embs.org/">http://embc2011.embs.org/</a>]</p>
+<p>ICSB (Heidelberg/Mannheim) - Aug 28 - Sep 1 [<a href="http://www.icsb-2011.net/">http://www.icsb-2011.net/</a>]</p>
+<p>ICSB 2011 Workshop 5: Standardized Model Description Language for Multi-Cellular Simulations Heidelberg, September 1 - 2, 2011 [<a href="http://tigacenter.bioquant.uni-heidelberg.de/icsb2011workshop.html">http://tigacenter.bioquant.uni-heidelberg.de/icsb2011workshop.html</a>]</p>
+<p>COMBINE 2011 (Heidelberg) - Sep 3 - 7 [<a href="http://co.mbine.org/events/COMBINE_2011">http://co.mbine.org/events/COMBINE_2011</a>]</p>

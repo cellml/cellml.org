@@ -1,0 +1,86 @@
+---
+title: "ABI CellML meeting minutes 2009-12-02"
+date: "2009-12-02T12:40:00+13:00"
+lastmod: "2009-12-04T08:27:23+13:00"
+url: "/community/meeting/minutes/2009/12.02/"
+weight: 48
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/12.02"
+---
+<p>Present: Andrew Miller, Catherine Lloyd, Geoff Nunns, [students], Peter Hunter, Tommy Yu, Justin Marsh, Randall Britten, Dougal Cowan, Poul Nielsen, David "Andre" Nickerson,</p>
+<p>Apologies: James Lawson</p>
+<h3>Last week's action items:</h3>
+<p><b>1) James to update Tracker Item 2055 and email a request for comment on this item to cellml-discussion.</b></p>
+<ul>
+<li>Not done.</li>
+<li>Catherine offered to update 2056 (Andre pointed out 2055 was a duplicate and is closed) and email cellml-discussion. </li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b><span class="Apple-style-span">1) Andre's report from the <a href="http://www.ncbs.res.in/index.php?option=com_content&amp;task=view&amp;id=469&amp;Itemid=9">INCF Workshop<br /></a></span></b></p>
+<ul>
+<li><span class="Apple-style-span">Andre reported back from the INCF Workshop in Bangalore.<br /></span></li>
+<li><span class="Apple-style-span">The first version of <a href="http://www.neuroml.org/">NeuroML</a> is not very usable, but a couple of tools already support it.</span></li>
+<li><span class="Apple-style-span">There has been a lot of work by the SBML and Virtual Cell groups on spatial models.</span></li>
+<li><span class="Apple-style-span">A taskforce is being set up to develop standards.</span></li>
+<li><span class="Apple-style-span">Peter asked how NeuroML differs from SBML or CellML.</span></li>
+<li><span class="Apple-style-span">Andre said that NeuroML allows you to describe axons, dendrites, etc; a connectivity spatial modelling. SBML packages are used for the geometrical spatial modelling.</span></li>
+<li><span class="Apple-style-span">Randall asked if we should be taking a look at the SBML geometry modelling package.<br /></span></li>
+</ul>
+<p><b>2) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has created the "two radio button" UI for migrating (rolling over) exposures. He gave a demonstration.</li>
+<li>Catherine asked whether we need a tracker item about the big diagrams on exposure pages.</li>
+</ul>
+<p><b>Action item 1)</b> Catherine to search for an existing tracker item and to create one if it doesn't already exist</p>
+<ul>
+<li>There was a discussion about image sizes on the exposure pages, and possible solutions within Plone.</li>
+<li>Andre said that we should not be putting the PNGs into the repository, only the orginial source SVGs.</li>
+<li>Tommy said that eventually we should be able to use the SVGs and transform them on the fly to PNG for the exposures.</li>
+<li>Randall suggested we address the image size problem for PMR2 0.3.</li>
+</ul>
+<p><b>3) Repository contributions update</b></p>
+<ul>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Geoff uploaded a heart model, and is still working with </span>Miles Rubin.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Catherine finished a Cloutier brain metabolism model, and has uploaded it.</span></li>
+<li>Tessa has been working on a Bertram ATP model and is currently balancing the units. <span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;"></span></li>
+<li>Ethan has been working on several Dupont models, and is adding RDF tags now. <span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;"></span></li>
+<li>Mark has four calcium dynamics models (Goldbeter 1990) to push into the repository.</li>
+<li>Catherine and Geoff are curating James' Lockwood PKPD model.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Peter asked about progress on a guide to creating SVG session files.</span></li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Dougal reported that technical issues have prevented the guide being completed.</span></li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">There was a discussion about the javascript for the SVG session files; where the best template is and that we should probably have it under version control.</span></li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Peter emphasised the importance of SVG session files.</span></li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Catherine asked whether we should expose the</span> Saucermann et al (2003) model<span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">.</span></li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Randall said that this should probably be exposed as the latest version is better than the currently exposed version.</span></li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">There was a discussion of how to get this model working in OpenCell.<br /></span></li>
+</ul>
+<p><b>4) CellML core specs - update</b></p>
+<ul>
+<li>A breakaway was called.</li>
+</ul>
+<p><b>5) Metadata specifications (general, citations, graphing, simulation, other)</b></p>
+<ul>
+<li>A breakaway was called to discuss probability distributions of parameter values.</li>
+</ul>
+<p><b>6) OpenCell development update</b></p>
+<ul>
+<li>Justin reported that more blockers have been identified.</li>
+<li>(Tracker items fixed?)</li>
+<li>Andrew explained the problems described in tracker item 1716 - it was generally agreed to change this item to a feature, and remove it as a blocker.</li>
+<li>Randall called a breakaway to discuss outstanding bugs.</li>
+</ul>
+<p><b>7) CellML API - update</b></p>
+<ul>
+<li>Catherine asked whether Andrew McCulloch asked about Continuity.</li>
+<li>Andrew said that we may need to help out with this later, but probably not right now.</li>
+<li>There was a discussion about the current state of the Java wrapper. Randall reported that there have been some small test cases written and it does work, but only on Linux.</li>
+<li>There was a discussion about wrappers and SWIG.</li>
+<li>Andre reported that libSBML is now almost completely re-written for Java.</li>
+</ul>
+<p><b>8) cellml.org update</b></p>
+<ul>
+<li>Michael Backhaus has re-levelled all the team pictures, and the team page has been updated.</li>
+<li>James has merged some of the standfirsts on the tools page.</li>
+<li>Content is being created by Morgan and Sarala for the annotation and visualisation page.</li>
+</ul>
+<p>&nbsp;</p>

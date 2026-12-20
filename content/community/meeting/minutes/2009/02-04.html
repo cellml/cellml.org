@@ -1,0 +1,101 @@
+---
+title: "ABI Meeting minutes 2009-02-04"
+date: "2009-02-09T08:07:29+13:00"
+lastmod: "2009-02-09T08:07:29+13:00"
+url: "/community/meeting/minutes/2009/02.04/"
+weight: 5
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/02.04"
+---
+<span style="font-family: Verdana,Arial,Helvetica,sans-serif;">Present: Randall Britten, Dougal Cowan, Adam Reeve, Andrew Miller, Catherine Lloyd, Poul Nielsen, Michael Backhaus, Justin Marsh, James Lawson, Jeelean Lim, Jonna Terkildsen, Tommy Yu</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><span style="font-family: Verdana,Arial,Helvetica,sans-serif;">Apologies: Peter Hunter, Mike Cooling</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<h3 style="font-family: Verdana,Arial,Helvetica,sans-serif;">Last week's action items:</h3>
+<span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">1.)</span><span style="font-family: Verdana,Arial,Helvetica,sans-serif;"> </span><span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">Catherine to come up with a shortlist of names to be voted on, and to send it to the mailing list.</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Andrew took on this job, which has been done.&nbsp; There was a low voter turnout (41%), and the winning candidate was OpenCell.</li>
+    <li>This has been deferred to next week when Peter returns.</li>
+</ul>
+<span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">2.) Randall to reply to Jonathan Cooper</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Done.</li>
+</ul>
+<br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<h3 style="font-family: Verdana,Arial,Helvetica,sans-serif;">This week's agenda:</h3>
+<span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">1) Curation priorities<span style="font-weight: bold;"><br /></span></span>
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Catherine wants to know what the priorities are for curation, as she is the only curator while James is working on the new website.</li>
+    <li>What is the priority; new models, a particular class of model, fixing models in the current repository?</li>
+    <li>Andrew suggested soliciting opinions from experts in their fields, not existing CellML users, to find out what kinds of models are most desired or important.</li>
+    <li>Poul suggested the website might have a submission system, and that curators could select models from the submitted list. Pre-publication deadlines could be made a priority so that a publication might be made with the CellML model in the repository linked.&nbsp; There could be a page on the website where people could submit requests.<br /></li>
+    <li>Catherine prefers direct contact with the model authors, to obtain their assistance and code.</li>
+    <li>Andrew suggested that externally requested models be prioritized over self-selected models.</li>
+    <li>James suggested prioritizing new models - these usually can be curated right away due to the newer systems in place for creating models.</li>
+    <li>Poul suggested that Catherine and James put together a workflow for a model request submission page.</li>
+</ul>
+<span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">Action item 1.)</span><span style="font-family: Verdana,Arial,Helvetica,sans-serif;"> Catherine and James to draft a model request submission form.</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><br style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;" /><span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">2) Repository contributions - update</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Jeelean has been making session files.</li>
+    <li>James has now made a better template for creating session files.</li>
+    <li>Catherine has done a simple cardiac model.</li>
+    <li>James has made a few example sessions and has been teaching session creation.</li>
+</ul>
+<br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">3) PCEnv development - update</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Catherine and James have been testing PCEnv on Mac and Linux respectively, and have found bugs which Justin is addressing.</li>
+</ul>
+<br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">4) CellML API - update</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Jonna has found that Andrew has changed something in the DAE solver that break what was previously able to be solved.</li>
+    <li>Randall explained the change; there was previously a bug that did not pass the error if a good initial guess was not found - this meant that PCEnv would take more guesses until one was found that allowed the DAE to be solved.&nbsp; The error is not longer skipped and so these cases no longer solve.</li>
+    <li>Jonna asked if the scaling of tolerance values is ever going to be implemented.</li>
+    <li>Randall stated that we have been using the levmar solver out of the box - we may need to scale the residual in some way.</li>
+    <li>Andrew has been writing code to increase the number of random guesses if a good starting point is not found in the initial 99 random guesses.</li>
+    <li>Randall suggested that we may need to set up some automated testing of the DAE solver.</li>
+    <li>Poul asked how the automated initial guesses are chosen; could these be included in a session file?</li>
+    <li>Randall stated his support for using the initial_value attribute.&nbsp; However, the initial_value problem must be deferred to the next release.&nbsp; Can we solve this problem some other way for the 0.6 release?</li>
+    <li>Andrew asked if the release is being held back by anything else; Justin reported that bugs were found during testing and they need to be fixed.</li>
+    <li>Randall said that the options are to either accept the bugs as part of the experimental nature of the DAE solver and release anyway, or to push back the release to try and fix the problems using various approaches.</li>
+    <li>Andrew said that adding his code to try more random guesses if the first 99 do not work could be added in order that the 0.6 release can solve the same DAEs that 0.5 is able to solve.</li>
+    <li>Jonna reported that one of her models is failing, outputting a NAN (?) having a negative value where a negative value should not be possible.&nbsp; It was agreed at this point that these issues should be discussed later.</li>
+    <li>Justin said that the 0.6 release will have to be pushed back, or 0.6 released with the bugs found during testing.</li>
+    <li>Randall suggested holding back the release and attempting a fix of the DAE issues.</li>
+    <li>Adam is wondering what sort of interface should be implemented for the services he has been working on.</li>
+</ul>
+<br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">5) Website redesign - update</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Catherine reported that James and Dougal are about to begin migrating content over from the old site to the development site - the dev site has the information architecture laid out as folders ready to accept content.</li>
+    <li>Catherine asked how the specifications are going to be put up; in W3C format, or some other format?<br /></li>
+</ul>
+<br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">6) CellML specs - update</span><br />
+<ul>
+    <li>This discussion was a continuation from the website agenda item, discussing how to display the specs on the new website.</li>
+</ul>
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Andrew reported that we only have draft specs at present.</li>
+    <li>Poul suggested that it is important that we have a method of showing what is currently being considered for the specs.</li>
+    <li>Andrew outlined a variety of methods for dynamically displaying drafts, and ways for people to author drafts.</li>
+    <li>There was a discussion about exactly what in the way of draft specs should be put up on the site, and how these will be chosen.</li>
+    <li>Poul is keen to get normative and informative versions of the specs up on the new website.</li>
+</ul>
+<br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">7) PMR2 update</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>Tommy wrote the code for the transformation of temp documentation within CellML files to HTML for use in PMR2 Exposure in Python.&nbsp; This will now allow model exposure to have documentation generated like the current PMR. </li>
+    <li>James asked whether we could use HTML instead of temp documentation and have an editor, perhaps the Plone editor to allow the editing of documentation for the models. </li>
+    <li>Tommy notes this is on the list of things to be done, but will see if time allows to include this before the workshop. </li>
+    <li>Tommy asked what we want before the workshop:</li>
+    <ul>
+        <ul>
+            <li>Metadata editor for PMR2?</li>
+            <li>Mercurial access via PMR2?</li>
+            <li>HTML interface?</li>
+        </ul>
+    </ul>
+    <li>Randall said that the bulk of the work of a database/repository is in the retrieval of information - we should concentrate on this working for the workshop, even if there is no website based Mercurial access.</li>
+</ul>
+<br style="font-family: Verdana,Arial,Helvetica,sans-serif;" /><span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;">8) SBML to CellML converter prototype - update</span><br style="font-family: Verdana,Arial,Helvetica,sans-serif;" />
+<ul style="font-family: Verdana,Arial,Helvetica,sans-serif;">
+    <li>
+    <p><font class="Apple-style-span"><span class="Apple-style-span" style="border-collapse: collapse; line-height: 18px;"><span class="Apple-style-span" style="line-height: normal;">Catherine has had feedback from Nicolas Rodriguez that yes they are aware of the converter and he has given us (Andrew) some valid feedback</span></span></font></p>
+    </li>
+    <li><font class="Apple-style-span"><span class="Apple-style-span" style="border-collapse: collapse; line-height: 18px;"><span class="Apple-style-span" style="line-height: normal;">Catherine will organize a Skype meeting between Nicolas, Andrew, Sarala and Alice.</span></span></font></li>
+</ul>
+<span style="font-weight: bold; font-family: Verdana,Arial,Helvetica,sans-serif;"><span style="font-weight: bold;"></span></span>

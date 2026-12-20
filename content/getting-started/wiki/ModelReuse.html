@@ -1,0 +1,38 @@
+---
+title: "ModelReuse"
+date: "2007-05-30T19:30:54+12:00"
+lastmod: "2007-05-30T19:30:54+12:00"
+url: "/getting-started/wiki/ModelReuse/"
+weight: 10
+ploneType: "Document"
+plonePath: "/getting-started/wiki/ModelReuse"
+---
+<p>Some thoughts on the best practices enabling the reuse of models and model components...</p>
+<div class="section">
+<h2><a id="altering-existing-models" name="altering-existing-models">Altering existing models</a></h2>
+<p>For the case of (cardiac) electrophysiology models, there are generally two modifications that you might wish to make to existing models:</p>
+<ol class="arabic simple">
+<li>the addition of a new current; and</li>
+<li>a new scale factor for an existing current.</li>
+</ol>
+<p>Assume the model encapsulation structure:</p>
+<pre class="literal-block">
+model
+  Na_1
+  Na_2
+  K_1
+  K_2
+  Ca_1
+  Ca_2
+  Ca_3
+  membrane
+  ionDynamics
+</pre>
+<p>with the Ca, Na, and K current values being available via the <tt class="docutils literal"><span class="pre">model</span></tt> component and the membrane potential equation <tt class="docutils literal"><span class="pre">dV/dt</span> <span class="pre">=</span> <span class="pre">Itotal/Cm</span></tt> and <tt class="docutils literal"><span class="pre">ionDynamics</span></tt> defining equations like <tt class="docutils literal"><span class="pre">dion/dt</span> <span class="pre">=</span> <span class="pre">ion_flux</span></tt> with ion flux defined by some equation involving the total current for each ionic specie.</p>
+<p>To add a new current to this hierarchy would involve importing all the existing top level components (under <tt class="docutils literal"><span class="pre">model</span></tt>), adding in the new current definition, rebuilding the encapsulation hierarchy and connections, and updating <tt class="docutils literal"><span class="pre">ionDynamics</span></tt> to include the new current as appropriate.</p>
+<p>An alternative is to define (within the original model) additional ion specific currents which come into the top level <tt class="docutils literal"><span class="pre">model</span></tt> component (as parameter values) and are incorporated into the membrane potential and ion dynamics equations. By doing this, model authors are free to import the top level <tt class="docutils literal"><span class="pre">model</span></tt> component, define their new current(s) and connect it to the appropriate ion specific additional current. This is also a good way to define a (potassium) stimulus current without the need to defining a <em>special</em> stimulus current variable within the model.</p>
+<p>This takes care of case (1) above, but initially doesn't seem to help with case (2). For case (2), you typically might be wanting to add a new dependence to an existing current. For example, you want to add a Hill-type relationship defining the effect of [ATP]i on the maximal relative conductivity of a particular channel. The trick is to add this scale factor to the original current equation without having to import a bunch of components and redefining connections and equations within those existing models.</p>
+<p>One potential solution would be to use the additional current mechanism from above. You import the <tt class="docutils literal"><span class="pre">model</span></tt> component, which gives you access to the current values. You can then calculate the actual current value you want for the particular case (i.e., <tt class="docutils literal"><span class="pre">ICa_1s</span> <span class="pre">=</span> <span class="pre">ICa_1</span> <span class="pre">*</span> <span class="pre">sf</span></tt>) and then subtract the original current and add the scaled current to the additional current (i.e., <tt class="docutils literal"><span class="pre">ICa_additional</span> <span class="pre">=</span> <span class="pre">ICa_1s</span> <span class="pre">-</span> <span class="pre">ICa_1</span></tt>). I (andre) have just started looking at this approach, but it looks like it might work... However, this approach will not work if a particular current is used in some other way within the original model. <em>(preliminary results suggest this approach at least works fine)</em></p>
+<p></p>
+</div>
+

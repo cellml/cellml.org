@@ -1,0 +1,92 @@
+---
+title: "ABI Meeting minutes 2009-04-22"
+date: "2009-04-24T09:12:19+12:00"
+lastmod: "2009-04-24T09:12:20+12:00"
+url: "/community/meeting/minutes/2009/04.22/"
+weight: 15
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/04.22"
+---
+Present: Dougal Cowan, James Lawson, Andrew Miller, Poul Nielsen, Mike Cooling, Alan Garny, Randall Britten, Catherine Lloyd, Tommy Yu<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1) Catherine to get in touch with Allyson Lister to ask very nicely about CellML support in Saint.</span><br />
+<ul>
+    <li>Catherine is in email contact with Allyson, and pending sorting out the Java API, she is happy to extend Saint to support CellML.</li>
+</ul>
+<span style="font-weight: bold;">2) Tommy to check if the script supports both cases of e(E).<br /></span>
+<ul>
+    <li>This was not done, as it was decided not to fix the e-notation during the migration to PMR2 (see agenda item 1 below for an elaboration of this).</li>
+</ul>
+<span style="font-weight: bold;"> 3) Catherine to email workshop participants for permission to publish audio/video recordings of them.<br /></span>
+<ul>
+    <li>Catherine has sent the emails, still waiting on 6 or 7 responses.</li>
+</ul>
+<br />
+<h3>This week's agenda:</h3>
+<span style="font-weight: bold;">1) E-notation script for automatically fixing models</span><br />
+<ul>
+    <li>Catherine, Alan and Randall had an impromptu meeting about this during the week. Alan said that as JSim (and, most likely, other CellML tools) does not support the correct MathML e-notation, batch fixing all the repository models would break them all in JSim. </li>
+    <li>Randall said that even if the e-notation is fixed, the models will still need to be re-validated and fixed by hand anyway.</li>
+    <li>Poul favours an automatic expansion of e-notation (1E10 to 10000000000) to make the repository models valid while maintaining compatibility.</li>
+    <li>Alan said that we will have to contact all tool developers and tell them about the correct MathML e-notation.</li>
+    <li>It was agreed that the bulk fix should be performed using a script, after having contacted tool developers.&nbsp; Developers will be given a date at which the bulk fix will be applied, by which time their tools should be compliant.</li>
+</ul>
+<br /><span style="font-weight: bold;">2) IUPS flights etc.</span><br />
+<ul>
+    <li>James said that Nirosha had found some cheap flights which had to be decided upon by the end of the day. This was to be discussed with the appropriate parties after the meeting.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) PMR2 update</span><br />
+<ul>
+    <li>Tommy had made bug fixes, and given Mike&nbsp; and Alan a demo.</li>
+    <li>Mike has tried PMR2, and it all seems to be working fine.&nbsp; Mike is keen to start using it, and wants to use PMR2 for a paper rather than PMR1; he asked when PMR2 is going to be deployed?</li>
+    <li>Tommy said that he can probably stage it within 2 weeks.</li>
+    <li>Randall said that a decision is required on how to handle citation metadata editing before PMR2 is deployed.</li>
+    <li>Andrew suggested that metadata editing is probably best handled by OpenCell.</li>
+    <li>There was an extensive discussion about how to implement citation metadata editing.</li>
+    <li>James asked if he could have a version of the PMR1 metadata editor running until there is another option.</li>
+    <li>Tommy would prefer to implement a standalone tool version of the PMR1 editor.</li>
+    <li>Tommy would like to strip out the BQS and have Dublin Core only.</li>
+    <li>It was agreed that we not make metadata editing a blocker of PMR2, and agree to edit metadata on people's behalf [as part of the curation process].&nbsp; James is happy to edit people's metadata.<br /></li>
+</ul>
+<br /><span style="font-weight: bold;">4) Website redesign - update</span><br />
+<ul>
+    <li>Tommy reported that Gareth is still working on the templates.</li>
+    <li>Randall asked about decoupling the website redesign and PMR2 - Tommy said this would be too much extra work.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1)</span> Randall and Poul to talk to Gareth, then talk to Mike to tell him when PMR2 v0.1 is likely to be deployed as per Mikes question under agenda item 3.<br />
+<ul> </ul>
+    <br /><span style="font-weight: bold;">5) CellML Specs - update</span><br />
+    <ul>
+        <li>James will be spending more time on curation, reducing his time spent working on specs.</li>
+        <li>Poul said that at the workshop a commitment was made to making the new metadata spec in line with MIRIAM.</li>
+        <li>Andrew has sent an email about a functional programming language as an approach to the future of CellML.</li>
+    </ul>
+    <span style="font-weight: bold;">Action item 2)</span> Andrew to create a tracker item about functional programming proposal for CellML.<br /><br /><span style="font-weight: bold;">6) CellML API - update</span><br />
+    <ul>
+        <li>Randall talked about trying removing fixnans from the CCGS Levmar solver.</li>
+    </ul>
+    <br /><span style="font-weight: bold;">7) OpenCell development - update</span><br />
+    <ul>
+        <li>Randall said that we might want to organize a fixed frequency of building snapshots while Justin is away.</li>
+        <li>Andrew said that he would build snapshots on request, for example if someone wants to test/use new features.</li>
+        <li>Andrew has been working on changes that make it easier to change the tree view; eg. adding new nodes, or provide view filtering.</li>
+        <li>Randall asked about a way to serialize simulation metadata to SED-ML.</li>
+        <li>Poul said that we need to ensure that SED-ML meets our simulation metadata requirements.</li>
+        <li>Randall commented that we will still need our simulation metadata for non-time-based models.</li>
+        <li>Randall suggested that we target OpenCell 0.8 for the earliest implementation of SED-ML.</li>
+        <li>Alan suggested that Andrew and Andre might be the best people to stay in touch with the SED-ML development process.</li>
+        <li>Randall said that we should use their tracker and mailing lists to keep up to date with SED-ML development.</li>
+    </ul>
+    <br /><span style="font-weight: bold;">8) Repository contributions - update</span><br />
+    <ul>
+        <li>Catherine has been working on updating the conference website and writing other documents. Will aim to commit 50% of her time in the future to curation, as will James.</li>
+        <li>James wants to talk about the curation tasks best done during the PMR to PMR2 migration process. This might be at the next meeting.</li>
+        <li>
+        <p wrap="">Randall mentioned the euHeart report that he has drafted and circulated among interested parties. Peter is currently reviewing it.</p>
+        </li>
+    </ul>
+    <br /><span style="font-weight: bold;">9) Additional items</span><br />
+    <ul>
+        <li>Andrew asked if anyone had an objection to clearing David Cumin's moderation flag on the mailing list.&nbsp; No one had any objection.</li>
+    </ul>
+    <span style="font-weight: bold;">Action item 3)</span> Andrew to create a tracker item about mailing list purposes and number of lists.

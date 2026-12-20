@@ -1,0 +1,533 @@
+---
+title: "Mapping"
+description: "A mapping between CellML 1.1 and a draft of CellML 1.2"
+date: "2008-02-13T11:47:39+13:00"
+lastmod: "2008-02-21T11:30:52+13:00"
+url: "/Members/miller/mapping-1-1-to-draft-1.2/mapping/"
+weight: 2
+ploneType: "Document"
+plonePath: "/Members/miller/mapping-1-1-to-draft-1.2/mapping"
+---
+<h2>Abstract</h2>
+This document is a mapping between a draft version of CellML 1.2. It is fixed for a particular early unofficial draft of CellML 1.2, without any of the major proposals for CellML 1.2 included (so in other words, a specification which is, more or less, a trimmed down version of CellML 1.1 using slightly more formal language). The intention is that this document will make it easier for the CellML community to comment on and make proposals for CellML 1.2.<br /><br />
+<h2>Using this document</h2>
+This document should be read alongside the <a href="../../../../specifications/cellml_1.1/">CellML 1.1 specification</a> and the unofficial draft of the CellML 1.2 Specification available from git as git://repo.or.cz/srv/git/cellml-draft-miller.git commit 160f7655dc73aa90ca7306117560597a78b9797a. For your convenience, <a href="../toplevel.xhtml">a rendered version of this specification is available online</a>. Care should be taken when using this document alongside different drafts, as online minor changes may result in complete renumbering of the specification. Instead, it is recommended that you identify the text from the above draft, and identify the same text in the draft you are interested in.<br /><br />This document is written as a mapping table listing the section in CellML 1.1, the section in the CellML 1.2 unofficial draft above, along with any comments comments. In many cases, text in CellML 1.1 is not normative (is an example, or is redundant explanatory text, and so it will not have a corresponding entry in the CellML 1.2. These entries are identified using the comment &quot;I&quot;, which means that the corresponding text is considered purely informative.<br /><br /><br />
+<table cellspacing="1" cellpadding="1" border="1" align="" style="width: 610px; height: 1006px;" summary="">
+    <tbody>
+        <tr>
+            <td>CellML 1.1</td>
+            <td>CellML 1.2</td>
+            <td>Comments</td>
+        </tr>
+        <tr>
+            <td>Abstract</td>
+            <td>Abstract</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>1.1</td>
+            <td>-</td>
+            <td>I</td>
+        </tr>
+        <tr>
+            <td>1.1.1</td>
+            <td>-</td>
+            <td>I</td>
+        </tr>
+        <tr>
+            <td>1.1.2</td>
+            <td>2.1.1</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>1.1.3</td>
+            <td>1</td>
+            <td>Terminology has changed a fair bit.</td>
+        </tr>
+        <tr>
+            <td>1.2</td>
+            <td>-</td>
+            <td>I</td>
+        </tr>
+        <tr>
+            <td>2.1</td>
+            <td>-</td>
+            <td>I</td>
+        </tr>
+        <tr>
+            <td>2.2.1</td>
+            <td>3.1</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>2.2.2</td>
+            <td>2.4</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>2.2.3</td>
+            <td>2.5</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>2.3</td>
+            <td>-</td>
+            <td>I</td>
+        </tr>
+        <tr>
+            <td>2.4.1</td>
+            <td>3.1</td>
+            <td>2.4.1 contradicts itself, the interpretation in the text is preferred over the EBNF one</td>
+        </tr>
+        <tr>
+            <td>2.4.2</td>
+            <td>2.4.1</td>
+            <td>However, attribute information items with no namespace prefix are no longer placed into the namespace of the parent element, as this doesn't respect the layered approach of building CellML on top of XML.</td>
+        </tr>
+        <tr>
+            <td>2.4.3</td>
+            <td>2.5</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>2.4.4</td>
+            <td>2.4.2</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>2.5.1</td>
+            <td>3.1</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>2.5.2</td>
+            <td>-</td>
+            <td>Attribute information items with no namespace prefix are no longer placed into the namespace of the parent element, as this doesn't respect the layered approach of building CellML on top of XML.</td>
+        </tr>
+        <tr>
+            <td>2.5.3</td>
+            <td>2.5.3</td>
+            <td>There is no suggestion that software should alert the user to extension elements they don't recognise, but software is required to ignore extension elements they don't recognise.</td>
+        </tr>
+        <tr>
+            <td>3.1</td>
+            <td>-</td>
+            <td>I</td>
+        </tr>
+        <tr>
+            <td>3.2.1</td>
+            <td>4.2</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.2.2</td>
+            <td>5.1</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.2.3</td>
+            <td>6.1</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.2.4</td>
+            <td>7.1, 8, 9</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.4.1</td>
+            <td>4.2</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.4.2.1</td>
+            <td>5.1.2</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.4.2.2</td>
+            <td>5.1.1</td>
+            <td>In the draft, components also cannot have the same name as any import component.</td>
+        </tr>
+        <tr>
+            <td>3.4.2.3</td>
+            <td>14.1.2</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.4.2.4</td>
+            <td>-</td>
+            <td>Unnecessary, 1.2 treats import components as different types of element to normal components, and 14.1.2 relates exclusively to import components.</td>
+        </tr>
+        <tr>
+            <td>3.4.3</td>
+            <td>6.1</td>
+            <td>It is unnecessary to explicitly mention RDF due to 2.8</td>
+        </tr>
+        <tr>
+            <td>3.4.4</td>
+            <td>7.1</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>&nbsp;3.4.5</td>
+            <td>8.1 <br /></td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.4.6.1-3 <br /></td>
+            <td>9.1 <br /></td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.4.6.4 <br /></td>
+            <td>18.4.11<br /></td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3.5.1</td>
+            <td>18.10.4 <br /></td>
+            <td>Performing units conversions at connections is mandatory in the draft <br /></td>
+        </tr>
+        <tr>
+            <td>4.1 <br /></td>
+            <td>- <br /></td>
+            <td>I <br /></td>
+        </tr>
+        <tr>
+            <td>4.2.1 <br /></td>
+            <td>2.4.5</td>
+            <td>Mostly I <br /></td>
+        </tr>
+        <tr>
+            <td>4.2.2</td>
+            <td>5.1.2.b<br /></td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>4.2.3</td>
+            <td>- <br /></td>
+            <td>The draft has no concept of a CellML Subset <br /></td>
+        </tr>
+        <tr>
+            <td>4.2.4 <br /></td>
+            <td>18.10.1 <br /></td>
+            <td>The draft makes it clear the CellML is declarative, rather than saying how not to solve it <br /></td>
+        </tr>
+        <tr>
+            <td>&nbsp;4.2.5</td>
+            <td>18.10.1 <br /></td>
+            <td>Partly I<br /></td>
+        </tr>
+        <tr>
+            <td>4.2.6 <br /></td>
+            <td>18.7, 18.10.5 <br /></td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>4.2.7</td>
+            <td>- <br /></td>
+            <td>I - The draft does not speculate about the inclusion of scripts. <br /></td>
+        </tr>
+        <tr>
+            <td>4.3</td>
+            <td>-<br /></td>
+            <td>I</td>
+        </tr>
+        <tr>
+            <td>4.4.1</td>
+            <td>5.1.2.b<br /></td>
+            <td>No reaction roles in the draft <br /></td>
+        </tr>
+        <tr>
+            <td>4.4.2</td>
+            <td>18.10.3 <br /></td>
+            <td>Partly I <br /></td>
+        </tr>
+        <tr>
+            <td>4.4.3 <br /></td>
+            <td>18.10.5 <br /></td>
+            <td>&nbsp;Units attributes can also refer to imported units in the draft.<br /></td>
+        </tr>
+        <tr>
+            <td>4.4.4</td>
+            <td>- <br /></td>
+            <td>The concept of modifying variables is poorly conceived in a declarative language. <br /></td>
+        </tr>
+        <tr>
+            <td>4.5.1 <br /></td>
+            <td>18.10.1 <br /></td>
+            <td>&nbsp;The draft makes it clear the CellML is declarative, rather than saying how not to solve it </td>
+        </tr>
+        <tr>
+            <td>4.5.2</td>
+            <td>18.10.3 <br /></td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">4.5.3</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I; This is repeating part of the MathML Specification</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.1</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.2.1</td>
+            <td style="vertical-align: top;">18.5.4.d</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.2.2</td>
+            <td style="vertical-align: top;">18.5-18.6</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.2.3</td>
+            <td style="vertical-align: top;">18.6.2</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.2.4</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.2.5</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.2.6</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.2.7</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.3</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.1.1</td>
+            <td style="vertical-align: top;">15.1, 16.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.1.2</td>
+            <td style="vertical-align: top;">15.1.1, 16.1.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.1.3-4</td>
+            <td style="vertical-align: top;">16.1.2</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.2</td>
+            <td style="vertical-align: top;">15.1.2</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.3.1</td>
+            <td style="vertical-align: top;">17.1.2</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.3.2</td>
+            <td style="vertical-align: top;">17.1.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.3.3</td>
+            <td style="vertical-align: top;">17.1.2.a</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.3.4</td>
+            <td style="vertical-align: top;">17.1.2.d</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.3.5</td>
+            <td style="vertical-align: top;">17.1.2.c</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.4.3.6-7</td>
+            <td style="vertical-align: top;">17.1.2.b</td>
+            <td style="vertical-align: top;">In the draft, numbers are compared by what they represent and not the underlying string</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.5.1</td>
+            <td style="vertical-align: top;">18.5</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">5.5.2</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I (not needed to define CellML itself)</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.1</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.2.1</td>
+            <td style="vertical-align: top;">10.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.2.2</td>
+            <td style="vertical-align: top;">18.4.7-8</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.2.3</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">Containment is allowed as a relationship type but not defined in this draft version - whether to keep containment at all needs further discussion</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.2.4</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">Not included as a consequence of the above</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.2.5</td>
+            <td style="vertical-align: top;">18.3</td>
+            <td style="vertical-align: top;">name not defined for now - there is a proposal to only support encapsulation grouping</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.3</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.4.1</td>
+            <td style="vertical-align: top;">10.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.4.2</td>
+            <td style="vertical-align: top;">12.1</td>
+            <td style="vertical-align: top;">Name attribute not currently defined in draft</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.4.3</td>
+            <td style="vertical-align: top;">11.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">6.5.1-3</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">These are constraints on user-defined groups, for which there is a proposal to drop</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">7</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">Reactions are not defined in the draft specification</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">8</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">Mostly I; RDF is allowed due to 2.8, but the interpretation is not defined in the core specification</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">8.5.1</td>
+            <td style="vertical-align: top;">2.6.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">9.1</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">9.2</td>
+            <td style="vertical-align: top;">13.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">9.3</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">9.4.1</td>
+            <td style="vertical-align: top;">13.1</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">9.5.1</td>
+            <td style="vertical-align: top;">18.9.1</td>
+            <td style="vertical-align: top;">Note that models, not units, become a new instance in the draft</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">9.5.2</td>
+            <td style="vertical-align: top;">18.9.1-2</td>
+            <td style="vertical-align: top;">Note that models, not components, become a new instance in the draft</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">A</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">B</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">Scripting not defined in the draft</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">C.1</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">C.2.1</td>
+            <td style="vertical-align: top;">18.6.1-2</td>
+            <td style="vertical-align: top;">The draft achieves the same effect as C.2.1 by distinguishing units elements from units</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">C.2.2</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">Definition not used directly in the draft</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">C.3.1,C.3.4</td>
+            <td style="vertical-align: top;">18.6.3</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">C.3.2-3</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">This could be specified in a secondary specification</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">C.3.5</td>
+            <td style="vertical-align: top;">18.10.4</td>
+            <td style="vertical-align: top;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">C.3.6</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">C.4</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;">D</td>
+            <td style="vertical-align: top;">-</td>
+            <td style="vertical-align: top;">I</td>
+        </tr>
+    </tbody>
+</table>

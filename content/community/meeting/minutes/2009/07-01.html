@@ -1,0 +1,116 @@
+---
+title: "ABI CellML Meeting minutes 2009-07-01"
+date: "2009-07-07T07:48:20+12:00"
+lastmod: "2009-07-07T07:48:20+12:00"
+url: "/community/meeting/minutes/2009/07.01/"
+weight: 25
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/07.01"
+---
+<p>Present: Dougal Cowan, Amir <span class="text">Shirkhani, David &quot;Andre&quot; Nickerson, Tommy Yu, Justin Marsh, Randall Britten, Catherine Lloyd, David Szekely, James Lawson</span></p>
+<p><span class="text">Apologies: Peter Hunter, Poul Nielsen</span></p>
+<h4><span class="text"><span style="font-weight: bold;">Last week's action items:</span></span></h4>
+<br /><span style="font-weight: bold;">1) </span>Tommy to make a list of models that lack &quot;keyword&quot; metadata.
+<ul>
+    <li>Tommy has not yet created the list of models that lack &quot;keyword&quot;. <span style="font-weight: bold;">Action item 1)</span></li>
+</ul>
+<span style="font-weight: bold;">2)</span> Tommy to arrange a meeting on Friday or Monday to discuss PMR2 plans.<br />
+<ul>
+    <li>Done.</li>
+</ul>
+<span style="font-weight: bold;">3)</span> James to create a session file for the Li, Smith, 2009 model.
+<ul>
+    <li>Not done - a new diagram might be created. James still has doubts as to the usefulness of session files due to the volatility of the OpenCell UI.</li>
+</ul>
+<span style="font-weight: bold;">4)</span> James to send an email requesting comments and feedback about the new site.<br />
+<ul>
+    <li>Done. There has been some positive and useful feedback.</li>
+</ul>
+<br />
+<h3>This week's agenda:</h3>
+<br /><span style="font-weight: bold;">1) IUPS preparation</span><br />
+<ul>
+    <li>A breakaway meeting has been called for this item.</li>
+</ul>
+<span style="font-weight: bold;">2) CellML converters<br /></span>
+<ul>
+    <li>Catherine wants to be updated on the progress of any of the converters - MATLAB - CellML.</li>
+    <li>Martin Fink has a converter tool, but it requires hand-editing of the output. It takes two steps, MATLAB to COR text, then COR to CellML. This process takes about 90 minutes of work, and only Martin and Alan can do it at the moment.</li>
+    <li>Catherine asked if it is possible to create an interface for this tool.</li>
+    <li>Randall reported that OpenCell now has a text editor area for entering equations that can take multiple line input.</li>
+    <li>Randall asked if this could wait until December, when a summer student could be assigned to do it.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2)</span> Randall to get the MATLAB converter onto the summer student list.<br />
+<ul>
+    <li>Catherine asked if any progress has been made on the SBML&lt;-&gt;CellML converters.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) VPH WP3 deliverable 3.5<br /></span>
+<ul>
+    <li>Catherine sent the VPH report to Sharon on Monday, and has not yet heard back.</li>
+    <li>Randall asked whether there should be anything about the Java API in the report.</li>
+    <li>Catherine said that Peter is happy with the report. She asked if everyone is happy to cut and paste the material into the deliverables report for the first iteration.</li>
+    <li>There was a discussion about what the &quot;deliverables&quot; are.</li>
+    <li>Randall will look at the deliverables list for context.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) PMR2 update</span><br />
+<ul>
+    <li>Tommy has been working on getting Mercurial updated to the latest version, and has written some tests that were missed from 0.1.</li>
+    <li>Randall suggested a follow-up meeting on PMR2 at 2pm.</li>
+    <li>Randall reported on Alan Garny's interface tracker items, which we will try to address for 0.2.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) Repository contributions - update</span><br />
+<ul>
+    <li>James has put about half the CellML 1.1 models from the old repository up, has uploaded a couple of new models, and has been continuing with the mass curation.</li>
+    <li>Catherine has been doing lots of translation.</li>
+    <li>Randall asked if the RSS feeds are working; James reported that they are, but is unsure whether exposure changes will appear in the feed.</li>
+    <li>James says that workspaces don't come up in the RSS feed, only exposures.</li>
+    <li>James can no longer find the &quot;pending review&quot; list - Tommy says that he has blocked the portlet, but will put it back.</li>
+    <li>There was a discussion about version control and reversion.</li>
+    <li>There was a discussion about scripting the e-notation changes for James' mass curation effort.</li>
+    <li>David reported that the Ten Tusscher model is wrong - the gas constant is out by a factor of 1000. This is apparently well known. Randall said that the Ten Tusscher C code has the same error.</li>
+    <li>Catherine suggested contacting the authors to sort this out.</li>
+    <li>There was a discussion of David's particular problem with the Ten Tusscher model.</li>
+    <li>Randall raised the issue of capitalization of the Ten Tusscher model - different conventions for different places causing problems for PMR2.</li>
+    <li>There was a discussion of searches on PMR2 - workspaces vs exposures.</li>
+    <li>James suggested removing the relevance measure from the results listing, as it is often wrong.</li>
+    <li>Tommy said that search listing changes are part of the theme product - this raises the issue of whether we want to keep the theme identical across cellml.org and models.cellml.org.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) Website</span><br />
+<ul>
+    <li>James reported that the website group had a meeting yesterday, going through the content and identifying changes that need to be made. Another similar meeting will be held this week.</li>
+    <li>Catherine asked who is contacting ITS.</li>
+</ul>
+<p wrap=""><span style="font-weight: bold;">Action Item 3)</span> Randall agreed to do this since Poul is away.</p>
+<ul>
+    <li>Catherine reported that Peter and Poul are very keen to have the website up by IUPS.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) OpenCell development - update</span><br />
+<ul>
+    <li>Justin reported that tracker items <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=345">345</a> and <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1767">1767</a> have been closed. Imported and encapsulated component hierarchies are shown correctly.</li>
+    <li>Andrew will review the design of this solution.</li>
+    <li>Randall asked if there is something we can do in the interim (while Andrew is working on the build system) to get some snapshots built. There was a discussion of how to get some new snapshots on the 3 platforms.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) CellML API - update</span><br />
+<ul>
+    <li>Andrew has buildbot working for Linux &amp; Mac - Windows still has issues (?).</li>
+    <li>Andrew is documenting everything that is required for Win32 builds. Windows currently has GSL disabled (which has no consequences for OpenCell users).</li>
+    <li>Randall reported that Amir is here to work on the Python wrappers.</li>
+    <li>Amir has read all the documents, and has run into some problems on Linux.</li>
+    <li>Randall said that Amir &amp; Andrew should discuss these issues after the meeting.</li>
+    <li>Randall reported that Morgan is still waiting on Andrew for the Java bindings.</li>
+    <li>There was a discussion of the Java changes Andrew could make to fix Morgan's problem. Randall said that Andrew should interrupt his build environment work to get this Java problem sorted for Morgan.</li>
+</ul>
+<br /><span style="font-weight: bold;">9) CellML Specs - update</span><br />
+<ul>
+    <li>
+    <p wrap="">Randall said that there was a meeting on Friday. It was agreed that the next step is to take the proposal for expressing reset rules and create an example, and a proof-of-concept implementation in the CellML-API's CCGS for handling it. The proposal is to use a piecewise statement as the top-level math element when a condition determines which equation applies.  This proposal does not require modification to the CellML 1.1 specification.</p>
+    </li>
+    <li>It has been decided to hold off on spec breakaways for one or two weeks (in favour of IUPS prep meetings).</li>
+    <li>Catherine asked what decision has been made about graphing and simulation metadata.</li>
+    <li>Andre proposed we drop our metadata in favour of SED-ML; see if we can use SED-ML, and if not then return to our own metadata.</li>
+</ul>
+<br /><span style="font-weight: bold;">10) Additional items</span><br />
+<ul>
+    <li>Catherine reported that Sarala's second paper was published today.</li>
+    <li>There was discussion about the timing of consumption of logo-cake.</li>
+</ul>

@@ -1,0 +1,83 @@
+---
+title: "ABI Meeting minutes 2009-02-25"
+date: "2009-03-11T11:04:01+13:00"
+lastmod: "2009-03-11T11:04:01+13:00"
+url: "/community/meeting/minutes/2009/02.25/"
+weight: 8
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/02.25"
+---
+Present: James Lawson, Catherine Lloyd, Dougal Cowan, Andrew Miller, Michael Backhaus, Adam Reeve, Randall Britten, Justin Marsh, Peter Hunter.<br />Apologies: Mike Cooling, Jonna Terkildsen, Poul Nielsen.<br /><br />
+<h3>This week's agenda:</h3>
+<span style="font-weight: bold;">1) CellML community administration</span><br />
+<ul>
+    <li>James had nothing to report on this item.</li>
+</ul>
+<br /><span style="font-weight: bold;">2) PCEnv/COR name</span><br />
+<ul>
+    <li>Catherine reported that Peter Hunter has talked to Alan Garny and Peter Kohl, and that OpenCell will be the new name.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) Can everyone please confirm they are happy with the programme for day 1 of the workshop</span><br />
+<ul>
+    <li>http://www.cellml.org/workshop/workshop2009/detailed-programme</li>
+    <li>Catherine reported that the programmes for days 1 &amp; 2 are up online, and that day 3 is planned.</li>
+    <li>James asked what input is wanted on the programme.</li>
+    <li>Catherine said that she will take silence as indicating no objections.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) Who has had an abstract accepted for IUPS?</span><br />
+<ul>
+    <li>Abstracts have been accepted for everyone. Jonna, Catherine and Mike also have funding.</li>
+    <li>Peter said that ABI will cover those who did not receive funding. Also, PhD students may have money available in their Press Account for this purpose.&nbsp; Registration closes 17th April.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) Kidney model in CellML 1.2 - Consensus? Should we continue to code this up?</span><br />
+<ul>
+    <li>Andrew Miller sent an email to the team list that has become a discussion on the goals and principles of CellML.</li>
+    <li>There was a discussion on the usage and purpose of the different mailing lists.</li>
+    <li>Randall said that a meeting should be scheduled with Peter and Poul present to discuss the specific issues.</li>
+    <li>Peter thinks that we will have to support this kind of model (Markov style approaches) and suggested deferring the discussion.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) PMR2 update<br /></span>
+<ul>
+    <li>Tommy has mostly finished the PMR to PMR2 exporter.</li>
+    <li>James has looked at the exported models on the staging server.</li>
+    <li>Tommy reported that the exporter requires more fine tuning.</li>
+    <li>Catherine asked if there is going to be a web interface yet - Tommy reported that there will only be uploading via Mercurial for the time being.</li>
+    <li>Catherine asked how we are going to edit metadata in PMR2.</li>
+    <li>Tommy said that metadata editing will eventually be part of the sandbox.</li>
+    <li>Andrew asked if we should make metadata editing a priority for PCEnv.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1.) </span>James to try out XML Spy as a metadata editor.<br /><br /><span style="font-weight: bold;">7) PCEnv development - update<br /></span>
+<ul>
+    <li>Justin reported that PCEnv has branched for 0.6 - a first release candidate is available.</li>
+    <li>There was a discussion of remaining interface bugs, some of them long-standing.&nbsp; Peter commented that it is common to include a known bugs section in the docs, and suggested we did this.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2.)</span> Dougal to add a known bugs section to the documentation.<br />
+<ul>
+    <li>Andrew has been having a look at the editors; XML and COR.</li>
+    <li>Andrew has looked at scintilla, and can't see any advantages over mozilla.&nbsp; He is creating native code for syntax highlighting, and said it may be possible to take code from somewhere else for other editor functions (search &amp; replace, undo etc).</li>
+</ul>
+<br /><span style="font-weight: bold;">8) CellML API - update</span><br />
+<ul>
+    <li>Adam has been testing IDA with C - requires initial conditions for rates.</li>
+    <li>Randall has been using IDA through MATLAB for the Saucerman model.</li>
+    <li>Justin fixed a minor problem with the Validation service; he mentioned that it was showing up on Windows only as gcc was more lenient than MSVC with some iterator operations. Andrew mentioned that we could probably use a flag in gcc builds to disable this behaviour, so that in future we could use valgrind and gdb to diagnose this kind of problem.</li>
+</ul>
+<br /><span style="font-weight: bold;">9) Website redesign - update</span><br />
+<ul>
+    <li>Catherine reported that much of the content has now been migrated, and that Gareth is working on the template.</li>
+    <li>Gareth wants to speak with Justin and Andrew about the specifics of the tools and specification sections.</li>
+</ul>
+<br /><span style="font-weight: bold;">10) Repository contributions - update</span><br />
+<ul>
+    <li>Catherine reported that Jeelean finished yesterday and has completed a good number of cell cycle models.&nbsp; She highlighted Jeelean's preferences of COR for editing and PCEnv for simulation.</li>
+    <li>Peter thought that this could be a good thing to identify for Alan to work on - COR language support in PCEnv.</li>
+</ul>
+<br /><span style="font-weight: bold;">11) CellML Specs - update</span><br />
+<ul>
+    <li>James has put the 1.0 draft metadata spec up on git - he wants to get input from original authors about whether it's OK to finalize it.</li>
+    <li>Randall thinks input from original authors is not required.</li>
+    <li>Peter said to go ahead without contacting authors.</li>
+    <li>James is working on 1.1; needs to create a new repository.&nbsp; James has also written an &quot;introduction to metadata&quot; for the summer school.</li>
+    <li>Andrew sent out a definition of a type to represent a complex number in CellML (lambda type calculus).</li>
+    <li>Randall suggested Andrew send out a more succinct version of the example, possibly a rendered version of the XML.</li>
+</ul>

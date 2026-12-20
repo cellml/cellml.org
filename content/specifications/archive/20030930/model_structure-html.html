@@ -1,0 +1,391 @@
+---
+title: "model_structure.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:29:53+13:00"
+url: "/specifications/archive/20030930/model_structure.html"
+weight: 22
+ploneType: "Document"
+plonePath: "/specifications/archive/20030930/model_structure.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;2003/09/30</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20030930/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<span class="activePage">Model&nbsp;Structure</span><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/mathematics.html" class="subMenu">Mathematics</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/units.html" class="subMenu">Units</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/grouping.html" class="subMenu">Grouping</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/import_model.html" class="subMenu">Importing&nbsp;Models</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/appendices.html" class="subMenu">Appendices</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/metadata/index.html" class="mainMenu">Metadata&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification</a></h1><h1>Draft  &#8212;  30 September 2003</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20030930/model_structure.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_model_structure">3&nbsp;&nbsp;Model Structure</a></h2></p>
+<p><h3><a name="sec_structure_introduction">3.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+Any model can be described as a network of connections between self-contained components. A component is a functional unit that may correspond to a physical compartment, event, or species or may be just a convenient modelling abstraction. A component contains variables and mathematical relationships that manipulate those variables. Connections exchange information between components. A connection contains mappings between variables in two components, allowing the value of a variable in one component to be passed to a variable in the other component.
+</p></p>
+<p><h3><a name="sec_structure_basic_structure">3.2&nbsp;&nbsp;Basic Structure</a></h3></p>
+<p><h4><a name="sec_structure_model_element">3.2.1&nbsp;&nbsp;Definition of a model</a></h4></p>
+<p><p class="text">
+A model is declared in CellML with a <code class="xe">&lt;model&gt;</code> element. This is the usual root element for a CellML document. The recommended best practice for specifying namespaces in a CellML document is described in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_fundamentals_namespaces">Section 2.2.2</a>.
+</p></p>
+<p><p class="text">
+The <code class="xe">&lt;model&gt;</code> element has a <code class="xa">name</code> attribute that allows the model to be unambiguously referenced.  A <code class="xe">&lt;model&gt;</code> element may contain any number of the elements in the following list in any order. However, the recommended best practice is for elements placed within the <code class="xe">&lt;model&gt;</code> element to appear in the order given in the following list. This allows people to quickly find certain kinds of information within a CellML document.
+</p></p>
+<p><ul><li>
+<code class="xe">&lt;import&gt;</code>  &#8212;  A modeller may import parts of another valid CellML model, as described in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_import_model">Section 9</a>.
+</li><li>
+<code class="xe">&lt;units&gt;</code>  &#8212;  A modeller can declare a set of units to use in the model, as described in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_units">Section 5</a>.
+</li><li>
+<code class="xe">&lt;component&gt;</code>  &#8212;  Components are the smallest functional units in a model. Each component may contain variables that represent the key properties of the component and/or mathematics that describe the behaviour of the portion of the system represented by that component.
+</li><li>
+<code class="xe">&lt;group&gt;</code>  &#8212;  Groups allow the modeller to define logical and physical relationships between components. Groups are defined using the <code class="xe">&lt;group&gt;</code> element, as discussed in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_grouping">Section 6</a>.
+</li><li>
+<code class="xe">&lt;connection&gt;</code>  &#8212;  Connections are used to connect components to each other and to map variables in one component to variables in another. Connections are defined using the <code class="xe">&lt;connection&gt;</code> element, as discussed in <a href="#sec_structure_connection_element">Section 3.2.4</a>.
+</li></ul></p>
+<p><p class="text">
+The <code class="xe">&lt;model&gt;</code> element (and indeed any of the elements in a CellML document) may define metadata to provide context for that object. This metadata might include documentation, citations from literature, or a modification history for the current CellML object. Adding metadata to a CellML document is discussed in detail in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_metadata">Section 8</a>.
+</p></p>
+<p><h4><a name="sec_structure_component_element">3.2.2&nbsp;&nbsp;Definition of components</a></h4></p>
+<p><p class="text">
+Constructing a model from multiple components encourages the reuse of components. For instance, an electrophysiological model of a cell might be organised into components that represent various ion channels. All of the mathematics that describe the behaviour of the L-type calcium channel would be defined in a single component representing this particular ion channel. If a modeller wished to reuse the portion of the model representing the L-type calcium channel in another model, he or she would only need to import this component into a second model.  See <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_import_model">Section 9</a> for more information on the import feature.
+</p></p>
+<p><p class="text">
+A <code class="xe">&lt;component&gt;</code> element is used to declare a CellML component. It must only be used inside a <code class="xe">&lt;model&gt;</code> element or an <code class="xe">&lt;import&gt;</code> element. </p></p>
+<p><p class="text">
+A CellML <code class="xe">&lt;model&gt;</code> may contain any number of <code class="xe">&lt;component&gt;</code> elements. Each <code class="xe">&lt;component&gt;</code> must have a <code class="xa">name</code> attribute, the value of which is a unique identifier for the component amongst all other components within the current model. The value of the <code class="xa">name</code> attribute is used to reference the component in other parts of the model, such as in connections and groups. If a component is being declared in an <code class="xe">&lt;import&gt;</code> element, the <code class="xe">&lt;component&gt;</code> element must also have a <code class="xa">component_ref</code> attribute.  The <code class="xa">component_ref</code> attribute is explained in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_import_model">Section 9</a>.
+</p></p>
+<p><p class="text">
+A <code class="xe">&lt;component&gt;</code> may contain any of the elements in the following list in any order. Again, recommended best practice is for elements placed within the <code class="xe">&lt;component&gt;</code> element to appear in the order given in the following list.
+</p></p>
+<p><ul><li>
+<code class="xe">&lt;units&gt;</code>  &#8212;  A modeller can define a set of units to use within the component, as described in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_units">Section 5</a>.
+</li><li>
+<code class="xe">&lt;variable&gt;</code>  &#8212;  A component may contain any number of <code class="xe">&lt;variable&gt;</code> elements, which define variables that may be mathematically related in the equation blocks contained in the component. Variables are discussed in <a href="#sec_structure_variable_element">Section 3.2.3</a>.
+</li><li>
+<code class="xe">&lt;reaction&gt;</code>  &#8212;  A component may contain <code class="xe">&lt;reaction&gt;</code> elements, which are used to provide chemical and biochemical context for the equations describing a reaction. It is recommended that only one <code class="xe">&lt;reaction&gt;</code> element appear in any <code class="xe">&lt;component&gt;</code> element. The definition of reaction information is described in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_reactions">Section 7</a>.
+</li><li>
+<code class="xe">&lt;mathml:math&gt;</code>  &#8212;  A component may contain a set of mathematical relationships between the variables declared in this component. These equations are marked up using MathML, as discussed in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_mathematics">Section 4</a>. The <code class="xns">mathml</code> prefix is used to indicate that the <code class="xe">&lt;math&gt;</code> element is in the MathML namespace.
+</li></ul></p>
+<p><p class="text">
+A <code class="xe">&lt;component&gt;</code> element is also a sensible place to define metadata, using the syntax presented in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_metadata">Section 8</a>.
+</p></p>
+<p><p class="text">
+The definitions of two <code class="xe">&lt;component&gt;</code> elements are included in the example described in <a href="#sec_structure_examples">Section 3.3</a>.
+</p></p>
+<p><h4><a name="sec_structure_variable_element">3.2.3&nbsp;&nbsp;Definition of variables</a></h4></p>
+<p><p class="text">
+Models are usually developed to investigate the behaviour of a number of variables that have biological significance. Each variable in the model belongs to a single component, which may contain equations that modify the value of that variable. The value of a variable may be passed through connections into other components. The variable must also be declared in these components, which can then use the value of the variable in their own equations but must not modify it. 
+</p></p>
+<p><p class="text">
+The <code class="xe">&lt;variable&gt;</code> element is used to declare a CellML variable. It can only be used inside a <code class="xe">&lt;component&gt;</code> element. Variables must define a <code class="xa">name</code> attribute, the value of which must be unique across all variables in the current component. The name of a variable is used when referencing variables inside connections (see <a href="#sec_structure_connection_element">Section 3.2.4</a>) and reactions (see <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_reactions">Section 7</a>). All variables must also define a <code class="xa">units</code> attribute. The value of this attribute must correspond to one of the keywords in the CellML units dictionary or the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;units&gt;</code> element defined within the current component or model, as described in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_units">Section 5</a>.  
+</p></p>
+<p><p class="text">
+A <code class="xe">&lt;variable&gt;</code> element may also have the following attributes:
+</p></p>
+<p><ul><li>
+<code class="xa">initial_value</code>  &#8212;  This attribute provides a convenient means for specifying the value of a scalar real variable when all independent variables in the model have a value of 0.0. Independent variables are those whose values do not depend on others.
+</li><li>
+<code class="xa">public_interface</code>  &#8212;  This attribute specifies the interface exposed to components in the parent and sibling sets (see below). The public interface must have a value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, or <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>. The absence of a <code class="xa">public_interface</code> attribute implies a default value of <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>.
+</li><li>
+<code class="xa">private_interface</code>  &#8212;  This attribute specifies the interface exposed to components in the encapsulated set (see below). The private interface must have a value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, or <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>. The absence of a <code class="xa">private_interface</code> attribute implies a default value of <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>.
+</li></ul></p>
+<p><p class="text">
+The name of the <code class="xa">initial_value</code> attribute is derived from the fact that, in a model with only one independent variable, this would generally correspond to time, and so the value of the <code class="xa">initial_value</code> attribute sets the starting condition for a simulation which progressed from time equals 0.0. The value of the <code class="xa">initial_value</code> attribute may be a real number or a variable. A modeller may wish to store the initial and boundary conditions in a separate file that is imported by the current model. See <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_import_model">Section 9</a> for more information on CellML's import feature.
+</p></p>
+<p><p class="text">
+Whether or not a component may obtain the value of a variable in another component depends on the <code class="xa">public_interface</code> and <code class="xa">private_interface</code> attributes on the variable declaration and on the place of the two components in the encapsulation hierarchy. Encapsulation allows the modeller to hide a complex network of components from the rest of the model and provides a single component as an interface to the hidden network. Encapsulation effectively divides the network into layers, where connections between the layers must only be made through the interface components. 
+</p></p>
+<p><p class="text">
+The components to which any given component may connect can be divided into four distinct sets with respect to any given component (the <em>current</em> component). The set of all components immediately encapsulated by the current component is referred to as the <em>encapsulated set</em>. If the current component is encapsulated, then the encapsulating component is referred to as the <em>parent</em>, and the set of all other components encapsulated by the same parent is referred to as the <em>sibling set</em>. If the current component is not encapsulated, then it has no parent and the sibling set consists of all other components in the model that are not encapsulated. All other components, which are not available to make connections with the current component, make up the <em>hidden set</em>. The encapsulation hierarchy and its effects on variable mapping are described in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_grouping">Section 6</a>.
+</p></p>
+<p><p class="text">
+When a variable is declared with either a <code class="xa">public_interface</code> or <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>, then the value of that variable must be imported from another component. Otherwise, a variable's value must be set and modified in the current component. The variable is then said to <em>belong to</em> or be <em>owned by</em> the current component.
+</p></p>
+<p><p class="text">
+Eventually, it will be possible to specify the temporal and/or spatial variation of a variable's value using <a href="http://www.physiome.org.nz/sites/physiome/fieldml/pages/index.html">FieldML</a>.  The capability to include FieldML is still under development. At the present time, all variables must have scalar real values.
+</p></p>
+<p><h4><a name="sec_structure_connection_element">3.2.4&nbsp;&nbsp;Definition of connections</a></h4></p>
+<p><p class="text">
+Connections provide the mechanism for mapping variables declared within one component to variables in another component, allowing information to be exchanged between the various components in the network. The mapping of variables involves the transfer of a variable's value from one component to another, a process which may involve a conversion to ensure the units match. (More information on units conversion can be found in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_units">Section 5</a>.)
+</p></p>
+<p><p class="text">
+The complete set of variable mappings between any two components constitutes a connection. Only one connection may be created between any given pair of components in a model. Each connection references the two components involved in the connection, and then maps variables from each of the components together. The interface attributes of each pair of variables must be compatible  &#8212;  an <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> variable in one component's interface must map to an <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> variable in the other component's interface. The direction of each mapping is determined by the value of the <code class="xa">public_interface</code> and <code class="xa">private_interface</code> attributes on the two variables: the value is always passed from the variable with an interface value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> to the variable with an interface value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>. The value of a variable declared with an interface value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> may be passed out to any number of variables in other components declared with interface values of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>. The component to which a variable belongs is found by tracing the variable back from <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> to <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> interfaces, following the model's connections.
+</p></p>
+<p><p class="text">
+The <code class="xe">&lt;connection&gt;</code> element is used to declare a CellML connection. It can only appear inside a <code class="xe">&lt;model&gt;</code> element.
+</p></p>
+<p><p class="text">
+A <code class="xe">&lt;connection&gt;</code> element must contain exactly one <code class="xe">&lt;map_components&gt;</code> element, which is used to reference the two components involved in the connection. Each <code class="xe">&lt;map_components&gt;</code> element must define <code class="xa">component_1</code> and <code class="xa">component_2</code> attributes, the values of which are the names of the components being referenced.  The referenced components must appear as a new definition in the current <code class="xe">&lt;model&gt;</code> element or be an imported component from another model declared as a child of the <code class="xe">&lt;import&gt;</code> element.
+</p></p>
+<p><p class="text">
+A <code class="xe">&lt;connection&gt;</code> element must also contain one or more <code class="xe">&lt;map_variables&gt;</code> elements, which are used to reference the variables being mapped between the two components in the connection. Each <code class="xe">&lt;map_variables&gt;</code> element must define <code class="xa">variable_1</code> and <code class="xa">variable_2</code> attributes, the values of which are equal to the names of variables defined in the components referenced by the <code class="xa">component_1</code> and <code class="xa">component_2</code> attributes on the <code class="xe">&lt;map_components&gt;</code> element, respectively. It is not necessary for the variables that are to be mapped to each other to have the same name, although this will typically be the case.
+</p></p>
+<p><p class="text">
+The CellML example discussed in <a href="#sec_structure_examples">Section 3.3</a> demonstrates the definition of a <code class="xe">&lt;connection&gt;</code> element.
+</p></p>
+<p><h3><a name="sec_structure_examples">3.3&nbsp;&nbsp;Examples</a></h3></p>
+<p><p class="text">
+<a href="#fig_structure_example">Figure 4</a> contains a portion of the CellML description of the Hodgkin-Huxley squid axon model published in 1952. The excerpt contains the definitions of the components corresponding to the membrane and the sodium channel, and the connection between the two components. Most of the complexity from the full model definition has been left out for conciseness and clarity. This example is only used to demonstrate the standard use of the <code class="xe">&lt;component&gt;</code>, <code class="xe">&lt;variable&gt;</code>, and <code class="xe">&lt;connection&gt;</code> elements.
+</p></p>
+<p><hr /><a name="fig_structure_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;model</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">hodgkin_huxley_model_excerpt</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cellml.org/cellml/1.1#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cellml="</code><code class="xnsc">http://www.cellml.org/cellml/1.1#</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--<br />
+&nbsp;&nbsp;&nbsp;&nbsp;Units&nbsp;definitions&nbsp;which&nbsp;could&nbsp;be&nbsp;referenced&nbsp;from&nbsp;the&nbsp;&lt;variable&gt;&nbsp;elements<br />
+&nbsp;&nbsp;&nbsp;&nbsp;would&nbsp;typically&nbsp;be&nbsp;inserted&nbsp;here.&nbsp;Units&nbsp;are&nbsp;discussed&nbsp;in&nbsp;Section&nbsp;5.<br />
+&nbsp;&nbsp;--&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;the&nbsp;following&nbsp;variable&nbsp;is&nbsp;used&nbsp;in&nbsp;other&nbsp;components&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">V</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">initial_value="</code><code class="xac">-75.0</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;the&nbsp;following&nbsp;variables&nbsp;are&nbsp;imported&nbsp;from&nbsp;other&nbsp;components&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">time</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millisecond</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">i_Na</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microA_per_cm2</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">i_K</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microA_per_cm2</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">i_L</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microA_per_cm2</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;the&nbsp;following&nbsp;variable&nbsp;is&nbsp;only&nbsp;used&nbsp;internally&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">C</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">initial_value="</code><code class="xac">1.0</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microF_per_cm2</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xec">&nbsp;</code><code class="xa">id="</code><code class="xac">membrane_voltage_diff_eq</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;diff</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;bvar</code><code class="xe">&gt;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;time&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xe">&lt;/bvar&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;divide</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;minus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;plus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Na&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_K&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_L&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;C&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">sodium_channel</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;the&nbsp;following&nbsp;variables&nbsp;are&nbsp;used&nbsp;in&nbsp;other&nbsp;components&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">i_Na</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">microA_per_cm2</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;the&nbsp;following&nbsp;variables&nbsp;are&nbsp;imported&nbsp;from&nbsp;other&nbsp;components&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">time</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millisecond</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">V</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xec">&nbsp;</code><code class="xa">id="</code><code class="xac">i_Na_calculation</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Na&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...&nbsp;&nbsp;</code><code class="xc">&lt;!--&nbsp;a&nbsp;function&nbsp;of&nbsp;V&nbsp;&amp;&nbsp;time&nbsp;--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;connection</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_components</code><code class="xec">&nbsp;</code><code class="xa">component_1="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">component_2="</code><code class="xac">sodium_channel</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">V</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">V</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">i_Na</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">i_Na</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/connection&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;/model&gt;</code>
+</p>
+<p class="caption"><strong>Figure 4</strong> 
+A small portion of the CellML description of the Hodgkin-Huxley squid axon model from 1952. This excerpt contains the definition of the components corresponding to the membrane and the sodium channel, and the connection between them. Much detail has been omitted, but this example clearly demonstrates the relationship between the <code class="xe">&lt;component&gt;</code>, <code class="xe">&lt;variable&gt;</code> and <code class="xe">&lt;connection&gt;</code> elements. 
+</p><hr /></p>
+<p><p class="text">
+The <code class="xeln">membrane</code> component declares six variables, which are divided into three categories. The first variable is called <code class="xeln">V</code>, and it represents the membrane voltage in the model. It has a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, which indicates that the variable "belongs" to this component and that its value may be obtained by other components in the model via connections. It references a units definition by the name of <code class="xeln">millivolt</code> (this definition is not included here) and is given an initial value of -75.0 millivolts.
+</p></p>
+<p><p class="text">
+The subsequent four variables are <code class="xeln">time</code>, <code class="xeln">i_Na</code> (sodium current), <code class="xeln">i_K</code> (potassium current) and <code class="xeln">i_L</code> (leakage current). They are all declared with a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>, which indicates that their values are obtained from other components via connections.
+</p></p>
+<p><p class="text">
+Finally, a variable <code class="xeln">C</code> (capacitance) is declared. This <code class="xe">&lt;variable&gt;</code> element defines neither a <code class="xa">public_interface</code> or a <code class="xa">private_interface</code> attribute. Both of these attributes therefore assume the default value of <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>, which means that the variable belongs to the current component and is not visible to other components in the model.
+</p></p>
+<p><p class="text">
+After the variable declarations, a <code class="xe">&lt;math&gt;</code> element in the MathML namespace is used to define an equation relating <code class="xeln">V</code> to the other variables. Only the values of the variables belonging to a component may be mathematically modified in that component. The equation included in <a href="#fig_structure_example">Figure 4</a> is the well known differential equation from the Hodgkin Huxley model:
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_dV_dt"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_1.gif" alt="Equation: dV_dt" title="" /></td><td align="right">(1)</td></tr></table></p>
+<p><p class="text">
+The <code class="xeln">sodium_channel</code> component declares three variables, all of which represent quantities that were also declared in the membrane component. The <code class="xeln">i_Na</code> variable declared in this component has a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, indicating that the sodium current belongs to this component. The value of the sodium current is calculated in this component, although the actual math has been omitted.
+</p></p>
+<p><p class="text">
+Finally, a <code class="xe">&lt;connection&gt;</code> element references the <code class="xeln">membrane</code> and <code class="xeln">sodium_channel</code> components using a <code class="xe">&lt;map_components&gt;</code> element, and maps the <code class="xeln">V</code> and <code class="xeln">i_Na</code> variables in each component together, using two <code class="xe">&lt;map_variables&gt;</code> elements. The value of the <code class="xa">variable_1</code> attribute on each <code class="xe">&lt;map_variables&gt;</code> element references the corresponding variable in the <code class="xeln">membrane</code> component, since this is the component referenced by the <code class="xa">component_1</code> attribute on the <code class="xe">&lt;map_components&gt;</code> element. Similarly, the values of the <code class="xa">variable_2</code> attributes reference variables in the <code class="xeln">sodium_channel</code> component.
+</p></p>
+<p><h3><a name="sec_structure_document_rules">3.4&nbsp;&nbsp;Rules for CellML Documents</a></h3></p>
+<p><p class="text">
+The following are the rules for using the <code class="xe">&lt;model&gt;</code>, <code class="xe">&lt;component&gt;</code>, <code class="xe">&lt;variable&gt;</code>, <code class="xe">&lt;connection&gt;</code>, <code class="xe">&lt;map_components&gt;</code>, and <code class="xe">&lt;map_variables&gt;</code> elements.
+</p></p>
+<p><h4><a name="sec_structure_spec_rules_model_element">3.4.1&nbsp;&nbsp;The <code class="xe">&lt;model&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;model&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;model&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li>
+            <code class="xe">&lt;import&gt;</code>, <code class="xe">&lt;units&gt;</code>, <code class="xe">&lt;component&gt;</code>, <code class="xe">&lt;group&gt;</code>, and <code class="xe">&lt;connection&gt;</code> elements in the CellML namespace,
+          </li><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<p>      [&nbsp;The recommended best practice is to define the child elements in the CellML namespace in the order stated above.&nbsp;]
+    </li><li></p>
+<p>        Each <code class="xe">&lt;model&gt;</code> element must define a <code class="xa">name</code> attribute.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">name</code> attribute</strong>
+<ul><li></p>
+<p>      The value of the <code class="xa">name</code> attribute must be a valid CellML identifier as discussed in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_fundamentals_identifiers">Section 2.2.1</a>.</p>
+<p>    </li></ul></li></ol></p>
+<p><h4><a name="sec_structure_spec_rules_component_element">3.4.2&nbsp;&nbsp;The <code class="xe">&lt;component&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;component&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;component&gt;</code> element appearing as the child of a <code class="xe">&lt;model&gt;</code> element must contain only the following elements, which may appear in any order:
+        <ul><li><code class="xe">&lt;units&gt;</code>, <code class="xe">&lt;variable&gt;</code> and <code class="xe">&lt;reaction&gt;</code> elements in the CellML namespace,
+          </li><li>
+            <code class="xe">&lt;math&gt;</code> elements in the MathML namespace,
+          </li><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<p>      [&nbsp;The recommended best practice is to define the child elements in the CellML and MathML namespaces in the order stated above. Note that a <code class="xe">&lt;component&gt;</code> element must not appear inside another <code class="xe">&lt;component&gt;</code> element. Such nesting could be intended to indicate a logical encapsulation relationship, a geometric containment relationship, or some other relationship between the two components. There is no reason to assume that the nesting hierarchy produced for one type of relationship would be consistent with the hierarchy produced for other types of relationships. Therefore, CellML defines these relationships using the <code class="xe">&lt;group&gt;</code> element, rather than nesting of <code class="xe">&lt;component&gt;</code> elements.&nbsp;]
+    </li><li></p>
+<p>        A <code class="xe">&lt;component&gt;</code> element appearing as the child of an <code class="xe">&lt;import&gt;</code> element must contain only the following elements, which may appear in any order:
+        <ul><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;component&gt;</code> element must define a <code class="xa">name</code> attribute.</p>
+<h3>    </li><li></h3>
+<p>        Each <code class="xe">&lt;component&gt;</code> element appearing as the child of an <code class="xe">&lt;import&gt;</code> element must additionally define a <code class="xa">component_ref</code> attribute.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">name</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">name</code> attribute must be a valid CellML identifier as discussed in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_fundamentals_identifiers">Section 2.2.1</a>.</p>
+<h4>    </li><li></h4>
+<p>        The value of the <code class="xa">name</code> attribute must be unique across all <code class="xe">&lt;component&gt;</code> elements contained in the parent <code class="xe">&lt;model&gt;</code> element.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">component_ref</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">component_ref</code> attribute must equal the value of the name attribute of a component defined in the model at the URI given on the parent <code class="xe">&lt;import&gt;</code> element.</p>
+<p>      [&nbsp;The <code class="xa">component_ref</code> attribute is a general construct for pointing to another component. In future versions of CellML, the <code class="xa">component_ref</code> attribute may have a wider application, but for this version, the only context in which it is valid is on the <code class="xe">&lt;component&gt;</code> element within an <code class="xe">&lt;import&gt;</code> element.&nbsp;]
+    </li></ul></li><li><strong>Proper use of the <code class="xa">component_ref</code> attribute</strong>
+<ul><li></p>
+<p>        A <code class="xa">component_ref</code> attribute must not be defined on a <code class="xe">&lt;component&gt;</code> element appearing as a child of a <code class="xe">&lt;model&gt;</code> element.</p>
+<p>      [&nbsp;A <code class="xa">component_ref</code> attribute would have no meaning on a component definition not appearing inside an <code class="xe">&lt;import&gt;</code> element.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h4><a name="sec_structure_spec_rules_variable_element">3.4.3&nbsp;&nbsp;The <code class="xe">&lt;variable&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;variable&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;variable&gt;</code> element must contain only the following elements:
+        <ul><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;variable&gt;</code> element must define a <code class="xa">name</code> attribute and a <code class="xa">units</code> attribute. It may also define  <code class="xa">public_interface</code>, <code class="xa">private_interface</code>, and <code class="xa">initial_value</code> attributes.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">name</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">name</code> attribute must be a valid CellML identifier as discussed in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_fundamentals_identifiers">Section 2.2.1</a>.</p>
+<h3>    </li><li></h3>
+<p>        The value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;variable&gt;</code> element must be unique across all <code class="xe">&lt;variable&gt;</code> elements contained in the same <code class="xe">&lt;component&gt;</code> element.</p>
+<p>      [&nbsp;Two variables in the same component must not have the same name. However, two variables in different components may have the same name, and a variable may have the same name as its parent component.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">units</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">units</code> attribute must either be one of the keywords defined in the standard dictionary or the value of the <code class="xa">name</code> attribute on a <code class="xe">&lt;units&gt;</code> element defined in the current component or model.</p>
+<p>      [&nbsp;The dictionary and the units element are described in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_units">Section 5</a>.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">public_interface</code> attribute</strong>
+<ul><li></p>
+<p>        If present, the value of the <code class="xa">public_interface</code> attribute must be <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, or <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>.</p>
+<h4>    </li><li></h4>
+<p>        If not present, its value defaults to <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">private_interface</code> attribute</strong>
+<ul><li></p>
+<p>        If present, the value of the <code class="xa">private_interface</code> attribute must be <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, or <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>.</p>
+<h5>    </li><li></h5>
+<p>        If not present, its value defaults to <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Proper use of the <code class="xa">public_interface</code> and <code class="xa">private_interface</code> attributes</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;variable&gt;</code> element must not define both <code class="xa">public_interface</code> and <code class="xa">private_interface</code> attributes with values equal to <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;A variable's value must only be obtained via one mapping.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">initial_value</code> attribute</strong>
+<ul><li></p>
+<p>If present, the value of the <code class="xa">initial_value</code> attribute may be a real number or the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;variable&gt;</code> element declared in the current component.        
+    </li><li></p>
+<p>        The absence of an <code class="xa">initial_value</code> attribute implies nothing.</p>
+<p>      [&nbsp;The absence of this attribute would usually mean either that the variable does not need an initial value or that this value will be supplied in a parameter file or by the user at the time simulations using the model are run.&nbsp;]
+    </li></ul></li><li><strong>Proper use of the <code class="xa">initial_value</code> attribute</strong>
+<ul><li></p>
+<p>        An <code class="xa">initial_value</code> attribute must not be defined on a <code class="xe">&lt;variable&gt;</code> element with a <code class="xa">public_interface</code> or <code class="xa">private_interface</code> attribute with a value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;These variables receive their value from variables belonging to another component.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h4><a name="sec_structure_spec_rules_connection_element">3.4.4&nbsp;&nbsp;The <code class="xe">&lt;connection&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;connection&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;connection&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li><code class="xe">&lt;map_components&gt;</code> and <code class="xe">&lt;map_variables&gt;</code> elements in the CellML namespace,</li><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;connection&gt;</code> element must contain exactly one <code class="xe">&lt;map_components&gt;</code> element.</p>
+<h3>    </li><li></h3>
+<p>        Each <code class="xe">&lt;connection&gt;</code> element must contain at least one <code class="xe">&lt;map_variables&gt;</code> element.</p>
+<p>      [&nbsp;It does not make sense to define a connection that does not map variables together. This rule prevents software from using empty connections to imply information not defined in this specification.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h4><a name="sec_structure_spec_rules_map_components_element">3.4.5&nbsp;&nbsp;The <code class="xe">&lt;map_components&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;map_components&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;map_components&gt;</code> element must contain only the following elements:
+        <ul><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;map_components&gt;</code> element must define a <code class="xa">component_1</code> attribute and a <code class="xa">component_2</code> attribute.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">component_1</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">component_1</code> attribute must equal the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;component&gt;</code> element contained within the current <code class="xe">&lt;model&gt;</code> element.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">component_2</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">component_2</code> attribute must equal the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;component&gt;</code> element contained within the current <code class="xe">&lt;model&gt;</code> element.</p>
+<p>    </li></ul></li><li><strong>Proper use of the <code class="xa">component_1</code> and <code class="xa">component_2</code> attributes</strong>
+<ul><li></p>
+<p>        The <code class="xa">component_1</code> and <code class="xa">component_2</code> attributes on a single <code class="xe">&lt;map_components&gt;</code> element must not have the same value.</p>
+<p>      [&nbsp;A connection must link two different components.&nbsp;]
+    </li><li></p>
+<p>        Each <code class="xe">&lt;map_components&gt;</code> element contained within <code class="xe">&lt;connection&gt;</code> elements that are contained within a given <code class="xe">&lt;model&gt;</code> element must define a unique pair of <code class="xa">component_1</code> and <code class="xa">component_2</code> attribute values.</p>
+<p>      [&nbsp;There can only be one connection between any two components in a network. This prevents setting up inconsistent, circular, or duplicate variable mappings between any two components in the network. However, it does not prevent a model author from creating inconsistent mathematical relationships between the variables.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h4><a name="sec_structure_spec_rules_map_variables_element">3.4.6&nbsp;&nbsp;The <code class="xe">&lt;map_variables&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;map_variables&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;map_variables&gt;</code> element must contain only the following elements:
+        <ul><li><code class="xe">&lt;RDF&gt;</code> elements in the RDF namespace.</li></ul></p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;map_variables&gt;</code> element must define a <code class="xa">variable_1</code> attribute and a <code class="xa">variable_2</code> attribute.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">variable_1</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">variable_1</code> attribute must equal the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;variable&gt;</code> element contained in the <code class="xe">&lt;component&gt;</code> element referenced by the <code class="xa">component_1</code> attribute on the <code class="xe">&lt;map_components&gt;</code> element within the current <code class="xe">&lt;connection&gt;</code> element.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">variable_2</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">variable_2</code> attribute must equal the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;variable&gt;</code> element contained in the <code class="xe">&lt;component&gt;</code> element referenced by the <code class="xa">component_2</code> attribute on the <code class="xe">&lt;map_components&gt;</code> element within the current <code class="xe">&lt;connection&gt;</code> element.</p>
+<p>    </li></ul></li><li><strong>Proper use of the <code class="xe">&lt;map_variables&gt;</code> element to map variables to each other</strong>
+<p class="text">[&nbsp;The rules for mapping a variable to other variables depend on the encapsulation hierarchy of the component that owns the variable. This hierarchy divides the rest of the components in the model into <em>parent</em>, <em>sibling</em>, <em>encapsulated</em>, and <em>hidden</em> sets, as described in <a href="#sec_structure_variable_element">Section 3.2.3</a>. The <code class="xa">public_interface</code> attribute defines the availability of a variable to the parent component and components in the sibling set. The <code class="xa">private_interface</code> attribute defines the availability of a variable to components in the encapsulated set. Variables are not available to components in the hidden set.&nbsp;]</p><ul><li></p>
+<p>        Variables with a <code class="xa">public_interface</code> or <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> must be mapped to variables with a <code class="xa">public_interface</code> or <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>.</p>
+<h3>    </li><li></h3>
+<p>        A variable with either a <code class="xa">private_interface</code> or <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> must be mapped to no more than one other variable in the model. </p>
+<p>      [&nbsp;Note that a similar restriction does not apply to variables with interface values of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>. An output variable can be mapped to multiple input variables in various components in the current model.&nbsp;]
+    </li><li></p>
+<p>        A variable with a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> must be mapped to a single variable owned by a component in the sibling set, provided the target variable has a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, or to a single variable owned by the parent component, provided the target variable has a <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>.</p>
+<h4>    </li><li></h4>
+<p>        A variable with a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> may be mapped to variables owned by components in the sibling set, provided the target variables have <code class="xa">public_interface</code> attribute values of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>. It may also be mapped to variables owned by the parent component, provided the target variables have <code class="xa">private_interface</code> attribute values of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>.</p>
+<h5>    </li><li></h5>
+<p>        A variable with a <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> may be mapped to a single variable owned by a component in the encapsulated set, provided the target variable has a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>.</p>
+<h6>    </li><li></h6>
+<p>        A variable with a <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> may be mapped to variables owned by components in the encapsulated set, provided the target variables have <code class="xa">public_interface</code> attribute values of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li></ol></p>
+<p><h3><a name="sec_structure_processor_rules">3.5&nbsp;&nbsp;Rules for Processor Behaviour</a></h3></p>
+<p><h4><a name="sec_structure_behaviour_rules_mapping">3.5.1&nbsp;&nbsp;Mapping of variables</a></h4></p>
+<p><p class="text">
+For interoperability, CellML processing software should take into account the units definitions referenced by any two variables that are mapped together. If the units references are not equivalent, as defined in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_units_rules_units_equivalence">Appendix C.2.1</a>, then a conversion may be required. An algorithm for performing this conversion is proposed in <a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html#sec_units_rules_conversion_between_units_definitions">Appendix C.3.5</a>.
+</p></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Tue Sep 30 14:43:07 NZST 2003</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

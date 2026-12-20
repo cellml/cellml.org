@@ -1,0 +1,160 @@
+---
+title: "background.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:28:58+13:00"
+url: "/specifications/archive/metadata/20020116/background.html"
+weight: 3
+ploneType: "Document"
+plonePath: "/specifications/archive/metadata/20020116/background.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/archive/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">Metadata&nbsp;2001/01/16</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">Metadata&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/metadata/20020116/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20020116/cellml_metadata_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20020116/introduction.html" class="subMenu">Introduction</a><br />
+<span class="activePage">Background</span><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20020116/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20020116/general.html" class="subMenu">General</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20020116/citations.html" class="subMenu">Citations</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20020116/appendix.html" class="subMenu">Appendix</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/specification/index.html" class="mainMenu">CellML&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/specification/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">The CellML Metadata 1.0 Specification</a></h1><h1>Working Draft - 16 January 2002</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/metadata/20020116/background.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_background">2&nbsp;&nbsp;Background</a></h2></p>
+<p><p class="text">
+The CellML development team has decided to use existing standards wherever possible to describe metadata.  RDF, Dublin Core, vCard, and BQS are existing standards used to specify metadata.  This section describes our use of these standards and our own CellML Metadata.
+</p></p>
+<p><h3><a name="sec_rdf_intro">2.1&nbsp;&nbsp;Resource Description Framework</a></h3></p>
+<p><p class="text">
+Information about RDF can be found on the W3C's <a href="http://www.w3.org/RDF/">Resource Description Framework (RDF) Page</a>.
+</p></p>
+<p><h4><a name="sec_what_is_rdf">2.1.1&nbsp;&nbsp;What is RDF?</a></h4></p>
+<p><p class="text">
+RDF, which stands for the "Resource Description Framework", is the W3C's recommendation for handling metadata on the web.  The Resource Description Framework is just that: it is a framework that allows you to store descriptions (i.e. metadata) about resources. A resource can be literally <em>anything</em>. For the purposes of CellML, resources can be the model document, the model itself, or components in the model.
+</p></p>
+<p><h4><a name="sec_rdf_advantages">2.1.2&nbsp;&nbsp;The advantages of using RDF</a></h4></p>
+<p><p class="text">
+RDF by itself does not allow people to store metadata. It merely provides a standard framework onto which various groups can hang their metadata vocabularies. Some benefits of having this standard framework are:
+</p></p>
+<p><ul><li>
+<strong>It provides a common <em>attribute=value</em> data model for the metadata</strong>. All metadata expressed in RDF can be presented as a series of attributes (i.e. properties of the resource) and their values. For instance, one <em>attribute=value</em> pair for a CellML model might be <code>species=Mus musculus</code>.  
+</li><li>
+<strong>It provides an extensible method for storing metadata of increasing complexity</strong>. Some metadata properties will have simple values, such as the species property shown above. Other metadata properties will have complex values. In the latter case, the value of the metadata property is itself considered a resource, and additional metadata properties are stored about it. This is made more clear by an example. Consider the case of the <code>creator</code> attribute. This could be given a simple value of the creator's name, such as <code class="xeln">John Doe</code>. However, it is more powerful to consider the value of the creator property to be a new resource (the person identified by the name "John Doe"). This allows the person's name to be stored as metadata about the new resource. This allows additional metadata to be stored about the person, such as the person's mailing address, phone number, etc. Most importantly, we don't have to know ahead of time what sorts of metadata processing software might want to store about the person. If a particular application wants to store the person's favourite colour, it can do so. Other applications might not recognise the meaning of the particular element that stores the favourite colour, but they will be able to understand that it is some sort of property about the resource (i.e. person) that is the creator of the model. This allows the application to handle the unknown metadata gracefully (most likely, many applications would at least be able to present the <em>attribute=value</em> pair to the user).
+</li><li>
+<strong>It makes it possible for applications that don't know anything about CellML to understand our metadata</strong>. Though not a reality yet, it is part of Tim Berners-Lee's vision of a semantic web. Eventually, search engine tools could become RDF capable. In that case, people would be able to perform much more powerful searches for information on the web. If someone wants to find all web resources created by John Doe, he/she could search explicitly for resources where <code>creator=John Doe</code>, instead of just searching for resources that contain the string "John Doe".
+</li><li>
+<strong>There are tools out there that use RDF</strong>. It is true that RDF is still a fledgling technology. However, there are tools out there that parse RDF and tools that actually use RDF to build databases, knowledge stores, and other such things. For instance, the W3C provides <a href="http://www.w3.org/RDF/Validator/">SiRPAC</a>, a Simple RDF Parser and Compiler which returns a graphical representation of the RDF code it is fed to aid in visualization of the <em>attribute=value</em> constructs as well as validate RDF segments. See the <a href="http://www.w3.org/RDF/#projects">W3C's RDF project list</a> for a list of tools and projects using RDF.</p>
+<p></li></ul></p>
+<p><h4><a name="sec_general_structure">2.1.3&nbsp;&nbsp;The Generalized Structure of RDF</a></h4></p>
+<p><p class="text">
+The <a href="http://www.w3.org/TR/REC-rdf-syntax/">RDF Model and Syntax Specification</a> specifies a generalized structure.  RDF's generalized structure allows many possible methods of storing metadata.  RDF's flexible data model gives one the ability to add new classes of information without changing a previously specified schema; intead, the new classes build on the base schema.  This extensibility makes RDF particularly appealing for use in CellML.
+</p></p>
+<p><p class="text">
+In order to ensure consistency of notation, the CellML development team has chosen one way of expressing metadata in RDF.  This is the recommended way of implementing RDF in CellML, but it is not the only way of representing metadata.  From here on, the <code class="xns">rdf</code> prefix will be used to indicate that elements and attributes are in the RDF namespace.
+</p></p>
+<p><h3><a name="sec_dublin_core_intro">2.2&nbsp;&nbsp;The Dublin Core Metadata Initiative</a></h3></p>
+<p><p class="text">
+Information about the Dublin Core Metadata Initiative can be found on the <a href="http://dublincore.org/">Dublin Core's website</a>.
+</p></p>
+<p><h4><a name="sec_what_is_dc">2.2.1&nbsp;&nbsp;What is the Dublin Core?</a></h4></p>
+<p><p class="text">
+The Dublin Core is a group of metadata properties. These properties were identified as "common" across a large range of resources by a group of library science and knowledge management communities. These properties include attributes like creator, publisher, subject, and date. A full list is found in Table 3, and their corresponding definitions can be found in the <a href="http://dublincore.org/documents/dces/">Dublin Core Metadata Element Set, Version 1.1: Reference Description</a>.
+</p></p>
+<p><p class="text">
+The Dublin Core Metadata Initiative group has also provided a standard set of "qualifier" elements. These elements add information to the basic elements. Qualifier elements either provide <em>type</em> information or <em>scheme</em> information. Type information classifies the basic element. For instance, the date element can have a type of created, modified, valid, available, or issued. Scheme information indicates how the content of the element is encoded. For instance, the date element can have a scheme of W3C-DTF or DCMI Period. A full list of qualifiers and their allowed values can be found in Table 2, and their corresponding definitions can be found in the <a href="http://dublincore.org/documents/dcmes-qualifiers/">Dublin Core Qualifiers document</a>.
+</p></p>
+<p><p class="text">
+It is important to note that Dublin Core does not have to be expressed in RDF. The Dublin Core elements are not elements in the XML sense. They are simply standard names and definitions for common types of metadata. However, the Dublin Core Metadata Initiative has released two articles that suggest a method for implementing an RDF representation of Dublin Core elements and qualifiers: <a href="http://dublincore.org/documents/dcmes-xml/">Expressing Simple Dublin Core in RDF/XML</a> and <a href="http://dublincore.org/documents/dcterms-rdf-xml/">Expressing Qualified Dublin Core in RDF/XML</a>, respectively.  These suggestions have been adopted for use in CellML.
+</p></p>
+<p><h4><a name="sec_dc_advantages">2.2.2&nbsp;&nbsp;The advantages of using Dublin Core</a></h4></p>
+<p><p class="text">
+The Dublin Core set of elements is widely referenced, and the W3C designed the Resource Description Framework with the Dublin Core in mind.  General purpose tools are more likely to understand the Dublin Core metadata vocabulary than any other vocabulary. Also, using the Dublin Core metadata vocabulary makes it obvious that certain CellML Metadata properties (such as model creator) map directly to metadata properties that are found in other fields.  
+</p></p>
+<p><p class="text">
+Henceforth, the prefixes <code class="xns">dc</code> and <code class="xns">dcterms</code> will indicate that elements and attributes are in the Dublin Core and the Dublin Core Qualifiers namespaces, respectively.
+</p></p>
+<p><h3><a name="sec_vCard_intro">2.3&nbsp;&nbsp;vCard</a></h3></p>
+<p><p class="text">
+At the time of writing, the only existing RDF definition of metadata about people is a note submitted to the W3C in February 2001 entitled <a href="http://www.w3.org/TR/2001/NOTE-vcard-rdf-20010222">Representing vCard Objects in RDF/XML</a>. (This note is the work of Renato Iannella working at the Distributed Systems Technology Centre at the University of Queensland and orginally appeared on their <a href="http://www.dstc.edu.au/Research/Projects/rdf/">RDF project page</a>.)  This note's suggestions are widely used for referencing people in RDF.
+</p></p>
+<p><p class="text">
+As the vCard data model includes some elements that are not necessary for CellML Metadata, such as nickname and birthday, we will not require CellML processing software to recognize those elements. However, model authors are free to use them. That is, the use of vCard elements outside of the list defined in the CellML Metadata specification will not invalidate the metadata, but these elements may not necessarily be recognized by all CellML Metadata compliant processing software.
+</p></p>
+<p><p class="text">
+CellML Metadata compliant processing software is expected to recognize the following "vCard in RDF" elements that meet the information needs of CellML:
+</p></p>
+<p><ul><li>
+<code class="xe">&lt;vCard:N&gt;</code> (the name construct), with all of its subelements:</p>
+<p>  <ul><li>
+  <code class="xe">&lt;vCard:Family&gt;</code>: the person's family, or last name
+  </li><li>
+  <code class="xe">&lt;vCard:Given&gt;</code>: the person's given, or first name
+  </li><li>
+  <code class="xe">&lt;vCard:Other&gt;</code>: additional names, used for middle names and initials
+  </li><li>
+  <code class="xe">&lt;vCard:Prefix&gt;</code>: honorific prefixes, such as "Dr."
+  </li><li>
+  <code class="xe">&lt;vCard:Suffix&gt;</code>: suffixes such as "III" and "Jr."
+  </li></ul></p>
+<p></li><li>
+<code class="xe">&lt;vCard:ADR&gt;</code> (the mailing address construct), with all of its subelements:</p>
+<p>  <ul><li>
+  <code class="xe">&lt;vCard:Pobox&gt;</code>: post office box
+  </li><li>
+  <code class="xe">&lt;vCard:Street&gt;</code>: street address
+  </li><li>
+  <code class="xe">&lt;vCard:Locality&gt;</code>: city, town, rural route, etc.
+  </li><li>
+  <code class="xe">&lt;vCard:Region&gt;</code>: state, etc.
+  </li><li>
+  <code class="xe">&lt;vCard:Country&gt;</code>: country
+  </li><li>
+  <code class="xe">&lt;vCard:Pcode&gt;</code>: postal code (such as the American zip code)
+  </li><li>
+  <code class="xe">&lt;vCard:Extadd&gt;</code>: extended address field. This is used to include the company or institution name.
+  </li></ul></p>
+<p></li><li>
+<code class="xe">&lt;vCard:EMAIL&gt;</code> (the e-mail address construct)
+</li><li>
+<code class="xe">&lt;vCard:TEL&gt;</code> (the telephone number construct)
+</li><li>
+<code class="xe">&lt;vCard:ORG&gt;</code> (the organization construct), with all of its subelements:</p>
+<p>  <ul><li>
+  <code class="xe">&lt;vCard:Orgname&gt;</code>: the name of the organization (i.e. "The University of Auckland")
+  </li><li>
+  <code class="xe">&lt;vCard:Orgunit&gt;</code>: the division or department (i.e. "The Bioengineering Research Group")
+  </li></ul></p>
+<p></li><li>
+<code class="xe">&lt;vCard:TITLE&gt;</code>: the person's job title 
+</li><li>
+<code class="xe">&lt;vCard:ROLE&gt;</code>: the person's job role 
+</li></ul></p>
+<p><p class="text">
+The <code class="xe">&lt;rdf:type&gt;</code> element is used to specify "type parameters" on certain vCard elements. For instance, an address may be typed as domestic, international, postal, parcel, home, work, or preferred. <a href="#tab_vcard_type_parameters">Table 1</a> lists the vCard properties used in CellML that have a type parameter with their possible values.  Note that one address may be given more than one type. See <a href="#fig_author_example">Figure 33</a> for an example of how to use the <code class="xe">&lt;rdf:type&gt;</code> element in vCard.
+</p></p>
+<p><hr /><a name="tab_vcard_type_parameters"></a><table cellpadding="5" class="center" border="1"><tr><th class="left">vCard Property</th><th class="left">Type Parameter Values</th></tr><tr><td class="left">TEL</td><td class="left">home, msg, work, pref, voice, fax, cell, video, pager, bbs, modem, car, isdn, pcs</td></tr><tr><td class="left">EMAIL</td><td class="left">internet, x400, pref</td></tr><tr><td class="left">ADR</td><td class="left">dom, intl, postal, parcel, home, work, pref</td></tr></table><p class="caption"><strong>Table 1</strong> 
+The names, URIs and recommended prefixes of the namespaces referenced in this specification. 
+  </p><hr /></p>
+<p><p class="text">
+Examples throughout the rest of this specification demonstrate the use of vCard elements in RDF.  These elements are preceded by the <code class="xns">vCard</code> prefix to indicate that they are in the vCard namespace.
+</p></p>
+<p><h3><a name="sec_bqs_intro">2.4&nbsp;&nbsp;Bibliographic Query Service</a></h3></p>
+<p><p class="text">
+No bibliographic standards exist within RDF/XML at the time of writing.  However, the Object Management Group has published the <a href="http://industry.ebi.ac.uk/openBQS/">Bibliographic Query Service Specification</a>.  The <strong>DsLSRBibObjects</strong> Module from this specification presents an excellent general data model for bibliographic references.  The CellML development team recommends an RDF serialization of this data model (henceforth referred to as the "BQS data model") described in detail in <a href="http://nohost/cellml/specifications/archive/metadata/20020116/cellml_metadata_specification.html#sec_bqs">Section 5</a> of this document.  BQS metadata is designated by the namespace prefix <code class="xns">bqs</code> in this specification.
+</p></p>
+<p><h3><a name="sec_cmeta_intro">2.5&nbsp;&nbsp;CellML Metadata</a></h3></p>
+<p><p class="text">
+A CellML Metadata namespace has been created to include all metadata that has not been previously defined by the four standards listed above.  These include biology-related attributes (such as species and bio-entities) as well as properties we felt were missing from other standards (such as annotations).  We recommend CellML Metadata be designated by the namespace prefix <code class="xns">cmeta</code>.    
+</p></p>
+<p><h3><a name="sec_namespaces">2.6&nbsp;&nbsp;Namespaces in CellML Metadata</a></h3></p>
+<p><p class="text">
+Namespace URIs and recommended prefixes are given in <a href="#tab_namespace_list">Table 2</a>.
+</p></p>
+<p><hr /><a name="tab_namespace_list"></a><table cellpadding="5" class="center" border="1"><tr><th class="left">Namespace Name</th><th class="left">Namespace URI</th><th class="left">Recommended Prefix</th></tr><tr><td class="left">CellML Metadata</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.cellml.org/metadata/1.0#</code><code class="xns">"</code></td><td class="left"><code class="xns">cmeta</code></td></tr><tr><td class="left">RDF</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.w3.org/1999/02/22-rdf-syntax-ns#</code><code class="xns">"</code></td><td class="left"><code class="xns">rdf</code></td></tr><tr><td class="left">RDF Schema</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.w3.org/2000/01/rdf-schema#</code><code class="xns">"</code></td><td class="left"><code class="xns">rdfs</code></td></tr><tr><td class="left">Dublin Core</td><td class="left"><code class="xns">"</code><code class="xnsc">http://purl.org/dc/elements/1.1/</code><code class="xns">"</code></td><td class="left"><code class="xns">dc</code></td></tr><tr><td class="left">DC Qualifiers</td><td class="left"><code class="xns">"</code><code class="xnsc">http://purl.org/dc/terms/</code><code class="xns">"</code></td><td class="left"><code class="xns">dcterms</code></td></tr><tr><td class="left">vCard</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.w3.org/2001/vcard-rdf/3.0#</code><code class="xns">"</code></td><td class="left"><code class="xns">vCard</code></td></tr><tr><td class="left">BQS</td><td class="left"><code class="xns">"</code><code class="xnsc">http://www.cellml.org/bqs/1.0#</code><code class="xns">"</code></td><td class="left"><code class="xns">bqs</code></td></tr></table><p class="caption"><strong>Table 2</strong> 
+The names, URIs and recommended prefixes of the namespaces referenced in this specification. 
+  </p><hr /></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Wed Jan 16 15:47:54 NZDT 2002</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

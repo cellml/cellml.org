@@ -1,0 +1,88 @@
+---
+title: "ABI Meeting Minutes 2008-08-13"
+date: "2008-08-18T11:54:20+12:00"
+lastmod: "2008-08-18T13:34:28+12:00"
+url: "/community/meeting/minutes/2008/08.13/"
+weight: 31
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/08.13"
+---
+<br />Present:  Andrew Miller, Michael Backhaus, Dougal Cowan, Tommy Yu, Justin Marsh, Peter Schmiedeskamp, Catherine Lloyd, Jaedo Chung, Mike Cooling, Randall Britten, Poul Nielsen, David Ladd, Jonna Terkildsen, Peter Hunter.<br /><br />Apologies: James Lawson.<br /><br />There was a period of introductions for the new attendees.<br /><br />
+<h3>Last week's action items</h3>
+<br />1) <em>Randall will add an item to next week's agenda re: our implementation of the current Simulation Metadata specifications<br /></em>
+<ul>
+    <li>This item was added to the agenda.</li>
+</ul>
+2) Add a summary of the breakaway meeting concerning CellML best practice &amp; Sarala's tool to the agenda<br />
+<ul>
+    <li>This item was added to the agenda.</li>
+</ul>
+3) <em>Justin to add tracker item pertaining to the issue of differences between Linux and Windows versions of PCEnv; Catherine to add example model as test case</em>.<br />
+<ul>
+    <li>This tracker item has been added.</li>
+</ul>
+<em>4)<i> </i>James will create a tracker item that raises the issue of Jonna's models giving inconsistent errors in PCEnv 0.5 with links to the models he referred to.</em><br />
+<ul>
+    <li>This <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1259">tracker item</a> has been added.</li>
+</ul>
+<br /><br />
+<h3>This week's agenda</h3>
+<br /><br />How can we make progress on the Simulation metadata and Graphing metadata specifications?<br />
+<ul>
+    <li>Randall discussed the possibility of taking some time from PCEnv development to apply to this problem.</li>
+    <li>Needs to be discussed with Peter Hunter.</li>
+</ul>
+<br /><br />Summary of the meeting on CellML best practice, Sarala's tool etc.<br />
+<ul>
+    <li>
+    <p>Mike Cooling described a breakaway meeting (called by James Lawson) to check that our best practice ideas were all consistent. The participants decided that they all were.</p>
+    </li>
+    <li>Mike discussed problems with encapsulation and containment in CellML models.</li>
+    <li>Catherine pointed out that there have been discussions about removing the containment grouping from the CellML 1.2 specification and suggested that perhaps we could just re-define its properties instead.</li>
+    <li>Discussion of how metadata could be applied to indicate containment</li>
+    <li>Discussion of the need to import groups with intact connections.  Could there be a "model-flattening" tool built, or even included in another tool as a function to allow this import process?</li>
+    <li>There was a discussion about a full-time CellML tool developer.  Randall said the hiring process for this position would be underway again forthwith.</li>
+</ul>
+<b>Action item 1)  Mike to add a tracker item about the flattening tool/function.</b><br /><br /><br />CellML.org and PMR2: Should the content website and the model repository be separated?<br />
+<ul>
+    <li>Poul Nielsen expressed strong objections to separating the sites by domain name.  Argues that there is no compelling reason to do so, and that the current URL is very well established.</li>
+    <li>Discussion about single sign-on;<br /></li>
+    <ul>
+        <li>If using redirects to hide the separation, users would have to log in again from deeper within the site - confusing.</li>
+        <li>If using separate sites, users have to have another login.</li>
+        <li>Unified logins are diffucult and may be expensive to implement, possibly could become obsolete.</li>
+    </ul>
+    <li>Randall highlighted that we may need the Plone 3 features to run the content site, but need Plone 2 for PMR1 until PMR2 is live.</li>
+    <li>Tommy mentioned that separation of concern (bandwidth, mirroring issues) may be important.</li>
+    <li>Peter S. mentioned that now may be (all going according to plan) the cheapest time to implement a separation, if indeed we see a need to separate.</li>
+</ul>
+<b>Action item 2) Tommy to investigate the feasibility of a single sign-on system for a Plone 2+3 site.</b><br /><br /><br />CellML Spec progress update<br />
+<ul>
+    <li>Andrew is waiting for feedback on his lambda calculus document.</li>
+    <li>Randall raised the issue of whether mathML is the right language for the typing system.</li>
+    <li>Justin mentioned other possible languages (non-XML) for typing.</li>
+    <li>Discussion of typing languages; If we have to create a lot of new operators in mathML, maybe a language that already has those operators could be used instead.</li>
+    <li>Andrew in favour of staying with mathML to avoid complexity.</li>
+    <li>Randall called a breakaway meeting about the typing problem.</li>
+</ul>
+<br />CellML API progress update<br />
+<ul>
+    <li>Andrew has been fixing bugs from the tracker.</li>
+    <li>Randall has been looking at the DAE solver.</li>
+</ul>
+<br /><br />PCEnv progress update<br />
+<ul>
+    <li>Andrew has implemented highlighting of errors and scrolling to errors in the mathML validation, as well as some bug fixes.</li>
+    <li>Mike mentioned he was keen to try Justin's timestepping interface on Windows.</li>
+    <li>Justin has implemented tabbed layout and is working on a dedicated equation viewer.</li>
+</ul>
+<br /><br />Update on repository contributions<br />
+<ul>
+    <li>A few models were added by Geoff before he left.</li>
+</ul>
+<br /><br />PMR2 update<br />
+<ul>
+    <li>Tommy has not worked directly on PMR2.</li>
+    <li>Tommy has been trialling migrating the cmiss.org website to Plone 3, preliminary to migrating the cellml.org site.</li>
+    <li>Tommy has made progress in getting rid of CORBA in favour of Python.</li>
+</ul>

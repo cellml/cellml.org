@@ -1,0 +1,67 @@
+---
+title: "ABI CellML Meeting Minutes, 27th October 2010"
+date: "2010-10-27T12:20:00+13:00"
+lastmod: "2010-10-29T15:17:22+13:00"
+url: "/community/meeting/minutes/2010/10.27/"
+weight: 43
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/10.27"
+---
+<p>Present: Andrew Miller, Yubing Shi, Dougal Cowan, Randall Britten, Catherine Lloyd, David "Andre" Nickerson</p>
+<h3>This week's agenda:</h3>
+<p><b>1) Workshop (Andre)<br /></b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Catherine: asked Peter Hunter and Poul Nielsen if it is still worth running a workshop, given the frequency of HARMONY &amp; COMBINE meetings. There are a number of problems with the timing of the CellML workshop.</li>
+<li>Andre: asked if Peter needs to be present at the workshop. Peter could attend via EVO. The workshop could be more for users.</li>
+<li>There was a discussion about when to hold the workshhop, possibly in February. There was a discussion about venues, costs, and funding.</li>
+</ul>
+<p><b>2) CellML language essay (Catherine)</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Catherine: previous essays were submitted in March (CellML repository and curation essays). A language essay has been requested by Chris Taylor.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Andre: maybe Andrew could write this language essay.</li>
+<li>There was a discussion about authorship of this essay.</li>
+</ul>
+<p><b>3) PMR2 development - update</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: started a discussion about tracker item 2588, which relates to the issue of validating users who push/commit to the CellML repository. It can be hard to tell who is making the commits if Mercurial has not been set up properly.</li>
+<li>Catherine: the most relevant time to check who made commits is when an exposure is created.</li>
+<li>Randall: it would make sense to check the commits/pushes made since the last exposure, and check out any strange or unknown names at this time.</li>
+<li>Andre: The changes are what matter, and these have to be curated, not who made the commit/push.</li>
+<li>There was a discussion about comparisons with github, Google code, etc.</li>
+<li>Andre: Biomodels want lots of features in the next version of their database which already exist in PMR2. A group in Heidelberg are working on the next version of Biomodels. They can't get Python programmers, and don't see the need for a distributed VCS.</li>
+<li>Randall: there will probably be problems in future with large binary data files and Mercurial.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: at the time of creating a new exposure, the list of names in the history should be checked for any unknowns. These should be somehow noted with who they are, and an email sent to remind people to set up their Mercurial correctly.</li>
+</ul>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: added layout for customised file-rendering for workspace views. This makes it possible to create custom, dynamic file views per file. Multiple view types should be possible for a single file type.</li>
+<li>Tommy: security issues need to be sorted out for JavaScript exposure types.</li>
+</ul>
+<p><b>4) Repository contributions - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Catherine: Penny and Alan have been curating heart models, fixing units and making models steady-state. Metadata is included in these models, but cmeta:ids are stripped out, breaking session files.</li>
+</ul>
+<p><b>5) CellML API - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: further work on TeLICeMS, fixing errors. Code is being ported to work without XPCOM. CCGS changes have been made in an attempt to get Yubing's model working, which is currently getting NaNs.</li>
+<li>There was a discussion about how to get Yubing's model working in OpenCell.</li>
+</ul>
+<p><b>6) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: ModML - writing up the Rice 2008 model with ModML. All the reactions are coded, and now working on the physical part. There is no repetition present in the model.</li>
+<li>Andrew: there is a need to access reaction values from the physical model, which is now possible.</li>
+<li>There was a discussion about the application of ModML concepts to FieldML.</li>
+<li>Randall: is it now possible to numerically solve ModML models? Andrew confirmed that it is.</li>
+</ul>

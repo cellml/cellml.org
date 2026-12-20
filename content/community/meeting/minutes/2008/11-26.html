@@ -1,0 +1,79 @@
+---
+title: "ABI Meeting minutes 2008-11-26"
+date: "2008-12-03T10:08:47+13:00"
+lastmod: "2008-12-03T10:08:47+13:00"
+url: "/community/meeting/minutes/2008/11.26/"
+weight: 46
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/11.26"
+---
+Present: Randall Britten, Tommy Yu, Justin Marsh, Dougal Cowan, James Lawson, Andrew Miller, Catherine Lloyd, Michael Backhaus, Poul Nielsen<br />Apologies: Mike Cooling, Peter Hunter<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1.) James to email the decision making process document to the mailing list for comments.</span><br />
+<ul>
+    <li>James received comments from Alan, suggesting a more &quot;senatorial&quot; system; representatives from working groups on the steering group.</li>
+    <li>The process described by the document is ready to be applied to the metadata and CellML 1.2 decisions.</li>
+</ul>
+<br /><span style="font-weight: bold;">2.) Randall and Tommy to deploy weekly builds of PMR2 for modelers to try.</span><br />
+<ul>
+    <li>Tommy has an instance of PMR2 up and running at <a href="http://67.223.234.212:8380/pmr2/">http://67.223.234.212:8380/pmr2/</a> (<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1515">tracker item 1515</a>). This will will be used for testing, and for users to familiarize themselves with the latest builds of the new repository.</li>
+</ul>
+<br /><br /><span style="font-weight: bold;">1) Repository contributions - update<br /></span>
+<ul>
+    <li>Catherine has added two Noble models that Alan is about to use in a paper.</li>
+    <li>Catherine is still working on the Pasek models.</li>
+    <li>There was a discussion about best practice for encapsulating nested imports.&nbsp; This was related to a Richard Faville model Catherine is working on which imports parameters for 7 generic pacemaker units from another pacemaker unit.</li>
+</ul>
+<br /><span style="font-weight: bold;">2) PMR2 development - update<br /></span>
+<ul>
+    <li>Tommy is finishing the file browser.</li>
+    <li>Tommy is working on creating an exposure from a workspace.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) PCEnv development - update<br /></span>
+<ul>
+    <li>There was much rejoicing as Justin announced that PCEnv is working (substantially, but not completely) on Mac OS X.</li>
+    <li>PCEnv on Mac can load, edit, save etc but does not integrate/simulate.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) CellML API - update<br /></span>
+<ul>
+    <li>Andrew has almost finished the code to call from Java to the CellML  API, including the code to convert JNI types to PCM types, but still  needs to write up the PCM to Java calling. Both directions are needed  for the callback. However, as the conversion is the bulk of the work, it  should not take as long to do the code to call in the other direction. </li>
+    <li>There was a discussion of the issue covered by <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1497">tracker item 1497</a>. This is where certain DAEs can give different results each time they are integrated.</li>
+    <li>Andrew suggested that extra constraints are added.</li>
+    <li>Randall mentioned that the model may not even be coded correctly.</li>
+    <li>Randall suggested checking if the original (Matlab) code has multiple solutions.</li>
+    <li>There was a discussion about initial values.</li>
+    <li>Randall suggested the approach of specifying constants with an equation:</li>
+    <ul>
+        <ul>
+            <li>States explicitly what the value is</li>
+            <li>Current functionality only really for differential equations, and is being misused.</li>
+        </ul>
+    </ul>
+    <li>SBML has a &quot;constant&quot; attribute.</li>
+    <li>Poul raised the issue that with imports it is difficult to determine whether a variable could change or not; this approach (&quot;constant&quot; attribute) was rejected.</li>
+    <li>Catherine asked whether it is possible to have a script to fix bad initial condition models.</li>
+    <li>Andrew mentioned that in CellML 1.1, initial values can be variables.</li>
+    <li>Randall said that PCEnv encourages the wrong practice for initial values.</li>
+    <li>Catherine wanted to know if there was any progress on a script to fix scientific notation in CellML models; Randall and Justin said this has been scoped.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) Website redesign - update<br /></span>
+<ul>
+    <li>Catherine reported that there was no meeting this week.</li>
+    <li>James has a Plone 3 instance on his machine for development and population of the website with content.</li>
+    <li>James asked about a way to back-up the content from the development site.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1.)</span> Tommy to help James set up a way to back up the development site content.<br /><br /><br /><span style="font-weight: bold;">6) CellML specs - update<br /></span>
+<ul>
+    <li>Randall raised the possibility of using metadata for initial values.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) SBML to CellML converter prototype - update</span><br />
+<ul>
+    <li>Andrew has not worked on this this week.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) Updates or additional items<br /></span>
+<ul>
+    <li>Peter Hunter wants modules created for summer school/new students, on software training.</li>
+    <li>Summer school students will be using the current repository, so James and Catherine can create the relevant modules for the repository.</li>
+    <li>Pulasthi and Linda are doing an excellent job on the SVG diagrams.</li>
+    <li>Abstracts are due for Kyoto by the 10th of December.&nbsp; Registration is in April.&nbsp; Peter wants as many as possible to attend.</li>
+</ul>

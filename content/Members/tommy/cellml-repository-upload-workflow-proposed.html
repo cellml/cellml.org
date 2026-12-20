@@ -1,0 +1,44 @@
+---
+title: "CellML Repository Upload Workflow (proposed)"
+description: "Proposed workflow for the uploading of models into the new repository."
+date: "2007-04-11T12:51:13+12:00"
+lastmod: "2007-04-11T12:51:36+12:00"
+url: "/Members/tommy/cellml-repository-upload-workflow-proposed/"
+weight: 2
+ploneType: "Document"
+plonePath: "/Members/tommy/cellml-repository-upload-workflow-proposed"
+---
+<h2 class="Heading">CellML
+Repository Upload Workflow</h2>
+<p><br />
+</p>
+<ul><li><p>Based on what I know about the design for the new repository.</p>
+	</li><li><p>It's assumed that the models are
+	tracked in a version tracking system (e.g. Subversion)</p>
+</li></ul>
+<p><br />
+</p>
+<ol><li><p>User uploads model</p>
+	</li><li><p>Model gets validated</p>
+</li></ol>
+<ul><ul><li><p>if invalid models cannot be
+		uploaded, and model is invalid, inform user of errors.</p>
+		</li><li><p>else model validates, go to 3</p>
+	</li></ul></ul>
+<ol start="3"><li><p>User presented with metadata
+	viewer/editor</p>
+	</li><li><p>User verifys title and name</p>
+	</li><li><p>User presented with a form to
+	enter their name and description for cmeta:modification field.</p>
+	</li><li><p>Done.</p>
+</li></ol>
+<p><br />
+</p>
+<ul><li><p>If the model is an update of
+	previous model, a diff may be shown, or maybe some way to determine
+	variant (branch)</p>
+</li></ul>
+<ol><li><p>User will most likely have to add
+	in some cmeta:modification information for the update</p>
+</li></ol>
+<p></p>

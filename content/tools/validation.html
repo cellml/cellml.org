@@ -1,0 +1,30 @@
+---
+title: "Validation tools"
+date: "2009-06-12T14:15:00+12:00"
+lastmod: "2009-07-07T10:47:07+12:00"
+url: "/tools/validation/"
+weight: 26
+ploneType: "Document"
+plonePath: "/tools/validation"
+---
+<p>These tools focus on the validation of CellML model documents and the models they describe.</p>
+<h2>XML validation</h2>
+<p>Standard XML validation of CellML documents provides a good first stop in model validation. There are several choices here:</p>
+<div class="itemizedlist">
+<ul>
+<li>
+<p><b><a href="../../specifications/cellml_1.0/#sec_cellml_1_0_dtd" target="_top">CellML 1.0 DTD</a></b> (written by Warren Hedley, Auckland Bioengineering Institute)</p>
+</li>
+<li>
+<p><b><a href="../cellml_1_0_simple.xsd" target="_top">CellML 1.0 XML Schema</a></b> (written by Autumn Cuellar, Auckland Bioengineering Institute) &mdash; This is the simplest version of a CellML Schema possible. It completely leaves out all elements outside the CellML namespace. This is made available only for those who are used to validating XML against an XML Schema.</p>
+</li>
+<li>
+<p><b><a href="../cellml_1_1_schema/">CellML 1.1 XML Schema</a></b> (written by Andrew Miller, Auckland Bioengineering Institute) &mdash; This is a CellML 1.1 Schema. It imports additional W3C defined schema definitions for content MathML and XLink. A Java program which loads the schema and validates a list of documents is also available. This is made available only for those who are used to validating XML against an XML Schema.</p>
+</li>
+<li>
+<p><b><a href="../cellml1-0.rnc" target="_self" title="cellml1.0.rnc">RELAX NG schema for CellML 1.0</a></b> (written by Jonathan Cooper, University of Oxford) &mdash; also requires the <a href="../mathml2.rnc" target="_self" title="mathml2.rnc">MathML RELAX NG schema</a>. Jonathan developed these as part of his validation tool suite, PyCml.</p>
+</li>
+</ul>
+</div>
+<h2><b></b>PyCml</h2>
+<p>As part of the <a href="http://www.integrativebiology.ac.uk/">Integrative Biology</a>, <a href="http://web.comlab.ox.ac.uk/chaste">Chaste</a> and <a href="http://www.vph-noe.eu/">VPH NoE</a> projects, <a href="http://www.comlab.ox.ac.uk/people/Jonathan.Cooper/">Jonathan Cooper</a> has been working on a validator tool suite for CellML 1.0.  It is written in <a href="http://www.python.org/">Python</a>, and uses the <a href="http://www.relaxng.org/">RELAX NG</a> and <a href="http://www.schematron.com/">Schematron</a> validation languages where appropriate. PyCml can be obtained and there is a web-based validation service available under the <a href="https://chaste.comlab.ox.ac.uk/cellml/">CellML page</a> for the Chaste project.</p>

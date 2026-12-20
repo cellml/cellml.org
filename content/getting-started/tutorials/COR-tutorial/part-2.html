@@ -1,0 +1,50 @@
+---
+title: "Part 2"
+date: "2008-06-03T13:00:00+12:00"
+lastmod: "2009-07-22T12:20:10+12:00"
+url: "/getting-started/tutorials/COR-tutorial/part-2/"
+weight: 7
+ploneType: "Document"
+plonePath: "/getting-started/tutorials/COR-tutorial/part-2"
+---
+<p>Let's imagine that the biological system we are modelling produces a       voltage that is dependent on the concentration of the 'C' species above.       Perhaps 'C' activates a set of ion transporters which then alter the       voltage across the cell membrane.</p>
+<p>Assume that the relationship between 'C' and voltage ('V') was derived       empirically as follows:</p>
+<p><img src="../COR_tutorial_p2image1.png" /></p>
+<p>Since we don't know the biophysical basis of this relationship, we decide       to model this in another <i>component</i>, to separate the biophysical       activities modelled in Tutorial 1 from these 'lumped' formulations.</p>
+<h3>Adding a Second Component</h3>
+<p>The second component is defined in a similar manner to the first       component:</p>
+<pre>    <b>def comp</b> secondComponent <b>as</b><br />    <b>enddef;</b><br /><br /></pre>
+<p>We define variables and equations in order to express the equation for V       defined above:</p>
+<pre>    <b>var</b> C: uM <i>{pub: in}</i>;<br />    <b>var</b> V: millivolt;<br />    V = 1{millivolt}/(1{dimensionless}+exp((C+1.6{uM})/-1.42{uM}));<br /><br /></pre>
+<p>There are some new constructs here. Firstly the variable 'C' defined in       this component will have a <i>public interface</i> of 'in'. That means it       gets its value from some other component.</p>
+<p>Secondly, the expression for V has some units embedded in the equation.       This is necessary when you want to put constant values in - CellML       solvers need to know what units those constants have.</p>
+<p>Notice also we are working with millivolts, which need to be defined like       so:</p>
+<pre>    <b>def unit</b> millivolt <b>from</b><br />        <b>unit</b> volt <i>{pref: milli}</i>;<br />    <b>enddef</b>;<br /><br /></pre>
+<p>'volt' is a predefined unit which we have prefixed with 'milli'.</p>
+<p>We need to connect the two components together, by feeding the value of       'C' defined in the first component to the value of 'C' in the second       component. We do this with a map statement:</p>
+<pre>    <b>def map between</b> firstComponent <b>and</b> secondComponent <b>for</b><br />        <b>vars</b> C and C;<br />    <b>enddef;</b><br /><br /></pre>
+<p>Note that in the second component we could have called 'C' anything we       liked, and simply changed the name referenced in the map statement.</p>
+<p>Finally, since 'C' from 'firstComponent' feeds into 'C' from the       'secondComponent', we give 'C' in the 'firstComponent' a public interface       of 'out':</p>
+<p><img src="../COR_tutorial_p2image2.png" /></p>
+<p>This addition is shown underlined in red above.</p>
+<h3>Simulating the Model</h3>
+<p>Pushing the 'play' button we can simulate the new model thus:</p>
+<p><img src="../COR_tutorial_p2image3.png" /></p>
+<p>Here we see 'C' and 'V' climbing over a period of 7-8 seconds.</p>
+<h3>The CellML Language</h3>
+<p>The public interface elements are implemented as attributes on the       <code>&lt;variable&gt;</code> tag in CellML:</p>
+<pre>&lt;variable name="C" units="uM" initial_value="0" public_interface="out"/&gt;<br /><br /></pre>
+<p>from the 'firstComponent', and</p>
+<pre>&lt;variable name="C" units="uM" public_interface="in"/&gt;<br /><br /></pre>
+<p>from the 'secondComponent'.</p>
+<p>The units for numerical constants in CellML are implemented using       <code>&lt;cn&gt;</code> tags:</p>
+<pre>&lt;cn cellml:units="millivolt"&gt;1&lt;/cn&gt;<br /><br /></pre>
+<p>whereas variables in equations are included using <code>&lt;ci&gt;</code> tags as in Tutorial 1:</p>
+<pre>&lt;ci&gt;C&lt;/ci&gt;<br /><br /></pre>
+<p>Variable mapping between components is achieved using the following       construct:</p>
+<pre>  &lt;connection xmlns="http://www.cellml.org/cellml/1.0#"&gt;<br />    &lt;map_components component_1="firstComponent" component_2="secondComponent"/&gt;<br />    &lt;map_variables variable_1="C" variable_2="C"/&gt;<br />  &lt;/connection&gt;<br /><br /></pre>
+<p>Additional <code>&lt;map_variables&gt;</code> tags can be added to       <code>&lt;connection&gt;</code> tags which is necessary if you are       linking multiple variables between two components. Every component pair       that you are linking between should have its own       <code>&lt;connection&gt;</code> tag.</p>
+<p>You can also define <i>containment</i> and       <i>encapsulation</i>hierarchies of components, which collectively are       termed groups, but these are only useful in specific situations. You can       read about them <a href="../../../../specifications/cellml_1.0/#sec_grouping">in the specifications</a> if you are interested.</p>
+<p>On a related note, you can also read about public versus private       interfaces on variables <a href="../../../../specifications/cellml_1.0/#sec_units">in the specifications</a>.</p>
+<p>This completes Tutorial 2. <a href="../part-3/" title="Tutorial 3">Tutorial 3</a> will turn this two-component model into a       CellML 1.1 model, where the components are in separate files, one       importing the other.</p>
+<p>&nbsp;</p>

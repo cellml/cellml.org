@@ -1,0 +1,272 @@
+---
+title: "grouping.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:32:24+13:00"
+url: "/specifications/archive/20010302/grouping.html"
+weight: 18
+ploneType: "Document"
+plonePath: "/specifications/archive/20010302/grouping.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;2001/03/02</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20010302/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/mathematics.html" class="subMenu">Mathematics</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/units.html" class="subMenu">Units</a><br />
+<span class="activePage">Grouping</span><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/20010302/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification</a></h1><h1>Draft  &#8212;  2 March 2001</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20010302/grouping.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_grouping">6&nbsp;&nbsp;Grouping</a></h2></p>
+<p><h3><a name="sec_grouping_introduction">6.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+It is often useful to organise groups of components within a model into a hierarchical structure. This structure might reflect the logical organisation of components within the group or their physical configuration. CellML provides a single mechanism for the specification of both of these forms of hierarchy. This mechanism is based on a grouping scheme that allows model authors to create numerous hierarchical structures over a single network of components. The parent-child relationships in one hierarchical grouping need not necessarily be consistent with those specified in another grouping, a situation that could not be supported by nesting of component definitions.
+</p></p>
+<p><p class="text">
+It is anticipated that models will typically be defined as a network, with hierarchical relationships defined between groups of components at different places within the model. CellML processing software is free to treat these structures as discontinuous. Alternatively, it may combine structures that represent the same relationship into a single hierarchy by assuming that the root nodes of any hierarchical arrangements of components are all children of a single <em>imaginary</em> component. This imaginary component is not explicitly defined within the CellML document and has no properties.
+</p></p>
+<p><p class="text">
+The definition of a logical hierarchy of components in a network is known as "<em>encapsulation</em>". Encapsulation allows the modeller to hide a group of components from the rest of the model by using a single component as an interface to the hidden subnetwork. The <em>parent</em> component hides the details of one or more <em>child</em> components from the rest of the model. Encapsulation provides a powerful mechanism for simplifying the structure of the model by preventing connections between specified sets of components. Components in the main network may not connect to the child components in the subnetwork &#8212;  all variables must be mapped through the parent interface component. Components in the subnetwork may only be connected to the interface component and to other components in the same subnetwork, which may include further levels of encapsulation. Therefore, a modeller wishing to re-use an encapsulated subnetwork may treat the subnetwork as a "black box", and deal exclusively with the interface presented by the encapsulating component.
+</p></p>
+<p><p class="text">
+The definition of physical hierarchies within a model is known as "<em>containment</em>" in CellML. A model author can specify that one or more <em>child</em> components are physically inside of a <em>parent</em> component without describing the geometric aspects of the relationship in detail. This information would typically be used by CellML processing software to provide simple renderings of a model.
+</p></p>
+<p><p class="text">
+Model authors are also free to extend the grouping scheme with user-defined types of relationships between components. However, CellML processing software is only expected to recognise encapsulation and containment relationships.
+</p></p>
+<p><p class="text">
+Groups do not add any additional mathematical information to the model. Model authors may not define their own grouping relationships that are intended to imply mathematical information.
+</p></p>
+<p><h3><a name="sec_grouping_basic_structure">6.2&nbsp;&nbsp;Basic Structure</a></h3></p>
+<p><h4><a name="sec_grouping_bs_syntax">6.2.1&nbsp;&nbsp;Definition of groups</a></h4></p>
+<p><p class="text">
+Logical and physical hierarchies are both declared using the <code class="xe">&lt;group&gt;</code> element. This element must be a child of a <code class="xe">&lt;model&gt;</code> element. Each <code class="xe">&lt;group&gt;</code> element contains one or more <code class="xe">&lt;relationship_ref&gt;</code> elements, each of which defines a <code class="xa">relationship</code> attribute, the value of which references the type of relationship represented by the group. CellML processing software is expected to recognise two types of relationship: encapsulation and containment, which are indicated by <code class="xa">relationship</code> attribute values of <code class="xa">"</code><code class="xac">is_encapsulated_by</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">is_contained_in</code><code class="xa">"</code>, respectively.
+</p></p>
+<p><p class="text">
+The <code class="xe">&lt;group&gt;</code> element also contains two or more <code class="xe">&lt;component_ref&gt;</code> elements, each of which defines two attributes. The <code class="xa">component</code> attribute references a component within the current model. The <code class="xa">role</code> attribute indicates whether the component is the dominant component in the hierarchy. A component referenced by a <code class="xe">&lt;component_ref&gt;</code> element with a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">major</code><code class="xa">"</code> is the dominant component. This component is the encapsulating component in a logical encapsulation hierarchy or the containing component in a geometric containment hierarchy. A <code class="xe">&lt;group&gt;</code> element contains one or more <code class="xe">&lt;component_ref&gt;</code> elements with a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">minor</code><code class="xa">"</code>. The components referenced by these elements are the encapsulated components in a logical encapsulation hierarchy or the contained components in a geometric containment hierarchy. A <code class="xe">&lt;group&gt;</code> element that defines a logical encapsulation or geometric containment relationship must reference exactly one major component and at least one minor component. A group element that defines a user-defined type of relationship may have any number of minor and major components.
+</p></p>
+<p><p class="text">
+A single <code class="xe">&lt;group&gt;</code> element may be used to define multiple relationships between components. For instance, encapsulation and geometric relationships may be defined within the same <code class="xe">&lt;group&gt;</code> element and thus share the same hierarchy. This is done by including more than one <code class="xe">&lt;relationship_ref&gt;</code> element in the <code class="xe">&lt;group&gt;</code> element. Each <code class="xe">&lt;relationship_ref&gt;</code> element must define a <code class="xa">relationship</code> attribute, which may be in the CellML namespace or in an extension namespace. The value of the <code class="xa">relationship</code> attribute names the type of relationship referenced by the <code class="xe">&lt;relationship_ref&gt;</code> element. If the <code class="xa">relationship</code> attribute is in the CellML namespace, its value must be either <code class="xa">"</code><code class="xac">is_encapsulated_by</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">is_contained_in</code><code class="xa">"</code>. A <code class="xe">&lt;relationship_ref&gt;</code> element may also define a <code class="xa">name</code> attribute. The value of the <code class="xa">name</code> attribute on <code class="xe">&lt;relationship_ref&gt;</code> elements can be used to combine several <code class="xe">&lt;group&gt;</code> elements into a single hierarchical structure (see <a href="#sec_grouping_bs_named_hierarchies">Section 6.2.4</a> for more information on this). 
+</p></p>
+<p><p class="text">
+Geometric containment relationship information is formally independent of logical encapsulation information, but CellML processing software is free to check for inconsistencies between the two relationships  &#8212;  it would generally not be useful for an encapsulating component to be physically inside one of its encapsulated child components.
+</p></p>
+<p><p class="text">
+All children of a given major component in a single hierarchy must appear within a single <code class="xe">&lt;group&gt;</code> element. This simplifies the construction and validation of hierarchies from <code class="xe">&lt;group&gt;</code> elements. For instance, the requirement that a component may only have a single parent in any given hierarchy would be difficult to enforce if minor components could be scattered across several <code class="xe">&lt;group&gt;</code> elements.
+</p></p>
+<p><h4><a name="sec_grouping_bs_encapsulation">6.2.2&nbsp;&nbsp;The <em>encapsulation</em> relationship</a></h4></p>
+<p><p class="text">
+Encapsulation allows the modeller to split a model into layers of complexity. A single component can be used to encapsulate a complex partial model, and thereby provide a unified interface for all information passing between that subnetwork and the rest of the model. 
+</p></p>
+<p><p class="text">
+A model may only define a single encapsulation hierarchy, which may be continuous or discontinuous. Each component in the hierarchy may have at most one parent component. If the hierarchy is continuous, the parent component will always be another component defined within the current model. If the hierarchy is discontinuous, it may be convenient to assume that any unencapsulated components are children of a single imaginary component. This imaginary component makes it easier to check that the hierarchy has no circular relationships between components.
+</p></p>
+<p><p class="text">
+The components in a model can be divided into four sets with respect to any given component (the <em>current</em> component). The set of all components immediately encapsulated by the current component is the <em>encapsulated set</em>. The <em>parent</em> component is the component that encapsulates the current component. Other components encapsulated by the same parent make up the <em>sibling set</em>. All other components, which are not available to make connections with the current component, make up the <em>hidden</em> set. If the current component is not encapsulated, then it has no parent and the sibling set consists of all other unencapsulated components in the model.
+</p></p>
+<p><p class="text">
+These sets are best demonstrated by example. Given the network shown in <a href="#fig_interface_terminology_example">Figure 10</a>, <a href="#tab_interface_terminology_table">Table 4</a> lists the parent components and the components in the <em>encapsulated</em>, <em>sibling</em>, and <em>hidden</em> sets for a selected set of components picked as the <em>current</em> component.
+</p></p>
+<p><hr /><a name="fig_interface_terminology_example"></a><div class="center"><img src="http://nohost/cellml/specifications/archive/20010302/images/example_network_with_encapsulation.gif" alt="network used to explain interface terminology" title="" /></div><p class="caption"><strong>Figure 10</strong> 
+This simple model provides the basis for the demonstration of the concepts of <em>encapsulated sets</em>, <em>parents</em>, <em>sibling sets</em>, and <em>hidden</em> sets, as described in the text. The model consists of eight components each represented by a circle. The lines between the components represent connections, and a red arrowhead on one of these lines indicates that the component at the tail of the arrow is encapsulated by the component at the head of the arrow.
+</p><hr /></p>
+<p><hr /><a name="tab_interface_terminology_table"></a><table cellpadding="5" class="center" border="1"><tr><th>Current Component</th><th>Encapsulated Set</th><th>Parent</th><th>Sibling Set</th><th>Hidden Set</th></tr><tr><td>A</td><td>B, E</td><td><em>imaginary</em></td><td>G</td><td>C, D, F, H</td></tr><tr><td>B</td><td>C, D</td><td>A</td><td>E</td><td>F, G, H</td></tr><tr><td>C</td><td><em>none</em></td><td>B</td><td>D</td><td>A, E, F, G, H</td></tr><tr><td>E</td><td>F</td><td>A</td><td>B</td><td>C, D, G, H</td></tr><tr><td>G</td><td>H</td><td><em>imaginary</em></td><td>A</td><td>B, C, D, E, F</td></tr></table><p class="caption"><strong>Table 4</strong> 
+This table lists the <em>parent</em> components, and the components in the <em>encapsulated</em>, <em>sibling</em>, and <em>hidden sets</em> for a selected few components from the example model in <a href="#fig_interface_terminology_example">Figure 10</a>. Components A and G do not have a real parent component, but may have an imaginary parent component that enables the formation of a single encapsulation hierarchy.
+</p><hr /></p>
+<p><p class="text">
+Every variable must define its availability for use in other components. This is done with the <code class="xa">public_interface</code> and <code class="xa">private_interface</code> attributes on the <code class="xe">&lt;variable&gt;</code> element. The interface exposed to the parent component and components in the sibling set is defined by the <code class="xa">public_interface</code> attribute. The <code class="xa">private_interface</code> attribute defines the interface exposed to components in the encapsulated set. Each interface has three possible values: <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>, and <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>, where <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code> indicates the absence of an interface. The separation of interfaces allows the modeller to incrementally add complexity to a encapsulated network without changing the interface presented to the rest of the network by the encapsulating component. 
+</p></p>
+<p><p class="text">
+The mappings that are allowed between variables declared in each component are controlled by the public and private interfaces of each variable and the prohibition on connecting an encapsulated component to components other than its parent component, members of its sibling set, and any components it in turn encapsulates. Variables with a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> must be mapped to a single variable in the sibling set with a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> or to a single variable in the parent of the current component  with a <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>. Similarly, variables with a <code class="xa">public_interface</code> value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> may be mapped to  variables in components in the sibling set with a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> or to variables in the parent component with a  <code class="xa">private_interface</code> value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>. Note that defining a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> on a variable makes it legal to map the variable to other variables, but does not require that such a mapping occur. If a variable has a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>, it cannot be mapped to variables in the parent component or to variables in components in the sibling set.
+</p></p>
+<p><p class="text">
+Variables with a <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> must be mapped to a single variable from a single component in the encapsulated set with a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code>. Variables with a <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">out</code><code class="xa">"</code> may be mapped to any variables from components in the encapsulated set with a <code class="xa">public_interface</code> attribute value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>. If a variable has a <code class="xa">private_interface</code> attribute value of <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>, it is neither input from or exposed to the components in the encapsulated set.
+</p></p>
+<p><p class="text">
+If both the <code class="xa">public_interface</code> and <code class="xa">private_interface</code> attributes of a variable have a value of <code class="xa">"</code><code class="xac">none</code><code class="xa">"</code>, the variable can only be used in the current component and is invisible to all other components in the model. In order to determine which variables may be modified in the current component, we must determine if either the <code class="xa">public_interface</code> attribute or the <code class="xa">private_interface</code> attribute has a value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>. If so, the variable is declared elsewhere and its value may not be mathematically modified in the current component. If not, the variable belongs to the current component.
+</p></p>
+<p><p class="text">
+The two interface attributes of a variable are completely independent with one exception: it is invalid for a variable to have both <code class="xa">public_interface</code> and <code class="xa">private_interface</code> attributes with value <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>. An interface with value <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code> reflects an unmet need in the current component that must be satisfied  &#8212;  this need can be met in either the public or private interface, but not both.
+</p></p>
+<p><h4><a name="sec_grouping_bs_containment">6.2.3&nbsp;&nbsp;The <em>containment</em> relationship</a></h4></p>
+<p><p class="text">
+The <code>is_contained_in</code> relationship allows the modeller to specify that a particular component is physically inside another. This might be used by software for the rendering of a model. Containment relationships can be specified either in combination with or independent of encapsulation relationships. Containment relationships do not restrict any aspect of model definition or behaviour.
+</p></p>
+<p><h4><a name="sec_grouping_bs_named_hierarchies">6.2.4&nbsp;&nbsp;Named containment hierarchies</a></h4></p>
+<p><p class="text">
+CellML allows the definition of multiple containment hierarchies over the same network model. This functionality allows the modeller to define several different ways of organising the same model, each of which might highlight a different aspect of the model's physical structure. This functionality has been included in CellML for extended compatibility with <a href="http://www.physiome.org.nz/">AnatML</a>, an XML-based language for describing anatomical structures.
+</p></p>
+<p><p class="text">
+A containment hierarchy is created when several <code class="xe">&lt;group&gt;</code> elements contain <code class="xe">&lt;relationship_ref&gt;</code> elements with a <code class="xa">relationship</code> attribute value of <code class="xa">"</code><code class="xac">is_contained_in</code><code class="xa">"</code> and the same <code class="xa">name</code> attribute value. Any <code class="xe">&lt;group&gt;</code> elements that contain <code class="xe">&lt;relationship_ref&gt;</code> elements with a <code class="xa">relationship</code> attribute value of <code class="xa">"</code><code class="xac">is_contained_in</code><code class="xa">"</code> and that do not define a <code class="xa">name</code> attribute are also considered to form a single grouping hierarchy.
+</p></p>
+<p><p class="text">
+As was the case for encapsulation grouping, a containment hierarchy may be continuous or discontinuous. Each component in the hierarchy may have at most one parent component. If the hierarchy is continuous, the parent component will always be another component defined within the current model. If the hierarchy is discontinuous, it may be convenient to assume that any components not already contained within other components are children of a single imaginary component. This imaginary component makes it easier to ensure that the hierarchy has no circular relationships between components.
+</p></p>
+<p><h4><a name="sec_grouping_bs_user_defined_relationships">6.2.5&nbsp;&nbsp;User-defined relationship types</a></h4></p>
+<p><p class="text">
+Modellers are free to use the grouping syntax of CellML to organise model components in ways not described in the CellML specification. To do this, the model author defines a new relationship type, the name of which is used as the value of the <code class="xa">relationship</code> attribute on the <code class="xe">&lt;relationship_ref&gt;</code> element. The <code class="xa">relationship</code> attribute must be placed in an extension namespace, because future versions of the CellML specification may define additional relationship types, the names of which could otherwise conflict with user-defined relationship types. If a modeller uses a non-standard value for the <code class="xa">relationship</code> attribute, the value used should indicate the relationship between minor and major components. A <code class="xe">&lt;group&gt;</code> element that defines a user-defined type of group is free to contain only minor components. For example, a modeller may define a grouping class called <code class="xa">"</code><code class="xac">is_next_to</code><code class="xa">"</code>, used to tell a processor that one minor component is physically adjacent to another.
+</p></p>
+<p><p class="text">
+Modellers are free to use the <code class="xa">name</code> attribute on the <code class="xe">&lt;relationship_ref&gt;</code> element to specify multiple hierarchies for user-defined relationship types, as is possible for the containment relationship.
+</p></p>
+<p><p class="text">
+This specification does not provide a mechanism by which modellers may specify the meaning of a user-defined type of relationship. This definition must be provided by the processing software declaring the new relationship type.
+</p></p>
+<p><h3><a name="sec_grouping_examples">6.3&nbsp;&nbsp;Examples</a></h3></p>
+<p><p class="text">
+<a href="#fig_grouping_encapsulation_example">Figure 11</a> demonstrates the use of the <code class="xe">&lt;group&gt;</code> element to define an encapsulation relationship. This example is taken from the <a href="http://nohost/cellml/examples/examples/signal_transduction_models/basic_reaction_models/two_reaction_model_with_encapsulation_doc.html">two reaction pathway with encapsulation example</a> from the examples section of the CellML website. It shows how a component representing an overall reaction (<code class="xeln">total_reaction</code>) can encapsulate components representing intermediate reactions (<code class="xeln">first_reaction</code> and <code class="xeln">second_reaction</code>) and their by-products (<code class="xeln">C</code> and <code class="xeln">D</code>).
+</p></p>
+<p><hr /><a name="fig_grouping_encapsulation_example"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;group</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;relationship_ref</code><code class="xec">&nbsp;</code><code class="xa">relationship="</code><code class="xac">is_encapsulated_by</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">total_reaction</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">major</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">first_reaction</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">second_reaction</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">C</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">D</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/group&gt;</code>
+</p>
+<p class="caption"><strong>Figure 11</strong> 
+Example demonstrating the use of the <code class="xe">&lt;group&gt;</code> element to define a logical encapsulation relationship. See text for more details.
+</p><hr /></p>
+<p><p class="text">
+<a href="#fig_grouping_examples">Figure 12</a> demonstrates the use of the <code class="xe">&lt;group&gt;</code> element to define encapsulation and containment relationships, the construction of two named geometric hierarchies, and the specification of a custom relationship type (<code>is_next_to</code>) in an extension namespace.  Most CellML models will probably only define a single geometric hierarchy. In this case, it is not necessary to name the hierarchy, since all unnamed groups are assumed to belong to the same geometric hierarchy.
+</p></p>
+<p><hr /><a name="fig_grouping_examples"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;group</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;relationship_ref</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">relationship="</code><code class="xac">is_contained_in</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">cell</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">major</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">cell_membrane</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/group&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;group</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;relationship_ref</code><code class="xec">&nbsp;</code><code class="xa">relationship="</code><code class="xac">is_encapsulated_by</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;relationship_ref</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">relationship="</code><code class="xac">is_contained_in</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">cell_membrane</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">major</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">sodium_channel</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">calcium_channel</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/group&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;group</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;relationship_ref</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">intracellular</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">relationship="</code><code class="xac">is_contained_in</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">cell</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">major</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">network_sarcoplasmic_reticulum</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">junctional_sarcoplasmic_reticulum</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/group&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;group</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;relationship_ref</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">app:relationship="</code><code class="xac">is_next_to</code><code class="xa">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:app="</code><code class="xnsc">http://www.software.com/cellml_processor</code><code class="xns">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">network_sarcoplasmic_reticulum</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">junctional_sarcoplasmic_reticulum</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">role="</code><code class="xac">minor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/group&gt;</code>
+</p>
+<p class="caption"><strong>Figure 12</strong> 
+Examples demonstrating the use of the <code class="xe">&lt;group&gt;</code> element. See text for more details.
+</p><hr /></p>
+<p><p class="text">
+The first <code class="xe">&lt;group&gt;</code> element states that the <code class="xeln">cell_membrane</code> component is physically inside the <code class="xeln">cell</code> component, and that this geometric relationship is part of a geometric hierarchy called <code class="xeln">membrane</code>. The second <code class="xe">&lt;group&gt;</code> element states that the <code class="xeln">sodium_channel</code> and <code class="xeln">calcium_channel</code> components are both physically inside and logically encapsulated by the <code class="xeln">cell_membrane</code> component. This completes the <code class="xeln">membrane</code> geometric hierarchy. The encapsulation relationship prevents the sodium and calcium channel components from being connected to any components other than the <code class="xeln">cell_membrane</code> component, each other, and any components they in turn encapsulate.
+</p></p>
+<p><p class="text">
+The third <code class="xe">&lt;group&gt;</code> element states that the two components representing parts of the sarcoplasmic reticulum are physically inside the cell, and that this relationship is part of a geometric hierarchy called <code class="xeln">intracellular</code>. Finally, the fourth <code class="xe">&lt;group&gt;</code> element introduces the user-defined relationship <code>is_next_to</code>, and states that the the two sarcoplasmic reticulum components share this relationship. This relationship type is declared by putting the <code class="xa">relationship</code> attribute in an extension namespace, and assigning it a value of <code class="xa">"</code><code class="xac">is_next_to</code><code class="xa">"</code>. Note that this relationship has no <em>major</em> or <em>dominant</em> component, and that CellML processing software is free to ignore the information provided by this group.
+</p></p>
+<p><h3><a name="sec_grouping_document_rules">6.4&nbsp;&nbsp;Rules for CellML Documents</a></h3></p>
+<p><h4><a name="sec_grouping_spec_rules_group_element">6.4.1&nbsp;&nbsp;The <code class="xe">&lt;group&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;group&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;model&gt;</code> element may contain any number of <code class="xe">&lt;group&gt;</code> elements.</p>
+<h2>    </li><li></h2>
+<p>      A <code class="xe">&lt;group&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+       <ul><li>
+            <code class="xe">&lt;relationship_ref&gt;</code> and <code class="xe">&lt;component_ref&gt;</code> elements in the CellML namespace,
+          </li><li>metadata framework elements, as described in <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_metadata">Section 8</a>.</li></ul></p>
+<p>      [&nbsp;Recommended practice is to define the CellML namespace child elements in a <code class="xe">&lt;group&gt;</code> element in the order stated above.&nbsp;]
+    </li><li></p>
+<p>        A <code class="xe">&lt;group&gt;</code> element must contain at least one <code class="xe">&lt;relationship_ref&gt;</code> element.</p>
+<h3>    </li><li></h3>
+<p>        A <code class="xe">&lt;group&gt;</code> element must contain at least one <code class="xe">&lt;component_ref&gt;</code> element.</p>
+<p>    </li></ul></li></ol></p>
+<p><h4><a name="sec_grouping_spec_rules_relationship_ref_element">6.4.2&nbsp;&nbsp;The <code class="xe">&lt;relationship_ref&gt;</code> element</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;relationship_ref&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;relationship_ref&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li>metadata framework elements, as described in <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_metadata">Section 8</a>.</li></ul></p>
+<h2>    </li><li></h2>
+<p>        Each <code class="xe">&lt;relationship_ref&gt;</code> element must define a <code class="xa">relationship</code> attribute in either the CellML namespace or an extension namespace. It may also define a <code class="xa">name</code> attribute.</p>
+<p>      [&nbsp;A <code class="xa">relationship</code> attribute declaring a user-defined relationship type is placed in an extension namespace. This prevent conflicts with future versions of the CellML specification, which may define additional types of relationships in the CellML namespace.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">relationship</code> attribute</strong>
+<ul><li></p>
+<p>        The value of a <code class="xa">relationship</code> attribute in the CellML namespace must be <code class="xa">"</code><code class="xac">is_contained_in</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">is_encapsulated_by</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Allowed values of the <code class="xa">name</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">name</code> attribute must be a valid CellML identifier as discussed in <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_fundamentals_identifiers">Section 2.2.1</a>.</p>
+<p>      [&nbsp;Note that unlike most other <code class="xa">name</code> attributes, the value of the <code class="xa">name</code> attribute on a <code class="xe">&lt;relationship_ref&gt;</code> element is not expected to be unique across the current model. Instead, <code class="xe">&lt;group&gt;</code> elements that include <code class="xe">&lt;relationship_ref&gt;</code> elements that share the same <code class="xa">name</code> attribute value form are parts of a single hierarchy.&nbsp;]
+    </li></ul></li><li><strong>Proper use of the <code class="xa">name</code> attribute</strong>
+<ul><li></p>
+<p>        A <code class="xa">name</code> attribute may not be defined on a <code class="xe">&lt;relationship_ref&gt;</code> element with a <code class="xa">relationship</code> attribute value of <code class="xa">"</code><code class="xac">is_encapsulated_by</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;A model may define only a single, unnamed encapsulation hierarchy.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h4><a name="sec_grouping_spec_rules_component_ref_element">6.4.3&nbsp;&nbsp;The <code class="xe">&lt;component_ref&gt;</code> element in <code class="xe">&lt;group&gt;</code> elements</a></h4>
+<ol><li><strong>Allowed use of the <code class="xe">&lt;component_ref&gt;</code> element within a <code class="xe">&lt;group&gt;</code> element</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;component_ref&gt;</code> element must contain only the following elements,
+       which may appear in any order:
+        <ul><li>metadata framework elements, as described in <a href="http://nohost/cellml/specifications/archive/20010302/cellml_specification.html#sec_metadata">Section 8</a>.</li></ul></p>
+<h2>    </li><li></h2>
+<p>      A <code class="xe">&lt;component_ref&gt;</code> element within a <code class="xe">&lt;group&gt;</code> element must define a <code class="xa">component</code> attribute and a <code class="xa">role</code> attribute.</p>
+<p>    </li></ul></li><li><strong>Proper use of the <code class="xe">&lt;component_ref&gt;</code> element in <code class="xe">&lt;group&gt;</code> elements</strong>
+<ul><li></p>
+<p>        Two <code class="xe">&lt;group&gt;</code> elements that  contain <code class="xe">&lt;relationship_ref&gt;</code> elements with identical <code class="xa">relationship</code> attribute values and undefined <code class="xa">name</code> attributes may not reference the same major component.</p>
+<p>      [&nbsp;A single level of a hierarchy must only be defined with a single <code class="xe">&lt;group&gt;</code> element. It would be much more difficult to assemble a hierarchy from a CellML document if a single level of the hierarchy could be shared among multiple <code class="xe">&lt;group&gt;</code> elements.&nbsp;]
+    </li><li></p>
+<p>        Two <code class="xe">&lt;group&gt;</code> elements that  contain <code class="xe">&lt;relationship_ref&gt;</code> elements with identical <code class="xa">relationship</code> and <code class="xa">name</code> attribute values may not reference the same major component.</p>
+<p>      [&nbsp;This rule extends the previous rule to include named hierarchies.&nbsp;]
+    </li><li></p>
+<p>        A component must not be referenced as a minor component more than once in a single grouping hierarchy. All <code class="xe">&lt;component_ref&gt;</code> elements with a common <code class="xa">component</code> attribute value and a <code class="xa">role</code> attribute value of minor must be in different hierarchies.</p>
+<p>      [&nbsp;A grouping hierarchy must not be circular.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">component</code> attribute</strong>
+<ul><li></p>
+<p>      The value of the <code class="xa">component</code> attribute must equal the value of the <code class="xa">name</code> attribute of a <code class="xe">&lt;component&gt;</code> element contained within the current <code class="xe">&lt;model&gt;</code> element.</p>
+<h3>    </li><li></h3>
+<p>        The value of the <code class="xa">component</code> attribute on a <code class="xe">&lt;component_ref&gt;</code> element must be unique across all <code class="xe">&lt;component_ref&gt;</code> elements within the parent <code class="xe">&lt;group&gt;</code> element.</p>
+<p>      [&nbsp;A component may only appear once within a group.&nbsp;]
+    </li></ul></li><li><strong>Allowed values of the <code class="xa">role</code> attribute</strong>
+<ul><li></p>
+<p>      The value of the <code class="xa">role</code> attribute on a <code class="xe">&lt;component_ref&gt;</code> element in a <code class="xe">&lt;group&gt;</code> element must be either <code class="xa">"</code><code class="xac">major</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">minor</code><code class="xa">"</code>.</p>
+<p>    </li></ul></li><li><strong>Proper use of the <code class="xa">role</code> attribute</strong>
+<ul><li></p>
+<p>        A <code class="xe">&lt;group&gt;</code> element that contains a <code class="xe">&lt;relationship_ref&gt;</code> element with a <code class="xa">relationship</code> attribute of <code class="xa">"</code><code class="xac">is_encapsulated_by</code><code class="xa">"</code> or <code class="xa">"</code><code class="xac">is_contained_in</code><code class="xa">"</code> must contain exactly one <code class="xe">&lt;component_ref&gt;</code> element with a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">major</code><code class="xa">"</code> and at least one <code class="xe">&lt;component_ref&gt;</code> element with a <code class="xa">role</code> attribute value of <code class="xa">"</code><code class="xac">minor</code><code class="xa">"</code>.</p>
+<p>      [&nbsp;Groups defining an encapsulation or containment relationship must have exactly one dominant component and at least one minor component.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h3><a name="sec_grouping_processor_rules">6.5&nbsp;&nbsp;Rules for Processor Behaviour</a></h3></p>
+<p><h4><a name="sec_group_multiple_hierarchies">6.5.1&nbsp;&nbsp;Allowing multiple grouping hierarchies in a single model</a></h4></p>
+<p><p class="text">
+A given model may define multiple geometric containment hierarchies, but may only define one logical encapsulation hierarchy.
+</p></p>
+<p><p class="text">
+A grouping hierarchy is built up from multiple <code class="xe">&lt;group&gt;</code> elements based on the value of the <code class="xa">name</code> attribute of the <code class="xe">&lt;relationship_ref&gt;</code> elements. All <code class="xe">&lt;group&gt;</code> elements that contain <code class="xe">&lt;relationship_ref&gt;</code> elements that share the same <code class="xa">relationship</code> and <code class="xa">name</code> attribute values are considered to form a single grouping hierarchy. All <code class="xe">&lt;group&gt;</code> elements that contain <code class="xe">&lt;relationship_ref&gt;</code> elements that share the same <code class="xa">relationship</code> attribute value and do not define <code class="xa">name</code> attributes are also considered to form a single grouping hierarchy.
+</p></p>
+<p><p class="text">
+If, after the groups that make up a single hierarchy are assembled, the resulting hierarchy is discontinuous, it may be convenient to assume that any components that are not already children of other components are children of a single imaginary component. The imaginary component has no properties in the model. Its sole purpose is to make it easier to check that the hierarchy has no circular relationships between components.
+</p></p>
+<p><h4><a name="sec_group_no_math">6.5.2&nbsp;&nbsp;Groups must not imply mathematical information</a></h4></p>
+<p><p class="text">
+Modellers are explicitly forbidden from using CellML groups to add mathematical information to the model. Modellers may not define their own types of relationships that imply mathematics.
+</p></p>
+<p><h4><a name="sec_group_no_metadata">6.5.3&nbsp;&nbsp;Groups should not imply metadata information</a></h4></p>
+<p><p class="text">
+Modellers should not use CellML groups to associate properties or classification information with sets of components. The metadata functionality is the proper method for making such associations. This increases the chance of that information being used by a range of CellML processing software.
+</p></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Sat Mar 03 12:20:00 NZDT 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

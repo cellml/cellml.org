@@ -1,0 +1,722 @@
+---
+title: "appendices.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:28:42+13:00"
+url: "/specifications/archive/metadata/20011102/appendices.html"
+weight: 1
+ploneType: "Document"
+plonePath: "/specifications/archive/metadata/20011102/appendices.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/archive/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">Metadata&nbsp;2001/11/02</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">Metadata&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/metadata/20011102/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/cellml_metadata_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/standards.html" class="subMenu">Standards</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/general.html" class="subMenu">General</a><br />
+<a href="http://nohost/cellml/specifications/archive/metadata/20011102/citations.html" class="subMenu">Citations</a><br />
+<span class="activePage">Appendices</span><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/specification/index.html" class="mainMenu">CellML&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/specification/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/about/what_is_cellml.html" class="mainMenu">cellml.org&nbsp;(Main&nbsp;Site)</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">The CellML Metadata 1.0 Specification</a></h1><h1>Working Draft - 2 November 2001</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/metadata/20011102/appendices.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_cmeta_RDF_Schema_Draft">A&nbsp;&nbsp;Cmeta Terms RDF SChema Draft</a></h2></p>
+<p><p class="embedded-xml">
+<code class="xec"><br />
+<br />
+&lt;?xml&nbsp;version="1.0"&nbsp;encoding="iso-8859-1"?&gt;"&gt;<br />
+</code><code class="xc">&lt;!--This&nbsp;Version:<br />
+Title:&nbsp;RDF&nbsp;Schema&nbsp;Declaration&nbsp;Draft&nbsp;for&nbsp;CellML&nbsp;Metadata&nbsp;terms.&nbsp;&nbsp;<br />
+<br />
+Creator:&nbsp;Autumn&nbsp;A.&nbsp;Cuellar<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bioengineering&nbsp;Research&nbsp;Group,&nbsp;The&nbsp;University&nbsp;of&nbsp;Auckland<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+Date&nbsp;Created:&nbsp;2001-11-02<br />
+<br />
+Comments:&nbsp;This&nbsp;is&nbsp;a&nbsp;premilinary&nbsp;version&nbsp;to&nbsp;be&nbsp;used&nbsp;only&nbsp;as&nbsp;a&nbsp;model&nbsp;and&nbsp;will<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;almost&nbsp;certainly&nbsp;change.&nbsp;&nbsp;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Comments&nbsp;may&nbsp;be&nbsp;sent&nbsp;to&nbsp;cellml-discussion@cellml.org.--&gt;</code><code class="xec"><br />
+<br />
+&lt;!DOCTYPE&nbsp;rdf:RDF&nbsp;[<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;rdfns&nbsp;<code>http://www.w3.org/1999/02/22-rdf-syntax-ns#</code>&gt;<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;rdfsns&nbsp;<code>http://www.w3.org/2000/01/rdf-schema#</code>&gt;<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;dcns&nbsp;<code>http://purl.org/dc/elements/1.1/</code>&gt;<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;dcqns&nbsp;<code>http://purl.org/dc/terms/</code>&gt;<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;cmetans&nbsp;<code>http://www.cellml.org/metadata/1.0#</code>&gt;<br />
+]&gt;<br />
+<br />
+</code><code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cmeta="</code><code class="xnsc">&amp;cmetans;</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">&amp;dcns;</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">&amp;dcqns;</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">&amp;rdfns;</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdfs="</code><code class="xnsc">&amp;rdfns;</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Description&nbsp;of&nbsp;this&nbsp;Schema--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:title</code><code class="xe">&gt;</code><code class="xec">The&nbsp;CellML&nbsp;Metadata&nbsp;Element&nbsp;Set&nbsp;Vocabulary</code><code class="xe">&lt;/dc:title&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xe">&gt;</code><code class="xec">Autumn&nbsp;A.&nbsp;Cuellar</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:created</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:W3CDTF</code><code class="xe">&gt;</code><code class="xec">2001-11-02</code><code class="xe">&lt;/dcq:W3CDTF&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dcq:created&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:RFC1766</code><code class="xe">&gt;</code><code class="xec">en-uk</code><code class="xe">&lt;/dcq:RFC1766&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:description</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;CellML&nbsp;Metadata&nbsp;Element&nbsp;Set&nbsp;Vocabulary&nbsp;is&nbsp;intended&nbsp;to&nbsp;enable&nbsp;searches<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of&nbsp;a&nbsp;CellML&nbsp;model&nbsp;repository&nbsp;of&nbsp;biological&nbsp;models.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:description&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Sex--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;sex</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Sex</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec">The&nbsp;sex&nbsp;for&nbsp;which&nbsp;a&nbsp;CellML&nbsp;element&nbsp;is&nbsp;relevant.</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Biological&nbsp;Entity--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;bio_entity</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Biological&nbsp;Entity</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;name&nbsp;or&nbsp;database&nbsp;unique&nbsp;identifier&nbsp;for&nbsp;a&nbsp;biological&nbsp;entity.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Alternative&nbsp;Database&nbsp;Identifier--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;alternative</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Alternative&nbsp;Database&nbsp;Identifier</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;An&nbsp;alternative&nbsp;database&nbsp;unique&nbsp;identifier&nbsp;for&nbsp;a&nbsp;biological&nbsp;entity.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subPropertyOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;bio_entity</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Mathematical&nbsp;Problem&nbsp;Type:&nbsp;GAMS&nbsp;classification&nbsp;tree--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;alternative</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Mathematical&nbsp;Problem&nbsp;Type:&nbsp;GAMS&nbsp;classification&nbsp;tree</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;classification&nbsp;of&nbsp;the&nbsp;type&nbsp;of&nbsp;problem&nbsp;encoded&nbsp;in&nbsp;the&nbsp;math&nbsp;associated<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with&nbsp;the&nbsp;CellML&nbsp;model&nbsp;or&nbsp;model&nbsp;component.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:seeAlso</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://gams.nist.gov</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Annotation--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;annotation</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Annotation</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;An&nbsp;annotation&nbsp;that&nbsp;describes&nbsp;the&nbsp;CellML&nbsp;model&nbsp;or&nbsp;model&nbsp;component.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Annotation:coment--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;comment</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Comment</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;free-form&nbsp;comment&nbsp;of&nbsp;the&nbsp;person&nbsp;who&nbsp;coded&nbsp;the&nbsp;model&nbsp;into&nbsp;CellML.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;annotation</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Annotation:limitation--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;limitation</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Limitation</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;description&nbsp;of&nbsp;the&nbsp;limitations/scope&nbsp;of&nbsp;the&nbsp;content&nbsp;of&nbsp;the&nbsp;CellML<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;element.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;annotation</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Annotation:modification--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;modification</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Modification</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;description&nbsp;of&nbsp;a&nbsp;change&nbsp;made&nbsp;to&nbsp;the&nbsp;content&nbsp;of&nbsp;the&nbsp;CellML&nbsp;element.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;annotation</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Annotation:validation--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;cmetans;validation</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Validation</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;description&nbsp;of&nbsp;the&nbsp;level&nbsp;of&nbsp;the&nbsp;content&nbsp;of&nbsp;the&nbsp;CellML&nbsp;element.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;annotation</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;cmetans;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p></p>
+<p><h2><a name="sec_bqs_RDF_Schema_Draft">B&nbsp;&nbsp;BQS Terms RDF Schema Draft</a></h2></p>
+<p><p class="embedded-xml">
+<code class="xec"><br />
+&lt;?xml&nbsp;version="1.0"&nbsp;encoding="iso-8859-1"?&gt;<br />
+<br />
+</code><code class="xc">&lt;!--This&nbsp;Version:<br />
+Title:&nbsp;RDF&nbsp;Schema&nbsp;Declaration&nbsp;Draft&nbsp;for&nbsp;Bibliographic&nbsp;Query&nbsp;Service&nbsp;terms.&nbsp;&nbsp;<br />
+<br />
+Creator:&nbsp;Autumn&nbsp;A.&nbsp;Cuellar<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bioengineering&nbsp;Research&nbsp;Group,&nbsp;The&nbsp;University&nbsp;of&nbsp;Auckland<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+Date&nbsp;Created:&nbsp;2001-11-02<br />
+<br />
+Comments:&nbsp;This&nbsp;is&nbsp;a&nbsp;premilinary&nbsp;version&nbsp;to&nbsp;be&nbsp;used&nbsp;only&nbsp;as&nbsp;a&nbsp;model&nbsp;and&nbsp;will<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;almost&nbsp;certainly&nbsp;change&nbsp;(constraints&nbsp;need&nbsp;to&nbsp;be&nbsp;added,&nbsp;etc.).&nbsp;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Comments&nbsp;may&nbsp;be&nbsp;sent&nbsp;to&nbsp;cellml-discussion@cellml.org.--&gt;</code><code class="xec"><br />
+<br />
+&lt;!DOCTYPE&nbsp;rdf:RDF&nbsp;[<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;rdfns&nbsp;<code>http://www.w3.org/1999/02/22-rdf-syntax-ns#</code>&gt;<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;rdfsns&nbsp;<code>http://www.w3.org/2000/01/rdf-schema#</code>&gt;<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;dcns&nbsp;<code>http://purl.org/dc/elements/1.1/</code>&gt;<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;dcqns&nbsp;<code>http://purl.org/dc/terms/</code>&gt;<br />
+&nbsp;&nbsp;&lt;!ENTITY&nbsp;bqsns&nbsp;<code>http://www.cellml.org/bqs/1.0#</code>&gt;<br />
+]&gt;<br />
+<br />
+</code><code class="xe">&lt;rdf:RDF</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:bqsns="</code><code class="xnsc">&amp;bqs;</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dc="</code><code class="xnsc">&amp;dcns;</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:dcq="</code><code class="xnsc">&amp;dcqns;</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">&amp;rdfns;</code><code class="xns">"</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdfs="</code><code class="xnsc">&amp;rdfns;</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Description&nbsp;of&nbsp;this&nbsp;Schema--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Description</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:title</code><code class="xe">&gt;</code><code class="xec">The&nbsp;Bibliographic&nbsp;Query&nbsp;Service&nbsp;Element&nbsp;Set&nbsp;Vocabulary</code><code class="xe">&lt;/dc:title&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:creator</code><code class="xe">&gt;</code><code class="xec">Autumn&nbsp;A.&nbsp;Cuellar</code><code class="xe">&lt;/dc:creator&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:created</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:W3CDTF</code><code class="xe">&gt;</code><code class="xec">2001-11-02</code><code class="xe">&lt;/dcq:W3CDTF&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dcq:created&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dcq:RFC1766</code><code class="xe">&gt;</code><code class="xec">en-uk</code><code class="xe">&lt;/dcq:RFC1766&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;dc:description</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;Bibliographic&nbsp;Query&nbsp;Service&nbsp;Element&nbsp;Set&nbsp;Vocabulary&nbsp;is&nbsp;intended&nbsp;to<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enhance&nbsp;searches&nbsp;of&nbsp;any&nbsp;document&nbsp;containing&nbsp;biobliographic&nbsp;references.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/dc:description&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Description&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--BibliographicReference&nbsp;Class--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;reference</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">reference</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;root&nbsp;class&nbsp;for&nbsp;all&nbsp;BQS&nbsp;bibliographic&nbsp;references.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Bibliographic&nbsp;Identifier&nbsp;Scheme--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;identifier_scheme</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Identifier&nbsp;Scheme</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Identifies&nbsp;a&nbsp;cited&nbsp;reference&nbsp;using&nbsp;a&nbsp;database&nbsp;unique&nbsp;identifier.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subPropertyOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;dcns;identifier</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Medline&nbsp;Indetifier&nbsp;Scheme--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Medline_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Medline&nbsp;identifier</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;Medline&nbsp;database&nbsp;unique&nbsp;identifier.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;identifier_scheme</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:seeAlso</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://medline.cos.com</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--PubMed&nbsp;Indetifier&nbsp;Scheme--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;PubMed_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">PubMed&nbsp;identifier</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;PubMed&nbsp;database&nbsp;unique&nbsp;identifier.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;identifier_scheme</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:seeAlso</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://www4.ncbi.nlm.nih.gov/PubMed/</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--CAS&nbsp;Indetifier&nbsp;Scheme--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;CAS_id</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">CAS&nbsp;(Chemical&nbsp;Abstract&nbsp;Service)&nbsp;identifier</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;CAS&nbsp;database&nbsp;unique&nbsp;identifier.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;identifier_scheme</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:seeAlso</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://www.cas.org/</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;reference_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Reference&nbsp;Type</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Identifies&nbsp;the&nbsp;genre&nbsp;of&nbsp;a&nbsp;cited&nbsp;reference.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:Article--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Article</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Article</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;an&nbsp;article.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;reference_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:JournalArticle--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;JournalArticle</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">JournalArticle</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;a&nbsp;journal&nbsp;article.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;Article</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:BookArticle--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;BookArticle</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">BookArticle</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;a&nbsp;book&nbsp;article.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;Article</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:Book--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Book</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Book</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;a&nbsp;book.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;reference_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:Patent--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Patent</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Patent</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;a&nbsp;patent.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;reference_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:Proceeding--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Proceeding</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Proceeding</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;a&nbsp;proceeding.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;reference_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:TechReport--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;TechReport</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Technical&nbsp;Report</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;a&nbsp;technical&nbsp;report.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;reference_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:Thesis--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Thesis</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Thesis</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;a&nbsp;thesis.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;reference_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Reference&nbsp;Type:WebResource--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;WebResource</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">WebResource</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cited&nbsp;reference&nbsp;is&nbsp;a&nbsp;web&nbsp;resource.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;reference_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Provider&nbsp;Type--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;provider_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">provider&nbsp;type</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Who&nbsp;the&nbsp;resource&nbsp;is&nbsp;provided&nbsp;by.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Provider&nbsp;Type:Person--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Person</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Person</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;resource&nbsp;is&nbsp;provided&nbsp;by&nbsp;a&nbsp;person.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;provider_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Provider&nbsp;Type:Organization--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Organization</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Organization</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;resource&nbsp;is&nbsp;provided&nbsp;by&nbsp;an&nbsp;organization.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;provider_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:seeAlso</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;Organisation</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Provider&nbsp;Type:Organisation--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Organisation</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Organisation</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;resource&nbsp;is&nbsp;provided&nbsp;by&nbsp;an&nbsp;organisation.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;provider_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:seeAlso</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;Organization</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Provider&nbsp;Type:Service--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Service</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Service</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;resource&nbsp;is&nbsp;provided&nbsp;by&nbsp;a&nbsp;service.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdf:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;provider_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Subject&nbsp;Type--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;amp;bqsns;subject_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">subject&nbsp;type</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Defines&nbsp;the&nbsp;topic&nbsp;of&nbsp;a&nbsp;resource.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subPropertyOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;dcns;subject</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Subject&nbsp;Type:Keyword--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;keyword</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">keyword</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Defines&nbsp;the&nbsp;topic&nbsp;of&nbsp;a&nbsp;resource&nbsp;using&nbsp;keywords.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;dcns;subject_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Subject&nbsp;Type:Subject&nbsp;Heading--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;subject_heading</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">subject&nbsp;heading</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Defines&nbsp;the&nbsp;topic&nbsp;of&nbsp;a&nbsp;resource&nbsp;using&nbsp;subject&nbsp;headings.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;dcns;subject_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Subject&nbsp;Type:Classification&nbsp;Code--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;classification_code</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">classification&nbsp;code</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Defines&nbsp;the&nbsp;topic&nbsp;of&nbsp;a&nbsp;resource&nbsp;using&nbsp;classification&nbsp;codes.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:type</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;dcns;subject_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Entry&nbsp;Status--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;entry_status</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Entry&nbsp;Status</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Provides&nbsp;information&nbsp;about&nbsp;the&nbsp;citation,&nbsp;as&nbsp;opposed&nbsp;to&nbsp;the&nbsp;cited<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reference.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Subset--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;subset</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Subset</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Provides&nbsp;reference&nbsp;subset&nbsp;information.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Property--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;property</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Property</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Provides&nbsp;a&nbsp;property&nbsp;about&nbsp;the&nbsp;reference.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Property&nbsp;Type--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;property_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Property&nbsp;Type</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Declares&nbsp;the&nbsp;property&nbsp;name.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subPropertyOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;property</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Book:ISBN--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;isbn</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">International&nbsp;Standard&nbsp;Book&nbsp;Number</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;International&nbsp;Standard&nbsp;Book&nbsp;Number&nbsp;unique&nbsp;identifier.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Book&nbsp;(&amp;&nbsp;Article):Volume--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;volume</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Volume</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Book&nbsp;or&nbsp;journal&nbsp;volume&nbsp;number.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Book:Edition--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;edition</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Edition</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Book&nbsp;edition.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Book:Series--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;series</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Series</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;title&nbsp;of&nbsp;the&nbsp;series&nbsp;of&nbsp;which&nbsp;the&nbsp;book&nbsp;is&nbsp;a&nbsp;member.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Book:Editor--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;editor</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Editor</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;books's&nbsp;editor.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Article:first_page--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;first_page</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">First&nbsp;Page</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;first&nbsp;page&nbsp;of&nbsp;the&nbsp;article&nbsp;referenced.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec">&nbsp;<br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Article:last_page--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;last_page</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Last&nbsp;Page</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;last&nbsp;page&nbsp;of&nbsp;the&nbsp;article&nbsp;referenced.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Article:last_page--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;last_page</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Last&nbsp;Page</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;last&nbsp;page&nbsp;of&nbsp;the&nbsp;article&nbsp;referenced.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Article:issue--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;issue</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Issue</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;issue&nbsp;in&nbsp;which&nbsp;the&nbsp;referenced&nbsp;article&nbsp;is&nbsp;found.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Article:issue_supplement--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;issue_supplement</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Issue&nbsp;Supplement</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;issue&nbsp;supplement&nbsp;in&nbsp;which&nbsp;the&nbsp;referenced&nbsp;article&nbsp;is&nbsp;found.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Journal--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;Journal</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Journal</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Journal&nbsp;reference.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Journal:ISSN--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;issn</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">International&nbsp;Standard&nbsp;Serial&nbsp;Number</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;International&nbsp;Standard&nbsp;Serial&nbsp;Number&nbsp;unique&nbsp;identifier.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Journal:abbreviation--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;abbreviation</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Abbreviation</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Journal&nbsp;abbreviation.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--Journal:abbreviation_scheme--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;abbreviation_scheme</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Abbreviation&nbsp;Scheme</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Standard&nbsp;journal&nbsp;abbreviation&nbsp;scheme.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subPropertyOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;abbreviation</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--WebResource:url--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;url</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Uniform&nbsp;Resource&nbsp;Locator</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;Uniform&nbsp;Resource&nbsp;Locator&nbsp;that&nbsp;identifies&nbsp;the&nbsp;Web&nbsp;Resource.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--WebResource:estimated&nbsp;size--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;estimated_size</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Estimated&nbsp;Size</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;estimated&nbsp;size&nbsp;of&nbsp;the&nbsp;Web&nbsp;Resource.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;<br />
+&nbsp;&nbsp;</code><code class="xc">&lt;!--WebResource:cost--&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">&amp;bqsns;cost</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">Cost</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;cost&nbsp;of&nbsp;the&nbsp;Web&nbsp;Resource.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:isDefinedBy</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">&amp;bqsns;</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p></p>
+<p><h2><a name="sec_changes">C&nbsp;&nbsp;Changes between the 18 May 2001 Research Summary and the 2 November 2001 Working Draft</a></h2></p>
+<p><ul><li>Specification Wide
+  <ul><li>Many minor editorial changes have been made to all sections of the specification.
+    </li><li>Examples have been updated and expanded where appropriate.
+    </li></ul>
+</li><li>Section 2.1.2: The Advantages of Using RDF
+  <ul><li>New information about the W3C's "SiRPAC" has been included.</li></ul>
+</li><li>Section 2.1.3: Multiple Methods for Expressing Metadata in RDF
+  <ul><li>Now includes <a href="http://www.w3.org/TR/REC-rdf-syntax/">The RDF Model and Syntax Specification</a></li></ul>
+</li><li>Section 2.2.1: What is the Dublin Core?
+  <ul><li>Now contains information about two relevant articles from the Dublin Core Metadata Initiative: <a href="http://dublincore.org/documents/dcmes-xml/">Expressing Simple Dublin Core in RDF/XML</a> and <a href="http://dublincore.org/documents/dcq-rdf-xml/">Expressing Qualified
+Dublin Core in RDF/XML</a>.</li></ul>
+</li><li>Section 2.2.2: The Advantages of Using Dublin Core
+  <ul><li>Defines the use of the prefixes <code class="xns">dc</code> (for Dublin Core)and <code class="xns">dcq</code> (Dublin Core Qualifiers).</li></ul>
+</li><li>Section 2.3: vCard
+  <ul><li>A new section that explains the use of the "vCard" system to give metadata about people. It has been included as the now standard method for this type information.</li></ul>
+</li><li>Section 2.4: Bibliographic Query Service
+  <ul><li>A generalized description of bibliographic referencing in RDF.</li></ul>
+</li><li>Section 2.5: CellML Metadata
+  <ul><li>A new section that describes the use of the <code class="xns">cmeta</code> namespace prefix for all otherwise undefined CellML relevant metadata.</li></ul>
+</li><li>Section 2.6: Namespaces in CellML Metadata
+  <ul><li>With an accompanying table, appropriate namespace URIs and prefixes are given.</li></ul>
+</li><li>Section 3: Fundamentals
+  <ul><li>This section provides a new description of metadata
+as it is defined within the an <code class="xe">&lt;rdf:RDF&gt;</code> element.</li></ul>
+</li><li>Section 3.2: Dublin Core Elements and Qualifiers
+  <ul><li>A new table (Table 2) is provided giving suitable Dublin Core Metadata elements and their respective qualifiers.</li></ul>
+</li><li>Section 4.5: Creation Date
+  <ul><li><code class="xe">&lt;dcq:creation&gt;</code> &amp; <code class="xe">&lt;dcq:w3CDTF&gt;</code> now replace <code class="xe">&lt;dc:date&gt;</code> with the value "created", <code class="xe">&lt;dcq:dateType&gt;</code> and <code class="xe">&lt;dcq:dateScheme&gt;</code>.</li></ul>
+</li><li>Section 4.6: Modified Date
+  <ul><li><code class="xe">&lt;dcq:modified&gt;</code> replaces the <code class="xe">&lt;dcq:dateType&gt;</code> with the value of "modified".</li></ul>
+</li><li>Section 4.7: Alternative Names
+  <ul><li><code class="xe">&lt;dcq:alternative&gt;</code> replaces <code class="xe">&lt;dcq:titleType&gt;</code> with the value of "alternative".</li></ul>
+</li><li>Section 4.9: Sex
+  <ul><li>The addition of the controlled vocabulary "other" and "all"
+has been made.</li></ul>
+</li><li>Section 4.10: Biological Entity
+  <ul><li>Alternative biological entity names are now
+described using the <code class="xe">&lt;dcq:alternative&gt;</code> element within <code class="xe">&lt;cmeta:bio_entity&gt;</code> element. This replaces the previous <code class="xe">&lt;dc:title&gt;</code> qualified by a <code class="xe">&lt;dcq:titleType&gt;</code> with the value "alternative".</li><li>The following encoding schemes have now been added to those
+previously defined: GO Consortium (Gene Ontology controlled vocabulary), OMIM (Online Mendelian Inheritance in Man catalog of human genes and genetic disorders), LocusLink (LocusLink Genetic Loci database), and Unigene (GenBank non-redundant gene clusters database).</li><li>Figure 20 now includes the use of the <code class="xe">&lt;rdfs:label&gt;</code> element (an alternative to the <code class="xe">&lt;dc:title&gt;</code> element).</li></ul>
+</li><li>Section 4.11: Mathematical Problem Type
+  <ul><li><code class="xe">&lt;dcq:abstract&gt;</code> or <code class="xe">&lt;dcq:tableOfContents&gt;</code> replaces the previous <code class="xe">&lt;dc:description&gt;</code> that was qualified by <code class="xe">&lt;dcq:descriptionType&gt;</code>.</li></ul>
+</li><li>Section 4.12: Description
+  <ul><li><code class="xe">&lt;dcq:modified&gt;</code> replaces the <code class="xe">&lt;dcq:dateType&gt;</code> with the value of "modified".</li></ul>
+</li><li>Section 4.13: Annotations
+  <ul><li><code class="xe">&lt;cmeta:comment&gt;</code>, <code class="xe">&lt;cmeta:limitation&gt;</code>, <code class="xe">&lt;cmeta:modification&gt;</code> &amp; <code class="xe">&lt;cmeta:validation&gt;</code> are now recommended instead of
+<code class="xe">&lt;cmeta:annotation&gt;</code> with the <code class="xe">&lt;cmeta:annotation_type&gt;</code> qualifier.</li></ul>
+</li><li>Section 5: Citations
+  <ul><li>A new comprehensive section on citations has been added.</li></ul>
+</li><li>Section 5.2.1: The <strong>identifier</strong> attribute
+  <ul><li>The database elements <code class="xe">&lt;bqs:medline_id&gt;</code>, <code class="xe">&lt;bqs:PubMed_id&gt;</code> &amp; <code class="xe">&lt;bqs:CAS_id&gt;</code> replaces the need for the <code class="xe">&lt;dc:identifier_scheme&gt;</code> element to be used with the value of the database.</li></ul>
+</li><li>Section 5.2.2: The <strong>cross_references</strong> attribute
+  <ul><li><code class="xe">&lt;bqs:alternative&gt;</code> element can
+provide and alternative identifier and replaces the <code class="xe">&lt;dc:identifier&gt;</code> and <code class="xe">&lt;bqs:identifier_type&gt;</code> combination.</li></ul>
+</li><li>Section 5.2.3: The <strong>type</strong> attribute
+  <ul><li><code class="xe">&lt;bqs:JournalArticle&gt;</code> replaces
+<code class="xe">&lt;bqs:reference_type&gt;</code>.</li></ul>
+</li><li>Section 5.2.6: The <strong>language</strong> attribute
+  <ul><li>It is recommended that the RFC1766 encoding scheme is used to define the language of the cited resource. The <code class="xe">&lt;dc:RFC1766&gt;</code> element replaces <code class="xe">&lt;dcq:language&gt;</code>.</li></ul>
+</li><li>Section 5.2.7: The <strong>format</strong> attribute
+  <ul><li><code class="xe">&lt;dcq:medium&gt;</code> element qualified by <code class="xe">&lt;dcq:IMT&gt;</code> is recommended to describe the cited resource, replacing <code class="xe">&lt;dc:format&gt;</code>.</li></ul>
+</li><li>Section 5.2.8: The <strong>date</strong> attribute
+  <ul><li>Updated to embrace the W3C-DTF format. <code class="xe">&lt;dcq:issued&gt;</code> qualified by <code class="xe">&lt;dcq:W3CDTF&gt;</code> replaces the <code class="xe">&lt;dc:date&gt;</code> element.</li></ul>
+</li><li>Section 5.4: The <code class="xe">&lt;BibRefSubject&gt;</code> class
+  <ul><li>Keywords: <code class="xe">&lt;bqs:keywords&gt;</code> replaces <code class="xe">&lt;bqs:subject_type&gt;</code> value = keyword.</li><li>Subheadings: <code class="xe">&lt;bqs:subject_heading&gt;</code> with <code class="xe">&lt;dcq:LCSH&gt;</code> or <code class="xe">&lt;dcq:MESH&gt;</code> replace <code class="xe">&lt;bqs:subject_type&gt;</code>, value = subject heading and
+<code class="xe">&lt;dcq:subjectscheme&gt;</code> value = LCSH or UDC.</li><li>Codes: <code class="xe">&lt;bqs:classification_code&gt;</code> with <code class="xe">&lt;dcq:DDC&gt;</code> or <code class="xe">&lt;dcq:UDC&gt;</code> replaces <code class="xe">&lt;bqs:subject_type&gt;</code> value=classification_code with <code class="xe">&lt;dcq:subjectScheme&gt;</code> with value = DDC or LCC.</li></ul>
+</li><li>Section 5.5: The <strong>BibRefDescription</strong> class
+  <ul><li>The <code class="xe">&lt;dcq:abstract&gt;</code> &amp;
+<code class="xe">&lt;dcq:tableOfContents&gt;</code> elements replace <code class="xe">&lt;dcq:descriptiontype&gt;</code> with the values of abstract or tableofcontents.</li><li>Abstract_type and toc_type can be serilized with <code class="xe">&lt;dcq:IMT&gt;</code> instead of the previous <code class="xe">&lt;dcq:format&gt;</code>.</li><li>Similarly the <code class="xe">&lt;dcq:IMT&gt;</code> element replaces <code class="xe">&lt;dc:format&gt;</code> when used if the abstract of table of contents is supplied by a URI.</li></ul>
+</li><li>Section 5.7: The <strong>EntryStatus</strong> class
+  <ul><li>Information about the modification date of a citation is now given by the <code class="xe">&lt;dcq:modified&gt;</code> element replacing the <code class="xe">&lt;dc:date&gt;</code> element.</li></ul>
+</li><li>Section 5.10.1: The <strong>Book</strong> subclass
+  <ul><li>The editor subclass element <code class="xe">&lt;bqs:editor&gt;</code>
+replaces the <code class="xe">&lt;dc:contributor&gt;</code> qualified by <code class="xe">&lt;bqs:contributor_type&gt;</code> with value = editor.</li></ul>
+</li><li>Section 5.10.2: The <strong>Article</strong> subclass and its subclasses
+  <ul><li>The from_book attribute is now <code class="xe">&lt;bqs:book&gt;</code> instead of the <code class="xe">&lt;bqs:reference&gt;</code> with the type <code>book</code>.</li></ul>
+</li><li>Appendices
+  <ul><li>Two new appendices "Cmeta Terms RDF SChema Draft" and "BQS Terms RDF Schema Draft" have been added.</li></ul>
+</li></ul>
+</td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Fri Nov 02 17:34:19 NZDT 2001</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

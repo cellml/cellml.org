@@ -1,0 +1,61 @@
+---
+title: "ABI CellML Meeting Minutes, 29th June, 2011"
+date: "2011-06-29T13:10:00+12:00"
+lastmod: "2011-07-01T13:29:32+12:00"
+url: "/community/meeting/minutes/2011/06.29/"
+weight: 26
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/06.29"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Tommy Yu, Poul Nielsen, Randall Britten, David "Andre" Nickerson</p>
+<h3>Last week's action items:</h3>
+<p><em>Action Item 1:</em> Tommy to email the discussion list for comments, and also bounce ideas off Duane Malcolm and Alan Garny</p>
+<ul>
+<li>Done</li>
+</ul>
+<p><em>Action Item 2:</em> Mike to follow up on that possibility</p>
+<ul>
+<li>Mike to look into this before the deadline.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><strong>1) CellML API - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Andrew: fixed bug in TeLICeMS, there is also a problem with brackets that needs to be addressed. This may have existed for some time.</li>
+<li>Andrew: Working on build system on Windows - installer for the build system now works. Investigating how to get the build system working with cmake.</li>
+<li>Andrew: working on how to use Omni-IDL.</li>
+</ul>
+<p><strong>Discussion:</strong></p>
+<p><strong></strong></p>
+<ul>
+<li>Randall: Andrew should talk to Hugh about cmake.</li>
+<li>Randall: should we consider an alternative to IDL? What other options are there for defining interfaces?</li>
+<li>Andre: If we want to be consistent with libSBML, they use SWIG.</li>
+<li>There was an extensive discussion about language bindings and adding languages.</li>
+<li>Andre: the biggest problem with the API is still lack of documentation on how to use it. This needs to be addressed before other features are added.</li>
+<li>Randall: The current plan is to address the requests from users for binaries for the v1.9 of the API, and then work on improving the documentation.</li>
+</ul>
+<p><b>2) CellML core specs - update</b></p>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: we will have another breakaway about this today. <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=47#c13">See tracker item 47 comment 13 (https://tracker.physiomeproject.org/show_bug.cgi?id=47#c13)</a> for notes from last week's discussion.</li>
+</ul>
+<p><b>3) Repository contributions - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>4) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: Done some code clean-up. Started on a simple JSON webservice.</li>
+<li>Tommy demonstrated the initial results of work on the JSON/REST access.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: is Plone 4.1 out? Tommy: RC1 is out. Staging will need to be done with this new version before release.</li>
+<li>There was a discussion about VPH Share requirements and sensitivity analysis via webservices.</li>
+<li>There was a discussion on compute resources to be used for this.</li>
+<li>Andre: we need to use existing infrastructure such as BestGRID and NIMROD.</li>
+<li>Tommy: the webservices have been implemented as a separate module.</li>
+</ul>
+<p>&nbsp;</p>

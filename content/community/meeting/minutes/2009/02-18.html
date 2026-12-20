@@ -1,0 +1,82 @@
+---
+title: "ABI Meeting minutes 2009-02-18"
+date: "2009-02-20T14:37:50+13:00"
+lastmod: "2009-02-20T14:37:50+13:00"
+url: "/community/meeting/minutes/2009/02.18/"
+weight: 7
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/02.18"
+---
+Present: Randall Britten, Dougal Cowan, Adam Reeve, Andrew Miller, Catherine Lloyd, Poul Nielsen, Justin Marsh, James Lawson, Jeelean Lim, Jonna Terkildsen, Tommy Yu, Mike Cooling<br /><br />
+<h3>This week's agenda:</h3>
+<span style="font-weight: bold;">0) Lambda calculus typing system</span><br />
+<ul>
+    <li>Poul and Andrew are calling for some movement in this area; Andrew is to get some concrete examples created.</li>
+    <li>If anyone is interested, Poul and Andrew will be pushing this during the next few weeks - take a look at the tracker item. (?)<br /></li>
+</ul>
+<br /><span style="font-weight: bold;">1) CellML community administration</span><br />
+<ul>
+    <li>James wants to keep the ball rolling on this - he asked if anyone had read Andrew's document.</li>
+    <li>James likes the voting system.&nbsp; He is not convinced we need to become a legal entity yet. He will raise this issue again next week.</li>
+    <li>James is leaning towards having a discussion on the administration (rather than having a system in place) at the workshop.</li>
+</ul>
+<br /><span style="font-weight: bold;">2) Status of PDE support</span><br />
+<ul>
+    <li>Mike pointed out the <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1593">tracker item</a> about PDE support - he wants to be able to do PDE modelling. He asked what the plans for PDE modelling are.<br /></li>
+    <li>Some models in the repository have PDEs, even though we can't run them. Catherine said that this is because these were written before any CellML tools were created.</li>
+    <li>Andrew said that the next CellML spec should support boundary conditions.</li>
+    <li>Poul said that from his point of view, the boundary for CellML is lumped parameter models, and that PDEs are more suited to FieldML.</li>
+    <li>Mike asked if PDEs are ever going to be supported by CellML, or if he should go with FieldML.</li>
+    <li>Andrew said that it would be possible to write PDEs into a secondary CellML spec.</li>
+    <li>Randall reported that Richard Christie says PDEs are outside the initial scope for FieldML.</li>
+    <li>Poul said that PDE support is intended for FieldML despite being outside initial scope.</li>
+    <li>Randall said that different PDEs require different solvers.</li>
+    <li>James asked if CMISS supports PDEs; Poul said that CMISS PDEs are hard-coded.</li>
+    <li>Poul said it would be interesting if somebody wanted to provide a secondary CellML spec for PDEs.</li>
+    <li>Randall reported that Andre is working on a link between CMISS and CellML; whereby CellML parameters can be varied spatially across a CMISS field, although only at discrete points.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) Repository contributions - update</span><br />
+<ul>
+    <li>Jeelean has been making sessions and finding more cell cycle models to translate.&nbsp; She has put up all of her models and sessions so far.</li>
+    <li>Catherine has looked at the SBML to CellML translated model from Andrew's tool - the CellML model is currently over-constrained.&nbsp; However she will abandon this model for now at least because the Manchester group have indicated that they are still working on it and it isn't worth converting it into CellML until they are finished. <br /> </li>
+    <li>Catherine suggested that the Teusink model be tried as a test for the SBML to CellML translater tool.</li>
+    <li>Andrew has talked to Nicolas Rodriguez, who has been looking at Andrew's code. Nicolas' priority now is to write the other direction.</li>
+    <li>Catherine has been working on the Moss et. al. 2009 kidney model; she is writing it in CellML 1.2.&nbsp; The journal has requested the code pre-publication.</li>
+    <li>Andrew said that although it is possible to come up with a declarative representation of this procedural model, it is not necessarily a good fit with CellML.</li>
+    <li>Poul supports adding it to the repository even though it is outside the spec, as long as there are caveats.</li>
+    <li>There was an extensive discussion about unsupported models and procedural vs. declarative boundaries.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) PCEnv development - update</span><br />
+<ul>
+    <li>Justin has been fixing bugs from the Litmus testing; it seems all bugs are now caught.</li>
+    <li>James asked if it is worth doing mid-term testing to speed up the development process.</li>
+    <li>Justin said that the main goal is to get all three platforms in use, and bug reports filed.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) CellML API - update</span><br />
+<ul>
+    <li>Adam has been testing the IDA from Sundial on the Saucerman model.</li>
+    <li>Jonna raised the topic of the KINSOL solver. Randall said that the work on this depends on the upcoming planning for CellML-API 1.7 and PCEnv 0.7.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) CellML Specs - update</span><br />
+<ul>
+    <li>James has been working on the metadata spec, and has looked at using git version control.</li>
+    <li>Andre is interested in cross-referencing within the spec; has Andrew got any ideas on how to do this?</li>
+    <li>Andrew didn't remember any discussion with Andre, and will have to find out exactly what Andre is after.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) Website redesign - update</span><br />
+<ul>
+    <li>James has been migrating and creating content.</li>
+    <li>Catherine announced that there will be a meeting next week.</li>
+    <li>James thinks the content will be all done by the workshop.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) PMR2 update</span><br />
+<ul>
+    <li>Tommy has finished the MathML rendering, but not to PDF.</li>
+    <li>Tommy has started the metadata work.</li>
+    <li>Tommy is now working on migration of models from PMR to PMR2, this is a priority.</li>
+</ul>
+<br /><span style="font-weight: bold;">9) Updates or additional items</span><br />
+<ul>
+    <li>Catherine has the workshop timetable tentatively fixed now for days 1 and 2 and this has been posted on the Workshop website. <br /></li>
+    <li>Both Alan Garny and Jonathan Cooper have agreed to learn how to use Martin Fink's Matlab to CellML converter and will relay the tutorial to Catherine (and any others who may be interested in learning how to use it) when they are in Auckland in April. </li>
+</ul>

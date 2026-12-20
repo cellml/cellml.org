@@ -1,0 +1,34 @@
+# Site configuration. The look of the site lives in themes/cellml.
+
+# Overridden when the site is published (see .github/workflows/pages.yml)
+baseURL = "/"
+title = "CellML"
+locale = "en"
+theme = "cellml"
+
+# Links work at any address: a github.io project site or cellml.org
+relativeURLs = true
+# Keep the paths of the old site exactly, including their capital letters
+disablePathToLower = true
+
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+timeout = "300s"
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]
+  page = ["html"]
+
+[params]
+  description = "CellML is an open standard based on XML for describing mathematical models."
+
+[markup.goldmark.renderer]
+  # Pages written in Markdown may include HTML
+  unsafe = true
+
+[security]
+  # Pages migrated from the old site are HTML files. Hugo refuses these
+  # unless allowed, because HTML can contain scripts. Changes to content/
+  # should come through reviewed pull requests.
+  allowContent = ['! ^text/org$']

@@ -1,0 +1,100 @@
+---
+title: "Meeting Minutes 24 October 2007"
+date: "2007-10-26T15:28:14+13:00"
+lastmod: "2007-10-26T15:28:14+13:00"
+url: "/community/meeting/minutes/2007/10.24/"
+weight: 9
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2007/10.24"
+---
+<p>Present: Randall Britten, James Lawson, Catherine Lloyd, Justin
+Marsh, Andrew Miller, Tommy Yu</p><p>Apologies: Poul Nielsen<br /></p>
+<br />
+<p><b>Review of last week's action items:</b></p>
+<p>2007-10-17-1: (James to reschedule the meeting with Matt 
+regarding what metadata can be used as a replacement for reactions).</p><ul><li> James noted that Matt requested information that he
+needs before he can fill out the metadata, and to sort out those
+information before having the meeting.</li></ul>
+<ul><ul><li><p><b>Action Item #1</b>: James will get status update from Matt
+	when he's done with that.</p>
+</li></ul></ul>
+<p>2007-10-17-2: (Catherine to get feedback regarding updates 
+to the 'CellML and Related Efforts Section' from the mailing list). <br /></p><ul><li>Catherine made changes and clean up the related efforts page.</li></ul>
+<ul><ul><li><p>She emailed cellml-discussion list about her intention to
+	update the related efforts page but there were no further response,
+	possibly people listed on the related efforts page are not on the
+	discussion list.</p>
+	</li><li><p>James suggested personal emails to the people</p>
+	</li></ul><ul><li><p><b>Action Item #2</b>: Catherine will write emails addressed
+	to those people for updates.</p>
+</li></ul></ul>
+<br />
+<p><b>Agenda</b></p>
+<p><i>Update on the progress towards CellML 1.1.1 and CellML 1.2</i></p>
+<ul><li><p>Reaction Element document</p>
+	<ul><li><p>Poul got Matt to look at it and pending his response.</p>
+		</li><li><p>Poul also is waiting on Sarala's diagrams.</p>
+		<ul><li><p><b>Action Item #3</b>: Randall to follow up on the status
+			and location of Sarala's diagrams.<br />
+</p>
+		</li></ul>
+	</li></ul>
+</li></ul>
+
+<p><i>Update on the Physiome Model Repository support for CellML 1.1</i></p>
+<ul><li><p>Randall and Tommy had a discussion on this Tuesday.</p>
+	<ul><li><p>Points raised by that discussion can be found at
+		<a href="../../../../Members/tommy/moving-pmr-to-scm-backend/">http://www.cellml.org/Members/tommy/moving-pmr-to-scm-backend</a></p>
+		</li><li><p>Andrew noted the lack of discussion on permissions, as the
+		focus was on Subversion which does not handle permissions in the
+		way the PMR may require natively.</p>
+		</li><li><p>Randall did suggest using multiple Subversion repositories
+		to deal with multiple projects, but Andrew noted that this goes
+		against the original design goals of the repository, and glue code
+		to move components between repositories may very well duplicate
+		what Subversion already does.</p>
+		</li><li><p>Git was named as a better choice, and Tommy may go ahead to
+		try out using Git (instead of Subversion) as a test backend for the
+		next PMR.</p>
+		<ul><li><p>Git will allow private repositories stored on each users'
+			machine, and model authors only need to push their changes to the
+			central repository only when s/he thinks its ready.</p>
+			</li><li><p><b>Action Item #4</b>: Tommy will look into using Git as
+			new backend.</p>
+		</li></ul>
+		</li><li><p>Naming convention was discussed. It will be best to allow
+		users to name models within a loose set of guidelines rather than a
+		rigid one like the current PMR.</p>
+		<ul><li><p>Naming convention within the current PMR is highly
+			confusing to use, as noted by Catherine.</p>
+		</li></ul>
+	</li></ul>
+</li></ul>
+
+<p><i>The status of the PCEnv 0.3 release</i></p><ul><li>James noted that PCEnv 0.2 came out prior to the CellML API 
+re-factoring which added support for model features such as using 
+derivatives multiple times as you can with variables. However, as he is 
+currently curating models against PCEnv 0.2 (the latest release), he 
+expressed an interest in seeing PCEnv 0.3 released soon.</li></ul><ul><li>PCEnv has supported changes to graph traces from 
+Javascript in sessions (for example, handling events on SVG diagrams) 
+for some time, but no one has created a session which actually uses this 
+yet, which would be nice to have prior to 0.3.
+	</li><li><p>Built-in XML Editor</p>
+	<ul><li><p>James noted that the XML editor in PCEnv 
+can lose data, because if you type malformed XML, and then switch away 
+from the editor view, PCEnv will try to parse the model, fail, and then 
+you will be left with the version prior to changes being made.</p>
+	</li></ul>
+	</li></ul><ul><li>Andrew 
+has now partially implemented model validation support in the CellML 
+API. So far, the code only checks for extraneous elements and attributes 
+(or missing mandatory elements / attributes), as well as a few other 
+representational issues. It doesn't yet check the MathML, or perform 
+higher level checks on the CellML model.</li></ul><ul><li><p>Andre reported a bug on code generation, which was fixed.</p>
+	</li><li><p>Randall suggested creating an issue on the tracker for PCEnv
+	0.3, and other issues such as requested features or bugs can be
+	marked to block that release to allow better notification. Andrew
+	suggested using flags.</p>
+	<ul><li><p>A breakaway meeting was held to discuss other pending issues blocking the release of PCEnv 0.3.</p>
+	</li></ul>
+</li></ul>

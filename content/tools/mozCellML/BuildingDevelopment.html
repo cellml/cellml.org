@@ -1,0 +1,87 @@
+---
+title: "Building a development version of mozCellML"
+description: "Descriptions of how to build the latest mozCellML."
+date: "2005-10-20T17:13:38+13:00"
+lastmod: "2005-11-10T20:39:15+13:00"
+url: "/tools/mozCellML/BuildingDevelopment/"
+weight: 1
+navExclude: true
+ploneType: "Document"
+plonePath: "/tools/mozCellML/BuildingDevelopment"
+---
+<h1>Building mozCellML</h1>
+<h2>Overview</h2>
+<p>
+The general steps are as follows:
+</p><ol>
+  <li>Follow the
+<a href="http://www.cmiss.org/cmgui/wiki/BuildingCmguiOnWin32/" target="_self">instructions</a> to build a static cmgui library.</li>
+  <li>Build omniORB.</li>
+  <li>Build cmgui_corba_bridge.</li>
+  <li>Build Mozilla.</li>
+  <li>Build XPCORBA.</li>
+  <li>Build or obtain a small gcc binary distribution(optional).</li>
+  <li>Build mozGeneralPlugin.</li>
+  <li>Build mozCellML</li>
+</ol>
+<p></p>
+
+<h2>Setting up your build environment</h2>
+<p>
+Once you have cmgui built, every other step should be done in the Cygwin shell.
+</p>
+
+<h2>Building omniORB</h2>
+<p>Note: You need to have Python 2.4 installed before you can install omniORB.</p>
+<p>
+On Linux, use gcc to build omniORB as follows...
+</p>
+<pre>./configure<br />make<br /></pre>
+<p>
+On Win32, you need to make two builds of omniORB, an MSVC one and a gcc one. To do this, you need two separate source directories.
+</p>
+<p>
+For the gcc build, select the mingw platform in config/config.mk, and then edit mk/mingw.mk, and wherever you see -mthread add -mno-cygwin as well. Edit mk/platforms/x86_nt_4.0_mingw.mk to set the path to Python.
+</p>
+For the MSVC build, edit config/config.mk to select the platform, and set the Python path in mk/platforms/x86_nt_4.0.mk . Then type cd src/; make export.
+<p></p>
+
+<h2>Building cmgui_corba_bridge</h2>
+<p>
+Checkout the cmgui_corba_bridge module from /product/cmiss/cvs with cvs. Change into the src directory.
+</p>
+<p>On Linux in the source directory, type:</p>
+<pre>make OMNIORB_DIR=path_to_omniORB<br /></pre>
+<p>On Win32, type(paths are Cygwin paths not Windows paths):</p>
+<pre>make OMNIORB_DIR=path_to_omniORB_gcc_build SYSNAME=win32 WIN32=1<br /></pre>
+
+<h2>Building XPCORBA</h2>
+<p>Checkout the xpcorba module from the cellml project repository at sourceforge.net.</p>
+<p>Type ./configure --with-omniORB=/path/to/omniorb --with-mozilla=/path/to/mozilla/dist/dir</p>
+<p>When you build xpcorba on Win32, you need to make sure you refer to the MSVC version of omniORB, not the gcc one, or linking will fail.</p>
+<p>On Win32, paths should be Cygwin paths not native Windows paths.</p>
+<p>Once configured, you can type make</p>
+
+CS. I also needed to
+<pre>
+export LD_LIBRARY_PATH='/home/carey/dev/mozilla/mozilla/nsprpub/pr/src:/home/carey/dev/mozilla/mozilla/nsprpub/lib/ds:/home/carey/dev/mozilla/mozilla/nsprpub/lib/libc/src/' 
+</pre>
+
+<h2>Building mozGeneralPlugin</h2>
+<p>Checkout the mozGeneralPlugin module from the cellml project repository at sourceforge.net.</p>
+<p>Type ./configure</p>
+
+CS I also needed to set mozilla dist path
+<pre>
+./configure --with-mozilla=/home/carey/dev/mozilla/mozilla/dist/
+</pre>
+<p>Once configured, you can type make</p>
+<h2>Building mozCellML</h2>
+<p>Checkout the mozCellML module from the cellml project repository at sourceforge.net.</p>
+<p>Type ./configure</p>
+<p>Once configured, you can type make</p>
+
+
+<h2>Building mozCmgui - not required for mozCellml</h2>
+
+

@@ -1,0 +1,134 @@
+---
+title: "ABI CellML meeting minutes 2009-11-11"
+date: "2009-11-11T14:40:00+13:00"
+lastmod: "2009-11-17T10:50:29+13:00"
+url: "/community/meeting/minutes/2009/11.11/"
+weight: 45
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/11.11"
+---
+<p>Present: Dougal Cowan, James Lawson, David "Andre" Nickerson, Geoff Nunns, Justin Marsh, Catherine Lloyd, Randall Britten, Andrew Miller, Lukas Endler, Tommy Yu</p>
+<p>Apologies: Peter Hunter, Mike Cooling</p>
+<p><span class="Apple-style-span"></span></p>
+<h3>Last week's action items:</h3>
+<p><b>0) ICSB investigation</b></p>
+<ul>
+<li>James had a look at the ICSB site. There was a discussion about what to write for the tutorial abstract. Randall again said that anyone who is keen to go should get involved in the preparation for this.</li>
+</ul>
+<p><b>1) James to make a new tracker item about "broken sessions", unless existing TI is found.</b></p>
+<ul>
+<li>Done.</li>
+</ul>
+<p><b>2) Randall to investigate why there is no development Mac yet.</b></p>
+<ul>
+<li>The Mac has arrived (and there was much rejoicing).</li>
+</ul>
+<p><b>3) Andrew to create a tracker item about Valgrind testing.</b></p>
+<ul>
+<li>Not yet done, will be created this week.</li>
+</ul>
+<p><b>4) Tommy to meet with Michael Backhaus and Roger Clayton to discuss design issues around exposures.</b></p>
+<ul>
+<li>Tommy had a good meeting with Michael and Roger. This will become a semi-regular meeting.</li>
+</ul>
+<p><span class="Apple-style-span"><span class="Apple-style-span"></span></span></p>
+<h3>This week's agenda:</h3>
+<p><b> 1) (Catherine) Is it OK to add an "immunology" as a new category on models.cellml.org?</b></p>
+<ul>
+<li>Catherine asked if it is OK to add a category keyword: "immunology".</li>
+<li>There was a discussion about keyword categories; is there a different way to organise these? Could they be re-arranged?</li>
+<li>It was agreed to add an immunology keyword.</li>
+<li>Alan Garny would like the repository RSS feed to be more prominent.</li>
+<li>There was a discussion about RSS feeds.</li>
+<li>Randall asked if it was possible to have an aggregated RSS feed that showed all changes to all workspaces. It was agreed that Tommy can look into this after the release of PMR2 0.2.</li>
+</ul>
+<p><b> 2) OpenCell development update</b></p>
+<ul>
+<li>Randall reported that Alan has finished his work on the COR-like (TXT) view. It is now up to us to get the editor working so that this is usable.</li>
+<li>There was a discussion about testing of the TXT view and providing feedback to Alan.</li>
+<li>There was an extensive discussion about problems with the text editing in OpenCell, and alternatives for replacing the current editor.</li>
+<li>Justin said that a pure Javascript editor would probably be quite usable on today's hardware.</li>
+<li>Poul asked if a plain text editor with no syntax highlighting would be an easy interim measure to get the TXT view working in a usable state?</li>
+<li>Andrew said that a non-highlighting editor would be easier, but would probably still be slow due to the way the mozilla editing works.</li>
+<li>Randall said that we should try the plain text editing solution.</li>
+<li>Poul asked if we could give Alan a timeframe to see the TXT view in a usable state; it was agreed that this should be in the 0.8 release.</li>
+<li>Randall reported that Alan is no longer working on the OpenCell project, as he is returning to model building.</li>
+<li>Justin reported that the following tracker items have been fixed:</li>
+<ul>
+<li><a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2071">TI 2071</a></li>
+<li><a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2072">TI 2072</a></li>
+<li><a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2047">TI 2047</a></li>
+</ul>
+<li>Justin continues to work on the Mac build, which is now building but not running on 10.6.</li>
+<li>Randall said that most of the 0.7 features are now complete, we should push any remaining features back to 0.8.</li>
+<li>Randall said that James' TIs about session layouts should be added to the 0.7 release.</li>
+<li>There was a discussion about sessions, how to make them more flexible and less prone to being broken on different versions of OpenCell or when viewed in different resolutions or window sizes.</li>
+<li>James has various things he dislikes about session layouts, especially the location of the SVG diagram which he feels should be in a more prominent, more layout-stable location.</li>
+<li>Randall said that sessions do need a radical re-think in the long term.</li>
+<li>Geoff and Catherine both said that graphs need to maintain aspect ratio in order to reflect the figures in papers, for example.</li>
+<li>Randall said that the layout of sessions for now needs to be less of a focus, as we can fix layout problems in future if the content exists now.</li>
+<li>James reported that he and Dougal tried to go through and create an SVG session in order to write a guide, but that the session failed to work and could not be fixed. Creating session files is tricky and obscure.</li>
+</ul>
+<p><b> 3) CellML API - update</b></p>
+<ul>
+<li>Randall reported that Chris Bradley needs the CellML API Windows build environment, which we have put on hold due to it already taking up too much of Justin's time.</li>
+<li>Andre reported that the OpenCMISS team has for now abandoned CellML on Windows until the build environment is available.</li>
+<li>Andrew reported that the API paper is now under review.</li>
+<li>Andrew has fixed <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1519">TI 1519</a>, a constraint bug.</li>
+<li>Andrew has fixed <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1539">TI 1539</a>, a validation bug.</li>
+<li>Andrew has fixed a memory leak in the validation service.</li>
+<li>Andrew is going through the tracker items, checking if they are software related, and generally cleaning up - for OpenCell and the API there are now 11 tracker items that require fixing.</li>
+<li><a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1467">TI 1476</a> requires discussion - a breakaway was called.</li>
+</ul>
+<p><b> 4) cellml.org update</b></p>
+<ul>
+<li>Catherine reported the continuing work on the community section, and that her seven case-studies are now up - they need laying out with the proper figures, which will be done by Dougal.</li>
+<li>Andre reported that the case studies section is currently broken.</li>
+</ul>
+<p><b>Action item 1)</b> Dougal to make John Davidson's case study the default item for the case studies section.</p>
+<ul>
+<li>James has updated the related efforts page.</li>
+<li>Andre reported that someone searching for the API ended up on "Andre's test" software centre. This nees to be deleted.</li>
+</ul>
+<p><b> 5) Repository contributions update</b></p>
+<ul>
+</ul>
+<p><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">
+<div>
+<ul style="margin: 0px 0px 1.6em 2.2em; padding: 0px; text-decoration: none; font-size: 1em; outline-style: none; list-style-type: disc; list-style-position: outside;">
+<li style="margin: 0px; padding: 0px; text-decoration: none; font-size: 1em; outline-style: none;">Geoff, James and Catherine have been working on Nick Holford's PKPD (pharmacokinetics/pharmacodynamics) models</li>
+<li style="margin: 0px; padding: 0px; text-decoration: none; font-size: 1em; outline-style: none;">Catherine has been working with Alan and Penny on a couple of Oxford translated/curated models.</li>
+<li style="margin: 0px; padding: 0px; text-decoration: none; font-size: 1em; outline-style: none;">Catherine has been working on some sleep models from Phillips and Robinson</li>
+<li style="margin: 0px; padding: 0px; text-decoration: none; font-size: 1em; outline-style: none;">Hanne has been going through the repository and flagging models with no pictures etc.</li>
+</ul>
+</div>
+</span></p>
+<ul>
+</ul>
+<p><b> 6) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has been looking at the UI design.</li>
+<li>Tommy is splitting up the layouts, making them more configurable. He is also working on the new documentation generation.</li>
+<li>Randall asked for a timeframe for deployment of PMR2 0.2.</li>
+<li>Tommy said mid-December should be possible.</li>
+</ul>
+<p><b> 7) CellML specs - update</b></p>
+<ul>
+<li>Randall asked where we are with reset rules, delays, and events.</li>
+<li>Andrew said that this is now in the API, and requires testing.</li>
+<li>Poul said that there needs to be a discussion of reset rules and events. A breakaway was called for immediately after the meeting.</li>
+</ul>
+<p><b> 8) Metadata specifications (general, citations, graphing, simulation, other)</b></p>
+<ul>
+<li>James has been looking at <a href="http://www.nlm.nih.gov/mesh/">MeSH</a> (medical subject headings) for use in annotation, and needs to talk to Tommy about how this will work. He also needs to discuss the draft spec with Tommy and Andre.</li>
+<li>James is using MeSH because PubMed has already assigned terms to all papers, and we can link to papers from PMR2.</li>
+<li>Andrew said that there may be things outside of MEDLINE's scope that we will require terms for.</li>
+<li>Poul asked about SBO etc.</li>
+<li>James said that he wants to try to allow users to use what they want to a certain degree, within best practice guidelines.</li>
+</ul>
+<p><b> 9) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 11px; line-height: 17px; border-collapse: collapse; color: #333333;">Catherine reported that Jackie Snoep has invited us to write three essays for a Springer encyclopedia chapter on model repositories.</span></li>
+<li>James reported that Mike Cooling's paper, on which he is co-author, has been accepted.</li>
+</ul>
+<h3></h3>

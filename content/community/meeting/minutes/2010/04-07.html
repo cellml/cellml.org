@@ -1,0 +1,51 @@
+---
+title: "ABI CellML meeting minutes 2010-04-07"
+date: "2010-04-07T11:30:00+12:00"
+lastmod: "2010-04-08T14:06:54+12:00"
+url: "/community/meeting/minutes/2010/04.07/"
+weight: 13
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/04.07"
+---
+
+<p>Present: Dougal Cowan, David "Andre" Nickerson, Justin Marsh, Geoff Nunns, Andrew Miller, Poul Nielsen, Catherine Lloyd</p>
+<p>Apologies: Randall Britten</p>
+<h3>Last week's action items:</h3>
+<p><strong>1) Andrew to get in touch with the Saint developers and offer  them the Java shim.</strong></p>
+<ul>
+<li>Done. They seem happy to try the Java shim.</li></ul>
+<p><strong>2) Dougal to put PDF versions of the OpenCell documentation up  somewhere, linked to from the site.</strong></p>
+<ul>
+<li>Not done, will be done today.</li></ul>
+<h3>This week's agenda:</h3>
+<p><strong>1) (Catherine) e-notation: please can a script be run through the repository to correct all the broken e-notation? We are still having to fix this by hand.</strong></p>
+<ul>
+<li>Catherine keeps coming across models that need to have the e-notation fixed, and she really wants this to be scripted for the entire repository.</li>
+<li>There was a discussion about how to implement exposure roll-over for fixed models, and how to select models to be fixed.</li>
+<li>Andrew suggested that it might be worth making a library to support future systematic changes such as this.</li></ul>
+<p><strong>2) PMR2 development - update</strong></p>
+<ul>
+<li>No update.</li></ul>
+<p><strong>3) Repository contributions - update</strong></p>
+<ul>
+<li>Catherine has finished curating Lucian Smith's list of broken models, which are now all fixed and pushed back into the repository. One of these models contained PDEs which can't be curated.</li>
+<li>There was a discussion about PDE models.</li>
+<li>Poul said that models containing PDEs should just be left uncurated, and should remain in the repository.</li>
+<li>Geoff has uploaded the Grandi model. This does not use embedded workspaces, although it is CellML 1.1. By user request a 1.0 version was also made.</li>
+<li>Geoff has also adapted Albert 2005 from the BioModels Database. This now needs metadata to be added before it can be pushed into the repository.</li></ul>
+<p><strong>4) CellML specifications - update</strong></p>
+<ul>
+<li>ModML: Andrew has made progress on support for reactions, although there are some problems with the way ModML does not treat time as special. There are several possible solutions to this, which were discussed.</li></ul>
+<p><strong>5) Metadata specifications (general, citations, graphing, simulation, other) - update</strong></p>
+<ul>
+<li>No update.</li></ul>
+<p><strong>6) OpenCell development - update</strong></p>
+<ul>
+<li>Justin has continued work on the Scala proof-of-concept.</li></ul>
+<p><strong>7) CellML API - update</strong></p>
+<ul>
+<li>Andrew has been working on an RDF container library, which currently performs a number of container operations and has a test suite.</li>
+<li>Andrew may have the Java shim ready today for the Saint developers.</li></ul>
+<p><strong>8) cellml.org - update</strong></p>
+<ul>
+<li>Catherine wants to be removed as the recipient for the webmaster emails, as she is getting a large volume of filter-avoidant spam.</li></ul>

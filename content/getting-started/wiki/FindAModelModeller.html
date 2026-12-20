@@ -1,0 +1,47 @@
+---
+title: "FindAModelModeller"
+date: "2004-03-02T15:34:34+13:00"
+lastmod: "2004-03-02T15:34:34+13:00"
+url: "/getting-started/wiki/FindAModelModeller/"
+weight: 25
+ploneType: "Document"
+plonePath: "/getting-started/wiki/FindAModelModeller"
+---
+<p>Overall goals</p>
+<blockquote>
+See FindAModel</blockquote>
+<p>This use-case describes a modeller wanting to locate a model or models that satisfy particular attributes.  I view this as a process of acquiring the properties of models they are interested in, returning sets of models that satisfy these, and letting them further refine or broadening their search by supplying additional information about properties or adding more properties to be used.</p>
+<p>We assume people are used to search interfaces such as</p>
+<ul class="simple">
+<li>selections within various form fields and simple Boolean operators</li>
+<li>tree-based navigation interfaces</li>
+<li>structure-based visual interfaces such as anatomical structures, biochemical pathways etc., i.e. visual representations they are used to seeing in publications and other online resources.</li>
+</ul>
+<p>They are probably less used to</p>
+<ul class="simple">
+<li>using the output of searching one system as input for searching another, though some bioinformatics databases do this on some occasions - e.g. enter GO term here, paste motif sequence in such-a-format-from-such-a-database(guess I should find some explicit examples of this).</li>
+<li>forming machine-level queries - e.g. SQL-type queries, RDF-queries, logic expressions.</li>
+</ul>
+<p>Goals</p>
+<blockquote>
+<ul>
+<li><p class="first">navigate through interfaces to biological entities, processes, and structures</p>
+<p><em>Use-case:</em> Find a model through a visual navigation (FindAModelModellerVisualNavigationInterface)</p>
+</li>
+<li><p class="first">enter or select terms and form boolean operations on them</p>
+<p><em>Use-case:</em> Find a model through search interface (FindAModelModellerSearchInterface)</p>
+</li>
+<li><p class="first">submit data representing a model in a particular format, perhaps from another modelling, representation, or database environment - the data being used to return models that share properties with the data.  Example : submit BioPax instance, submit a CellML model.</p>
+<p><em>Use-case:</em> modeller finds a model by submitting a model in a particular format (FindAModelModellerSubmitFormatedData)</p>
+</li>
+</ul>
+</blockquote>
+<p></p>
+
+<div class="subtopics">
+<a name="subtopics"></a>
+<h4>subtopics:</h4>
+<ul class="outline expandable">
+ <li><a href="../FindAModelModellerSubmitFormatedData/" name="FindAModelModellerSubmitFormatedData">FindAModelModellerSubmitFormatedData</a></li>
+</ul>
+</div>

@@ -1,0 +1,67 @@
+---
+title: "ABI CellML Meeting Minutes, 17th August, 2011"
+date: "2011-08-17T13:10:00+12:00"
+lastmod: "2011-08-22T07:49:58+12:00"
+url: "/community/meeting/minutes/2011/08.17/"
+weight: 33
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/08.17"
+---
+<p>Present: Tommy Yu, Dougal Cowan, Michael Cooling, Andrew Miller, Randall Britten, Caton Little, David "Andre" Nickerson</p>
+<h3>Last week's action items</h3>
+<p><i>Action item 1:</i> Randall and Tommy to organise public staging of PMR2.</p>
+<ul>
+<li>Some progress has been made towards staging 0.4.</li>
+</ul>
+<h3>This week's agenda</h3>
+<p><span style="line-height: 17px;"><strong>1) Voting system and time-frame for CellML editorial board elections - discussion</strong></span></p>
+<p><span style="line-height: 17px;"><strong>Discussion:</strong></span></p>
+<ul>
+<li>Randall: we could perhaps let the nominees decide on the voting system and time-frame.</li>
+<li>Michael: is there any guidance from COMBINE requirements on these details?</li>
+</ul>
+<p><i><span style="color: #800;">Action item 1:</span></i> Dougal - email the list of nominees proposing that the voting system and time-frame be chosen by discussion amongst the list. Include option(s) for system.</p>
+<p><strong>2)&nbsp;CellML API - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Andrew: trying to improve documentation - some put up on cellml.org, but mostly in the doxygen.&nbsp;Python code improved, now builds from CMake. The issue with array offsets has been fixed. Make install fixed. Fixed the IDL file maths exceptions. Some work on the SED-ML running service.</li>
+<li>Randall: Lucian reported a segfault in TeLICeMS on 32bit Redhat Linux.</li>
+<li>There was a discussion about Lucian's problem.</li>
+<li>Tommy: this issue might affect us as our ITS hosting is on Redhat Enterprise Linux.</li>
+</ul>
+<p><i><span style="color: #800;">Action item 2:</span></i> Andrew - get more information from Lucian about his platform and the issue.</p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: do we want to make a Debian package of the API?</li>
+<li>Randall &amp; Tommy: this would be a good idea.</li>
+<li>There was a discussion about the amount of effort required and usefulness of a Debian package.</li>
+<li>Randall: ask about this on the mailing list and make a tracker item.</li>
+<li>Randall: what is the status of the <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2990">TeLICeMS unary minus issue</a>?</li>
+<li>There was an extensive discussion about possible solutions to the minus problem, MathML vs. TeLICeM, and other problems.</li>
+</ul>
+<p><i><span style="color: #800;">Action item 3:</span></i> Andrew - change "minus" to"-" in TeLICeM.
+<p><b>3)&nbsp;CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: made some progress on the paper, mentioned SBML draft for uncertain parameters.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Andre: will talk about CellML current status and future plans at COMBINE. Will present information provided.</li>
+</ul>
+<p><b>4) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: created test model for uncertain parameters, <a href="http://models.cellml.org/w/miller/uncertain-starting-parabola">uncertain starting point parabola</a>.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: The SIAM journal seems to allow us to put a published paper up on an institutional website.</li>
+<li>Andre: check that this allows public access.</li>
+</ul>
+<p><b>5)&nbsp;PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: Finished authentication side of OAuth plugin, now need to work on mapping to user etc. Made package to stage PMR2 0.4, which should be staged tomorrow or Friday on Amazon.</li>
+</ul>
+<p>&nbsp;</p>

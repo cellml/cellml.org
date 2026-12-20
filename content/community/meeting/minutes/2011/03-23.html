@@ -1,0 +1,71 @@
+---
+title: "ABI CellML Meeting Minutes, 23rd of March, 2011"
+date: "2011-03-23T13:10:00+13:00"
+lastmod: "2011-03-25T10:48:37+13:00"
+url: "/community/meeting/minutes/2011/03.23/"
+weight: 12
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/03.23"
+---
+
+<p>Present: Andrew Miller, Dougal Cowan, David "Andre" Nickerson, Tommy Yu, Lukas Endler, Poul Nielsen, Randall Britten</p>
+<h3>Last week's action items:</h3>
+<p><em>Action item 1:</em> Andre to contact Eric to explain our thoughts about this. [CGS units in JSim]</p>
+<ul>
+<li>Done. A brief reply was received from Jim Bassingthwaighte.</li></ul>
+<p><em>Action item 2: </em>Andrew to summarise the results of the survey for next week's meeting.</p>
+<ul>
+<li>Done, will be presented today.</li></ul>
+<p><em>Action item 3:</em> Dougal - update the team page on cellml.org.</p>
+<ul>
+<li>Done.</li></ul>
+<p><strong>This week's agenda:</strong></p>
+<p>&nbsp;</p>
+<p><strong>1) PMR2 exposure discussion (Andre)</strong></p>
+<ul>
+<li>Item was moved to a breakaway meeting.</li></ul>
+<p><strong>2) CellML API survey results - discussion</strong></p>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Andrew: displayed summary sheet of results from the API survey. Noted that people were requesting some features that already existed, but they were unaware of.</li>
+<li>Lukas: is there an online validator, web-based, which works on 1.1 models?</li>
+<li>Andrew: not yet, but could be done.&nbsp;</li>
+<li>Andrew: there were lots of requests for documentation, and a lot of enthusiasm for binary releases of the API.</li></ul>
+<p><strong>3) Metadata draft spec - discussion</strong></p>
+<ul>
+<li>Item skipped.</li></ul>
+<p><strong>4) CellML core specs - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Andrew: finished API for accessing SED-ML object model, the next step is general xpath support which will be used for SED-ML but can be used for various things. Looked at xpath support in LibXML2, and other options for implementing xpath support.</li></ul>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Andre: why not use existing standard XML libraries that support xpath?</li>
+<li>There was a discussion about the problems with available libraries.</li>
+<li>There was a discussion about the DOM-like binding, and having to write an xpath parser because of earlier decisions made in the API development.</li>
+<li>Poul: do we need to re-think our approach? Development of tools is a major cost, does it make sense to enable use of existing standards/libraries?</li>
+<li>There was a discussion about complying with W3C specs vs. using existing tools for xpath, for example.</li>
+<li>There was an extensive discussion about the XML implementation and documentation of the API.</li>
+<li>A breakaway was called to continue discussion on the API.</li></ul>
+<ul></ul>
+<p><strong>5) CellML API - update</strong></p>
+<ul>
+<li>No update.</li></ul>
+<p><strong>6) PMR2 development - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Tommy: Closed the rendering of arbitrary HTML within workspaces. Integrated Andre's CellMLSimulator viewer as a module for PMR2 such that  it will remain functional after the closing of the HTML rendering  security hole. </li>
+<li>There was a discussion about security issues in PMR2.</li>
+<li>Tommy: created a renderer for HTML so users can preview their documentation.</li></ul>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>There was a discussion about binary releases of the API to support PMR2 features, and the lack of build infrastructure for the CellML API.</li>
+<li>Andrew: binary releases can be done manually, but it requires that binaries are selected and packaged.</li>
+<li>Randall: it is worth doing a manual binary release now.</li>
+<li>There was a discussion about how to handle the initial manually built binary release, and how to version it.</li></ul>
+<ul></ul>
+<p><strong>7) Repository contributions - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Andre: created a new cardiac cell model exposure for Cortassa et al. 2006, which contains a cardiac cell model with  electromechanics and energetics. </li></ul>
+<p>&nbsp;</p>

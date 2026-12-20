@@ -1,0 +1,309 @@
+---
+title: "CellML.org - Meeting Minutes 8 May 2002"
+date: "2005-02-23T17:15:03+13:00"
+lastmod: "2005-04-07T18:08:21+12:00"
+url: "/community/meeting/minutes/archive/20020508_meeting_minutes.html"
+weight: 119
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/archive/20020508_meeting_minutes.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><center><a href="../../public/about/what_is_cellml.html"></a></center></td></tr><tr><td class="menuTitle">Developer&nbsp;Docs</td></tr></table><br><div id="rootMenu"><div class="mainMenu">Fundamentals<br>
+<div class="subMenu"><a class="subMenu" href="../fundamentals/scope.html">Scope</a><br>
+<a class="subMenu" href="../fundamentals/requirements.html">Requirements</a><br>
+</div><br>
+</div><div class="mainMenu">Documentation<br>
+<div class="subMenu"><a class="subMenu" href="../documentation/graphical_notation.html">Graphical&nbsp;Notation</a><br>
+<a class="subMenu" href="../documentation/component_reuse.html">L2&nbsp;XML&nbsp;Re-use</a><br>
+<a class="subMenu" href="../documentation/biological_mls.html">Biological&nbsp;MLs</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="../api/index.html">API&nbsp;Development</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_cellml_spec/index.html">Unstable&nbsp;CellML&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_metadata_spec/index.html">Unstable&nbsp;Metadata&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu">Meeting&nbsp;summaries<br>
+<div class="subMenu"><a class="subMenu" href="20030729_meeting_minutes.html">29&nbsp;July&nbsp;2003</a><br>
+<a class="subMenu" href="20030624_meeting_minutes.html">24&nbsp;June&nbsp;2003</a><br>
+<a class="subMenu" href="20030610_meeting_minutes.html">10&nbsp;June&nbsp;2003</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="20021220_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2002</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20011012_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2001</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20001128_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2000</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../../public/about/what_is_cellml.html">cellml.org&nbsp;(Public&nbsp;Site)</a><br>
+<br>
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">Meeting Minutes 8 May 2002</a></h1><h1>Component Re-use: Initial Values</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a class="printable" href="20020508_meeting_minutes.pdf">Get<br>the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table><div class="version"><p>Author:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Autumn A Cuellar (Bioengineering Institute, University of Auckland)<br>Contributors:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Bullivant (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Warren Hedley (Alliance For Cellular Signaling, San Diego Supercomputer Center)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Catherine Lloyd (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Nickerson (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Poul Nielsen (Bioengineering Institute, University of Auckland)<br></p></div><h2><a name="sec_contents">Contents</a></h2><ul><li>1&nbsp;&nbsp;<a href="#sec_introduction">Introduction</a></li><li>2&nbsp;&nbsp;<a href="#sec_same_file">Same File Import of Initial Values</a></li><li>3&nbsp;&nbsp;<a href="#sec_separate_file_import">Importing Initial Values from a Separate File</a></li></ul>
+<h2><a name="sec_introduction">1&nbsp;&nbsp;Introduction</a></h2>
+
+<p class="text">
+While we believe CellML is complete in its ability to describe biological models as it is, it's becoming more and more obvious that the next step of CellML should be to incorporate component re-use for convenience. A long long time ago, the CellML team made an attempt to solve the component re-use problem as outlined in the <a href="20001031_meeting_minutes.html">Meeting Minutes for 31 October 2000</a>.  The method they came up with was one that included copying parts of models into the current model and modifying those parts using <a href="http://www.w3.org/TR/xpath">XPath</a> to reference exactly what needs to be modified.  The idea was a variation of the method introduced in the <a href="../documentation/component_reuse.html">Low-level XML Re-use</a> document.  We've recently discussed those methods and discarded them for reasons indicated in <a href="#sec_separate_file_import">Section 3</a>.
+
+</p>
+
+<p class="text">
+These minutes set forth the recent discussions concerning a simple case study: import of a file containing the initial values of a model.  Examples are based on Catherine Lloyd's CellML description of <a href="../../examples/repository/updated_LR_II_model_doc.html">Zeng <em>et al</em>'s modification of the Luo-Rudy II Model</a>.
+</p>
+
+
+<h2><a name="sec_same_file">2&nbsp;&nbsp;Same File Import of Initial Values</a></h2>
+
+<p class="text">
+Simulation software demands initial values of every variable when simulating a model, and, for this reason, SBML (intended as an exchange language between software packages) requires that initial values be declared for every variable.  CellML has avoided making this requirement by making a somewhat-hazy distinction between what is necessary to the description of a model and what is simulation information (a model can be sufficient without the simulation information).  The idea has been that simulation software could also import a parameters file when importing CellML code.  Now, how do we import those values; how do we connect the parameters to the rest of the model?
+</p>
+
+
+<h3><a name="sec_init_value_att">2.1&nbsp;&nbsp;Using the Initial Value Attribute</a></h3>
+
+<p class="text">
+<a href="#fig_init_value_att">Figure 1</a> shows the declaration of an initial value variable in one component and the reference to the initial value variable in another component using the <code class="xa">initial_value</code> attribute.  <code class="xa">"</code><code class="xac">V_init</code><code class="xa">"</code>, the initial value variable, is declared as a constant would be.  It is then mapped to the membrane component where it is referenced as the initial value of <code class="xa">"</code><code class="xac">V</code><code class="xa">"</code>, the variable that will be described mathematically as one that changes with respect to time.  The obvious problem with this method is that it violates the CellML 1.0 Specification by giving the <code class="xa">initial_value</code> attribute a value of string and <em>not</em> a real number.
+</p>
+
+<hr><a name="fig_init_value_att"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">initial_values</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">V_init</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">initial_value="</code><code class="xac">-84.624</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec">&nbsp;&nbsp;<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">V</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">initial_value="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;connection</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_components</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">component_1="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">component_2="</code><code class="xac">init_values</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">V_init</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/connection&gt;</code>
+</p>
+<p class="caption"><strong>Figure 1</strong> 
+The initial value is declared in a separate component from the one containing the mathematics describing <code class="xa">"</code><code class="xac">V</code><code class="xa">"</code>.
+</p><hr>
+
+
+
+
+<h3><a name="sec_maths">2.2&nbsp;&nbsp;Using Mathematics</a></h3>
+
+<p class="text">
+One possible way of avoiding misuse of the <code class="xa">initial_value</code> attribute is by describing the initial value relationship mathematically, as shown in <a href="#fig_maths">Figure 2</a>.  It'd be necessary to go outside the CellML subset of MathML for reasons described in the <a href="20010716_meeting_minutes.html">July 16, 2001, Meeting Minutes</a>.  Two separate "for all" statements are used to describe the change of <code class="xa">"</code><code class="xac">V</code><code class="xa">"</code> with respect to time: the first sets the initial value, the second gives the differential equation explaining how <code class="xa">"</code><code class="xac">V</code><code class="xa">"</code> changes over time.  Unfortunately, these equations will dramatically extend the length of a given model.  Also, as Warren points out in the July 16 Meeting Minutes, there's not a clear way of associating the two "for all" statements.  
+</p>
+
+<hr><a name="fig_maths"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">initial_values</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">V_init</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V_init&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;-84.624&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec">&nbsp;&nbsp;<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">V</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--declaration&nbsp;of&nbsp;the&nbsp;other&nbsp;variables&nbsp;goes&nbsp;here--&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xec">&nbsp;</code><code class="xa">id="</code><code class="xac">membrane_voltage_initial_condition</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xe">&lt;forall</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;bvar</code><code class="xe">&gt;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;time&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xe">&lt;/bvar&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;condition</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;time&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">millisecond</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;0.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/condition&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V_i&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xec">&nbsp;</code><code class="xa">id="</code><code class="xac">membrane_voltage_diff_eq</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xe">&lt;forall</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;bvar</code><code class="xe">&gt;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;time&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xe">&lt;/bvar&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;condition</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;gt</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;time&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">millisecond</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;0.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/condition&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;diff</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;bvar</code><code class="xe">&gt;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;time&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xe">&lt;/bvar&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;minus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;divide</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">dimensionless</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;1.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;Cm&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;plus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Na&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Ca_L&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Ca_T&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Kr&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Ks&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_K1&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Kp&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_NaCa&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_p_Ca&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Na_b&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_Ca_b&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_NaK&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;i_ns_Ca&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;I_st&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;connection</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_components</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">component_1="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">component_2="</code><code class="xac">init_values</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">V_init</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/connection&gt;</code>
+</p>
+<p class="caption"><strong>Figure 2</strong> 
+Here there are two "for all" statements giving the equations for <code class="xa">"</code><code class="xac">V</code><code class="xa">"</code> with respect to time.
+</p><hr>
+
+<p class="text">
+The CellML Team has decided to use the <code class="xa">initial_value</code> attribute.  The next version of CellML will state that the value of an <code class="xa">initial_value</code> attribute can be a real number OR match the value of a <code class="xa">name</code> attribute on a <code class="xe">&lt;variable&gt;</code> element declared in the current <code class="xe">&lt;component&gt;</code>. 
+</p>
+
+
+
+
+<h2><a name="sec_separate_file_import">3&nbsp;&nbsp;Importing Initial Values from a Separate File</a></h2>
+
+<p class="text">
+Importing the initial values from another file will be a little trickier and seems a convenient test case for component re-use.  One of the main reasons the <a href="../documentation/component_reuse.html">low-level component re-use</a> idea was tossed was that it relies too much on the component that is being re-used.  The question arose: what if the original model (component, equation, etc.) changes?  In re-using models and parts of models, the new model should have a certain amount of protection so that if the re-used portion changes, the changes do not adversely affect the new model.
+</p>
+
+<p class="text">
+It was recently proposed to use interfaces between models much like the interfaces between components through which variables are passed, but through which a model can pass not only variables, but components and parts of components, as well.  <a href="#fig_connecting_components_sep_files">Figure 3</a> shows one suggestion for how to handle the inclusion of initial values from another file.  The <code class="xe">&lt;model_ref&gt;</code> element gives the URI of the file containing the initial values that are being imported.  The <code class="xa">name</code> attribute on this element gives a "nickname" for the file being referenced.  
+</p>
+
+<hr><a name="fig_connecting_components_sep_files"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;model</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">zeng_model_1995</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--and&nbsp;so&nbsp;on,&nbsp;and&nbsp;so&nbsp;forth...--&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;model_ref</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">initial_values_file</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">uri="</code><code class="xac">initial_values_file.xml</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;connection</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_models</code><code class="xec">&nbsp;</code><code class="xa">model_1="</code><code class="xac">initial_values_file</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">model_2="</code><code class="xac">zeng_model_1995</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_components</code><code class="xec">&nbsp;</code><code class="xa">component_1="</code><code class="xac">initial_values</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">component_2="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">V_init</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">constant_T</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">T</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">constant_F</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">F</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--and&nbsp;so&nbsp;on,&nbsp;and&nbsp;so&nbsp;forth...--&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/connection&gt;</code><code class="xec"><br>
+</code><code class="xe">&lt;/model&gt;</code>
+</p>
+<p class="caption"><strong>Figure 3</strong> 
+Import of initial values from a separate file.  See text for details.
+</p><hr>
+
+<p class="text">
+We're still discussing whether it is best to have the file in need of the initial values import the file containing the initial values file or vice versa, or have a third file import them both simultaneously.  There's a concern that in the way described above, only one file can be imported.  In other words perhaps it's the file name that should change if you want to supply a different set of parameters, instead of the actual file (moving and re-naming files so that you always import an <code class="xa">"</code><code class="xac">initial_values_file.xml</code><code class="xa">"</code>).
+</p><p class="text">
+It may be more useful to have a second <code class="xe">&lt;model&gt;</code> element encapsulating the model with the name <code class="xa">"</code><code class="xac">zeng_model_1995</code><code class="xa">"</code>, as shown in <a href="#fig_model_encapsulation">Figure 4</a>.  This method may be much more flexible and robust, as both "models" are completely separate entities, and this would easily allow for connections between multiple models.
+</p><hr><a name="fig_model_encapsulation"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;model</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">zeng_plus_initial_values</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;model</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">zeng_model_1995</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--and&nbsp;so&nbsp;on,&nbsp;and&nbsp;so&nbsp;forth...--&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;...<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/model&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;model_ref</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">initial_values_file</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">uri="</code><code class="xac">initial_values_file.xml</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;connection</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_models</code><code class="xec">&nbsp;</code><code class="xa">model_1="</code><code class="xac">initial_values_file</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">model_2="</code><code class="xac">zeng_model_1995</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_components</code><code class="xec">&nbsp;</code><code class="xa">component_1="</code><code class="xac">initial_values</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">component_2="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">V_init</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">V_i</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">constant_T</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">T</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">constant_F</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">F</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--and&nbsp;so&nbsp;on,&nbsp;and&nbsp;so&nbsp;forth...--&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/connection&gt;</code><code class="xec"><br>
+<br>
+</code><code class="xe">&lt;/model&gt;</code>
+</p>
+<p class="caption"><strong>Figure 4</strong> 
+The <code class="xa">"</code><code class="xac">zeng_plus_initial_values</code><code class="xa">"</code> model encapsulates the <code class="xa">"</code><code class="xac">zeng_model_1995</code><code class="xa">"</code>.  All connections between the <code class="xa">"</code><code class="xac">zeng_model_1995</code><code class="xa">"</code> and the referenced model <code class="xa">"</code><code class="xac">initial_values_file</code><code class="xa">"</code> are made in the encapsulating model.
+</p><hr><p class="text">
+In this case, would it be better to have an abstract interface component in each model which encapsulates everything else so that everything must be passed through this interface component?  <a href="#fig_interface_component">Figure 5</a> shows a <code class="xe">&lt;component&gt;</code> named <code class="xa">"</code><code class="xac">interface</code><code class="xa">"</code> that receives all the initial value variables from another file with a <code class="xa">public_interface</code> attribute with a value of <code class="xa">"</code><code class="xac">in</code><code class="xa">"</code>.  It then passes the variables to its children (all other components in the model) through a private interface.  The point of doing this is to make it obvious to the user what this model is lacking.  With the interface component, machine or human need only look at the encapsulating component to see what variables the model requires from elsewhere.  Of course, the drawback is that with all the extra connections that need to be made, a large model will be made even larger.
+</p><hr><a name="fig_interface_component"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;model</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">zeng_model_1995</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;...<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">interface</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">time_i</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">private_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millisecond</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">R</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">private_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">joule_per_kilomole_kelvin</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">T</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">private_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">kelvin</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">name="</code><code class="xac">F</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">private_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">coulomb_per_mole</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xc">&lt;!--etc.--&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;...<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;group</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;relationship_ref</code><code class="xec">&nbsp;</code><code class="xa">relationship="</code><code class="xac">encapsulation</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">interface</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">fast_sodium_current</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">fast_sodium_current_m_gate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">fast_sodium_current_h_gate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">fast_sodium_current_j_gate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/component_ref&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">L_type_Ca_channel</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">L_type_Ca_channel_d_gate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">L_type_Ca_channel_f_gate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;component_ref</code><code class="xec">&nbsp;</code><code class="xa">component="</code><code class="xac">L_type_Ca_channel_f_Ca_gate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/component_ref&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/component_ref&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/group&gt;</code><code class="xec"><br>
+</code><code class="xe">&lt;/model&gt;</code>
+</p>
+<p class="caption"><strong>Figure 5</strong> 
+The <code class="xa">"</code><code class="xac">interface</code><code class="xa">"</code> component encapsulates all other components in the model.  All variables from an outside file are passed through this component to its children.  
+</p><hr></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br>Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Mon Feb 02 15:25:02 NZDT 2004</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

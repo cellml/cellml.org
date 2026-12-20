@@ -1,0 +1,250 @@
+---
+title: "CellML Basic Model Information Metadata Specification 2.0"
+date: "2011-02-11T16:30:00+13:00"
+lastmod: "2011-10-14T10:52:55+13:00"
+url: "/specifications/metadata/mcdraft/basicspec/"
+weight: 2
+navExclude: true
+ploneType: "Document"
+plonePath: "/specifications/metadata/mcdraft/basicspec"
+---
+<p>June 2011</p>
+<h2>Authors</h2>
+<p>Michael T. Cooling (<a href="mailto:m.cooling@auckland">m.cooling@auckland</a>.ac.nz)</p>
+<p><strong>Contributors</strong></p>
+<p>Richard Christie</p>
+<p>David P. Nickerson</p>
+<p>Tommy Yu</p>
+<p>David Brooks</p>
+<h2>Status of this Document</h2>
+<p>Discussion draft.</p>
+<h2>Dependencies</h2>
+<p>This specification is dependent on the CellML Core Metadata Specification 2.0.</p>
+<h2>Introduction</h2>
+<p>Regardless of the type of model encoded in a CellML model document, there are three attributes that apply:</p>
+<ul>
+<li>Every model document has a creator (whether human or by some other entity or artifact). This creator may be part of an organization and recording that fact may be desirable.</li>
+<li>Every model document is created at a point in time.</li>
+<li>Every model document will be created for some reason or purpose, of varying significance (for example: as part of a scientific mode of enquiry, or as a side-effect of some automated process).</li>
+</ul>
+<p>The same could be said about any CellML model element. In addition, it is useful to be able to add descriptive, free-form text annotation to model elements for the general purpose of adding comments about them.</p>
+<p>This ability to add author, timestamp information and a comment or description is also extended to annotation elements. One could add annotation forming a 'comment' about a piece of CellML code, then annotate that comment to form a comment about that comment etc.</p>
+<p>Together, these annotations are considered 'Basic Model Information'. This document describes how these should be annotated for a given CellML model document, should someone wish to do so.</p>
+<h2>Realisation Strategy</h2>
+<p>People, organizations and other entities (such as software packages or physical artefacts capable of performing some action) will be described using a subset of an external emerging (currently version 0.1) standard known as Friend-Of-A-Friend (FOAF). At the time of writing, the current FOAF specification (Vocabulary Specification 0.98 "Marco Polo Edition") can be found here: http://xmlns.com/foaf/spec/20100809.html.</p>
+<p>In FOAF, the aforementioned entities are collectively known as Agents. CellML model document annotations will describe Agents using RDF/XML serializations of FOAF objects. Most often, a FOAF object will become the RDF Objects of some RDF Subject-Predicate-Object triple. For example: the Agent which creates a model or model element.</p>
+<p>In order to describe Agents, the following subset of the FOAF Core is considered part of this specification</p>
+<p><strong>FOAF objects</strong></p>
+<ul class="unIndentedList">
+<li> Person - describing a person</li>
+<li> Group - A collective of Agents</li>
+<li> Agent - superclass of Person and Group. May also describe other types of Agents not given their own explicit subclass, such as a software package</li>
+</ul>
+<p><strong>FOAF properties</strong></p>
+<ul class="unIndentedList">
+<li> name - a name for one of the FOAF objects above</li>
+<li> familyName - a family name, used for Person objects</li>
+<li> givenName - a given name, used for Person objects</li>
+<li> member - used to declare that some Agent is a member of a Group </li>
+</ul>
+<p>FOAF properties and objects not listed above are not considered part of the CellML Basic Model Information Metadata Specification 2.0.</p>
+<p>The relationship to specify the creator of a model document can be made by forming an RDF triple where the Subject is the model tag (via a cmeta:id), the Object is the Agent who is the creator, and the Predicate is described using the 'maker' property from FOAF.</p>
+<p>The point in time at which a model element was created should be encoded using the Dublin Core (<a href="http://dublincore.org/documents/2010/10/11/dcmi-terms">http://dublincore.org/documents/2010/10/11/dcmi-terms</a>/) term 'created', annotated similarly to 'maker' above. The time point itself should be encoded in the W3C's Time and Date Formats Specification (<a href="http://www.w3.org/TR/NOTE-datetime">http://www.w3.org/TR/NOTE-datetime</a>). This allows the specification of the time point at an encoder-chosen level of precision.</p>
+<p>A general comment on a model element, including the purpose of a model (which would be encoded with the &lt;model&gt; tag as the RDF Subject), should be encoded using the Dublin Core 'description' term, as text.</p>
+<p>The recommended namespace declarations for using FOAF and the Dublin Core in the context of this specification are as follows:</p>
+<p>xmlns:foaf="http://xmlns.com/foaf/0.1/"<br /> xmlns:dcterms="http://purl.org/dc/terms/"</p>
+<p>Dublin Core terms not explicitly mentioned above are not considered part of the CellML Basic Model Information Metadata Specification 2.0.</p>
+<p>In order to make comments about annotation elements, including other comments, RDF 'reification' is used. Conceptually, this involves making the RDF statement that links some model element with an annotation into a statement with an identifier that can itself be referenced in further RDF statements. In pure RDF, this involves making a set of 4 RDF statements (known as an 'RDF reification quad') that together describe the original annotation statement and provide it with an identifier (more details on reification can be found in <a href="http://www.w3.org/TR/rdf-primer/">http://www.w3.org/TR/rdf-primer/</a>). This is in addition to the RDF that actually makes the original annotation statement. In pure RDF this can become verbose, particularly if the original annotation statement has a lengthy Object. Fortunately, in XML/RDF there is a shorthand version, where predicates are assigned an rdf:ID, which can then be used as the RDF Subject of the comment annotation. This Specification recommends that approach, although full specification of the 'RDF reification quad' is also acceptable.</p>
+
+<h2>Examples</h2>
+
+<p>1. Representing a Person</p>
+
+<pre>
+&lt;foaf:Person&gt;
+    &lt;foaf:givenName&gt;Mike&lt;/foaf:givenName&gt;
+    &lt;foaf:familyName&gt;Cooling&lt;/foaf:familyName&gt;
+&lt;/foaf:Person&gt;
+</pre>
+
+<p>2. Representing a research institute or other group</p>
+
+
+<pre>
+&lt;foaf:Group&gt;
+    &lt;foaf:name&gt;Auckland Bioengineering Institute&lt;/foaf:name&gt;
+&lt;/foaf:Group&gt;
+</pre>
+
+<p>3. Representing a software package</p>
+
+<pre>
+&lt;foaf:Agent&gt;
+    &lt;foaf:name&gt;CellML API v1.8&lt;/foaf:name&gt;
+&lt;/foaf:Agent&gt;
+</pre>
+
+<p>4. Specifying members of a Group</p>
+
+<p>This could be done 'inline' as follows:</p>
+<pre>
+&lt;foaf:Group&gt;
+    &lt;foaf:name&gt;Auckland Bioengineering Institute&lt;/foaf:name&gt;
+    &lt;foaf:member&gt;
+        &lt;foaf:Person&gt;
+            &lt;foaf:name&gt;Mike Cooling&lt;/foaf:name&gt;
+        &lt;/foaf:Person&gt;
+ 	  &lt;/foaf:member&gt;
+&lt;/foaf:Group&gt;
+</pre>
+
+<p>Or, where an Agent might be involved in several annotations within the CellML model document it is recommended to define the Agent separately and use an rdf:nodeID as follows:</p>
+
+<pre>
+&lt;foaf:Person rdf:nodeID=&quot;mike_cooling&quot;&gt;
+    &lt;foaf:givenName&gt;Mike&lt;/foaf:givenName&gt;
+    &lt;foaf:familyName&gt;Cooling&lt;/foaf:familyName&gt;
+&lt;/foaf:Person&gt;
+	
+&lt;foaf:Group&gt;
+    &lt;foaf:name&gt;Auckland Bioengineering Institute&lt;/foaf:name&gt;
+    &lt;foaf:member rdf:nodeID=&quot;mike_cooling&quot;/&gt;
+&lt;/foaf:Group&gt;
+</pre>
+
+
+
+<p>5. Adding creator, timestamp and purpose descriptions to a CellML model.</p>
+
+<pre>
+&lt;?xml version="1.0"?&gt;
+&lt;model xmlns="http://www.cellml.org/cellml/1.0#"
+    xmlns:cmeta="http://www.cellml.org/metadata/2.0#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    cmeta:id="model_example"
+    name="model_example"
+&gt;
+
+&lt;rdf:RDF&gt;
+
+&lt;foaf:Person rdf:nodeID="mike_cooling"&gt;
+    &lt;foaf:givenName&gt;Mike&lt;/foaf:givenName&gt;
+    &lt;foaf:familyName&gt;Cooling&lt;/foaf:familyName&gt;
+&lt;/foaf:Person&gt;
+
+&lt;rdf:Description rdf:about="#model_example"&gt;
+    &lt;foaf:maker&nbsp; rdf:nodeID="mike_cooling"/&gt;
+    &lt;dcterms:created rdf:datatype=" http://purl.org/dc/terms/W3CDTF"&gt;
+        2011-02
+    &lt;/dcterms:created&gt;
+    &lt;dcterms:description&gt;This model was constructed as an example model for the CellML 1.1 Metadata Specification Framework.
+    &lt;/dcterms:description&gt;
+&lt;/rdf:Description&gt;
+
+&lt;/rdf:RDF&gt;
+
+<i>other elements...</i>
+
+&lt;/model&gt;
+</pre>
+
+
+<p>The above example shows the construction of a FOAF Person object, which becomes the RDF subject of a 'maker' relationship for the model document. The 'created' predicate is used to specify that this particular model was created during February 2011, and the 'description' predicate describes the purpose of the model's creation. In the above example all three 'Basic model information' statements are made together, which is recommended, but there is no reason why one or more cannot be absent, or specified as separate statements in the model document, e.g.</p>
+
+<pre>
+&lt;rdf:Description rdf:about="#model_example"&gt;
+&lt;dcterms:created rdf:datatype=" http://purl.org/dc/terms/W3CDTF"&gt;
+2011-02
+&lt;/dcterms:created&gt;
+&lt;/rdf:Description&gt;
+
+<i>...other elements...</i>
+
+&lt;rdf:Description rdf:about="#model_example"&gt;
+&lt;foaf:maker&nbsp; rdf:nodeID="mike_cooling"/&gt;
+&lt;/rdf:Description&gt;
+</pre>
+
+<p>6. Adding creator (using the FOAF Person defined in example 1) and timestamp elements to a model element (in this case, a CellML <i>component</i>)</p>
+
+<pre>
+&lt;RDF&gt;
+&lt;rdf:Description rdf:about="#parameters"&gt;
+&lt;foaf:maker&gt;mike_cooling&lt;/foaf:maker&gt;
+    &lt;dcterms:created rdf:datatype=" http://purl.org/dc/terms/W3CDTF"&gt
+        2010-11-07
+    &lt;/dcterms:created&gt;
+&lt;/rdf:Description&gt;
+&lt;/RDF&gt;
+
+<i>...other elements...</i>
+
+&lt;component name="model_parameters" cmeta:id="parameters"&gt;
+
+<i>...other elements...</i>
+
+&lt;/component&gt;
+</pre>
+
+<p>7. Adding a comment to a model element (in this case, a CellML <i>variable</i>)</p>
+
+<pre>
+&lt;variable cmeta:id="vi_variable" initial_value="0.025" name="vi" public_interface="out" units="flux"&gt;
+    &lt;rdf:RDF&gt;
+        &lt;rdf:Description rdf:about="#vi_variable"&gt;
+            &lt;dcterms:description&gt;This value of 0.025 comes 
+            from Fig 3 caption, page 9110 of the original paper
+            &lt;/dcterms:description&gt;
+        &lt;/rdf:Description&gt;
+    &lt;/rdf:RDF&gt;
+&lt;/variable&gt;
+</pre>
+
+
+
+<p>8. Extending the previous example so as to add a comment, and a timestamp, to a comment, the identifier on the predicate of the first statement shown in bold</p>
+
+<pre>
+&lt;variable cmeta:id="vi_variable" initial_value="0.025" name="vi" public_interface="out" units="flux"&gt;
+    &lt;rdf:RDF&gt;
+        &lt;rdf:Description rdf:about="#vi_variable"&gt;
+            &lt;dcterms:description rdf:ID="vi_comment"&gt;This value of
+            0.025 comes from Fig 3 caption, page 9110 of the original 
+            paper&lt;/dcterms:description&gt;
+        &lt;/rdf:Description&gt;
+
+        &lt;rdf:Description rdf:about="#vi_comment"&gt;
+            &lt;foaf:maker&nbsp; rdf:nodeID="mike_cooling"/&gt;
+                &lt;dcterms:created
+                rdf:datatype="http://purl.org/dc/terms/W3CDTF"&gt;
+                2010-11-05&lt;/dcterms:created&gt;
+            &lt;dcterms:description&gt;Original author confirms Fig 3 is the
+            best one to use.&lt;/dcterms:description&gt;
+        &lt;/rdf:Description&gt;
+    &lt;/rdf:RDF&gt;
+&lt;/variable&gt;
+</pre>
+
+<p>Note that in this example the timestamp relates to the first comment (with an rdf:ID of "vi_comment") only, and gives no information as to when the second ("Original author confirms...") was made. If that second comment was itself given a nodeID, it could be further annotated with that information if desired.</p>
+
+<p>9. A variable with a timestamp, where the timestamp is additionally commented with the timestamper, and a textual comment</p>
+
+<pre>
+&lt;variable cmeta:id="vi_variable" initial_value="0.025"&nbsp; name="vi"
+&nbsp;&nbsp;&nbsp; public_interface="out" units="flux"&gt;
+    &lt;rdf:RDF&gt;
+        &lt;rdf:Description rdf:about="#vi_variable"&gt;
+            &lt;dcterms:created rdf:ID="vi_timestamp" 
+            rdf:datatype="http://purl.org/dc/terms/W3CDTF"&gt;
+            2010-11-05&lt;/dcterms:created&gt;
+        &lt;/rdf:Description&gt;
+        &lt;rdf:Description rdf:about="#vi_timestamp"&gt;
+            &lt;foaf:maker&nbsp; rdf:nodeID="mike_cooling"/&gt;
+            &lt;dcterms:description&gt;This date may be plus or minus 2 days
+            &lt;/dcterms:description&gt;
+        &lt;/rdf:Description&gt;
+    &lt;/rdf:RDF&gt;
+&lt;/variable&gt;
+</pre>

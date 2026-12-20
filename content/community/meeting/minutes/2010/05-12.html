@@ -1,0 +1,85 @@
+---
+title: "ABI CellML Meeting Minutes, 12th May 2010"
+date: "2010-05-12T12:50:00+12:00"
+lastmod: "2010-05-14T15:09:03+12:00"
+url: "/community/meeting/minutes/2010/05.12/"
+weight: 18
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/05.12"
+---
+<p>Present: Dougal Cowan, Geoff Nunns, David "Andre" Nickerson, Randall Britten, Andrew Miller, Tommy Yu, Poul Nielsen, Peter Hunter, Justin Marsh</p>
+<p>Apologies: Catherine Lloyd</p>
+<h3>This week's agenda:</h3>
+<p><b>1) Shifting some of the meeting times for overseas participants</b></p>
+<ul>
+<li>Randall said that next week's meeting and every third meeting subsequently will be at 9am in order that overseas participants may attend remotely.</li>
+</ul>
+<p><b>2) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has sent a draft of the paper to Catherine.</li>
+<li>Tommy has rebuilt the RDF routines, which are used to generate FieldML metadata. This is used to build the initial view for Zinc.</li>
+<li>Randall: As discussed previously, we want to also include CellML simulator style exposures in one of the next versions of PMR2.</li>
+<li>Andre said that users should be able to see any revision as an exposure.</li>
+<li>Tommy said that dynamically generated content puts an excessive computational strain on the PMR2 server. We need static exposures to reduce this.</li>
+<li>There was a discussion about PMR2 code/view generation.</li>
+<li>There was a discussion about a possible web-service that dynamically creates an exposure view from a revision. Randall said that if for example you want to view some graphs and change the simulation parameters on the exposure page, this would have to be dynamically generated.</li>
+<li>Andre said that exposures should be able to show subsets of workspaces - Tommy said that this is what they currently do.</li>
+<li>Andrew suggested that a webservice could dynamically generate views for revisions, and then cache them for subsequent views.</li>
+<li>There was an extensive discussion about exposures and curation.</li>
+<li>Andre said that modellers (PMR2 users) want to be able to curate models.</li>
+<li>It was noted that a system will probably be required to authenticate commits/pushes.</li>
+</ul>
+<p><b>3) Discussion of possible section of PMR2 paper on links with CAP database.</b></p>
+<ul>
+<li>Randall said that we might want to mention future plans for PMR2 features in the paper.</li>
+<li>There was a discussion of the differences between the CAP database and PMR2, especially the DVCS of PMR2 vs. the simple linear versioning of the CAP database.</li>
+<li>Andrew has sent out another draft of the paper for comments.</li>
+<li>Randall said that exposures and exposure styles are important ideas to mention in the paper.</li>
+<li>Andrew replied that all of the concepts in the paper should relate to the use of a DVCS in biological databases.</li>
+<li>There was a discussion about how much to cover about exposures in the paper.</li>
+<li>Randall suggested that exposures are the fundamental difference between PMR2 and any other normal use of DVCSs. When a paper introduces a new approach, including some key implementation details lends credibility, showing that the approach has been put into practice to validate it.</li>
+</ul>
+<p><b>4) Repository contributions - update</b></p>
+<ul>
+<li>Geoff has added Gupta et al. 2009 to the repository, which Catherine has pushed and exposed.</li>
+<li>Geoff continues to work on the calcium dynamics category.</li>
+<li>Geoff found an old model by Catherine which used the sum operator, which can only be applied to vectors. He asked whether vectors were ever going to be supported in CellML.</li>
+<li>There was a discussion about the support of vectors.</li>
+<li>Andrew said that ModML will support vectors through transformations.</li>
+<li>Randall suggested that the model be left in the repository with the sum operator intact. It will be easier in future to convert a model in this form to a format which supports the sum operator, rather than expanding it.</li>
+</ul>
+<p><b>5) (Dougal) Alternatives for help systems, and should a help system demo be included in Justin's metadata editor?</b></p>
+<ul>
+<li>This item was included in discussion about OpenCell development.</li>
+</ul>
+<p><b>6) OpenCell development</b></p>
+<ul>
+<li>Randall said that a lot of energy has now been spent on the JVM/Scala prototype. We now need to get feedback from other development groups in the ABI.</li>
+<li>Randall suggested that this means we should probably go ahead and include IDA support in the XULRunner version of OpenCell, as this is probably enough of an addition to release version 0.8.</li>
+</ul>
+<p><b>7) CellML API - update</b></p>
+<ul>
+<li>Andrew has helped Geoff to try to get a model working with IDA. This is not working at yet.</li>
+<li>Geoff said that the model can be broken up into components, each of which can be tested with IDA.</li>
+<li>Andrew said that we may not want to use the IDA initial conditions solver; we could just turn it off and provide the initial conditions.</li>
+<li>Randall mentioned <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2542">tracker item 2542</a>: offering both levmar and KINSOL solvers as options for the decoupled DAE solver approach.</li>
+<li>Poul asked what the timeframe was on a decision about platforms (JVM/Scala vs Qt/C++)</li>
+<li>Randall said that he will have a written summary of discussions by next week, when a decision can be made.</li>
+</ul>
+<p><b>8) CellML core specs - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>9) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<ul>
+<li>Andre reported back from the SED-ML hackathon; there is a big push for SED-ML at the moment, with several grants being applied for to support it. Nicolas is keen to push the initial spec out, which could work with CellML even though it does not mention the variable of integration. Andre said that we need some tool support for SED-ML so that we can begin testing. There is a complete draft of the spec available.</li>
+<li>Andre mentioned that having a static binary version of RunCellML available would have been useful to Frank Bergmann for testing of CellML aspects of SED-ML</li>
+<li>Justin has been helping Sarala to try to get the CellML API to build on her Win7 64 machine. So far this has not been working.</li>
+</ul>
+<p><b>10) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>It is Geoff's last week here, and we would all like to thank him for the great work he has done.</li>
+<li>Andrew has been looking at time delays and available DDE solvers and thinks that the best approach may be to take IDA or CVODE as the basis for building a custom delayed DAE solver. Randall did a small amount of reading and investigation into DDE solvers. An article from a Mathematica tutorial introduces one of the aspects of handling delayed ODE's: The propagation of discontinuities. Discontinuities arise because the state histories that are provided to the solver need not satisfy the "constraints" (i.e. the ODE systems equations). Hence, there are often discontinuities in first derivatives or higher derivatives. As the solution progresses, future points in the solution have terms that are delays that pass through the prior discontinuities, and so cause the discontinuities to occur again. The propagation of these discontinuities becomes complicated if there are fixed delays of different durations, and even more so if there are state dependent delays. DDE solvers essentially restart at the discontinuities. Randall also pointed out that handling delayed DAE's is more complex than delayed ODE's since restarts of the DAE solvers like IDA requires re-establishing consistent initial conditions, which experience has shown us is fraught with difficulties.<span style="color: #ff0000;"></span></li>
+<li><span style="color: #ff0000;"><span style="color: #000000;">There was a discussion about DDE solvers.</span><br /></span></li>
+</ul>
+<p>&nbsp;</p>

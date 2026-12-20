@@ -1,0 +1,115 @@
+---
+title: "CellML Tools Plan"
+date: "2006-04-28T09:53:13+12:00"
+lastmod: "2006-04-28T09:53:13+12:00"
+url: "/tools/CellMLToolsPlan/"
+weight: 20
+ploneType: "Document"
+plonePath: "/tools/CellMLToolsPlan"
+---
+<div class="section">
+<h2><a id="note" name="note">Note</a></h2>
+<p>This is document is a draft attempt to plan CellML Tools in more detail. The contents of this document have been approved by the CellML team. However, it is only a rough roadmap, intended as a way to help determine a rough list of what modules and steps are likely to be required, to guide development of the final project. For a more general overview, see the planning document at <a class="reference" href="../mozCellML/Planning/">http://www.cellml.org/tools/mozCellML/Planning</a> .</p>
+</div>
+<div class="section">
+<h2><a id="overall-architecture" name="overall-architecture">Overall architecture</a></h2>
+<ul class="simple">
+<li>The architecture is split into three parts: Infrastructure, Tools, and Services. Tools and services are collectively called modules.</li>
+<li>Infrastructure provides an environment in which tools and services operate.</li>
+<li>Tools provide a user-interface, but perform little substantive work (they just call through to services).</li>
+<li>Services perform backend tasks, for example, integrating a CellML model.</li>
+<li>All tools developed in the institute use the Mozilla framework, using XUL and Javascript.</li>
+<li>The CellML Context (see below) provides part of the infrastructure to link tools and services together.</li>
+</ul>
+<img alt="cellml_architecture.png" src="../cellml_architecture.png" />
+</div>
+<div class="section">
+<h2><a id="interface-specifications" name="interface-specifications">Interface specifications</a></h2>
+<ul class="simple">
+<li>Communication between modules only occurs across well-defined interfaces.</li>
+<li>Interfaces are specified in OMG IDL, and should have comments in them further describing what they do.</li>
+<li>Interfaces are not tied to any particular implementation, so it is possible to switch between implementations which support the same interface, providing flexibility and allowing Inversion of Control based designs.</li>
+</ul>
+</div>
+<div class="section">
+<h2><a id="physiome-c-mapping" name="physiome-c-mapping">Physiome C++ Mapping</a></h2>
+<ul class="simple">
+<li>The Physiome C++ Mapping (PCM, formerly the Simple C++ Interface) can be generated from OMG IDL files, using a compiler. These can be used both to implement interfaces, and to call them (therefore, there is no middleware between the call and the implementation). Such code can work because all methods on the generated base header are pure virtuals.</li>
+<li>CCI (CORBA Calling Interface, an implementation of a simple C++ interface which forwards calls to a CORBA object reference) and SCI (Simple Calling Interface, a CORBA servant which forwards calls to an object implementing the Physiome C++ Mapping. The 'simple' in the name exists for historical reasons) can be generated from the OMG IDL. This allows calls between CORBA and code using only the physiome C++ mapping.</li>
+<li>The interface generation, SCI generation, and CCI generation have already been developed.</li>
+<li>The Subversion repository in which this code is stored is publicly readable at <a class="reference" href="../../software-unavailable/">https://svn.physiomeproject.org/svn/physiome/simple_interface_generators/trunk/</a></li>
+</ul>
+</div>
+<div class="section">
+<h2><a id="the-cellml-api" name="the-cellml-api">The CellML API</a></h2>
+<ul class="simple">
+<li>The CellML API provides a representation of CellML models, and allows for models to be read into memory.</li>
+<li>It is written using the Physiome C++ Mapping.</li>
+<li>It allows for annotations of any element in the CellML model.</li>
+<li>It allows events to be set on changes to the model.</li>
+<li>The CellML API, including events, and a testsuite, have already been developed.</li>
+<li>An older (pre-events) version is at <a class="reference" href="../../software-unavailable/">ftp://ftp.bioeng.auckland.ac.nz/pub/physiome/cellml_api/cellml_api-0.1/CellML_DOM_API-0.1.tar.gz</a> .</li>
+<li>The Subversion repository is publicly available at <a class="reference" href="../../software-unavailable/">https://svn.physiomeproject.org/svn/physiome/CellML_DOM_API/trunk/</a></li>
+</ul>
+</div>
+<div class="section">
+<h2><a id="the-cellml-context" name="the-cellml-context">The CellML Context</a></h2>
+<ul class="simple">
+<li>The CellML Context provides a central part of the infrastructure, through which all other modules can be accessed. The CellML Context also provides services for managing which CellML models are currently loaded, and storing version histories of those models, and provides access to the CellML API.</li>
+<li>The CellML Context allows annotations of arbitrary classes. This allows for special handlers for each type of object to be installed, allowing for extensible user interfaces to be designed.</li>
+<li>The CellML Context is written in C++ using the simple C++ interface. It could theoretically be accessed directly from C++, but will mainly be used over CORBA, so that it will work across processes.</li>
+<li>The CellML Context implementation has already been developed.</li>
+<li>The CellML Context is shipped as an optional module of the CellML API, in the directory sources/cellml_context.</li>
+</ul>
+</div>
+<div class="section">
+<h2><a id="the-cellml-corba-server" name="the-cellml-corba-server">The CellML CORBA Server</a></h2>
+<ul class="simple">
+<li>The CellML CORBA Server provides access to the CellML Context across CORBA. It saves the IOR of the CellML Context at a well-known location in the user's home directory (i.e. for a given platform, the rules for determining the save location will be the same). Services and tools read this file and connect to the Context on that IOR.</li>
+<li>The CellML CORBA server has already been developed.</li>
+<li>The CellML CORBA Server is shipped as an optional module of the CellML API, in the directory sources/cellml_corba_server.</li>
+</ul>
+</div>
+<div class="section">
+<h2><a id="xpcellml-api" name="xpcellml-api">xpcellml_api</a></h2>
+<ul class="simple">
+<li>xpcellml_api is a Firefox extension (which could also be made to work with, e.g. XULRunner) provides access to the CellML Context in the Mozilla environment, by using a derivative of XPCORBA.</li>
+<li>xpcellml_api has already been developed.</li>
+<li>The xpcellml_api Subversion tree is available at <a class="reference" href="../../software-unavailable/">https://svn.physiomeproject.org/svn/physiome/xpcellml_api/trunk/</a></li>
+</ul>
+</div>
+<div class="section">
+<h2><a id="the-physiome-cellml-environment-pcenv" name="the-physiome-cellml-environment-pcenv">The Physiome CellML Environment(PCEnv)</a></h2>
+<ul class="simple">
+<li>The Physiome CellML Environment runs in the Mozilla environment, and is written in XUL and Javascript, but communicates via xpcellml_api to make use of the CellML API and various CellML services (all of which it locates using the CellML Context).</li>
+<li>PCEnv will follow an interface which allows extensions to be added.</li>
+<li>PCEnv allows both editing of models, and numerical integration of models of various kinds.</li>
+<li>It allows numerical integration of models of various kinds.</li>
+<li>It allows graphs of the models to be drawn and manipulated on a canvas element.</li>
+<li>As this tool may process large amounts of data, certain parts of the UI code may need to be written in C++.</li>
+<li>There is currently a Java program which performs the editing task, although most code will need to be re-written to work together with the CellML API and context.</li>
+<li>A version of PCEnv which allows graphing and integration has been developed. It does not yet support full editing capabilities, but this is planned for after the first release.</li>
+<li>Regular snapshot releases of PCEnv binaries are available at <a class="reference" href="../../software-unavailable/">https://svn.physiomeproject.org/svn/physiome/snapshots/pcenv/trunk/</a> . Go into the directory for your platform and see index.html for a list of snapshot builds.</li>
+<li>The Subversion repository can be accessed at <a class="reference" href="../../software-unavailable/">https://svn.physiomeproject.org/svn/physiome/pce/trunk/</a></li>
+</ul>
+</div>
+<div class="section">
+<h2><a id="the-cellml-c-code-generation-service-ccgs" name="the-cellml-c-code-generation-service-ccgs">The CellML (C?) Code Generation Service(CCGS)</a></h2>
+<ul class="simple">
+<li>The CCGS takes a CellML model and produces code of a certain kind.</li>
+<li>The CCGS is implements a Physiome C++ Mapping of the CCGS.</li>
+<li>CCGS support is now working.</li>
+<li>It is an optional extension shipped with the CellML API, in the CCGS subdirectory of the source tree.</li>
+</ul>
+</div>
+<div class="section">
+<h2><a id="the-cellml-integration-service-cis" name="the-cellml-integration-service-cis">The CellML Integration Service(CIS)</a></h2>
+<ul class="simple">
+<li>The CIS allows models to be numerically integrated, and the results obtained.</li>
+<li>The initial implementation of the CIS will include a complete gcc distribution, and will use the CCGS to generate code. The resulting program will then run, and communicate back to the CIS using a specialised protocol.</li>
+<li>CIS support is now working.</li>
+<li>It is an optional extension shipped with the CellML API, in the CIS subdirectory of the source tree.</li>
+</ul>
+<p></p>
+</div>
+

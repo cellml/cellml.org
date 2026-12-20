@@ -1,0 +1,76 @@
+---
+title: "OpenCOR features demonstration"
+date: "2013-02-07T00:45:00+13:00"
+lastmod: "2013-04-18T08:45:26+12:00"
+url: "/getting-started/tutorials/opencordemo/"
+weight: 70
+ploneType: "Document"
+plonePath: "/getting-started/tutorials/opencordemo"
+---
+<p><strong><span style="color:#383">NOTE:</span></strong> OpenCOR is currently in active development, and this document will be updated to reflect any changes to the software or new features that are added. You can follow the development of OpenCOR at the <a href="https://github.com/opencor">github project</a>.</p>
+
+<p>This document details some of the features of OpenCOR, a new cross-platform modelling environment that supports CellML. OpenCOR is a plugin-based application that can currently load, run, and simulate all valid CellML 1.0 and 1.1 models. Certain features of the application have been disabled in order to run this simulation demonstration, and these will be described later in the document.</p>
+<p>In order to go through this demonstration, you will need;</p>
+<ul class="simple">
+<li>the latest OpenCOR snapshot, available from <a href="http://www.opencor.ws/download.php">opencor.ws</a>.</li>
+<li>the<a href="../opencordemofiles"> zip file containing the demo CellML models</a>.</li>
+</ul>
+<p><span style="line-height: 1.6em;">Install OpenCOR, and unzip the package of CellML models.</span></p>
+<h3>Running a simple electrophysiology model</h3>
+<p>When you first load OpenCOR, it will look something like this:</p>
+<p><img class="image-inline" src="../../../assets/images/blankOpenCOR1.png" /></p>
+<p>We do not need the File Browser, File Organiser, Help, or Repository panels for this demo, so we will close them by using the close widgets at the top right corner of each panel. Note that all closed panels can be re-displayed by enabling them in the <em>View</em> menu, or by using the <em>Tools</em> menu <em>Reset All</em> option. All panels in OpenCOR can be moved, undocked and re-docked - this allows you to arrange the interface in the way you find most convenient.</p>
+<p>After closing the file panels, go to the <em>File</em> menu and select <em>Open</em>. Browse to the folder where you unzipped the collection of models for this demonstration, and select the <code>hodgkin_huxley_squid_axon_model_1952_original</code> file. Alternatively, you can drag and drop this file into the central area (model editing panel) of the OpenCOR window.</p>
+<p>In the <em>Editing</em> window you will see the raw XML of the CellML code. Click on the <em>Simulation</em> tab at the left hand edge of the window to enter simulation mode. You will see three main areas - at the left hand side of the window are the <em>Simulation</em>, <em>Solvers</em>, and <em>Parameters</em> panels. At the right hand side is the graph panel, and running along the bottom of the window is a status area, where status messages are displayed.</p>
+<p><strong>Simulation panel</strong></p>
+<p>This area is used to set up the simulation settings.</p>
+<ul class="simple">
+<li>Starting point - the value of the variable of integration (often time) at which the simulation will begin.</li>
+<li>Ending point - the point at which the simulation will end.</li>
+<li>Point interval - the interval between data points on the variable of integration.</li>
+</ul>
+<p><strong>Solvers panel</strong></p>
+<p>This area is used to configure the solver that will run the simulation.</p>
+<ul class="simple">
+<li>Name - this is used to set the solver algorithm. OpenCOR will only allow you to choose solvers appropriate to the type of problem you are simulating. That is, CVODE or Forward Euler for ODE (ordinary differential equation) problems, IDA for DAE (differential algebraic equation) problems, and KINSOL for NLA (non-linear algebraic) problems.</li>
+<li>Other parameters for the chosen solver - eg. maximum step size, number of steps, and tolerance settings for CVODE and IDA. For more information on the solver parameters, please refer to the documentation for the particular solver.</li>
+</ul>
+<p><strong>Parameters panel</strong></p>
+<p>This panel lists all the model parameters, and allows you to select one or more to plot against the variable of integration in the graph panel. Note that in the future, OpenCOR will support graphing of any parameter against any other. All variables from the model are listed here, arranged by the components in which they appear, and in alphabetical order. Parameters are displayed with their variable name, their value, and their units.</p>
+<p>Just above the <em>Simulation panel</em> are controls for running the simulation - there are <em>run</em>, <em>stop</em>, and <em>interval delay</em> controls.</p>
+<p>In order to get a useful graph of the simulation of this model, you will need to set some of the simulation parameters;</p>
+<ul class="simple">
+<li>set the <em>Ending point</em> in the <em>Simulation</em> panel to <code>45</code> milliseconds</li>
+<li>set the <em>Point interval</em> in the <em>Simulation</em> panel to <code>0.01</code> milliseconds</li>
+<li>set the <em>Maximim step</em> in the <em>Solvers</em> panel to <code>0.5</code></li>
+</ul>
+<p>Click on the <em>run</em> control now. You will see (depending on how fast your computer is!) a progress bar running along the bottom of the status window. Status messages about the successful simulation will be displayed.</p>
+<p>To graph the membrane voltage of the Hodgkin Huxley squid axon model, click in the check box next to the <code>V</code> parameter in the <code>membrane</code> component. If you wish to see the graph being plotted during the simulation, raise the <em>delay</em> control to a few milliseconds, and run the simulation again. You should see a graph like the one shown below.</p>
+<p><img class="image-inline" src="../../../assets/images/opencor04" /></p>
+<h3>Running other types of models</h3>
+<p>The package of models contains a variety of CellML models that demonstrate the range of language features supported by OpenCOR. You can try loading and running these models now.</p>
+<p>Note that it is possible to pause a running simulation, alter a model parameter value, then continue the simulation. In this way, you can see the effect of changing model parameters on the output of the model, and directly compare it to the standard parameter graph. See the <code>zhang_SAN_model_2000_all.cellml</code> section for more information.</p>
+<h4>noble_model_1962.cellml</h4>
+<p>This is another electrophysiology model, and running it with the default settings will give you a useful graph when selecting <code>membrane/V</code> to be plotted.</p>
+<h4>import_mode_main.cellml</h4>
+<p>This is a simple sine model using the import features of CellML 1.1. The import element allows a model to use elements of another model. This enables re-use of existing model components, for example membrane channels or reactions that have already been coded up in other models. For more information on modular modelling using CellML 1.1, see the<a href="../cellml-1.1-tutorial/"> tutorial</a>&nbsp;on modularity, or download one or both of the CellML 1.1 tutorials on the <a href="../../../undefined/getting-started/tutorials">tutorials page</a> (note - these tutorials still use the old OpenCell application).</p>
+<h4>simple_dae_model.cellml</h4>
+<p>This is a simple demonstration of DAE models.</p>
+<h4>parabola_as_dae_model.cellml</h4>
+<p>This is another DAE model, but this one also requires a non-linear algebraic solver.</p>
+<h4>zhang_SAN_model_2000_all.cellml</h4>
+<p>This is a model of action potentials in the rabbit sino-atrial node. The appropriate simulation settings for this model are an end point of <code>1</code> second, and an interval of <code>0.001</code> seconds. Graph the <code>membrane/V</code> parameter.</p>
+<p>Try running this model with a large interval delay (10-20 milliseconds, for example)&nbsp;and pausing the simulation when the&nbsp;action potential is about to depolarise again&nbsp;. Now edit the <code>L_type_Ca_channel</code> component parameter <code>G_Ca_L_Center0DCapable</code>, changing the value to <code>0 microsiemens</code>. This essentially blocks the L-type Ca2+ channel, hence "killing" the cell in the simulation. Resume the simulation by clicking <em>run</em> again, and the rest of the graph will show no further action potentials, as show below.</p>
+<p><img class="image-inline" src="../../../assets/images/opencor09" /></p>
+<p>The Zhang 2000 model run for 1 second.</p>
+<p><img class="image-inline" src="../../../assets/images/opencor10" /></p>
+<p>The Zhang 2000 model interrupted and "killed"</p>
+<h3>Other OpenCOR features</h3>
+<p>In this snapshot, the following functions of OpenCOR were temporarily disabled:</p>
+<ul>
+<li>Search and listing of models in the&nbsp;Physiome Model Repository (plugin)</li>
+<li>Built-in help system&nbsp;(plugin) - help is available at <a href="http://opencor.ws/user/index.html">opencor.ws</a></li>
+<li>Model annotation&nbsp;(plugin)</li>
+<li>Multiple graph panels</li>
+</ul>
+<p>The snapshots available for download at opencor.ws are being regularly updated, so keep checking for the latest versions. To obtain the source code and report issues, go to the <a href="https://github.com/opencor/opencor">github project</a>.</p>

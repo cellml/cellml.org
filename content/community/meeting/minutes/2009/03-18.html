@@ -1,0 +1,111 @@
+---
+title: "ABI Meeting minutes 2009-03-18"
+date: "2009-03-20T07:44:00+13:00"
+lastmod: "2009-03-20T07:44:00+13:00"
+url: "/community/meeting/minutes/2009/03.18/"
+weight: 11
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/03.18"
+---
+Present: Randall Britten, Dougal Cowan, Justin Marsh, Alan Garny, Mike Cooling, Poul Nielsen, Peter Hunter, Tommy Yu, James Lawson, Andrew Miller, Michael Backhaus, Jonna Terkildsen<br />Apologies: Catherine Lloyd<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1.) Website working group to create a tools page layout template.</span><br />
+<ul>
+    <li>Not yet done.&nbsp; This action item to carry over. <span style="font-weight: bold;">Action item 1)</span><br /></li>
+</ul>
+<span style="font-weight: bold;">2). URLs for the new templates to be distributed.</span><br />
+<ul>
+    <li>Gareth distributed the URLs.</li>
+    <li>Randall asked how bugs will be found and fixed in the stylesheets/skin.</li>
+    <li>Tommy said that Gareth is still working on the skin.</li>
+</ul>
+<span style="font-weight: bold;">3). Tommy to setup Mercurial wrapped in Apache for push access on staging server.&nbsp; </span><br />
+<ul>
+    <li>Not yet done, as James is too busy to test it and Catherine is away.</li>
+    <li>Randall asked if Mike could possibly test PMR2 Mercurial push access with some fake 1.1 models; Mike said that he can.</li>
+    <li>Randall suggested Tommy make push access top priority.</li>
+    <li>This action item to carry over. <span style="font-weight: bold;">Action item 2)</span></li>
+</ul>
+<br />
+<h3>This week's agenda:</h3>
+<span style="font-weight: bold;">1) 17 April is closing date for early bird registration for Kyoto IUPS conference.<br /></span>
+<ul>
+    <li>James wanted to get some discussion on this.<span style="font-weight: bold;"></span></li>
+</ul>
+<span style="font-weight: bold;">Action item 3)</span> Peter will get Suman to organize this; list names of those accepted and who has funding etc. <br /><br /><br /><span style="font-weight: bold;">2) Introductory discussion of SBO, SBGN, Biopax etc.<br /></span>
+<ul>
+    <li>This was deferred to a separate 11:30 meeting.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) OpenCell 0.7/CellML-API 1.7: Planning Auckland/Oxford contribution, continued.<br /></span>
+<ul>
+    <li>Randall said that now that Alan is here, planning can continue.</li>
+    <li>James' priorities are: COR-like text perspective and some work on the layout/interface.&nbsp; He wants the existing functionality to be made easier to use.</li>
+    <li>Peter suggested getting Alan and Justin to have a discussion of specific layout/interface changes.</li>
+    <li>Justin said that it is now possible to execute arbitrary Javascript from the error console, and make live layout changes without recompiling. This could be adapted for use in supplying preset layouts.</li>
+    <li>Andrew suggested that an extension approach might be better than scripting.</li>
+    <li>Peter said that metadata editing is a very high priority and will require interface changes, this will need to be part of the interface discussion.</li>
+    <li>Poul said that a consistent interface is very important for new users.</li>
+    <li>Alan said that the COR-like text perspective is very high priority in order to get people using OpenCell for writing models; James agreed.</li>
+    <li>Randall proposed a breakaway meeting on OpenCell planning.</li>
+    <li>Randall mentioned <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1624">tracker item 1624</a>, KINSOL support.</li>
+    <li>Andrew has been looking at IDA implementation.</li>
+</ul>
+<br style="font-weight: bold;" /><span style="font-weight: bold;">4) CellML API Python and Java bindings<br /></span>
+<ul>
+    <li>Alan reported on an Oxford project to improve on PyCml. Python bindings might be required.</li>
+    <li>Randall suggested a breakaway for discussion of Python bindings.</li>
+    <li>Alan said that people find the documentation and examples lacking for the Java bindings.&nbsp; Alan was told by Jonathan Cooper that the CellML API is very comprehensive, but would benefit from 'proper' documentation.&nbsp; We need better documentation and examples.</li>
+    <li>Randall suggested that the API be documented for a particular language such as C or C++, then add some basic docs for other languages.</li>
+    <li>Mike reported on attempts to build Java bindings with all options on his Windows machine; after a lot of effort and time he and Andrew have still not managed it.&nbsp; There are a range of messy issues (API is currently built with very old versions of libraries) that require developer time to solve.</li>
+    <li>Mike wondered if it would be possible to roll the Java bindings support for Windows with all options into the build process at every release.</li>
+    <li>Andrew said that we do want to do automated builds for other platforms.</li>
+    <li>Mike said that he also knows a group in Newcastle who want Java bindings.</li>
+    <li>Justin agreed to roll the Java binding support for Windows into the build process using his own virtual machines.</li>
+</ul>
+<span style="font-weight: bold;">Action item 4)</span> Justin to roll the Java binding support for Windows into the build process.<br />
+<ul>
+    <li>Mike asked if Justin could also build a Java wrapper with all options for Windows prior to 0.7 release, and Justin agreed to build&nbsp; one for a stable snapshot.</li>
+</ul>
+<span style="font-weight: bold;">Action item 5)</span> Justin to build a stable snapshot with the Java wrapper with all options for Windows.
+<ul>
+    <li>James has been thinking of writing some kind of very basic help docs for developers who want to use the CellML API.</li>
+    <li>Randall said that what we are currently doing seems to work - that is, talking through the API with people. A good example is the productivity of Adam Reeve's summer studentship.</li>
+    <li>Mike asked whether it was worth Andrew documenting what he shows new developers.</li>
+    <li>Andrew said that it changes too fast to be worthwhile.</li>
+    <li>Randall suggested that the website tell interested developers to &quot;get in touch&quot; as a minimum.</li>
+</ul>
+<br style="font-weight: bold;" /><span style="font-weight: bold;">5) CellML API - update<br /></span>
+<ul>
+    <li>Andrew has added code to the CellML API which means that generated code is always the same.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) OpenCell development - update<br /></span>
+<ul>
+    <li>Justin has finished multiple equation input.&nbsp; There is not a snapshot of this yet.</li>
+    <li>Andrew has been working on the text editor, which now scrolls much more smoothly.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) Website redesign - update<br /></span>
+<ul>
+    <li>Tommy built the bulk of the skin for Gareth to work on.</li>
+    <li>Mike would like a document on PMR2; concepts and jargon especially, to save time when he is testing.</li>
+</ul>
+<span style="font-weight: bold;">Action item 6)</span> Dougal to track down the PMR2 prototype document<br />
+<ul>
+    <li>James has to set up the software centre for the new site.</li>
+    <li>Randall suggested the possibility of a staged site for the workshop if the deadline can't be reached for a full launch.</li>
+    <li>Poul would much prefer that the majority of the website is launched before the workshop.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) PMR2 update<br /></span>
+<ul>
+    <li>Tommy has been working on (a lot of things ?) code generation, setting curation tags, basic model searching, etc.</li>
+    <li>Randall asked about authentication.</li>
+    <li>Tommy said that users must be logged in to perform various actions, and that security policies can be defined.</li>
+</ul>
+<br /><span style="font-weight: bold;">9) CellML Specs - update<br /></span>
+<ul>
+    <li>James has been working on the metadata spec, chopping it up and putting it up on github.</li>
+</ul>
+<br /><span style="font-weight: bold;">10) Repository contributions - update<br /></span>
+<ul>
+    <li>James plans to put up Mike's models.</li>
+    <li>Mike has a library of reusable components representing synthetic biology entities; models can be built from these parts.</li>
+</ul>

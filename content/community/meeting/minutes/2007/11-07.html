@@ -1,0 +1,116 @@
+---
+title: "Meeting Minutes 07 November 2007"
+date: "2007-11-09T14:00:17+13:00"
+lastmod: "2007-11-09T14:00:17+13:00"
+url: "/community/meeting/minutes/2007/11.07/"
+weight: 7
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2007/11.07"
+---
+<p>Present: Sarala Dissanayake, Vignesh Kumar, James Lawson, Catherine Lloyd,
+Justin Marsh, Poul Nielsen, Andrew Miller, Jonna Terkildsen, Tommy Yu</p>
+<p>Apologies: Randall Britten</p>
+<p><br />
+</p>
+<p><b>Agenda</b></p>
+<p><i>Update on CellML 1.1.1 and 1.2</i></p>
+<ul><li><p>Reiterated that the CellML 1.1.1 specification (if eventually
+	proposed) is to signal deprecation of reaction elements</p>
+	</li><li><p>CellML 1.2 is to introduce further fixes (if any) and other
+	additional updates.</p>
+	<ul><li><p>New features such as typing and matrices, more flexibility,
+		not limiting to scalar types</p>
+		</li><li><p>Also enable structure types, such as lists and sets.</p>
+	</li></ul>
+	</li><li><p>Poul still need to finish checking up the document about
+	steps to remove reaction elements</p>
+	</li><li><p>Poul indicated that the specifics to all these additions are
+	outlined in his talk during the CellML workshop earlier this year.</p>
+	<ul><li><p><b>Action item</b>: Poul will gather those material about
+		CellML 1.1.1/1.2</p>
+		</li><li><p><b>Action item</b>: Sarala will gather the charts and
+		diagrams relating to that.</p>
+	</li></ul>
+	</li><li><p>Andrew noted that the normative and informative parts of the
+	updated specification will need to be written.<br /></p><ul><li><p>The Zwiki in Plone is not good because history is lost
+		when database is packed</p>
+		</li><li><p>Andrew suggested that the work in progress version of this
+		document be kept in Subversion.</p>
+		</li><li><p>Possibly Git, as a distributed source control manager could
+		aid in this</p>
+		<ul><li><p>Other benefits and potential issues with Git was discussed
+			here.</p>
+			</li><li><p><b>Action item</b>: Andrew will set a public Git repository
+			for the development of this document as a trial.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><p>Poul noted that the development of CellML is really driven by
+	the community, so there should be a process to involve them into the
+	specification drafting process, that CellML should accommodate their
+	use cases.</p>
+	<ul><li><p>For instance in the current version, the content MathML
+		cannot represent state machines.</p>
+		</li><li><p>James and Catherine also came across a model that would need
+		to be represented using matrices, which cannot be created using
+		CellML currently.</p>
+	</li></ul>
+	</li><li><p><b>Action item</b>: Poul will send email about starting the
+	drafting of the next CellML specification</p>
+	<ul><li><p>Still need to resolve the format of the document (such as
+		DocBook, reStructuredText, or other formats)</p>
+	</li></ul>
+</li></ul>
+<p><i>Putting up a CellML 1.1 model into the repository</i></p>
+<ul><li><p>Jonna needs to put up a CellML 1.1 file into the repository,
+	but the current repository cannot support any CellML 1.1 models (or
+	anything else other than CellML 1.0 files)</p>
+	</li><li><p>James suggests creating a folder in her own members page on
+	cellml.org and put models inside there for the mean time, and
+	replace the page to direct users to the permanent location of the
+	model within the repository when it finally supports CellML 1.1.</p>
+	</li><li><p>Tommy noted that the repository to support this is in the
+	works, which brings to the next topic</p>
+</li></ul>
+<p><i>Update on PMR for CellML 1.1</i></p>
+<ul><li><p>Tommy noted that he is working on integrating Git with Plone,
+	which will serve as a possible foundation of the next CellML
+	repository if this test trial is successful. A very limited working
+	version has been created, but it still got a long way to go.</p>
+	<ul><li><p>The reason to use Git is because of its distributed nature.</p>
+		</li><li><p>Since CellML is really similar to (or even is) software code
+		it really should be tracked as software code rather than as a
+		document.</p>
+		</li><li><p>Each model will have its own repository</p>
+		<ul><li><p>Poul questions why, it was explained that Git doesn't allow
+			checkout of subset of files within the repository yet, and so this
+			forces a repository to contain a single model only, with a "super
+			repository" containing these sub-repositories as submodules.</p>
+			</li><li><p>Along with Git's distributed nature, this will allow model
+			authors to have control of their own repositories for their models
+			until they are ready to publish it into the repository.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><p>Current plan is to expose an interface to Git via Plone.</p>
+	</li><li><p>Andrew noted that Windows users may have trouble using Git,
+	and so the web upload interface will be needed.</p>
+	<ul><li><p>Mercurial could be a good alternative to Git since it's
+		written in Python, which means it's cross-platform.<br /></p>
+		<ul><li>Although there are reports of performance issues.<br /></li><li><p>It may also eventually support Git's data structures so it
+			could be an alternative client.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><p>There are still a number of issues to be solved, but the plan
+	is to let this test go on and see its results.</p>
+</li></ul>
+<p><i>Updates on PCEnv 0.3</i></p>
+<ul><li><p>There is still the clone from output issue that needs to be
+	resolved in PCEnv, which Andrew will work on today.</p>
+	</li><li><p>Still need to write functional tests and documentation</p>
+	<ul><li><p>James and Justin are on that</p>
+		</li><li><p>Justin wrote basic documentation for the Javascript API.</p>
+	</li></ul>
+</li></ul>
+<p><i>James on tasks for Vignesh</i></p>
+<ul><li><p>Vignesh is the new summer student. He will be helping James
+	out with curating CellML models. James will help him get started.</p>
+</li></ul>

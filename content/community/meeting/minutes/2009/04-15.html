@@ -1,0 +1,96 @@
+---
+title: "ABI Meeting minutes 2009-04-15"
+date: "2009-04-17T07:05:06+12:00"
+lastmod: "2009-04-17T14:35:18+12:00"
+url: "/community/meeting/minutes/2009/04.15/"
+weight: 14
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/04.15"
+---
+<span style="font-weight: bold;"><span style="font-weight: bold;"></span></span>Present: Dougal Cowan, Alan Garny, Catherine Lloyd, Tommy Yu, Poul Nielsen, Andrew Miller, Mike Cooling, Jonna Terkildsen, Abhishek Tiwari<br />Apologies: James Lawson, Justin Marsh, Randall Britten<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1)  Peter will get Suman to list names of those accepted and who has funding for IUPS.</span><br />
+<ul>
+    <li>There was a discussion about the funding for Andrew and Jonna.</li>
+</ul>
+<span style="font-weight: bold;">2) Tommy to enable support for multiple MIME types.<br /></span>
+<ul>
+    <li>Tommy will make a tracker item about this, as this is future work.</li>
+</ul>
+<br />
+<h3>This week's agenda:</h3>
+<span style="font-weight: bold;">1) Journal club</span><br />
+<ul>
+    <li>Catherine suggested that if people come across relevant, interesting articles during their reading that they post them to the CellML mailing list.&nbsp; This idea was precipitated by Abhishek posting a paper about version control of XML formats which mentioned CellML and SBML.</li>
+    <li>Mike mentioned a paper on little-B that he will post.</li>
+</ul>
+<br /><span style="font-weight: bold;">2) Model annotation: support for MIRIAM etc.</span><br />
+<ul>
+    <li>Catherine reported that yes, we will support MIRIAM.</li>
+    <li>Catherine gave the example of VCell; it includes an annotation editor which has never been used - modelers don't like to annotate!</li>
+    <li>Catherine questioned including annotation editing as a capability of OpenCell.&nbsp; She supported using Saint.</li>
+    <li>Alan suggested that having a single tool would make life easier, rather that swapping between tools.</li>
+    <li>&nbsp;Catherine asked who is responsible for developing the metadata editing tool; Andrew said that it is becoming part of OpenCell development.</li>
+    <li>Poul said that a discussion is required to determine the interface requirements for the two use-cases that can be forseen - adding annotations to existing models in PMR, and editing metadata in new models.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1)</span> Catherine to get in touch with Allyson Lister to ask very nicely about CellML support in Saint.<br /><br /><span style="font-weight: bold;">3) e-notation script for fixing models</span><br />
+<ul>
+    <li>Tommy reported that Justin has checked this script into SVN.&nbsp; It will be run on all models as part of the export of PMR to PMR2.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2)</span> Tommy to check if the script supports both cases of e(E).<br /><br /><span style="font-weight: bold;">4) Initial conditions - and their current use to define constants - has been raised before. Has there been any progress?</span><br />
+<ul>
+    <li>Catherine reported that it has been agreed to keep initial conditions for ODEs only. Otherwise, constants should be defined by equations which explicitly define their value over all time.</li>
+    <li>Poul said that the spec needs to be cleaned up, as the examples use initial conditions to set constants.</li>
+    <li>Poul would prefer that the models in the repository be updated, replacing initial conditions with equations.&nbsp; There was a discussion around the creation of a tool to do this.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) Journal support for CellML</span><br />
+<ul>
+    <li>Catherine will talk to Peter about this.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) PMR2 Update</span><br />
+<ul>
+    <li>Tommy demoed PMR2 at the workshop.</li>
+    <li>Tommy has cleaned up the side menus.</li>
+    <li>Mike has some models he would like to submit; is it worth doing this now?</li>
+    <li>Tommy can help Mike set up TortoiseHg for pushing to PMR2. Any exposure made now will persist in the final PMR2.</li>
+    <li>There was a discussion on how to reference a model in PMR2; UUID, URI, alias, etc?</li>
+    <li>Catherine asked what will happen to the legacy models (those outside PMR)?&nbsp; Tommy said that these will have to be manually migrated.<br /></li>
+</ul>
+<br /><span style="font-weight: bold;">7) Website redesign - update</span><br />
+<ul>
+    <li>Gareth is still working on the templates.</li>
+    <li>Tommy has done some work on Plone skin.</li>
+    <li>Dougal said that we need the &quot;live&quot; or final site staged in order to put up the reformatted content.</li>
+    <li>Poul said that all of the working group should come on Tuesday with feedback for Gareth, and to have a look at where we have got to.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) CellML Specs - update</span><br />
+<ul>
+    <li>Poul reported that Andre has raised the issue of who is going to push SED-ML.</li>
+    <li>
+    <p wrap="">Alan said that it would appear (from the discussion we had at the Waiheke workshop) that SBML people are going to work on it</p>
+    </li>
+    <li>Catherine said that we will need a link person.&nbsp; Alan suggested Andre and Andrew.</li>
+    <li>Andrew said that some of the approaches of SED-ML are not clean for CellML use.</li>
+    <li>Alan said that the best approach may be to keep in close contact with the SED-ML people.</li>
+</ul>
+<br /><span style="font-weight: bold;">9) CellML API - update<br /></span>
+<ul>
+    <li>Nothing this week.</li>
+</ul>
+<br /><span style="font-weight: bold;">10) OpenCell development - update</span><br />
+<ul>
+    <li>Alan has made a branch for working on the COR-like text perspective.</li>
+    <li>There was a discussion of the layout of OpenCell for editing (COR-text and XML). Alan said that the new functionality Justin has added for layout changes would make it easy to switch to a &quot;fullscreen text&quot; mode for example.</li>
+    <li>Andrew has been working on the RDF editing interface.&nbsp; He has made changes that will make it easier to add more items to the tree view.</li>
+</ul>
+<br /><span style="font-weight: bold;">11) Repository contributions - update</span><br />
+<ul>
+    <li>Catherine has fixed and curated Paul Harrington's model.</li>
+    <li>Catherine has curated Leloup 1999 to conform with the paper. </li>
+</ul>
+<br /><span style="font-weight: bold;">12) Updates or additional items</span><br />
+<ul>
+    <li>Poul asked about the audio files from the workshop.&nbsp; Catherine reported that Mike Hucka has uploaded some, but the rest will not be available until he is back at CalTech.</li>
+    <li>Julian has all the video files, some 30GB.&nbsp; He is investigating using an Auckland University service for video editing, otherwise simple editing will be done.&nbsp; Poul suggested he could do some basic editing on the files.</li>
+</ul>
+<span style="font-weight: bold;">Action item 3)</span> Catherine to email workshop participants for permission to publish audio/video recordings of them.

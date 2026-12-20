@@ -1,0 +1,77 @@
+---
+title: "ABI CellML Meeting Minutes, 4th August 2010"
+date: "2010-08-04T11:10:00+12:00"
+lastmod: "2010-08-06T12:11:50+12:00"
+url: "/community/meeting/minutes/2010/08.04/"
+weight: 31
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/08.04"
+---
+<p>Present: Randall Britten, Dougal Cowan, Tommy Yu, Justin Marsh</p>
+<p>Apologies: Andrew Miller, David "Andre" Nickerson, Peter Hunter</p>
+<h3>Last week's action items:</h3>
+<p><span style="color: #000000;">1) Justin - Look into a script to find models that require fixing.</span></p>
+<ul>
+<li><span style="color: #000000;">Not yet done. This action item will be handed over to Tommy for next week.</span></li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) (Andre) Has a script been run on the repository to discover models which require fixing?</b></p>
+<p><b>Planning:</b></p>
+<ul>
+<li>Tommy will run the script to find these models, as he is more involved with PMR2.</li>
+</ul>
+<p><b>2) (Catherine) Multicellular neuronal modelling and stochastic modelling support.<br /></b></p>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: A summer student abstract will be put together to work on this problem (large multicellular models and stochastic support). Peter Hunter also wants someone to start working on this sooner than when the summer students begin.</li>
+</ul>
+<p><b>3) OpenCell development</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Justin: Has made a script that runs CellML and MATLAB versions of the Saucerman model, and creates graphs to compare their output.</li>
+<li>Justin: cAMP total and x graphs appear to match.</li>
+<li>Randall: Other graphs do not match, because the MATLAB model has pacing which is not present in the CellML model yet.</li>
+<li>Randall: <br />
+<p>This represents progress towards the validation of support for IDA, which is a requirement for the 0.8 release process.</p>
+</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Justin should push the working version of the Saucerman model from Geoff to the PMR2 workspace, along with the scripts for creating comparative graphs. The model should be pushed as a branch.</li>
+<li>Randall: Justin to try turning off the MATLAB model pacing, and then compare results with the CellML.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Tommy: give push access to the Saucerman workspace to Justin.</p>
+<p><b>4) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Justin: Andrew has closed off tracker items <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1332">1332 (extension attributes)</a>, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2665">2665 (base_uri to baseURI)</a>, and added a method to remove xml:base, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1550">tracker item 1550.</a></li>
+</ul>
+<p><b>5) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Refer to agenda item 2.</li>
+</ul>
+<p><b>6) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: Waiting to hear from Mike Cooling.</li>
+</ul>
+<p><b>7) PMR2 development - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: Has made progress on the curation metadata editor.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Tommy: The curation metadata editor relies on a package that will work better under Plone 4, but there are still issues with upgrading. It may require back-porting features or creating a new addon to get this working.</li>
+</ul>
+<p><b>8) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Catherine: Hanne has finished SVG sessions for the signal transduction section, and is moving on to a section of her own choice.</li>
+<li>Catherine: Has coded up the Vasalou and Henson 2010 model of circadian rhythms, and has  fixed an error in the Bondarenko et al. 2004 cardiac cell model  according to Sander Land's corrections.</li>
+</ul>
+<p><b>9) Time permitting: Updates or additional items from volunteering attendees<br />Progress:</b></p>
+<ul>
+<li>Randall: Randall and Dougal held a tutorial session to start training people in OpenCell, CellML, and cmgui in preparation for the VPH tools workshop in Buenos Aires.</li>
+</ul>

@@ -1,0 +1,133 @@
+---
+title: "ABI CellML meeting minutes 2009-10-14"
+date: "2009-10-15T15:50:00+13:00"
+lastmod: "2009-10-19T09:09:14+13:00"
+url: "/community/meeting/minutes/2009/10.14/"
+weight: 41
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/10.14"
+---
+<p>Present: Dougal Cowan, Catherine Lloyd, David "Andre" Nickerson, Tommy Yu, Andrew Miller, Justin Marsh, Peter Hunter, Geoff Nunns, James Lawson, Randall Britten</p>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view">
+<h3>This week's agenda:</h3>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view" id="parent-fieldname-text"><b><span class="Apple-style-span">
+<div style="height: auto;">1) Should we enable commenting on the weekly meeting minutes? (Dougal)</div>
+</span></b> 
+<ul>
+<li>Dougal asked if we should enable comments on the meeting minutes, so that applicable comments can be directly linked to the minutes in question.</li>
+<li>Andrew said that we don't want to host these discussions on the website - this is the purpose of the mailing list.</li>
+<li>Andre said that we could link to the mailing list from the minutes, linking to particular threads if appropriate.</li>
+<li>It was suggested that it may be appropriate for the minutes editor to add comments as long as they are clearly separate from the main record section of the minutes.</li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">2) IB2010 - <a class="external-link" href="http://www.rothamsted.bbsrc.ac.uk/bab/conf/ib2010">Integrative Bioinformatics Symposium</a> - Cambridge 22-24 March, (Catherine)</div>
+</span></b> 
+<ul>
+<li>Catherine made everyone aware of this symposium which may be of interest to some people.</li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">3) Updating the CellML Wikipedia page - compare <a class="external-link" href="http://en.wikipedia.org/wiki/CellML">CellML</a> with <a class="external-link" href="http://en.wikipedia.org/wiki/SBML">SBML</a> (Catherine)</div>
+</span></b> 
+<ul>
+<li>Catherine raised the issue of our outdated and thin Wikipedia page - compare with the SBML page.</li>
+</ul>
+<b>Action item 1)</b> Dougal to update the CellML Wikipedia page.</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view"><br /><span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">4) Review of the curation flags (<a class="external-link" href="https://tracker.physiomeproject.org/show_bug.cgi?id=87">tracker item 87</a>) (Catherine)</div>
+</span></b> 
+<ul>
+<li>Catherine reported that attempts were made by herself and James to flag a cohort of six quite different models using a proposed set of flags. There are spreadsheets attached to the tracker item.</li>
+<li>There was a discussion about curation, what the purposes of flags are, and what flags people want to see.</li>
+<li>Peter asked what the summary flags are going to be, that is the ones visible in the main model listing and search results.</li>
+<li>Peter said that we definitely need some indication of important curation features on the model list.</li>
+<li>Andre said that we need some basic indicators as to whether a model is useful or not.</li>
+<li>Andrew said that an advanced search&nbsp; could be filtered according to flags.</li>
+<li>Tommy said that he can put curation flag icons next to model names in the listing, but he needs the icons and categories.</li>
+<li>Geoff suggested that there might be two levels of information required; basic user info (simple usefulness flags) and modeller information (detailed flags).</li>
+<li>Andrew said that the use of an "unknown" flag status is useful because it shows that a curator has made an attempt to ascertain the status.</li>
+<li>Andre said that curators should put comments (cmeta comment) in to detail changes made, problems with the model, etc.</li>
+<li>There was a discussion about how to display curation flags on exposure pages.</li>
+<li>David suggested three key flags: 1) does it run in OpenCell, 2) does it reproduce published results, 3) does it have associated "extra information" such as a session, diagram, SED-ML, etc.</li>
+<li>Catherine said that another iteration of the exercise will be carried out.</li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">5) CellML specs - update</div>
+</span></b> 
+<ul>
+<li>Andrew has made proof-of-concept changes to the API, using top-level piecewise element and infinitesimal delay for reset rules, and these changes have been committed to the repository, for CCGS.&nbsp; Part of this work requires changes to CIS, still to be done. {Clarification, was not stated at meeting: The goal is to follow through on an approach for handling reset rules that was proposed during some of the CellML core spec meetings a few months ago.}</li>
+<li>A breakaway was called to discuss this.</li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">6) <span class="moz-txt-citetags"></span>Metadata specifications (general, citations, graphing,<span class="moz-txt-citetags">&nbsp;</span>simulation, other)</div>
+</span></b> 
+<ul>
+<li>James is refamiliarizing himself with the issues in the tracker.</li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">7) OpenCell development update</div>
+</span></b> 
+<ul>
+<li>Justin continues to work on the build environment installer. </li>
+<li>Justin reported that Alan seems to have been working on the COR-view, adding error messages and refactoring code.</li>
+<li>Catherine reported that Abhishek has asked if it is planned for OpenCell to ever support SBML models.</li>
+<li>Justin said that it will always remain best to translate from SBML to CellML due to the way OpenCell works, and that something will probably always be lost in the process.</li>
+<li>There was a discussion about how to use SBML models.</li>
+<li>James reported that COR may not be definitive for unit checking CellML models - he has found that COR has problems with exponentials.</li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">8) CellML API - update</div>
+</span></b> 
+<ul>
+<li>Andrew has been fixing memory leaks.</li>
+<li>Andrew reported that there are still some changes to be discussed for the API paper.</li>
+<li>Randall suggested that we include Valgrind for testing in BuildBot tests (although the idea has been suggested by others before).&nbsp; Cmgui (another ABI project) already has this. </li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">9) cellml.org update</div>
+</span></b> 
+<ul>
+<li>Catherine reported the changes to the community section.</li>
+<li>Catherine asked whether the website meetings will become Physiome site meetings - the cellml.org group still want to meet. Peter suggested alternative weeks.</li>
+<li>Tommy fixed some bugs in the Plone site which were only present once the live site was upgraded.&nbsp; Dev site was not similar enough to live site to expose bugs. </li>
+<li>Catherine again said that we are waiting on a development site.</li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">10) Repository contributions update</div>
+</span></b> 
+<ul>
+<li>Catherine said that Alan and Penny sent a list of models that have been checked; 42 are OK, around 12 need fixing.</li>
+<li>Catherine has now got the Purkinje fibre model from Manchester (Aslanidi 2009) working.</li>
+<li>Geoff has added some cardiac signalling and cyclic AMP models.&nbsp; He has also completed a SERCA pump and cardiac cell model as requested by Jussi Koivumaki. </li>
+<li>Catherine reported that Pulasthi will be coming in tomorrow to provide training in SVG diagram creation.</li>
+</ul>
+<span class="Apple-style-span"></span><b><span class="Apple-style-span">
+<div style="height: auto;">11) PMR2 development - update</div>
+</span></b> 
+<ul>
+<li>Tommy has been thinking about how to refactor the way exposure pages are implemented, in order to have a rollover-like function in place. This is targeted to be part of PMR2 version 0.2. </li>
+<li>Existing exposures will be converted.</li>
+<li>There was a discussion about what these new exposures make possible, custom content etc.</li>
+<li>Peter asked when we will see other languages available for download from the exposures (Python, etc).</li>
+<li>Tommy said that he needs executables to wrap, or a completed Python wrapper of the API.</li>
+<li>There was some discussion.&nbsp; Andrew said that another option is to use CORBA. </li>
+<li>Andrew reminded us that Adam Reeve had created "testCeLEDS", which is like "CellML2C", but allows a CeLEDS language definition XML file to be provided. </li>
+<li>Randall said that other options would be to use CORBA (which is problematic) or wait for the API to be completed.</li>
+<li>Randall summarised as follows: Using CORBA is too big a task to be included in PMR2 v0.2.&nbsp; Finishing the Python wrapper of the API is also too big a task for v0.2. If "testCeLEDS" can be used, it is the only option that is viable for inclusion in 0.2, and is also desirable. </li>
+</ul>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view"><b>Action item 2)</b> Tommy to estimate the time to get code downloads working using Adam Reeve's code.</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view"><br /></div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view"><b><span class="Apple-style-span">
+<div style="height: auto;">12) Time permitting: Updates or additional items from volunteering<span class="moz-txt-citetags">&nbsp;</span>attendees</div>
+</span></b></div>
+<ul>
+<li>There was a discussion about summer student projects.</li>
+<li>Peter asked about the status of a 64bit Linux version of OpenCell.</li>
+<li>There was a discussion about what the problems surrounding 64bit OpenCell are, and their solutions.</li>
+<li>Andre said that 64bit Linux will be an increasingly important platform that will be worth testing on.</li>
+<li>It was agreed that ABI-IT would be asked to install the 32 bit libraries on Jonna's machine. </li>
+</ul>
+<ul>
+<li></li>
+</ul>
+<span class="Apple-style-span"> </span></div>
+</div>

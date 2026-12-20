@@ -1,0 +1,36 @@
+---
+title: "ABI CellML Meeting Minutes, 19th of May, 2010"
+date: "2010-05-19T10:00:00+12:00"
+lastmod: "2010-05-26T10:07:05+12:00"
+url: "/community/meeting/minutes/2010/05.19/"
+weight: 19
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/05.19"
+---
+<span>Present: Poul Nielsen, Justin Marsh, Tommy Yu, Sarala Wimalaratne, Andrew Miller, Catherine Lloyd (via call)</span>
+<span>Apologies: Randall Britten, Dougal Cowan</span>
+
+<h2>1. OpenCell development update</h2>
+<p>
+Justin has been working on getting IDA support working from within OpenCell, but has run into a few problems with the XPT system.
+</p>
+<h2>2. CellML API development update</h2>
+<p>
+Justin has been working with Sarala to try to get the API building on her 64 bit Windows 7 machine.
+</p>
+<p>
+Andrew has been working on getting IDA working, using the levmar solver library for initial condition solving - it now runs the Saucerman et. al. 2003 model, but only if initial conditions are provided for the state variables. Initial values for the rates are automatically computed without a need for them to be supplied (and there is, in fact, no mechanism to supply them anyway).
+</p>
+<p>
+Andrew has also been working on fixing a problem with the build system for Java bindings, which has been affecting Morgan and Allyson's work. Catherine noted that she will be meeting with Morgan and Allyson next week.
+</p>
+<h2>3. CellML Specifications</h2>
+<p>No update this week.</p>
+<h2>4. Repository contributions</h2>
+<p>Catherine has been asked by Peter to look into a rumen model. There was some discussion of the complexity - the consensus was that it is quite a big model, but the complexity isn't that high, and it is a lumped parameter model.</p>
+<h2>5. PMR2</h2>
+<p>
+Catherine has tested PMR2, and found that some of the images didn't work due to incorrect URIs.
+</p>
+<p>Tommy noted that he still hasn't had much feedback on PMR2.</p>
+<p>Tommy now has the ability to theme the repository based on the URL working. This allows him to, for example, put a different URL on the site when it is accessed from models.physiomeproject.org compared to models.cellml.org.</p>

@@ -1,0 +1,21 @@
+---
+title: "protocols"
+date: "2007-07-02T13:45:12+12:00"
+lastmod: "2007-07-02T13:45:12+12:00"
+url: "/Members/andre/andre-s-model-repository/Protocols/"
+weight: 6
+ploneType: "Document"
+plonePath: "/Members/andre/andre-s-model-repository/Protocols"
+---
+<p>This directory contains some standard experimental protocols that I frequently use. They are all designed to be imported into specific experiment models, which should set the appropriate protocol parameters.</p>
+<p>Currently I only use electrical stimuli protocols, but I'd imagine other current, voltage, and length protocols being useful. Possibly also some applied force and specie specific concentration changes also.</p>
+<dl class="docutils">
+<dt>cellml/protocols/single-pulse-IStim.xml</dt>
+<dd>The basic single pulse stimulus current, defines an interface which requires the stimulus time, duration, and magnitude to be set as well as needing time and Am to be passed in. Imports <tt class="docutils literal"><span class="pre">../models/common/units.xml</span></tt> to define required units.</dd>
+<dt>cellml/protocols/periodic-IStim.xml</dt>
+<dd>Basic periodic stimulus, defines an interface which requires the stimulus period, duration, and magnitude to be set as well as needing time and Am (to convert from volume to area currents) to be passed in. There is no assumption that the period, duration, and magnitude are constant through time. This model imports <tt class="docutils literal"><span class="pre">../models/common/units.xml</span></tt> to define required units.</dd>
+<dt>cellml/protocols/S1S2-restitution.xml</dt>
+<dd>Slightly more complicated S1-S2 restitution protocol. Imports <tt class="docutils literal"><span class="pre">../models/common/units.xml</span></tt> to define required units, <tt class="docutils literal"><span class="pre">periodic-IStim.xml</span></tt> to define the initial train of S1 stimuli, and <tt class="docutils literal"><span class="pre">single-pulse-IStim.xml</span></tt> to define the single S2 stimuli.</dd>
+</dl>
+<p></p>
+

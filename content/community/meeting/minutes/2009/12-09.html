@@ -1,0 +1,97 @@
+---
+title: "ABI CellML meeting minutes 2009-12-09"
+date: "2009-12-09T14:25:00+13:00"
+lastmod: "2009-12-10T19:03:02+13:00"
+url: "/community/meeting/minutes/2009/12.09/"
+weight: 49
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/12.09"
+---
+<p>Present: Dougal Cowan, Randall Britten, Andrew Miller, Catherine Lloyd, Tessa Paris, Mark Hanna, Justin Marsh, James Lawson, Tommy Yu, Geoff Nunns, Mike Cooling, Poul Nielsen</p>
+<p>Apologies: Peter Hunter</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Catherine to search for an existing tracker item [about diagrams that are too large and break the layout of exposures] and to create one if it doesn't already exist.<br /></b></p>
+<ul>
+<li>Done</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1. (Catherine) Terms of use for CellML models and associated content hosted on models.cellml.org.&nbsp; Tracker item 2056</b></p>
+<ul>
+<li>
+<p>Catherine has updated <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2056">tracker item 2056</a>, and has received email feedback, which has been appended to the TI.</p>
+</li>
+</ul>
+<p><b>Action item 1)</b> Catherine to get in touch with John Monk at uniservices to ask about IP issues.</p>
+<p><b>2. (Catherine) Potential revision of the description of groupings in the CellML 1.2 specification in response to this feedback from a user:</b></p>
+<ul>
+<li>From Catherine, quoting the feedback: "in regard to encapsulation, maybe you could point out to someone that the CellML specifications could perhaps do with a little elaboration in this area. I read the groups section on a couple of different occasions -- as did a colleague of mine. Both of us got the impression that the group element allows components to be grouped together but does nothing with respect to connections between members of the group. Perhaps the specs could be revised to make this clear?"</li>
+</ul>
+<p><b>Action item 2) </b>Catherine and Andrew to get in touch with the users to direct them to the clearer descriptions in the 1.2 draft spec.</p>
+<p><b>3. (Catherine) Should we/can we update the current CellML 1.1 tutorial: http://www.cellml.org/getting-started/tutorials/cellml-1.1-tutorial.&nbsp; </b></p>
+<ul>
+<li>From Catherine: At the time this was intentionally vague as we did not have a "best&nbsp; practice" 1.1 format.&nbsp; To my knowledge we still don't have any "best&nbsp; practice" guidelines, but we probably need to address this as we now&nbsp; have users who are interested in building their models in 1.1 and they&nbsp; need more instruction. Currently we have Andre, Mike and Jonna frequently using 1.1. I have used it a bit, and Sarala has a method outlined in her modularisation&nbsp; paper.&nbsp; I believe all of us approach it slightly differently.&nbsp; Are we&nbsp; able to come up with a single best practice set of guidelines?</li>
+<li>Mike has written a book chapter about this topic, but he can't give this out until the book is published.</li>
+<li>This item was put off until Andre returns.</li>
+</ul>
+<p><b>4. (Catherine) Idea: Should we have a CellML 1.1 model library building effort early next year (2-3 days set aside)?&nbsp; We'd have to agree on a common format (template?) before hand.&nbsp; We have been talking about a component library for a while now and the timing might be right as we currently have a larger-than-normal team of curators to work on this.</b></p>
+<ul>
+<li>Catherine says that this requires us to first agree on best practice.</li>
+<li>Mike reported that he already has a library of around 60 components, created using his methods.</li>
+<li>This topic was put off until Andre returns.</li>
+</ul>
+<p><b>5. OpenCell development update</b></p>
+<ul>
+<li>Justin has added two new blockers, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2227">TI 2227</a> and <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2354">TI 2354</a>.</li>
+<li>Justin reported that the latest snapshots of OpenCell won't run after being installed on a Windows machine that has never had OpenCell installed on it previously.</li>
+<li>There was a discussion of blocker items.</li>
+<li>Randall asked if anyone has tested, or is able to spend some time testing the TXT view of OpenCell. He suggested that James, Catherine, and others who have used COR get the latest TXT view enabled snapshot of OpenCell and test it.</li>
+<li>There was a discussion about how to go about testing the TXT view.</li>
+</ul>
+<p><b> 6. CellML API - update</b></p>
+<ul>
+<li>Geoff has shown that the LEVMAR solver is causing the problems with the Saucerman model, by reproducing the errors in MATLAB with the LEVMAR solver.</li>
+<li>Geoff will now try testing Kinsol on Saucerman in MATLAB.</li>
+</ul>
+<p><b>7. PMR2 </b><b>development - update</b></p>
+<ul>
+<li>Tommy has staged release candidate 1 of PMR2 0.2.</li>
+<li>Randall gave a demo of the exposure rollover feature.</li>
+<li>Randall said that James, Catherine, Geoff, and Andre should test the RC.</li>
+<li>There was a discussion of what features to test.</li>
+<li>Randall said that first we need to establish that all existing functionality still works, and then test the new 0.2 features.</li>
+<li>Catherine asked whether expired exposures still appear in the exposure listing - they do. Tommy will have a look at how quick this is to fix, if it is a big job then it will be put off until 0.3.</li>
+<li>There was a discussion about how and where to "tag" exposures as expired.</li>
+</ul>
+<p><b>8. Repository contributions update</b></p>
+<ul>
+<li>James has been cleaning up duplicate exposures.</li>
+<li>James has been creating SVG sessions for some cardiac models. He is starting with models that have good matches between the diagram and the model.</li>
+<li>Tessa has pushed a Goldbeter model that she has been working on.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; color: #333333; font-size: small;"><span class="Apple-style-span" style="border-collapse: collapse; font-size: 11px; line-height: 17px;">The summer students are working quickly so&nbsp;Catherine has created an additional list of (immunology) models which need curating.</span></span></li>
+<li>Geoff has been continuing to work with Miles.</li>
+<li>Geoff has been fixing errors in some of his old models, including a large Dan Beard model.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; color: #333333; font-size: small;"><span class="Apple-style-span" style="border-collapse: collapse; font-size: 11px; line-height: 17px;">Catherine has curated Lockwood 2006 and has uploaded the model.</span></span></li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; color: #333333; font-size: small;"><span class="Apple-style-span" style="border-collapse: collapse; font-size: 11px; line-height: 17px;">James created two PKPD session files for Sarala to demo in Amsterdam (Overgaard 2007 and Tham 2008).</span></span></li>
+<li>Catherine has been re-exposing models Hanne has been working on.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; color: #333333; font-size: small;"><span class="Apple-style-span" style="border-collapse: collapse; font-size: 11px; line-height: 17px;">There was a discussion about models containing and how to deal with them - they are currently visible in the repository but they have been clearly marked as "containing PDEs" in the model status comment.</span></span></li>
+</ul>
+<p><b>9. CellML core specs - update</b></p>
+<ul>
+<li>no update.</li>
+</ul>
+<p><b>10. Metadata specifications (general, citations, graphing, simulation, other)</b></p>
+<ul>
+<li>Randall mentioned that Peter Hunter said that we should be looking at ideas around probability distribution variable values for grant applications.</li>
+<li>Poul said that the description of probability density functions etc should probably be part of a SED-ML or other markup.</li>
+</ul>
+<p><b>11. cellml.org update</b></p>
+<ul>
+<li>James has updated the Tools section, making a new section and combining the CellML tools sections into one.</li>
+<li>There was a discussion about fixing the specifications pages.</li>
+</ul>
+<p><b>Action item 3) </b>Dougal to update the 1.0 spec to fix the broken images.</p>
+<ul>
+<li>There was a discussion about how to maintain old specification URLs.</li>
+<li>Randall said that the website group should look at how to provide for old static HTML, as well as possible future static content.</li>
+</ul>
+<p>&nbsp;</p>

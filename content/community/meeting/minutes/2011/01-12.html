@@ -1,0 +1,114 @@
+---
+title: "ABI CellML Meeting Minutes, 12th January 2011"
+date: "2011-01-12T12:30:00+13:00"
+lastmod: "2011-01-19T12:55:50+13:00"
+url: "/community/meeting/minutes/2011/01.12/"
+weight: 1
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/01.12"
+---
+<p>Present: Andrew Miller, Dougal Cowan, David "Andre" Nickerson, Tommy Yu, Amy You, Poul Nielsen, Peter Hunter</p>
+<h3>Last week's action items:</h3>
+<p>&nbsp;</p>
+<h3>This week's agenda:<br /></h3>
+<p><b>1) (Andre) CellML workshop</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: the workshop will probably be held on the week beginning on the 11th of April, on the Monday and Tuesday. Alan has been emailed and is happy with the dates. The room now needs to be booked, which shouldn't be a problem as this is the first week of mid-semester break.</li>
+<li>Andre: Focus on current issues on one day, and then future requirements on the second day.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Poul: need to get some requirements proposals before the meeting.</li>
+<li>Andre: should be presentations on proposals, leading into discussion. This will help us get an idea of what to decide for 1.2, and set a timeline.</li>
+</ul>
+<p><b>2) (Alan) For OpenCOR: </b><b>PMR2 services and CellML API binaries</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Alan: will PMR2 provide web services through which OpenCell can clone models, search, etc?</li>
+<li>Tommy: yes, see tracker item 1909.</li>
+<li>Alan: will binary API builds become available?</li>
+<li>Andrew: "informal" binaries are currently available, and with the next API release these binaries will be available as standard.</li>
+</ul>
+<p><b>3) (Andrew) CellML API survey</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Dougal: there have been 6 responses so far to the survey, with some useful information.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Andrew: should we send another email, and set a deadline?</li>
+<li>Andre: should be send this to other mailing lists, such as SBML?</li>
+<li>Lukas: there are people on the SBML mailing list who could well be interested.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1: </i></span>Dougal to send an email asking Mike Hucka if it is appropriate to send the survey email to the SBML mailing list. Then send a reminder email to the appropriate list(s), with deadline of max 2 weeks.</p>
+<p><b>4) (Andrew) DVCS paper</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: The paper has been accepted in principle, but needs some very minor editorial changes. Everyone has to be happy with the final version with these changes before it is sent off.</li>
+<li>There was a discussion about the issue with referencing additional files.</li>
+</ul>
+<p><b>5) (Andrew) Stochastic parameter variation<br /></b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: how do we want to implement stochastic parameter variation? Should this be part of the model or part of the simulation metadata?</li>
+<li>Peter: the model should contain the description of the PDF or  cumulative probability density (possibly by importing an appropriate  CellML library module) for parameters which have uncertainty, but the  simulation (SED-ML) metadata should describe the process of selecting an  instance of the parameter value from the distribution using a random  number generator. </li>
+<li>There was a discussion about the two classes of stochastic models - 1, where the parameter has a true value but this value is uncertain; 2, where the parameter varies stochastically.</li>
+<li>Poul: need a way of saying that a parameter has uncertainty, and then SED-ML has to recognise such variables and apply a distribution. We will need a library of CellML models for cumulative probability functions.</li>
+<li>There was a discussion about this library.</li>
+<li>Lukas: looking at the SBML proposals for stochastic modelling (Darren Wilkinson's), these could be very helpful.</li>
+</ul>
+<p><b>6) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Catherine has put the following models into the repository, which all await diagrams: </li>
+</ul>
+<p style="padding-left: 60px;">Fujita, Toyoshima, Uda, Ozaki, Kubota, Kuroda, 2010<br />Decoupling of receptor and downstream signals in the Akt pathway by its low-pass filter characteristics<br /><br />Morris, Lecar, 1981<br />Voltage oscillations in the barnacle giant muscle fiber<br /><br />Wang, Cirit, Haugh, 2009<br />PI3K-dependent cross-talk interactions converge with Ras as quantifiable inputs integrated by Erk<br /><br />Alexander, Wahl, 2010<br />Self-tolerance and Autoimmunity in a Regulatory T Cell Model<br /><br />Smith, Abdala, Koizumi, Rybak, Paton, 2007<br />Spatial and functional architecture of the mammalian brain stem respiratory network: a hierarchy of three oscillatory mechanisms<br /><br />Shrestha, Hollot, Chipkin, Schmitt, Chait, 2010<br />A mathematical model of parathyroid hormone response to acute changes in plasma ionized calcium concentration in humans</p>
+<ul>
+<li>Mona has put the following models into the repository:</li>
+</ul>
+<p style="padding-left: 60px;">Leloup, Goldbeter, 1998<br />A Model for Circadian Rhythms in Drosophila Incorporating the<br />Formation of a Complex between the PER and TIM proteins<br /><br />Leloup, Goldbeter, 2004<br />Modeling the mammalian circadian clock: sensitivity analysis and<br />multiplicity of oscillatory mechanisms<br /><br />Leloup, Gonze, Goldbeter, 1999<br />Limit cycle models for circadian rhythms based on transcriptional<br />regulation in Drosophila and Neurospora</p>
+<p><b>7) PMR2 development - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: the PMR2 paper is in advanced publication.</li>
+<li>Tommy: short URLs are now the default setting. Did some further refactoring and work on tests.</li>
+<li>Andre: has the embedded workspace listing been implemented? Tommy: no. Bigger features will wait until the 0.4 release.</li>
+<li>Andre: a note needs to be added so that people who use the repository know to cite the paper.</li>
+</ul>
+<p><b>8) CellML API - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: TeLICeMS tested and debugged, now performs round-tripping.</li>
+<li>Andre: can TeLICeMS just process a part of a model? There was a discussion about this.</li>
+<li>Andrew: ported Lucian's code to TeLICeMS, so it no longer uses XPCOM. Helped Lucian get this code up &amp; running. There are now no XPCOM API users. Fixed the TeLICeMS build system and code generator, bugs found by Lucian. Some memory bugs in TeLICeMS also fixed.</li>
+<li>Andrew: tracker items 2789 (mulitpliers), 2731 (test suite for 64bit), and 2759 (custom code generation) fixed. A TeLICeMS bug with piecewise equations without otherwise fixed.</li>
+<li>Andrew: looking at how we would implement SED-ML in the API.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: we should be using existing SED-ML tools if possible.</li>
+<li>There was a discussion about using the SED-ML API(s), existing tools, etc.</li>
+<li>Peter: get in touch with other SED-ML developers and see how  they can help and how Andrew can contribute to their efforts. It is  important that we don't go off on a tangent. </li>
+<li>Andre: we should be raising issues with SED-ML on their mailing list and keeping in touch with them rather than developing our own tools or API.</li>
+<li>Andre: need a runcellml excecutable on Windows - is it available? Andrew: no.</li>
+<li>Amy: Frank is waiting on a command line CellML simulator for Windows and Mac.</li>
+<li>There was a discussion about providing a CellML exe of some kind on Windows.</li>
+<li>Peter: David Bullivant says that the hardware is ready for the Windows build system.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 2:</i></span> Andrew: produce a runcellml.exe for Windows.</p>
+<ul>
+<li>Andre: Alan had put a GPL license on the new OpenCell, but is going to change this and wants input on the choice of license. Currently favouring the BSD 3 clause license.</li>
+</ul>
+<p><b>9) CellML core specs - update</b></p>
+<p><b>Progress:<br /></b></p>
+<ul>
+<li>Andrew: ModML - the Rice et al. 2008 model is now working, reproducing the results from the XPP version. Work is underway on the Tran et al. 2009 model. There are issues with different versions of this model in CellML having mistakes or missing equations.</li>
+<li>Andrew: the Tran et al. 2009 model requires subtractive modelling. To support this, ModML will need to filter out some processes and replace them.</li>
+<li>Andre: may have a correct working CellML version of the Tran et al. 2009 model.</li>
+</ul>
+<p><b>10) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Poul: if people want final year Software Engineering students, projects need to be sorted out fast.</li>
+</ul>
+<p>&nbsp;</p>

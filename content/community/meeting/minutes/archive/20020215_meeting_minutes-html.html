@@ -1,0 +1,408 @@
+---
+title: "CellML.org - Meeting Minutes 15 February 2002"
+date: "2005-02-23T17:15:03+13:00"
+lastmod: "2005-04-07T18:08:21+12:00"
+url: "/community/meeting/minutes/archive/20020215_meeting_minutes.html"
+weight: 117
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/archive/20020215_meeting_minutes.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><center><a href="../../public/about/what_is_cellml.html"></a></center></td></tr><tr><td class="menuTitle">Developer&nbsp;Docs</td></tr></table><br><div id="rootMenu"><div class="mainMenu">Fundamentals<br>
+<div class="subMenu"><a class="subMenu" href="../fundamentals/scope.html">Scope</a><br>
+<a class="subMenu" href="../fundamentals/requirements.html">Requirements</a><br>
+</div><br>
+</div><div class="mainMenu">Documentation<br>
+<div class="subMenu"><a class="subMenu" href="../documentation/graphical_notation.html">Graphical&nbsp;Notation</a><br>
+<a class="subMenu" href="../documentation/component_reuse.html">L2&nbsp;XML&nbsp;Re-use</a><br>
+<a class="subMenu" href="../documentation/biological_mls.html">Biological&nbsp;MLs</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="../api/index.html">API&nbsp;Development</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_cellml_spec/index.html">Unstable&nbsp;CellML&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_metadata_spec/index.html">Unstable&nbsp;Metadata&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu">Meeting&nbsp;summaries<br>
+<div class="subMenu"><a class="subMenu" href="20030729_meeting_minutes.html">29&nbsp;July&nbsp;2003</a><br>
+<a class="subMenu" href="20030624_meeting_minutes.html">24&nbsp;June&nbsp;2003</a><br>
+<a class="subMenu" href="20030610_meeting_minutes.html">10&nbsp;June&nbsp;2003</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="20021220_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2002</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20011012_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2001</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20001128_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2000</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../../public/about/what_is_cellml.html">cellml.org&nbsp;(Public&nbsp;Site)</a><br>
+<br>
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">Meeting Minutes 15 February 2002</a></h1><h1>CellML Ontologies: How do we handle them?</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a class="printable" href="20020215_meeting_minutes.pdf">Get<br>the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table><div class="version"><p>Author:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Autumn Cuellar (Bioengineering Institute, University of Auckland)<br>Contributors:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Bullivant (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Warren Hedley (San Diego Supercomputer Center)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Poul Nielsen (Bioengineering Institute, University of Auckland)<br></p></div><h2><a name="sec_contents">Contents</a></h2><ul><li>1&nbsp;&nbsp;<a href="#sec_introduction">Introduction</a></li><li>2&nbsp;&nbsp;<a href="#sec_CellML_ontologies">CellML ontologies: What are they?</a></li><li>3&nbsp;&nbsp;<a href="#sec_existing_ontology_lang">Existing Ontology Languages</a><ul><li>3.1&nbsp;&nbsp;<a href="#sec_SHOE">SHOE: Simple HTML Ontology Extensions</a></li><li>3.2&nbsp;&nbsp;<a href="#sec_OML">OML &amp; XOL: Ontology Markup Language and the Ontology Exchange Language</a></li><li>3.3&nbsp;&nbsp;<a href="#sec_RDF_Schema">RDF Schema</a></li><li>3.4&nbsp;&nbsp;<a href="#sec_DAML_OIL">DAML+OIL: DARPA Agent Markup Language and Ontology Interchange Language</a></li></ul></li><li>4&nbsp;&nbsp;<a href="#sec_XML_Schema">XML Schema</a></li><li>5&nbsp;&nbsp;<a href="#sec_conclusion">Conclusions</a></li></ul>
+<h2><a name="sec_introduction">1&nbsp;&nbsp;Introduction</a></h2>
+
+<p class="text">
+These meeting minutes cover discussions on how to handle different CellML ontologies.  What do we mean by CellML ontologies?  What existing languages were designed to define new ontologies?  What are the limitations of these languages, i.e. how do they fulfill our needs and where do they fall short?  Where do we go from here?
+</p>
+
+
+<h2><a name="sec_CellML_ontologies">2&nbsp;&nbsp;CellML ontologies: What are they?</a></h2>
+
+<p class="text">
+Ontologies, as defined in the computer science world, are a fancy name for vocabularies.  XML was designed to be extensible, but that extensibility can cause obvious problems since each group can define their own elements and attributes.  For instance, one group may define an element <code class="xe">&lt;creator&gt;</code> that contains the name of the creator of the document while another group may define the element <code class="xe">&lt;author&gt;</code> for the same purpose.  By the same token, two groups may use the same element name to convey two completely different meanings.  There's been a move to find a way to define these different vocabularies to assist in translating between the languages. 
+</p>
+
+<p class="text">
+When referred to in CellML, ontologies can have two different meanings.  The first refers to CellML's individual role in the Physiome Markup Languages.  CellML will eventually be combined with AnatML and FieldML (and possibly others) to be an entire XML dictionary which can be used to describe vast biological processes from the level of the body as a whole down to individual molecular interactions.  CellML and its elements will need to be tied to the other Physiome Markup Languages.  In a certain respect, CellML is a single ontology of a greater physiome language.
+</p>
+
+<p class="text">
+The second meaning of ontology used in CellML is of specific vocabularies of "things" at the cellular level that can be used over and over again by modellers.  These can be cell compartments (mitochondria, cytoplasm, nucleus, etc.), proteins, kinetics mathematics, oft-used metabolic pathways, or anything else used repeatedly to describe what happens in the body at the cellular level. </p>
+
+<p class="text">
+These two types of ontologies have different requirements, therefore, I do not think we can approach them in the same way.  Implementation of the first will consist of describing relationships between the MLs.  Implementation of the second will depend on our capabilities to import or include the definitions of the cellular components into the CellML description of a model.   
+</p>
+
+<p class="text">
+The following sections analyse the ontology definition languages that already exist and how appropriate each is for use in CellML.
+</p>
+
+
+<h2><a name="sec_existing_ontology_lang">3&nbsp;&nbsp;Existing Ontology Languages</a></h2>
+
+<p class="text">
+The <a href="http://www.w3.org/">World Wide Web Consortium</a>, the organisation responsible for bringing us XML, seems not to have thought a whole lot about the ontology problem until recently when they became concerned with the <a href="http://www.w3.org/2001/sw/">semantic web activity</a>.  To that end the <a href="http://www.w3.org/TR/2000/CR-rdf-schema-20000327/">RDF Schema Specification</a> was written which defines classes, simple relationships between the classes, and properties of the classes.  Realizing the limitations of the RDF Schema language, the W3C accepted the submission of the <a href="20020215_meeting_minutes.html">DAML+OIL specification</a>, which builds on both the RDF and XML Schema languages.  
+</p>
+
+<p class="text">
+Before the RDF Schema Specification, a few ontology languages were written.  I'll cover these briefly.  All are fairly similar. Most of them, however, seem to have been abandoned since the W3C took over the ontology project.
+</p>
+
+<p class="text">
+All of the examples in this section use the <code class="xe">&lt;reaction&gt;</code> element of CellML and its children to demonstrate how a separate ontology could be described.
+</p>
+
+
+<h3><a name="sec_SHOE">3.1&nbsp;&nbsp;SHOE: Simple HTML Ontology Extensions</a></h3>
+
+<p class="text">
+<a href="http://www.cs.umd.edu/projects/plus/SHOE/index.html">SHOE</a>, an acronym for Simple HTML Ontology Extensions was originally designed for HTML (before XML was in widespread use).  Minor changes were made to apply the language to XML, and the changes were encoded in a DTD.
+</p>
+
+<p class="text">
+<a href="#fig_SHOE_rxn">Figure 1</a> shows the use of the SHOE ontology definition in CellML.  Elements are defined in a <code class="xe">&lt;def-category&gt;</code> element, and the <code class="xa">isa</code> attribute explains the relationship between the current element and others.  For instance, the category <code class="xa">"</code><code class="xac">variable_ref</code><code class="xa">"</code> is a child of the <code class="xa">"</code><code class="xac">reaction</code><code class="xa">"</code> category.  Attributes are described using the <code class="xe">&lt;def-relation&gt;</code> element.  A <code class="xe">&lt;def-arg&gt;</code> element with a <code class="xa">pos</code> of <code class="xa">"</code><code class="xac">1</code><code class="xa">"</code> should have a <code class="xa">type</code> value of the element (or category) that the attribute belongs to.  A <code class="xe">&lt;def-arg&gt;</code> element with a <code class="xa">pos</code> of <code class="xa">"</code><code class="xac">2</code><code class="xa">"</code> should have a <code class="xa">type</code> value that gives a hint to what kind of value the attribute should have.  For example, the <code class="xa">"</code><code class="xac">reversible</code><code class="xa">"</code> attribute should have a value of <code class="xa">"</code><code class="xac">.TRUTH</code><code class="xa">"</code> type: true or false (yes or no).
+</p>
+
+<hr><a name="fig_SHOE_rxn"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;shoe</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">version="</code><code class="xac">1.0</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.cs.umd.edu/projects/plus/SHOE/</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;ontology</code><code class="xec">&nbsp;</code><code class="xa">id="</code><code class="xac">reaction-ontology</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">version="</code><code class="xac">1.0</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;use-ontology</code><code class="xec">&nbsp;</code><code class="xa">id="</code><code class="xac">base-ontology</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">base</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">url="</code><code class="xac">http://www.cs.umd.edu/projects/plus/SHOE/base.html</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">version="</code><code class="xac">1.0</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec">&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-category</code><code class="xec">&nbsp;</code><code class="xa">isa="</code><code class="xac">base.SHOEEntity</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">reaction</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-category</code><code class="xec">&nbsp;</code><code class="xa">isa="</code><code class="xac">reaction</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-category</code><code class="xec">&nbsp;</code><code class="xa">isa="</code><code class="xac">variable_ref</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">role</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-relation</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">reversible</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-arg</code><code class="xec">&nbsp;</code><code class="xa">pos="</code><code class="xac">1</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">reaction</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-arg</code><code class="xec">&nbsp;</code><code class="xa">pos="</code><code class="xac">2</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">.TRUTH</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/def-relation&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-relation</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">variable</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-arg</code><code class="xec">&nbsp;</code><code class="xa">pos="</code><code class="xac">1</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-arg</code><code class="xec">&nbsp;</code><code class="xa">pos="</code><code class="xac">2</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">.STRING</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/def-relation&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-relation</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">role</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-arg</code><code class="xec">&nbsp;</code><code class="xa">pos="</code><code class="xac">1</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">role</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;def-arg</code><code class="xec">&nbsp;</code><code class="xa">pos="</code><code class="xac">2</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">.STRING</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/def-relation&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/ontology&gt;</code><code class="xec"><br>
+</code><code class="xe">&lt;/shoe&gt;</code>
+</p>
+<p class="caption"><strong>Figure 1</strong> 
+CellML's reaction ontology defined with SHOE.  
+</p><hr>
+
+
+
+
+<h3><a name="sec_OML">3.2&nbsp;&nbsp;OML &amp; XOL: Ontology Markup Language and the Ontology Exchange Language</a></h3>
+
+<p class="text">
+<a href="http://www.ontologos.org/OML/OML%200.3.htm">OML</a>, the Ontology Markup Language, was designed to complement CKML, the Conceptual Knowledge Markup Language.  For this reason, the semantics are based on conceptual graphs.  As a result, the folks who created <a href="http://www.oasis-open.org/cover/xol-03.html">XOL</a> were unhappy with it and decided to write their own ontology description language based on OML.
+</p>
+
+<p class="text">
+<a href="#fig_OML_rxn">Figure 2</a> shows how XOL would be used to define the CellML reaction ontology.  XOL describes ontologies in terms of classes, sub-classes, and slots.  Slots contain a <code class="xe">&lt;domain&gt;</code> element which specifies the class the slot describes and a <code class="xe">&lt;slot-value-type&gt;</code> element which gives the type the slot value should be.  The <code class="xec">role</code> slot shows that one can be specific in limiting the values of the <code class="xa">role</code> attribute.  This is not possible in SHOE.  However, XOL does not allow users to build on other documents.  In other words, there would be no way to connect the reaction ontology to the overall CellML ontology.
+</p>
+
+<hr><a name="fig_OML_rxn"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;module</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;name</code><code class="xe">&gt;</code><code class="xec">reaction</code><code class="xe">&lt;/name&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;class</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;name</code><code class="xe">&gt;</code><code class="xec">reaction</code><code class="xe">&lt;/name&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;documentation</code><code class="xe">&gt;</code><code class="xec">The&nbsp;general&nbsp;reaction&nbsp;class.</code><code class="xe">&lt;/documentation&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/class&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;class</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;name</code><code class="xe">&gt;</code><code class="xec">variable_ref</code><code class="xe">&lt;/name&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;subclass-of</code><code class="xe">&gt;</code><code class="xec">reaction</code><code class="xe">&lt;/subclass-of&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/class&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;class</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;name</code><code class="xe">&gt;</code><code class="xec">role</code><code class="xe">&lt;/name&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;subclass-of</code><code class="xe">&gt;</code><code class="xec">variable_ref</code><code class="xe">&lt;/subclass-of&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/class&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;slot</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;name</code><code class="xe">&gt;</code><code class="xec">reversible</code><code class="xe">&lt;/name&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;documentation</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Describes&nbsp;whether&nbsp;a&nbsp;reaction&nbsp;is&nbsp;reversible&nbsp;or&nbsp;not.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/documentation&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;domain</code><code class="xe">&gt;</code><code class="xec">reaction</code><code class="xe">&lt;/domain&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;slot-value-type</code><code class="xe">&gt;</code><code class="xec">(set-of&nbsp;yes&nbsp;no)</code><code class="xe">&lt;/slot-value-type&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/slot&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;slot</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;name</code><code class="xe">&gt;</code><code class="xec">variable</code><code class="xe">&lt;/name&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;slot-value-type</code><code class="xe">&gt;</code><code class="xec">variable</code><code class="xe">&lt;/slot-value-type&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/slot&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;slot</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;name</code><code class="xe">&gt;</code><code class="xec">role</code><code class="xe">&lt;/name&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;domain</code><code class="xe">&gt;</code><code class="xec">role</code><code class="xe">&lt;/domain&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;slot-value-type</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(set-of&nbsp;reactant&nbsp;catalyst&nbsp;activator&nbsp;inhibitor&nbsp;modifier&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rate)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/slot-value-type&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/slot&gt;</code><code class="xec"><br>
+</code><code class="xe">&lt;/module&gt;</code>
+</p>
+<p class="caption"><strong>Figure 2</strong> 
+CellML's reaction ontology defined with XOL.
+</p><hr>
+
+
+
+
+<h3><a name="sec_RDF_Schema">3.3&nbsp;&nbsp;RDF Schema</a></h3>
+
+<p class="text">
+The <a href="http://www.w3.org/TR/2000/CR-rdf-schema-20000327/">RDF Schema</a>, written in conjunction with the <a href="http://www.w3.org/TR/1999/REC-rdf-syntax-19990222/">Resource Description Framework (RDF) Model and Syntax Specification</a>, was meant to convey the relationships between resources and properties.  Unlike DTDs and XML Schemas, RDF Schema does not put many constraints on the relationships. 
+</p>
+
+<p class="text">
+In <a href="#fig_RDFS_rxn">Figure 3</a> the RDF Schema language is used to define CellML's reaction ontology.  As in XOL, RDF Schema describes ontologies in classes and sub-classes, but it uses the term property instead of slot for attributes.  RDF Schema allows one to reference terms of other ontologies to describe the current ontology with the use of XML namespaces.  In this example, the MathML <code class="xe">&lt;math&gt;</code> element becomes a <code class="xe">&lt;subClassOf&gt;</code> CellML's <code class="xe">&lt;Role&gt;</code> element.  However, the use of the <code class="xa">ID</code> property makes it impossible to give elements and attributes the same name (which CellML does frequently), and, because it was not intended to put constraints on the language (except for the domain and range properties), RDF Schema is perhaps too limiting for the purposes of CellML ontologies.
+</p>
+
+<hr><a name="fig_RDFS_rxn"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdfs="</code><code class="xnsc">http://www.w3.org/2000/01/rdf-schema#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">reaction</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">reaction</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec">The&nbsp;reaction&nbsp;class.</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">variable_ref</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subClassOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#reaction</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">Role</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subClassOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">http://www.w3.org/1998/Math/MathML/math</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subClassOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#Role</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">reversible</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">reversible</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br>
+	&nbsp;&nbsp;&nbsp;&nbsp;Describes&nbsp;whether&nbsp;a&nbsp;reaction&nbsp;is&nbsp;reversible.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:domain</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#reaction</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">variable</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:domain</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:range</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#Variable</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">role</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:domain</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#Role</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br>
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 3</strong> 
+CellML's reaction ontology defined with RDF Schema.
+</p><hr>
+
+
+
+
+<h3><a name="sec_DAML_OIL">3.4&nbsp;&nbsp;DAML+OIL: DARPA Agent Markup Language and Ontology Interchange Language</a></h3>
+
+<p class="text">
+<a href="http://www.w3.org/Submission/2001/12/">DAML+OIL</a> is so named because it stems from two different languages: the DARPA Agent Markup Language and the Ontology Interchange Language.  OIL was based on XOL, and DAML+OIL combines the OIL ontology base with RDF Schema and XML Schema to make a slightly more flexible ontology description language.
+</p>
+
+<p class="text">
+<a href="#fig_DAML_OIL_rxn">Figure 4</a> shows DAML+OIL's capabilities in defining the CellML reaction ontology.  DAML+OIL does allow you to put greater restrictions on the classes, but the <code class="xa">role</code> and <code class="xa">reversible</code> attributes, which were formerly (and properly) properties, must become classes to limit their values.  The classes can then have instances of the classes, i.e. <code class="xa">"</code><code class="xac">reactant</code><code class="xa">"</code> becomes an instance of the <code class="xe">&lt;role&gt;</code> class.  Unfortunately, we'd have to alter the CellML language to implement these restrictions properly.
+</p>
+
+<hr><a name="fig_DAML_OIL_rxn"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;rdf:RDF</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdf="</code><code class="xnsc">http://www.w3.org/02/22-rdf-syntax-ns#</code><code class="xns">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:daml="</code><code class="xnsc">http://www.w3.org/2001/10/daml+oil#</code><code class="xns">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:rdfs="</code><code class="xnsc">http://www.w3.org/2000/01/rdf-schema#</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;daml:Ontology</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac"> </code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;daml:imports</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">http://www.w3.org/2001/10/daml+oil</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/daml:Ontology&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;daml:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">reaction</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">reaction</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec">The&nbsp;reaction&nbsp;class.</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/daml:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;daml:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">variable_ref</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subClassOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#reaction</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/daml:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;daml:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">Role</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subClassOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/daml:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;daml:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">http://www.w3.org/1998/Math/MathML/math</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subClassOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#role</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/daml:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;daml:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">reversible</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:label</code><code class="xe">&gt;</code><code class="xec">reversible</code><code class="xe">&lt;/rdfs:label&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:comment</code><code class="xe">&gt;</code><code class="xec"><br>
+	&nbsp;&nbsp;&nbsp;&nbsp;Describes&nbsp;whether&nbsp;a&nbsp;reaction&nbsp;is&nbsp;reversible.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/rdfs:comment&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subClassOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#reaction</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+	&nbsp;&nbsp;</code><code class="xe">&lt;daml:oneOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">daml:collection</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+	&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;reversible</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">#Yes</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+	&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;reversible</code><code class="xec">&nbsp;</code><code class="xa">rdf:about="</code><code class="xac">#No</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;	</code><code class="xe">&lt;/daml:oneOf&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/daml:Class&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;rdf:Property</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">variable</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:domain</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:range</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#Variable</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/rdf:Property&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;daml:Class</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">role</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;rdfs:subClassOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:resource="</code><code class="xac">#Role</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+	&nbsp;&nbsp;</code><code class="xe">&lt;daml:oneOf</code><code class="xec">&nbsp;</code><code class="xa">rdf:parseType="</code><code class="xac">daml:collection</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">reactant</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+	&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;role</code><code class="xec">&nbsp;</code><code class="xa">rdf:ID="</code><code class="xac">product</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+	&nbsp;&nbsp;</code><code class="xe">&lt;/daml:oneOf&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/daml:Class&gt;</code><code class="xec"><br>
+</code><code class="xe">&lt;/rdf:RDF&gt;</code>
+</p>
+<p class="caption"><strong>Figure 4</strong> 
+CellML's reaction ontology defined with DAML+OIL.
+</p><hr>
+
+
+
+
+<h2><a name="sec_XML_Schema">4&nbsp;&nbsp;XML Schema</a></h2>
+
+<p class="text">
+<a href="http://www.w3.org/XML/Schema">XML Schema</a> and DTDs can both be thought of as low-level ontology languages.  As David Bullivant pointed out, the difference between these languages and the ones listed above is that the ones above are intended for global (literally) exchanges of XML languages, whereas XML Schema and DTDs are very much specific to one language.  
+</p>
+
+<p class="text">
+<a href="#fig_XML_Schema_rxn">Figure 5</a> shows a clip of the definition of the CellML reaction ontology yet again, this time using the XML Schema language for definition.  Unfortunately, there's a bit too much here to explain the XML Schema fully (see the <a href="20020215_meeting_minutes.html">W3C's XML Schema site</a> for more information), but the interesting thing to note here is the way that this schema is tied to others.  The MathML schema can be imported so that when the role element references the math element, any XML Schema-capable processing software will be able to understand what the <code class="xe">&lt;mathml:math&gt;</code> element is.  To show that the <code class="xe">&lt;reaction&gt;</code> element is a child element of the CellML <code class="xe">&lt;component&gt;</code> element, the XML Schema <code class="xe">&lt;redefine&gt;</code> element is used.  These are useful mechanisms, but like I've said, the XML Schema is highly language specific.  One has to have control of the indicated namespaces to make clear these types of relationships.  For instance, if one were to add another element that was essentially a subclass of the MathML <code class="xe">&lt;math&gt;</code> element, there'd be no way to indicate this with the XML Schema.   
+</p>
+
+<hr><a name="fig_XML_Schema_rxn"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;xsd:schema</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xa">targetNamespace="</code><code class="xac">http://www.cellml.org/cellml/1.0#</code><code class="xa">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:cellml="</code><code class="xnsc">http://www.cellml.org/cellml/1.0#</code><code class="xns">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:mathml="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xns">xmlns:xsd="</code><code class="xnsc">http://www.w3.org/2001/XMLSchema</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:annotation</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:documentation</code><code class="xec">&nbsp;</code><code class="xa">xml:lang="</code><code class="xac">en</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CellML&nbsp;1.0&nbsp;Reaction&nbsp;Ontology&nbsp;Schema&nbsp;for&nbsp;cellml.org.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Copyright&nbsp;2002&nbsp;Bioengineering&nbsp;Institute,&nbsp;University&nbsp;of&nbsp;Auckland.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:documentation&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:annotation&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:include</code><code class="xec">&nbsp;</code><code class="xa">schemaLocation="</code><code class="xac">./cellml_1_0.xsd</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:import</code><code class="xec">&nbsp;</code><code class="xa">namespace="</code><code class="xac">http://www.w3.org/1998/Math/MathML</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:redefine</code><code class="xec">&nbsp;</code><code class="xa">schemaLocation="</code><code class="xac">./cellml_1_0.xsd</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:complexType</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">component_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:complexContent</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:extension</code><code class="xec">&nbsp;</code><code class="xa">base="</code><code class="xac">cellml:component_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:choice</code><code class="xec">&nbsp;</code><code class="xa">maxOccurs="</code><code class="xac">unbounded</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">minOccurs="</code><code class="xac">0</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:element</code><code class="xec">&nbsp;</code><code class="xa">maxOccurs="</code><code class="xac">unbounded</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">minOccurs="</code><code class="xac">0</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">ref="</code><code class="xac">cellml:reaction</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:choice&gt;</code><code class="xec">&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:extension&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:complexContent&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:complexType&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:redefine&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:element</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">reaction</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">cellml:reaction_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:keyref</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">rxn_variables</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">refer="</code><code class="xac">cellml:variable_name</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:selector</code><code class="xec">&nbsp;</code><code class="xa">xpath="</code><code class="xac">./cellml:variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:field</code><code class="xec">&nbsp;</code><code class="xa">xpath="</code><code class="xac">@cellml:variable</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:keyref&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:unique</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">rxn_variable</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:selector</code><code class="xec">&nbsp;</code><code class="xa">xpath="</code><code class="xac">./variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:field</code><code class="xec">&nbsp;</code><code class="xa">xpath="</code><code class="xac">@cellml:variable</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:unique&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:element&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:element</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">variable_ref</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">cellml:variable_ref_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:element</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">role</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">cellml:role_type</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:complexType</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">reaction_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:choice</code><code class="xec">&nbsp;</code><code class="xa">maxOccurs="</code><code class="xac">unbounded</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">minOccurs="</code><code class="xac">0</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:element</code><code class="xec">&nbsp;</code><code class="xa">maxOccurs="</code><code class="xac">unbounded</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">ref="</code><code class="xac">cellml:variable_ref</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:choice&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:attribute</code><code class="xec">&nbsp;</code><code class="xa">default="</code><code class="xac">yes</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">reversible</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">cellml:yes_no</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">use="</code><code class="xac">optional</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:complexType&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:complexType</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">variable_ref_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:choice</code><code class="xec">&nbsp;</code><code class="xa">maxOccurs="</code><code class="xac">unbounded</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">minOccurs="</code><code class="xac">0</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:element</code><code class="xec">&nbsp;</code><code class="xa">maxOccurs="</code><code class="xac">unbounded</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">ref="</code><code class="xac">cellml:role</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:choice&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:attribute</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">variable</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">xsd:string</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">use="</code><code class="xac">required</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:complexType&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:complexType</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">role_type</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:choice</code><code class="xec">&nbsp;</code><code class="xa">maxOccurs="</code><code class="xac">unbounded</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">minOccurs="</code><code class="xac">0</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:element</code><code class="xec">&nbsp;</code><code class="xa">maxOccurs="</code><code class="xac">unbounded</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">minOccurs="</code><code class="xac">0</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">ref="</code><code class="xac">mathml:math</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:choice&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:attribute</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">role</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">type="</code><code class="xac">cellml:species_role</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">use="</code><code class="xac">required</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:complexType&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;</code><code class="xe">&lt;xsd:simpleType</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">species_role</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:restriction</code><code class="xec">&nbsp;</code><code class="xa">base="</code><code class="xac">xsd:string</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:enumeration</code><code class="xec">&nbsp;</code><code class="xa">value="</code><code class="xac">reactant</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:enumeration</code><code class="xec">&nbsp;</code><code class="xa">value="</code><code class="xac">product</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:enumeration</code><code class="xec">&nbsp;</code><code class="xa">value="</code><code class="xac">activator</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:enumeration</code><code class="xec">&nbsp;</code><code class="xa">value="</code><code class="xac">catalyst</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:enumeration</code><code class="xec">&nbsp;</code><code class="xa">value="</code><code class="xac">inhibitor</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:enumeration</code><code class="xec">&nbsp;</code><code class="xa">value="</code><code class="xac">modifier</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;xsd:enumeration</code><code class="xec">&nbsp;</code><code class="xa">value="</code><code class="xac">rate</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:restriction&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;/xsd:simpleType&gt;</code><code class="xec"><br>
+<br>
+</code><code class="xe">&lt;/xsd:schema&gt;</code>
+</p>
+<p class="caption"><strong>Figure 5</strong> 
+CellML's reaction ontology defined with XML Schema.
+</p><hr>
+
+
+<h2><a name="sec_conclusion">5&nbsp;&nbsp;Conclusions</a></h2>
+
+<p class="text">
+I have to keep reminding myself that XML is still a relatively new language.  It's really taken off in the last few years, but there's still a whole lot to be done to make it what it could be.  The CellML development team is used to adapting what's already out there for our own uses (reasonably enough: it makes things so much easier when the tools are already out there).  But in this case, I don't know how useful any of the above languages are for what we intend with our ontologies.
+</p>
+
+<p class="text">
+I'm still convinced that XML Schema is simply a glorified DTD.  It is often used in validation of documents, but it's not even that effective as a validator.  There are many rules in CellML that cannot be conveyed with XML Schema.  The fact that XML Schema cannot handle global relationship descriptions means little to CellML if we're talking about tying together the Physiome Markup Languages in the way described above.  However, I should point out that it is unlikely that all the Physiome languages will be under the same namespace.  This simple fact may hinder the suggestion of relationships between classes of elements.  Then again, I'm not sure it's even necessary to link all the separate Physiome Languages as ontologies of the same language.  Thoughts?
+</p>
+
+<p class="text">
+It seems likely that we will start with defining cellular component ontologies.  The CellML development team agrees that it will be useful to create a standard dictionary in XML that can be <em>understood</em> by other XML documents.  At the moment, with CellML Metadata, one can refer to databases, but the information in the databases doesn't mean anything to an XML processor.  Theoretically, if there were a standard dictionary encoded in XML, a CellML document could refer to that dictionary and extract only the exact information it needs in a useful manner much in the way a web link can link to a section of the document.  The dictionary could build off the work done by other organisations such as the <a href="http://www.geneontology.org/">GO Consortium</a>.  RDF Schema will suffice (for the time being) in providing descriptions of the components that are repeatedly used by cell modellers.  What's important enough to go into the first dictionaries will be a matter of debate. 
+</p>
+
+</td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br>Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Mon Feb 02 15:25:02 NZDT 2004</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

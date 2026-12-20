@@ -1,0 +1,134 @@
+---
+title: "ABI CellML meeting minutes 2009-10-21"
+date: "2009-10-22T07:50:00+13:00"
+lastmod: "2009-10-27T09:12:11+13:00"
+url: "/community/meeting/minutes/2009/10.21/"
+weight: 42
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/10.21"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Randall Britten, Peter Hunter, David "Andre" Nickerson, Tommy Yu, James Lawson, Catherine Lloyd, Geoff Nunns, Poul Nielsen</p>
+<p>Apologies: Mike Cooling</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Dougal to update the CellML Wikipedia page.</b></p>
+<ul>
+<li>Dougal has made a start on the content, but has not started editing the page. He will put up the revised history blurb.</li>
+</ul>
+<p><b>2) Tommy to estimate the time to get code downloads working using Adam Reeve's code.</b></p>
+<ul>
+<li>Tommy has had a look at this, but was stopped because the 1.6 release of the API does not seem to have the CeLEDS facilities.</li>
+<li>There was an extensive discussion about the API, ways to get more languages going for the code generation in PMR2, and code generation for CellML 1.1 models.</li>
+<li>Peter said that 1.1 support is a higher priority than more languages.</li>
+<li>Randall suggested that both be shelved for the time being in favour of other features, and until the API is checked.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view" id="parent-fieldname-text"><span class="Apple-style-span">
+<div style="height: auto;"><b>1) (Peter) Musculo-skeletal models in CellML - e-mail from Serge van Sint Jan</b></div>
+</span> 
+<ul>
+<li>Peter said that he will wait to hear from Serge on these models.</li>
+<li>Catherine suggested making sure Serge is aware of what CellML is and is not capable of.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b><span class="Apple-style-span">2) (Catherine)</span>Review of the curation flags (<a class="external-link" href="https://tracker.physiomeproject.org/show_bug.cgi?id=87">tracker item 87</a>) </b></div>
+</span> 
+<ul>
+<li>Catherine and James have both done another iteration of changing the flags and applying them to the cohort of 6 models. They are sticking to the yes/no/unknown/not applicable values.</li>
+<li>Another iteration will be done.</li>
+<li>Catherine said that the more verbose, detailed curation information will be taken out of temp doc and put into the metadata.</li>
+<li>Andrew said that it makes sense to have a machine readable (RDF) version of the flags that can be used to generate the information presented and for searching.</li>
+<li>There was a discussion about detailed model information metadata.</li>
+<li>Randall said that there is a need to add version information to the "This model runs in X" flag.</li>
+<li>There was a discussion about JSim related flags.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b>3) (Catherine) James to explain the problem with session files between versions of OpenCell</b></div>
+</span> 
+<ul>
+<li>James said that every new version of OpenCell has the potential to break some or all of the session files.</li>
+<li>Peter said that we should be testing each release of OpenCell to avoid breaking sessions. We need to re-make session files if they are broken.</li>
+<li>Peter said that we should assume that no biologist is going to use models that don't have a session file - it is vital not to break sessions!</li>
+<li>Peter said that session files should always work with the latest release.</li>
+<li>There was a discussion of how to maintain session files between OpenCell versions.</li>
+<li>James said that complex sessions (more than 8 or 10 clickable objects, for example) can become very slow.</li>
+<li>There was an extensive discussion about future directions for laying out and presenting session files, making them more resistant to changes in OpenCell, etc.</li>
+</ul>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view" id="parent-fieldname-text"><b>Action item 1) </b>Dougal to write a guide on how to create session files with SVG diagrams.</div>
+<div class=" kssattr-atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view">
+<ul>
+<li>Andrew said that we could embed the OpenCell version number in the session file, and show a warning when the version does not match.</li>
+<li>Peter suggested getting [Abhishek's friend] to work on the SVG handling in OpenCell &amp; session layout; zoom, pan, etc.</li>
+<li>Andrew said that it is very easy to zoom with SVGs, but we need to create a user interface for this function.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b>4) CellML specs - update</b></div>
+</span></div>
+<ul>
+<li>No updates.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b>5) Metadata specifications (general, citations, graphing,<span class="moz-txt-citetags">&nbsp;</span>simulation, other)</b></div>
+</span> 
+<ul>
+<li>James has started writing some RDF examples.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b>6) OpenCell development update</b></div>
+</span> 
+<ul>
+<li>Justin has been working on the installer.</li>
+<li>Justin has worked on tracker items <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1706">1706</a>, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=345">345</a>, and <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2001">2001</a>.</li>
+<li>Andrew said that the build system is now failing on each commit because of an update to buildbot.</li>
+<li>Alan has been refactoring and improving error messages for parsing COR text.</li>
+<li>Alan plans to work on the following issues next:</li>
+<ul>
+<li> For some reason, the URI information of an import statement may disappear when switching from a view to the TXT view... Why? No idea!</li>
+<li> When switching from the TXT view to another view, with incorrect TXT text, then OpenCell doesn't always?) remember the TXT text when we go back to the TXT view...</li>
+<li> Need to keep track of all the metadata...&nbsp;</li>
+<li> Do a full test of the error messages generated by OpenCell. This will also allow to do an in-depth test of the TXT grammar.</li>
+<li> When editing TXT format, then when switching to the XML view we can see that all of the XML text is on one line... Why?!</li>
+<li> Check the TXT editing capabilities by exporting some models to say C before and after TXT editing the model, and then compare the output. </li>
+</ul>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b>7) CellML API - update</b></div>
+</span> 
+<ul>
+<li>Andrew has been working on the validation issue - validation is now less strict.</li>
+<li>The API paper was submitted last week.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b>8) cellml.org update</b></div>
+</span> 
+<ul>
+<li>James reported that the group had a meeting at which they discussed what to do with the community section. The group will be updating existing pages, and want input from other groups as to what to do with the community part of the site.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b>9) Repository contributions update</b></div>
+</span> 
+<ul>
+<li>Catherine reported that Penny has done another Manchester model (Inada, prepublication).</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; color: #333333; font-size: small;"><span class="Apple-style-span" style="border-collapse: collapse; font-size: 11px; line-height: 17px;">Catherine and Geoff have been working on pharmacokinetics/pharmacodynamics (PKPD) models (Overgaard 2007 and Grange 2001).</span></span></li>
+<li>Catherine added 3 Benson et al 2008 cardiac models, based on Hind &amp; Rudy 2004.</li>
+<li><span class="Apple-style-span" style="font-family: Verdana,Arial,Helvetica,sans-serif; color: #333333; font-size: small;"><span class="Apple-style-span" style="border-collapse: collapse; font-size: 11px; line-height: 17px;">James has been finishing off units checking for the Jafri Rice Winslow model. &nbsp;Once this is complete all the cardiac models will have been updated to match the Oxford set. &nbsp;James has also created&nbsp;a session file for the Overgaard 2007 model.</span></span></li>
+<li>Geoff has been working on the Saucerman model - this is now working up until a step change, with the help of initial condition workarounds.</li>
+<li>There was a discussion about how to get the Saucerman model working in OpenCell:</li>
+<ul>
+<li>constraints.</li>
+<li>provide initial conditions for each step, or start a new model at each step.</li>
+<li>use ramping switches instead of step switches.</li>
+<li>look at using IDA for solving.</li>
+</ul>
+<li>There was a discussion about IDA and solvers.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><b>10) PMR2 development - update</b></div>
+</span> 
+<ul>
+<li>Tommy has been finishing a new class that wraps files in workspaces. Adapters will be used to present different views.</li>
+<li>Randall suggested that Tommy talk to Matt about design issues.</li>
+<li>Tommy estimated that PMR2 0.2 will be in beta testing within 3 weeks.</li>
+</ul>
+<span class="Apple-style-span">
+<div style="height: auto;"><span class="Apple-style-span"></span></div>
+</span></div>

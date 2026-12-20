@@ -1,0 +1,128 @@
+---
+title: "ABI CellML meeting minutes 2010-01-27"
+date: "2010-01-27T14:10:00+13:00"
+lastmod: "2010-01-28T17:07:14+13:00"
+url: "/community/meeting/minutes/2010/01.27/"
+weight: 4
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/01.27"
+---
+<p>Present: Dougal Cowan, Randall Britten, Andrew Miller, David "Andre" Nickerson, Justin Marsh, Mark Hanna, Ethan Cho, Catherine Lloyd, Poul Nielsen, Tommy Yu</p>
+<p>Apologies: Peter Hunter</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Catherine to come up with a wording for the  license, and to look at the Dublin Core RDF for the license.</b></p>
+<ul>
+<li>Catherine and David have worked out how to store the license information in Dublin Core, and now Catherine needs to finalise the citation wording.</li>
+<li>Tommy needs to add the license to the site, for new registrations and linked in the footer.</li>
+</ul>
+<p><b>2) Catherine to contact the model authors of the  existing repository contents and also to contact Nicolas to get his  opinions on our proposed plan of action.</b></p>
+<ul>
+<li>Catherine has contacted the non-ABI modellers, 4 have agreed to the new license terms and she is waiting to hear back from 2 more.</li>
+<li>Nicolas&nbsp;Le Nov&egrave;re explained the thinking behind the BioModels approach.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) (Catherine) CellML Workshop - request for talk titles</b></p>
+<ul>
+<li>Catherine has started drafting a programme for the workshop. &nbsp;Once completed this will be circulated around the speakers for their approval.</li>
+</ul>
+<p><b>2) (Catherine) PMR2 permissions - what is our policy?</b></p>
+<ul>
+<li>Catherine asked what will be the default permissions for a new registrant to PMR2. She said that currently, students can only push &amp; pull using Hg, and that there are a few people who can do everything except publish an exposure.</li>
+<li>Randall said that in PMR2 0.3, everyone will be able to create workspaces because they will have username prefixes - this will prevent workspace name clashing.</li>
+<li>Andre said that anyone should be able to create and publish exposures, as there is little practical difference between this and creating workspaces.</li>
+<li>Catherine said that people can publish exposures, but that only curators should be able to set curation flags.</li>
+<li>There was a discussion about how to control unwanted content (other file types etc).</li>
+<li>Randall said that content rules should be part of the terms of use.</li>
+</ul>
+<p><b>3) (Catherine/Tommy) Can we schedule a PMR2 0.3 planning meeting?</b></p>
+<ul>
+<li>Randall suggested that we have the planning meeting now.</li>
+<li>Randall started a discussion on shorter exposure URLs. Peter's request to have sensibly named exposure URLs that always point to the latest exposure was discussed.</li>
+<li>Catherine made a request that we get rid of the temp documentation. This is still part of the cellml file.</li>
+<li>There was a discussion about how to replace the temp doc, and how to separate it from the cellml file. The documentation should ideally be constructed from metadata.</li>
+<li>There was a discussion about Plone search - Tommy thinks that this is insufficient for our purposes, as we need to search the RDF.</li>
+<li>Metadata editing was discussed.</li>
+<li>Randall made a checklist of possible ideas for inclusion in PMR2 0.3:</li>
+<ul>
+<ul>
+<li>Curation flags.</li>
+<li>Friendly exposure URLs. (likely)</li>
+<li>RSS feeds.</li>
+<li>models.physiomeproject.org (likely)</li>
+<li>Github style (username prefixed) workspaces. (likely)</li>
+<li>metadata editor.</li>
+<li>Pretty XML display. (likely)</li>
+<li>Code generation.</li>
+<li>Remove temp doc.</li>
+<li>Image resizing - this ideally done with metadata generated documentation. (this problem has been fixed via the stylesheet as of 1:30pm!)</li>
+<li>Fix search issues</li>
+</ul>
+</ul>
+<li>There was a discussion about curation flags.</li>
+<li>Randall suggested that it is time to start implementing curation flags.</li>
+<li>There was a discussion about release schedules and priorities.</li>
+<li>Poul said that we should be migrating the raw text curation information to our new curation system as soon as possible.</li>
+<li>Catherine said that this migration will need to be done by hand on a per-model basis.</li>
+</ul>
+<p><b>4) CellML core specs - update</b></p>
+<ul>
+<li>no update.</li>
+</ul>
+<p><b>5) Metadata specifications (general, citations, graphing, simulation, other)&nbsp;&nbsp;&nbsp; &nbsp;1. (Catherine) Automated image resizing: currently the site looks broken: http://models.cellml.org/exposure/c0ff38aea2c1d0087f44043ef5f963a4/cloutier_2009_a.cellml/view&nbsp; This may depend on the metadata specification - on how we should be representing documentation associated with the CellML file.</b></p>
+<ul>
+<li>Catherine asked about automatic image resizing for exposures, as many of the diagrams are too large and are currently breaking the page layouts.</li>
+<li>There was a discussion about how to implement this feature.</li>
+<li><span class="Apple-style-span">(this problem has been fixed via the stylesheet as of 1:30pm!)</span></li>
+<li>Randall made a comment to remember metadata editing for the next OpenCell plan.</li>
+</ul>
+<p><b>6) OpenCell development update</b><b>&nbsp;&nbsp;&nbsp; &nbsp;1. (Catherine on Alan's behalf) Testing of COR like view.</b></p>
+<ul>
+<ul>
+<ul>
+<li>Justin asked if anyone has tested the COR like view - the students have not yet tested this, due to being unable to install software on their machines. Randall suggested they get 7zip installed so that they can just extract snapshots themselves.</li>
+</ul>
+</ul>
+</ul>
+<p><b>&nbsp;&nbsp;&nbsp;&nbsp; 2. (Dougal) Session errors - inconsistencies between PCEnv and OpenCell session files.</b></p>
+<ul>
+<ul>
+<ul>
+<li>Dougal reported on the problems encountered by Hanne in trying to create session files, and the strange bugs and inconsistencies that appear.</li>
+<li>There was a discussion about the technicalities of session layout, RDF, and other issues that are causing session file problems.</li>
+<li>Andre said that this should all come down to metadata editing, as the same diagram and model is used in the exposure, session, etc.</li>
+<li>There was a discussion about how in the future, session files will be created from metadata annotations.</li>
+</ul>
+</ul>
+</ul>
+<p><b>&nbsp;&nbsp;&nbsp;&nbsp; 3. (Mark) Sessions with embedded SVG images.</b></p>
+<ul>
+<ul>
+<ul>
+<li>Mark has implemented zoom, pan, and multi-outline highlighting in  his session JavaScript. He has created a template.</li>
+<li>Andrew asked how we plan to share the template. Justin suggested  that it should go into SVN.</li>
+<li>Dougal suggested it could be included with the OpenCell installer,  and Justin said it could be put in the tutorial folder.</li>
+</ul>
+</ul>
+<li>Justin reported that the OpenCell 0.7 release candidate has undergone 3 rounds of Litmus testing, and several issues have been fixed.</li>
+<li>Dougal will do the Linux Litmus testing.</li>
+<li>Andrew asked what will be done after the release. It was decided to start on model tree view changes, and to fix the bug in <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2396">tracker item 2396.</a></li>
+<li>Catherine reported on a review paper (Alterovitz et al. 2009) that comments on the limitations of OpenCell and suggestions some solutions.</li>
+</ul>
+<p><b>7) CellML API - update</b></p>
+<ul>
+<li>Andrew has been working on the paper, and has received some feedback. He is still waiting for some responses.</li>
+</ul>
+<p><b>8) cellml.org update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>9) Repository contributions update</b></p>
+<ul>
+<li>Catherine is continuing to curate the Michailova models (2001 and 2005), and is now working from the author's original FORTRAN code.</li>
+<li>Ethan continues to work on immunology models, but requires some advice on how to implement some types of models in cellml. These involve switching to an ODE at a set timepoint.</li>
+<li>There was a discussion on how to start an ODE at a set timepoint.</li>
+</ul>
+<p><b>10) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has been working on github-style workspace naming.</li>
+</ul>

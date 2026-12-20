@@ -1,0 +1,27 @@
+---
+title: "MathML to LaTeX XSLT instructions"
+description: "How to convert the MathML in a CellML file to LaTeX"
+date: "2008-04-09T09:45:00+12:00"
+lastmod: "2009-05-20T17:35:06+12:00"
+url: "/tools/mathml-to-latex-xslt-instructions/"
+weight: 17
+navExclude: true
+ploneType: "Document"
+plonePath: "/tools/mathml-to-latex-xslt-instructions"
+---
+
+<p>XSL file: <strong><a href="../mathml_to_latex.xsl" target="_top">MathML Renderer</a></strong>
+(written by Autumn Cuellar, Auckland Bioengineering Institute) — an XSLT transform that converts the
+CellML subset of MathML to a LaTeX file. Save the file to your local
+harddrive and run with any XSLT processor. You'll also need to download
+a <a href="../latex_utilities_frag.xsl" target="_top">second file</a>
+to the same directory. The second file is imported to escape the
+necessary characters in LaTeX.</p>
+<p>&nbsp;</p>
+<p>Example usage:</p>
+<p class="MsoPlainText"># convert cellml to latex</p>
+<p class="MsoPlainText">xalan -in &lt;cellml file&gt; -xsl
+mathml_to_latex.xsl -out &lt;latex file&gt;</p>
+<p class="MsoPlainText">&nbsp;</p>
+<p class="MsoPlainText"># Transform the Latex file to PDF</p>
+<p class="MsoPlainText">pdflatex &lt;latex file&gt;</p>

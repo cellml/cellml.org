@@ -1,0 +1,322 @@
+---
+title: "Technical Documentation"
+description: "Technical documentation of mozCellML."
+date: "2005-10-20T17:13:38+13:00"
+lastmod: "2005-12-28T13:44:23+13:00"
+url: "/tools/mozCellML/mozCellMLHelp/technical/"
+weight: 2
+ploneType: "Document"
+plonePath: "/tools/mozCellML/mozCellMLHelp/technical"
+subjects: ["Levenberg-Marquadt", "MathML", "technical", "testing", "mozCellML", "Runge-Kutta", "Sikorski-Stenger", "Radau", "definite integrals", "ODE"]
+---
+<ul>
+  <li><a href="../" target="_self">Main help page</a>
+  </li><li><a href="./" target="_self">Technical notes and references</a>
+</li></ul>
+<h1>mozCellML Technical Notes</h1>
+<ul>
+  <li><a href="#the_program">1 - The Program</a>
+  </li><li><a href="#cellml_process">2 - Processing CellML</a>
+  </li><li><a href="#mathml_process">3 - Processing MathML</a>
+  </li><li><a href="#solve_odes">4 - Numerical Solution of ODEs</a>
+  </li><li><a href="#fitting">5 - Numerical Fitting of Experimental Data</a>
+  </li><li><a href="#solve_defints">6 - Numerical Solution of Definite Integrals</a>
+  </li><li><a href="#testing">7 - Testing and Program Validation</a>
+  </li><li><a href="#references">8 - References</a>
+</li></ul>
+<a name="the_program"></a>
+<h2>1 - The program</h2>
+<p>
+  mozCellML is written in the C++<sup><a href="#cpp_ref">1</a></sup> and
+  Javascript (ECMAScript)
+  <sup><a href="#javascript_ref">2</a></sup> programming
+  languages. It is built upon Mozilla<sup><a href="#mozilla_ref">3</a></sup>
+  and uses a number of technologies associated with Mozilla, including
+  XPCOM<sup><a href="#xpcom_ref">4</a></sup>, XPIDL,
+  XPConnect<sup><a href="#xpcom_ref">5</a></sup>, and XUL<sup><a href="#xul_ref">6</a></sup>.
+</p>
+<p>
+  mozCellML is designed to run on a number of Mozilla-based browsers,
+  including SeaMonkey and Firefox.
+</p>
+<a name="cellml_process"></a>
+<h2>2 - Processing CellML</h2>
+<p>
+  mozCellML loads and saves models in the XML based format
+  CellML<sup><a href="#cellml_ref">7</a></sup>. The CellML format is
+  currently processed directly using the Document Object Model level
+  2 core<sup><a href="#dom_ref">8</a></sup>, as implemented by Mozilla.
+</p>
+<a name="mathml_process"></a>
+<h2>3 - Processing MathML</h2>
+<p>
+  As per the CellML specification, mozCellML processes
+  MathML<sup><a href="#mathml_ref">9</a></sup> which is
+  embedded inside CellML documents. It does this by direct operation
+  on the Document Object Model level 2 core.
+</p>
+<p>
+  The code does not make any assumptions about the order in which
+  equalities are presented, as is required by the CellML
+  specification. The code does, however, require that equations be
+  expressed in one of several forms. mozCellML can handle equations
+  where a variable is equated to an expression, or where a variable
+  differentiated with respect to time is equated to an expression.
+</p>
+<p>
+  Expression in mozCellML can be constants, variables, piecewise
+  functions, or relations between expressions using the following operators:
+  </p><ul>
+    <li>quotient
+    </li><li>divide
+    </li><li>minus
+    </li><li>plus
+    </li><li>time
+    </li><li>and
+    </li><li>or
+    </li><li>not
+    </li><li>eq
+    </li><li>neq
+    </li><li>gt
+    </li><li>lt
+    </li><li>geq
+    </li><li>leq
+    </li><li>xor
+    </li><li>implies
+    </li><li>factorial
+    </li><li>exp
+    </li><li>power
+    </li><li>root(to any degree)
+    </li><li>floor
+    </li><li>ceiling
+    </li><li>abs
+    </li><li>ln
+    </li><li>log(to any logbase)
+    </li><li>rem
+    </li><li>sin
+    </li><li>cos
+    </li><li>tan
+    </li><li>csc
+    </li><li>sec
+    </li><li>cot
+    </li><li>sinh
+    </li><li>cosh
+    </li><li>tanh
+    </li><li>csch
+    </li><li>sech
+    </li><li>coth
+    </li><li>arcsin
+    </li><li>arccos
+    </li><li>arctan
+    </li><li>arccosh
+    </li><li>arccot
+    </li><li>arccoth
+    </li><li>arccsc
+    </li><li>arccsch
+    </li><li>arcsec
+    </li><li>arcsech
+    </li><li>arcsinh
+    </li><li>arctanh
+    </li><li>int(only for definite integrals with an uplimit and lowlimit
+          provided. Can be between infinity and -infinity. Can be with respect
+          to any arbitrary bound variable).
+  </li></ul>
+  The following built in constants, from MathML, are supported:
+  <ul>
+    <li>pi
+    </li><li>exponentiale
+    </li><li>eulergamma
+    </li><li>infinity
+    </li><li>notanumber
+    </li><li>true
+    </li><li>false
+  </li></ul>
+  The only data type in mozCellML is a scalar double precision floating point
+  value as provided by the host system. There is no support for
+  matrices, vectors, or lambda functions.
+<p></p>
+<a name="solve_odes"></a>
+<h2>4 - Numerical Solution of ODEs</h2>
+<p>
+  mozCellML can solve ordinary differential equations. It does this by
+  generating C code, and compiling it using the C compiler from gcc
+  <sup><a href="#gcc_ref">10</a></sup>. The solver routine uses the
+  algorithm from the Fortran code RADAU.F
+  <sup><a href="#radau_f_ref">11</a></sup>  of Hairer and Wanner
+  <sup><a href="#hairer_ref">12</a></sup>. This is an implicit
+  Runge-Kutta method<sup><a href="#rk_ref">13</a></sup>
+  based on the Radau quadrature<sup><a href="#radau_ref">14</a></sup>.
+</p>
+<a name="fitting"></a>
+<h2>5 - Numerical Fitting of Experimental Data</h2>
+<p>
+  mozCellML can fit experimental data to a model, given a set of
+  variables to treat as parameters(with <i>a priori</i> estimates of
+  their values), and a set of measurements at certain bound variable
+  points. This is implemented using a Levenberg-Marquardt
+  <sup><a href="#levenberg_ref">15</a></sup> fitting
+  algorithm. The implementation is adapted from the levmar package
+  <sup><a href="#levmar_ref">16</a></sup>. Every function evaluation
+  for the Levenberg-Marquardt computation causes the solution of the
+  ordinary differential equations up to the value of the bound
+  variable for the latest measurement, as described in section 4.
+</p>
+<a name="solve_defints"></a>
+<h2>6 - Numerical Solution of Definite Integrals</h2>
+<p>
+  mozCellML can solve definite integrals. The solution is performed
+  inside function calls in the ODE solution process. The solver
+  routine uses the algorithm from the netlib FORTRAN algorithm 614,
+  INTHP<sup><a href="#inthp_ref">17</a></sup>, and is an
+  implementation of the algorithm of Sikorski and Stenger
+  <sup><a href="#inthp_ref">18</a></sup>
+</p>
+<a name="testing"></a>
+<h2>7 - Testing and Program Validation</h2>
+<p>
+  mozCellML is tested by the use of models which have known or
+  expected results. To ensure program reliability(combined with
+  repository validation), mozCellML is regularly run against the
+  CellML Repository<sup><a href="#cellml_repository">19</a></sup>.
+  In addition, there are a range of simple models used for testing
+  mozCellML. These models are shipped with mozCellML, and after it has
+  been installed can be accessed at chrome://mozcellml/content/testsuite/index.html.
+  They are also available in the CellML Tool Test Repository
+  <sup><a href="#cellml_test_repository">20</a></sup>.</p>
+<p>
+  The most simple test model represents an object moving in a straight
+  line with constant velocity. Another model represents a pendulum
+  with a joint in the middle. The state of the pendulum consists of
+  two angles, and two angular velocities. The system is expressed in
+  CellML as a coupled system of ODEs. There is an analytic solution to
+  these equations, and the model computes both the analytic and
+  differential solutions. It also computes a residual sum of squares
+  difference between the analytic and differential solution, over all
+  the variables.
+</p>
+<p>
+  Another model tests the computation of definite integrals. The model
+  computes a two-tailed p-value by finding areas under the standard
+  normal probability density function. These can also be solved within
+  a known error by a power series, and so this model allows for the
+  solution to be checked.
+</p>
+<p>
+  There are also a number of models designed to test various features
+  of CellML, such as imports, and transfering initial_values from
+  other variables.
+</p>
+<a name="references"></a>
+<h2>8 - References</h2>
+<ol>
+  <li> 
+  <a name="cpp_ref"></a>
+      International Standard <i>ISO/IEC 14882:1998</i>. <b>Programming
+      Languages — C++ (lst edn)</b>. ISO/IEC: Geneva, 1998
+  </li>
+  <li> 
+  <a name="javascript_ref"></a>
+      International Standard <i>ECMA-262 3rd
+      Edition</i>. <b>ECMAScript Language Specification</b>. ECMA: Geneva, 1999
+  </li><li>
+  <a name="mozilla_ref"></a>
+      Website <i><a href="http://mozilla.org">http://mozilla.org</a></i>. <b>The
+      Mozilla Browser</b>. Mozilla Foundation: 1998-2004
+  </li><li>
+  <a name="xpcom_ref"></a>
+      Website <i><a href="http://mozilla.org/projects/xpcom/">http://mozilla.org/projects/xpcom/</a></i>. <b>The
+      Mozilla XPCOM Project</b>. Mozilla Foundation: 1998-2004
+  </li><li>
+  <a name="xpconnect_ref"></a>
+      Website <i><a href="http://mozilla.org/scriptable/">http://mozilla.org/scriptable/</a></i>. <b>The
+      Mozilla XPCOM Project</b>. Mozilla Foundation: 1998-2004
+  </li><li>
+  <a name="xul_ref"></a>
+      Website <i><a href="http://www.mozilla.org/projects/xul/">http://www.mozilla.org/projects/xul/</a></i>. <b>The
+      Mozilla XUL Project</b>. Mozilla Foundation: 1998-2004
+  </li><li>
+  <a name="cellml_ref"></a>
+  <i>Lloyd, CM; Halstead, MDB; Nielsen, PF</i>. CellML: its future,
+  present and past. <b>Prog Biophys Mol Biol.</b> 2004 Jun-Jul;85(2-3):433-50
+  </li><li>
+  <a name="dom_ref"></a>
+      <i>Hors, AL; Hégaret, PL; Wood, L; Nicol, G; Robie, J;
+      Champion, M; Byrne, S;</i> Document Object Model Level 3
+      core. <b>W3C Recommendation.</b> World Wide Web Consortium,
+      2000
+  </li><li>
+  <a name="mathml_ref"></a>
+    <i>Ausbrooks, R; Buswell, S; Carlisle, D; Dalmas, S; Devitt, S; Diaz,
+      A; Froumentin, M; Hunter, R; Ion, P; Kohlhase, M; Miner, R;
+      Poppelier, N; Smith, B; Soiffer, N; Sutor, R; Watt, S;</i>
+      Mathematical Markup Language (MathML) Version 2.0 (Second Edition).
+      <b>W3C Recommendation.</b> World Wide Web Consortium, 2003
+  </li><li>
+  <a name="gcc_ref"></a>
+      Website <i><a href="http://gcc.gnu.org/">http://gcc.gnu.org/</a></i>
+      <b>The GNU Compiler Collection</b>. The Free Software
+      Foundation: Boston, 2004
+  </li><li>
+  <a name="radau_f_ref"></a>
+      <i>Hairer, E; Wanner, G.</i>
+      <b>Numerical solution of a stiff (or differential algebraic)
+         system of first order ordinary differential equations</b>
+      FORTRAN code <i>
+        <a href="http://www.unige.ch/~hairer/prog/stiff/radau.f">
+          http://www.unige.ch/~hairer/prog/stiff/radau.f</a></i>
+  </li><li>
+  <a name="hairer_ref"></a>
+      <i>Hairer, E; Wanner, G.</i>
+      Solving Ordinary Differential Equations II. Stiff And
+         Differential-Algebraic Problems.
+      <b>Springer series in computational mathematics 14,
+         Second Edition</b> 1996.
+  </li><li>
+  <a name="rk_ref"></a>
+      <i>Runge, C.</i> <b>Math. Ann.</b> 46, 167, 1895.
+  </li><li>
+  <a name="radau_ref"></a>
+      <i>Weisstein, EW</i>
+      Website <i>
+        <a href="http://mathworld.wolfram.com/RadauQuadrature.html">
+          http://mathworld.wolfram.com/RadauQuadrature.html
+        </a></i>
+      <b>MathWorld</b>.
+  </li><li>
+  <a name="levenberg_ref"></a>
+    <i>Marquardt, D</i>.
+    An Algorithm for Least-Squares Estimation of Nonlinear Parameters.
+    <b>SIAM J. Appl. Math.</b> 11, 431-441, 1963.
+  </li><li>
+  <a name="levmar_ref"></a>
+    <i>Lourakis, M.</i>
+    <b>LEVMAR version 1.2</b>
+    C code<i>
+    <a href="http://www.ics.forth.gr/~lourakis/levmar/levmar-1.2.tgz">
+    http://www.ics.forth.gr/~lourakis/levmar/levmar-1.2.tgz</a></i>, 2004
+  </li><li>
+  <a name="inthp_ref"></a>
+      <i>Sikorski, K; Stenger, F; Schwing, J.</i>
+      Algorithm 614: A FORTRAN Subroutine for Numerical Integration in Hp
+      <b>ACM Trans. Math. Soft.</b> 10, 152-157,
+      1984
+  </li><li>
+  <a name="inthp_ref"></a>
+      <i>Sikorski, K; Stenger, F</i>.
+      Optimal quadrature algorithms in Hp spaces
+      <b>Num. Math.</b> 39, 405-410, 1982
+  </li><li>
+  <a name="cellml_repository"></a>
+      <i>Lloyd, CM</i>.
+      CellML Repository.
+      Website
+      <i><a href="http://models.cellml.org/">http://www.cellml.org/examples/repository/</a></i>.
+      Bioengineering Institute: Auckland
+  </li><li>
+  <a name="cellml_test_repository"></a>
+      <i>Miller, AK</i>.
+      CellML Tool Test Repository.
+      Website
+      <i><a href="http://models.cellml.org/">http://www.cellml.org/examples/repository/tooltest/</a></i>.
+      Bioengineering Institute: Auckland, 2004
+</li></ol>

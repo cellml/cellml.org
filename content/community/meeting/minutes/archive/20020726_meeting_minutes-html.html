@@ -1,0 +1,91 @@
+---
+title: "CellML.org - Meeting Minutes 26 July 2002"
+date: "2005-02-23T17:15:03+13:00"
+lastmod: "2005-04-07T18:08:22+12:00"
+url: "/community/meeting/minutes/archive/20020726_meeting_minutes.html"
+weight: 127
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/archive/20020726_meeting_minutes.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><center><a href="../../public/about/what_is_cellml.html"></a></center></td></tr><tr><td class="menuTitle">Developer&nbsp;Docs</td></tr></table><br><div id="rootMenu"><div class="mainMenu">Fundamentals<br>
+<div class="subMenu"><a class="subMenu" href="../fundamentals/scope.html">Scope</a><br>
+<a class="subMenu" href="../fundamentals/requirements.html">Requirements</a><br>
+</div><br>
+</div><div class="mainMenu">Documentation<br>
+<div class="subMenu"><a class="subMenu" href="../documentation/graphical_notation.html">Graphical&nbsp;Notation</a><br>
+<a class="subMenu" href="../documentation/component_reuse.html">L2&nbsp;XML&nbsp;Re-use</a><br>
+<a class="subMenu" href="../documentation/biological_mls.html">Biological&nbsp;MLs</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="../api/index.html">API&nbsp;Development</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_cellml_spec/index.html">Unstable&nbsp;CellML&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_metadata_spec/index.html">Unstable&nbsp;Metadata&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu">Meeting&nbsp;summaries<br>
+<div class="subMenu"><a class="subMenu" href="20030729_meeting_minutes.html">29&nbsp;July&nbsp;2003</a><br>
+<a class="subMenu" href="20030624_meeting_minutes.html">24&nbsp;June&nbsp;2003</a><br>
+<a class="subMenu" href="20030610_meeting_minutes.html">10&nbsp;June&nbsp;2003</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="20021220_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2002</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20011012_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2001</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20001128_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2000</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../../public/about/what_is_cellml.html">cellml.org&nbsp;(Public&nbsp;Site)</a><br>
+<br>
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">Meeting Minutes 26 July 2002</a></h1><h1>More 1.1 Import Problems / Solutions</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a class="printable" href="20020726_meeting_minutes.pdf">Get<br>the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table><div class="version"><p>Author:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Autumn A Cuellar (Bioengineering Institute, University of Auckland)<br>Contributors:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Bullivant (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Warren Hedley (Alliance for Cellular Signaling)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Catherine Lloyd (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Melanie Nelson (CellML alumna)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Poul Nielsen (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Nickerson (Bioengineering Institute, University of Auckland)<br></p></div><h2><a name="sec_contents">Contents</a></h2><ul><li>1&nbsp;&nbsp;<a href="#sec_introduction">Introduction</a></li><li>2&nbsp;&nbsp;<a href="#sec_current_problems">Current Modelling Problems with 1.1</a></li><li>3&nbsp;&nbsp;<a href="#sec_import_model">Import Element Name</a></li><li>4&nbsp;&nbsp;<a href="#sec_deep_references">Deep References</a></li><li>5&nbsp;&nbsp;<a href="#sec_model_att"><code class="xa">model</code> Attribute</a></li></ul>
+<h2><a name="sec_introduction">1&nbsp;&nbsp;Introduction</a></h2>
+
+<p class="text">
+These minutes explore current problems with the import feature as discovered upon investigation of Catherine Lloyd's <a href="../../examples/examples/CellML_1.1/index.html">examples</a> implementing the rules of import currently set forth in the developer's <a href="../unstable_cellml_spec/cellml_specification.html">CellML 1.1 Specification</a>.  We also carry on discussions introduced in <a href="20020719_meeting_minutes.html">last week's meeting minutes</a>.
+</p>
+
+
+<h2><a name="sec_current_problems">2&nbsp;&nbsp;Current Modelling Problems with 1.1</a></h2>
+
+<p class="text">
+Catherine had a go at coding up some of the models she's coded in CellML 1.0 with the new import features of CellML 1.1.  These would, of course, enable us to test our theories and maybe encounter problems we hadn't anticipated or hadn't worked out.  I've only just had a chance to look
+To illustrate the first of these, we'll have a look at the <a href="../../examples/examples/CellML_1.1/old_reuse_models_doc/zeng_model_1995_doc.html">Zeng <em>et al</em> re-use</a> of the Luo-Rudy II model.  <a href="#fig_zeng_reuse">Figure 1</a> shows the three model treatment of just one of the components, the <code class="xa">"</code><code class="xac">fast_sodium_current</code><code class="xa">"</code>.  The Luo-Rudy II model is a standard CellML 1.0 model; it can stand alone as a complete model.  The <code class="xa">"</code><code class="xac">fast_sodium_current</code><code class="xa">"</code> component receives variables <code class="xa">"</code><code class="xac">V</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">R</code><code class="xa">"</code>, <code class="xa">"</code><code class="xac">T</code><code class="xa">"</code>, and <code class="xa">"</code><code class="xac">F</code><code class="xa">"</code> from the <code class="xa">"</code><code class="xac">membrane</code><code class="xa">"</code> component and variables <code class="xa">"</code><code class="xac">Nao</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">Nai</code><code class="xa">"</code> from the <code class="xa">"</code><code class="xac">ionic_concentrations</code><code class="xa">"</code> component.  Using these passed in variables, the <code class="xa">"</code><code class="xac">fast_sodium_current</code><code class="xa">"</code> calculates <code class="xa">"</code><code class="xac">E_Na</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">i_Na</code><code class="xa">"</code>.  The variable <code class="xa">"</code><code class="xac">i_Na</code><code class="xa">"</code> is then passed back to the <code class="xa">"</code><code class="xac">membrane</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">ionic_concentrations</code><code class="xa">"</code> components to re-calculate the membrane potential (<code class="xa">"</code><code class="xac">V</code><code class="xa">"</code>) and the sodium ionic concentrations (<code class="xa">"</code><code class="xac">Nao</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">Nai</code><code class="xa">"</code>).
+</p>
+
+<hr><a name="fig_zeng_reuse"></a><div class="center"></div><p class="caption"><strong>Figure 1</strong> 
+Component diagram of the Zeng and Luo-Rudy II models.
+</p><hr>
+
+<p class="text">
+The Zeng model reuses the <code class="xa">"</code><code class="xac">fast_sodium_current</code><code class="xa">"</code> component.  Currently we simply import the calculated <code class="xa">"</code><code class="xac">i_Na</code><code class="xa">"</code> value through the <code class="xa">"</code><code class="xac">import</code><code class="xa">"</code> component to the Zeng <code class="xa">"</code><code class="xac">membrane</code><code class="xa">"</code> component.  This <code class="xa">"</code><code class="xac">i_Na</code><code class="xa">"</code> value is used to calculate a new membrane potential.  The problem is that the <code class="xa">"</code><code class="xac">i_Na</code><code class="xa">"</code> value obtained from the Luo-Rudy model is based on Luo-Rudy II membrane potentials and ionic concentrations which could be different from the Zeng membrane potential, especially if you run the model through several cycles of simulation.  I think we either need a way of re-connecting the necessary component or explicitly stating how we expect the component to behave when we import a value to another component.  For instance, does the entire Luo-Rudy II model run when you run the Zeng model?
+</p>
+
+<p class="text">
+To fix the above problem, we decided that a model should be split up into separate components with the foresight that another modeller may choose to use any one of the components in your model on its own.  For example, the Luo-Rudy II model mentioned above would not be one whole model standing alone, it'd be a supermodel that imports a model that contains the <code class="xa">"</code><code class="xac">fast_sodium_current</code><code class="xa">"</code> component and its children components only and another model that contains the <code class="xa">"</code><code class="xac">ionic_concentrations</code><code class="xa">"</code> component only, etc.  Then, since the LRII model would be made up of many separate sub-models, it'd be easy for a modeller coding up the Zeng model may pick and choose which component-models to re-use and code up new component-models that he/she needs.  
+</p>
+
+<p class="text">
+At this point there are two clarifications we need to make: 
+</p>
+
+<ul><li>We'll stress again - when a model is imported, the entire model is imported, creating a new instance of the model, and will be run in its entirety by the application.</li><li>Change to CellML notation (DTD) - a model may contain zero or more other <code class="xe">&lt;model&gt;</code> elements.  </li></ul>
+
+
+<h2><a name="sec_import_model">3&nbsp;&nbsp;Import Element Name</a></h2>
+
+<p class="text">
+We've again touched on the issue of the import element's name: <code class="xe">&lt;import_model&gt;</code> or just plain <code class="xe">&lt;import&gt;</code>? Do we expect a CellML model to be able to import anything besides another model?  We've discussed this, and, no, we don't intend to allow a model to import anything besides another model.  So whether we use <code class="xe">&lt;import_model&gt;</code> or <code class="xe">&lt;import&gt;</code> is simply a question of semantics.  We do not want to imply that we might soon add an element <code class="xe">&lt;import_x&gt;</code> to CellML, the x a variable standing for who knows what (java_applet, XSL_script, etc, etc.), however, we do want to make it clear to new users or human readers that it is another CellML model being imported.  I'm still a proponent of the <code class="xe">&lt;import_model&gt;</code> element.
+</p>
+
+
+<h2><a name="sec_deep_references">4&nbsp;&nbsp;Deep References</a></h2>
+<p class="text">
+Team CellML has also decided that <em>deep references</em>, as we've come to call them, or references to imported models of imported models, will not be allowed.  A model can only see the models it imports itself, I guess in much the same way that an encapsulating component cannot see the encapsulated components of its child.  I'm worried that this decision will come back and bite us, but it seems easy enough to get around it- you can just import the model that your imported model also imports.  Now that I think about it, we may need to put similar restrictions on importing models that we do on encapsulation so that we don't have cyclic imports (importing models that import the current model).  I'll have to think about that for a minute. 
+</p>
+
+
+<h2><a name="sec_model_att">5&nbsp;&nbsp;<code class="xa">model</code> Attribute</a></h2>
+
+<p class="text">
+As far as the whole <code class="xa">model</code> attribute is concerned, I'm still not happy with it. As Warren pointed out, "It is completely unintuitive what the semantics of the attribute are".  It is not common in XML for an attribute to qualify another attribute rather than the element it's placed on.  However, since we're not allowing deep references, I don't really have much of an excuse to not allow it.  I don't think the use of the <code class="xa">model</code> attribute is any more XML-happy than the dot notation.  But I cannot think of a third way to handle the references, so attribute it is, I guess.
+</p>
+ 
+</td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br>Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Mon Feb 02 15:25:02 NZDT 2004</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

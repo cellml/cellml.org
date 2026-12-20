@@ -1,0 +1,1587 @@
+---
+title: "CellML 2.0: Normative Specification"
+description: "Single page form of the normative CellML 2.0 specification."
+date: "2020-04-06T03:45:00+00:00"
+lastmod: "2020-04-17T22:58:21+00:00"
+url: "/cellml/2.0/"
+weight: 14
+ploneType: "Document"
+plonePath: "/cellml/2.0"
+math: true
+---
+<p> </p>
+<div class="cellml-spec">
+<div class="section" id="normative-cellml-2-0-specification"><span id="normative"></span>
+<h1>Normative CellML 2.0 Specification<a class="headerlink" href="#normative-cellml-2-0-specification" title="Permalink to this headline">¶</a></h1>
+<p>This is <strong>not</strong> the official version of the normative specification.</p>
+<p>This document is the normative version of the CellML Specification, defining the CellML syntax and the rules by which it should be used. It is intended primarily for the developers of software tools which directly consume CellML syntax.</p>
+<p>Users of CellML models may prefer the informative version of the CellML Specification, which is available at <a class="reference external" href="../../specifications/cellml_2.0/">https://cellml.org/specifications/cellml_2.0/</a>.</p>
+<p>The official version of the CellML Normative Specification is available at <a class="reference external" href="../../specifications/cellml_2.0/cellml_2_0_normative_specification.pdf">https://cellml.org/specifications/cellml_2.0/cellml_2_0_normative_specification.pdf</a>.</p>
+<p><strong>Authors:</strong></p>
+<p>Michael Clerx, Michael T. Cooling, Jonathan Cooper, Alan Garny, Keri Moyle, David P. Nickerson, Poul Nielsen, and Hugh Sorby.</p>
+<p><strong>Contributors:</strong></p>
+<p>Koray Atalag, David Brooks, Edmund J. Crampin, Jesús Carro Fernández, Peter J. Hunter, Gary R. Mirams, and Maxwell L. Neal.</p>
+<p>The authors also wish to acknowledge the significant contribution of the (discontinued) CellML 1.2 draft specification, much of the text of which was incorporated into this specification, although the semantics have changed considerably. The CellML 1.2 draft specification was itself the result of a collaborative effort by a number of researchers during 2008-2011:</p>
+<p>Andrew K. Miller (who wrote the text reused here), Randall Britten, Jonathan Cooper, Alan Garny, Peter J. Hunter, Justin Marsh, Poul Nielsen, David P. Nickerson, and Hugh Sorby.</p>
+<p><strong>Contact:</strong> <a class="reference external" href="mailto:editors%40cellml.org">editors<span>@</span>cellml<span>.</span>org</a></p>
+<div class="toctree-wrapper compound"><span id="document-reference/formal_sectionA"></span>
+<div class="section" id="definitions"><span id="sectiona-index-formal"></span>
+<h2><span class="section-number">1. </span>Definitions<a class="headerlink" href="#definitions" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound"><span id="document-reference/formal_only/specA1"></span>
+<div class="section" id="terminology"><span id="speca-terminology"></span>
+<h3><span class="section-number">1.1. </span>Terminology<a class="headerlink" href="#terminology" title="Permalink to this headline">¶</a></h3>
+<p>The keywords “MUST”, “MUST NOT”, “SHALL”, “SHALL NOT”, and “MAY” in this document are to be interpreted as described in <a class="reference external" href="https://www.ietf.org/rfc/rfc2119.txt">RFC 2119</a> [<a class="reference internal" href="../index.html#ref-rfc2119"><span class="std std-ref">1</span></a>].</p>
+<p>The key phrase “information item”, as well as any specific type of information item such as an “element information item”, are to be interpreted as described in <a class="reference external" href="https://www.w3.org/TR/2004/REC-xml-infoset-20040204/">XML Information Set</a> [<a class="reference internal" href="../index.html#ref-xml-infoset"><span class="std std-ref">2</span></a>].</p>
+<p id="speca-cellml-infoset"><strong>CellML infoset:</strong> An XML information set containing a hierarchy of information items conforming to the rules described in this document. In this specification, such infosets are assumed to be CellML 2.0 infosets.</p>
+<p id="speca-cellml-model"><strong>CellML model:</strong> A mathematical model represented by a hierarchy of one or more CellML infosets, according to the rules described in this document. In this specification, the topmost CellML infoset in a hierarchy is referred to as the top-level CellML infoset.</p>
+<p id="speca-namespace"><strong>Namespace:</strong> An XML namespace, as defined in <a class="reference external" href="https://www.w3.org/TR/xml-names11">Namespaces in XML 1.1</a> [<a class="reference internal" href="../index.html#ref-xml-namespace-1-1"><span class="std std-ref">3</span></a>].</p>
+<p id="speca-cellml-namespace"><strong>CellML namespace:</strong> The CellML 2.0 namespace.</p>
+<p id="speca-cellml2-namespace"><strong>CellML 2.0 namespace:</strong> The namespace <a class="reference external" href="../../2.0">http://www.cellml.org/cellml/2.0#</a>.</p>
+<p id="speca-mathml-namespace"><strong>MathML namespace:</strong> The namespace <a class="reference external" href="http://www.w3.org/1998/Math/MathML">http://www.w3.org/1998/Math/MathML</a>.</p>
+<p id="speca-cellml-information-item"><strong>CellML information item:</strong> Any information item in the <a class="reference internal" href="#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a>.</p>
+<p id="speca-basic-latin-alphabetical-character"><strong>Basic Latin alphabetical character:</strong> A <a class="reference external" href="https://www.unicode.org/versions/Unicode13.0.0">Unicode</a> [<a class="reference internal" href="../index.html#ref-unicode"><span class="std std-ref">4</span></a>] character in the range <a class="reference external" href="http://www.fileformat.info/info/unicode/char/0041/index.htm">U+0041</a> to <a class="reference external" href="http://www.fileformat.info/info/unicode/char/005A/index.htm">U+005A</a> or in the range <a class="reference external" href="http://www.fileformat.info/info/unicode/char/0061/index.htm">U+0061</a> to <a class="reference external" href="http://www.fileformat.info/info/unicode/char/007A/index.htm">U+007A</a>.</p>
+<p id="speca-digit"><strong>Digit:</strong> A Unicode character in the range <a class="reference external" href="http://www.fileformat.info/info/unicode/char/0030/index.htm">U+0030</a> to <a class="reference external" href="http://www.fileformat.info/info/unicode/char/0039/index.htm">U+0039</a>.</p>
+<p id="speca-basic-latin-alphanumerical-character"><strong>Basic Latin alphanumerical character:</strong> A Unicode character which is either a <a class="reference internal" href="#speca-basic-latin-alphabetical-character"><span class="std std-ref">Basic Latin alphabetical character</span></a> or a <a class="reference internal" href="#speca-digit"><span class="std std-ref">digit</span></a>.</p>
+<p id="speca-basic-latin-underscore"><strong>Basic Latin underscore:</strong> The Unicode character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/005F/index.htm">U+005F</a>.</p>
+<p id="speca-basic-latin-plus"><strong>Basic Latin plus:</strong> The Unicode character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/002B/index.htm">U+002B</a>.</p>
+<p id="speca-basic-latin-minus"><strong>Basic Latin minus:</strong> The Unicode character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/002D/index.htm">U+002D</a>.</p>
+<p id="speca-basic-latin-full-stop"><strong>Basic Latin full stop:</strong> The Unicode character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/002E/index.htm">U+002E</a>.</p>
+<p id="speca-whitespace-character"><strong>Whitespace character:</strong> Any one of the Unicode characters <a class="reference external" href="http://www.fileformat.info/info/unicode/char/0009/index.htm">U+0009</a>, <a class="reference external" href="http://www.fileformat.info/info/unicode/char/000A/index.htm">U+000A</a>, <a class="reference external" href="http://www.fileformat.info/info/unicode/char/000D/index.htm">U+000D</a>, or <a class="reference external" href="http://www.fileformat.info/info/unicode/char/0020/index.htm">U+0020</a>.</p>
+</div>
+<span id="document-reference/formal_only/specA2"></span>
+<div class="section" id="cellml-information-sets"><span id="speca-cellml-information-sets"></span>
+<h3><span class="section-number">1.2. </span>CellML information sets<a class="headerlink" href="#cellml-information-sets" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="cellml-and-xml">
+<h4><span class="section-number">1.2.1. </span>CellML and XML<a class="headerlink" href="#cellml-and-xml" title="Permalink to this headline">¶</a></h4>
+<ol class="arabic simple">
+<li>
+<p>Every <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a> SHALL be represented in an XML information set which conforms with the well-formedness requirements of <a class="reference external" href="https://www.w3.org/TR/xml11">XML 1.1</a> [<a class="reference internal" href="../index.html#ref-xml-1-1"><span class="std std-ref">5</span></a>].</p>
+</li>
+<li>
+<p>In this document, the remaining provisions relating to CellML infosets SHALL be interpreted as additional constraints on the XML information set represented by a CellML infoset.</p>
+</li>
+</ol></div>
+<div class="section" id="specific-information-items">
+<h4><span class="section-number">1.2.2. </span>Specific information items<a class="headerlink" href="#specific-information-items" title="Permalink to this headline">¶</a></h4>
+<ol class="arabic simple">
+<li>
+<p>For the purposes of this specification, a specific information item is one of the following (see <a class="reference external" href="https://www.w3.org/TR/2004/REC-xml-infoset-20040204/">https://www.w3.org/TR/2004/REC-xml-infoset-20040204/</a> for definitions):</p>
+<ol class="arabic simple">
+<li>
+<p>A document information item;</p>
+</li>
+<li>
+<p>An element information item;</p>
+</li>
+<li>
+<p>An attribute information item;</p>
+</li>
+<li>
+<p>A processing instruction information item;</p>
+</li>
+<li>
+<p>An unexpanded entity reference information item;</p>
+</li>
+<li>
+<p>A document type declaration information item;</p>
+</li>
+<li>
+<p>An unparsed entity information item; or</p>
+</li>
+<li>
+<p>A notational information item.</p>
+</li>
+</ol></li>
+<li>
+<p>Specific information items MUST NOT appear in a CellML infoset except where explicitly allowed by this specification, or where allowed by a normative specification referenced by this specification.</p>
+</li>
+<li>
+<p>The order in which specific information items appear, as children of an element information item defined in this specification, SHALL NOT affect the semantic interpretation of the <a class="reference internal" href="../index.html#speca-cellml-model"><span class="std std-ref">CellML model</span></a>.</p>
+</li>
+</ol></div>
+<div class="section" id="non-specific-information-items">
+<h4><span class="section-number">1.2.3. </span>Non-specific information items<a class="headerlink" href="#non-specific-information-items" title="Permalink to this headline">¶</a></h4>
+<ol class="arabic simple">
+<li>
+<p>For the purposes of this specification, a non-specific information item is one of the following (see <a class="reference external" href="https://www.w3.org/TR/2004/REC-xml-infoset-20040204/">https://www.w3.org/TR/2004/REC-xml-infoset-20040204/</a> for definitions):</p>
+<ol class="arabic simple">
+<li>
+<p>A comment information item;</p>
+</li>
+<li>
+<p>A namespace information item; or</p>
+</li>
+<li>
+<p>A character information item.</p>
+</li>
+</ol></li>
+<li>
+<p>An element information item in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> MUST NOT contain any character information items, except for <a class="reference internal" href="../index.html#speca-whitespace-character"><span class="std std-ref">whitespace characters</span></a>.</p>
+</li>
+</ol><ol class="arabic simple" id="speca-semantic-equivalence" start="3">
+<li>
+<p>Two <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infosets</span></a> SHALL be deemed semantically equivalent if one can be transformed into the other by making zero or more of the following changes:</p>
+<ol class="arabic simple">
+<li>
+<p>Adding, removing, and/or modifying comment information items.</p>
+</li>
+<li>
+<p>Changing (inserting, removing, and/or modifying) one or more namespace information items, and/or modifying the prefix of one or more information items, without changing the namespace that any information item is in.</p>
+</li>
+<li>
+<p>The following paragraph applies to character information items which are the direct child of an element information item in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a>, or in the <a class="reference internal" href="../index.html#speca-mathml-namespace"><span class="std std-ref">MathML namespace</span></a>: inserting or removing character information items that consist entirely of <a class="reference internal" href="../index.html#speca-whitespace-character"><span class="std std-ref">whitespace characters</span></a>, changing the number of whitespace characters in such an information item, or changing the number of whitespace characters at the beginning or end of any character information item.</p>
+</li>
+</ol></li>
+</ol></div>
+<div class="section" id="use-of-namespaces">
+<h4><span class="section-number">1.2.4. </span>Use of namespaces<a class="headerlink" href="#use-of-namespaces" title="Permalink to this headline">¶</a></h4>
+<ol class="arabic simple">
+<li>
+<p>Element information items in a <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a> MUST belong to one of the following namespaces, unless explicitly indicated otherwise:</p>
+<ol class="arabic simple">
+<li>
+<p>The <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a>; or</p>
+</li>
+<li>
+<p>The <a class="reference internal" href="../index.html#speca-mathml-namespace"><span class="std std-ref">MathML namespace</span></a>.</p>
+</li>
+</ol></li>
+<li>
+<p>Attribute information items in a CellML element MUST NOT be prefixed with a namespace, unless explicitly indicated otherwise.</p>
+</li>
+</ol></div>
+<div class="section" id="xml-id-attributes">
+<h4><span class="section-number">1.2.5. </span>XML ID Attributes<a class="headerlink" href="#xml-id-attributes" title="Permalink to this headline">¶</a></h4>
+<ol class="arabic simple">
+<li>
+<p>Any element information item in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> MAY contain an attribute with local name <code class="code docutils literal notranslate"><span class="pre">id.</span></code> This attribute SHALL be treated as having attribute type ID, as defined in <a class="reference external" href="https://www.w3.org/TR/xml11#sec-attribute-types">Section 3.3.1</a> of <a class="reference external" href="https://www.w3.org/TR/xml11">XML 1.1</a> [<a class="reference internal" href="../index.html#ref-xml-1-1"><span class="std std-ref">5</span></a>].</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specA3"></span>
+<div class="section" id="data-representation-formats-in-cellml"><span id="speca-data-representation-formats"></span>
+<h3><span class="section-number">1.3. </span>Data representation formats in CellML<a class="headerlink" href="#data-representation-formats-in-cellml" title="Permalink to this headline">¶</a></h3>
+<p>The following data representation formats are defined for use in this specification:</p>
+<ol class="arabic" id="speca-cellml-identifier">
+<li>
+<p>A CellML identifier:</p>
+<div class="issue-data-repr-identifier-unicode docutils container"><ol class="arabic simple">
+<li>
+<p>SHALL consist of a single <a class="reference internal" href="../index.html#speca-basic-latin-alphabetical-character"><span class="std std-ref">Basic Latin alphabetical character</span></a>, which MAY be followed by any combination of <a class="reference internal" href="../index.html#speca-basic-latin-alphanumerical-character"><span class="std std-ref">Basic Latin alphanumerical characters</span></a> and/or <a class="reference internal" href="../index.html#speca-basic-latin-underscore"><span class="std std-ref">Basic Latin underscores</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-identifier-identical docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>SHALL, when comparing two identifiers, be considered identical to another identifier if and only if both identifiers are identical sequences of characters.</p>
+</li>
+</ol></div>
+</li>
+</ol><ol class="arabic" id="speca-integer" start="2">
+<li>
+<p>An integer string:</p>
+<div class="issue-data-repr-int-base10 docutils container"><ol class="arabic simple">
+<li>
+<p>SHALL be a base 10 representation of an integer.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-int-sign docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>MAY begin with a single Basic Latin plus character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/002B/index.htm">U+002B</a> or a single Basic Latin hyphen-minus character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/002D/index.htm">U+002D</a> as the sign indicator.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-int-euro-num docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>SHALL, other than the sign indicator, consist of one or more <a class="reference internal" href="../index.html#speca-digit"><span class="std std-ref">digits</span></a>.</p>
+</li>
+</ol></div>
+</li>
+</ol><ol class="arabic" id="speca-basic-real-number" start="3">
+<li>
+<p>A basic real number string:</p>
+<div class="issue-data-repr-basic-real-base10 docutils container"><ol class="arabic simple">
+<li>
+<p>SHALL be a base 10 representation of a real number.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-basic-real-sign docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>MAY begin with a single Basic Latin plus character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/002B/index.htm">U+002B</a> or a single Basic Latin hyphen-minus character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/002D/index.htm">U+002D</a> as the sign indicator.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-basic-real-decimal docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>MAY contain a single decimal point separator, which SHALL be the Basic Latin full stop character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/002E/index.htm">U+002E</a>.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-basic-real-euro-num docutils container"><ol class="arabic simple" start="4">
+<li>
+<p>SHALL, other than the sign indicator and the decimal point separator, consist of one or more <a class="reference internal" href="../index.html#speca-digit"><span class="std std-ref">digits</span></a>.</p>
+</li>
+</ol></div>
+</li>
+</ol><ol class="arabic" id="speca-real-number" start="4">
+<li>
+<p>A real number string:</p>
+<div class="issue-data-repr-real-base10 docutils container"><ol class="arabic simple">
+<li>
+<p>SHALL be a base 10 representation of a real number <span class="math notranslate nohighlight">\(r=s \times 10^e\)</span> where <span class="math notranslate nohighlight">\(s\)</span> is the significand, a real number, and <span class="math notranslate nohighlight">\(e\)</span> is the exponent, an integer.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-real-repr docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>The representation of the number SHALL be the representation of the significand, optionally followed by a representation of the exponent.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-real-significand docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>The significand SHALL be represented as a <a class="reference internal" href="#speca-basic-real-number"><span class="std std-ref">basic real number string</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-real-exponent docutils container"><ol class="arabic simple" start="4">
+<li>
+<p>An exponent SHALL be represented by an exponent separator character, followed by the <a class="reference internal" href="#speca-integer"><span class="std std-ref">integer string representation</span></a> of the value of the exponent. The exponent separator character SHALL be either the Basic Latin “E” character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/0045/index.htm">U+0045</a> or the Basic Latin “e” character <a class="reference external" href="http://www.fileformat.info/info/unicode/char/0065/index.htm">U+0065</a>.</p>
+</li>
+</ol></div>
+<div class="issue-data-repr-real-no-exponent docutils container"><ol class="arabic simple" start="5">
+<li>
+<p>If the exponent representation is omitted, the exponent shall be zero.</p>
+</li>
+</ol></div>
+</li>
+</ol></div>
+</div>
+</div>
+<span id="document-reference/formal_sectionB"></span>
+<div class="section" id="element-information-items"><span id="sectionb-index-formal"></span>
+<h2><span class="section-number">2. </span>Element information items<a class="headerlink" href="#element-information-items" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound"><span id="document-reference/formal_only/specB01"></span>
+<div class="section" id="the-model-element"><span id="model"></span>
+<h3><span class="section-number">2.1. </span>The <code class="docutils literal notranslate"><span class="pre">model</span></code> element<a class="headerlink" href="#the-model-element" title="Permalink to this headline">¶</a></h3>
+<div class="issue-model-element docutils container">
+<p>The top-level element information item in a <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a> MUST be an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">model</span></code>. In this specification, the top-level element is referred to as the <code class="code docutils literal notranslate"><span class="pre">model</span></code> element.</p>
+</div>
+<div class="issue-model-name docutils container"><ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">model</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-model-child docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">model</span></code> element MAY contain one or more additional specific element children, each of which MUST be of one of the following types:</p>
+<ol class="arabic simple">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">component</span></code> element;</p>
+</li>
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element;</p>
+</li>
+<li>
+<p>An <code class="code docutils literal notranslate"><span class="pre">encapsulation</span></code> element;</p>
+</li>
+<li>
+<p>An <code class="code docutils literal notranslate"><span class="pre">import</span></code> element; or</p>
+</li>
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">units</span></code> element.</p>
+</li>
+</ol></li>
+</ol></div>
+<div class="issue-model-more-than-one-encapsulation docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">model</span></code> element MUST NOT contain more than one <code class="code docutils literal notranslate"><span class="pre">encapsulation</span></code> elements.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB02"></span>
+<div class="section" id="the-import-element"><span id="import"></span>
+<h3><span class="section-number">2.2. </span>The <code class="docutils literal notranslate"><span class="pre">import</span></code> element<a class="headerlink" href="#the-import-element" title="Permalink to this headline">¶</a></h3>
+<p>An <code class="code docutils literal notranslate"><span class="pre">import</span></code> element information item (referred to in this specification as an <code class="code docutils literal notranslate"><span class="pre">import</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">import</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">model</span></code> element.</p>
+<div class="issue-import-href docutils container"><ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">import</span></code> element MUST contain an attribute in the namespace <code class="code docutils literal notranslate"><span class="pre">http://www.w3.org/1999/xlink</span></code>, with a local name equal to <code class="code docutils literal notranslate"><span class="pre">href</span></code>.</p>
+<p>The value of this attribute SHALL be a valid locator <code class="code docutils literal notranslate"><span class="pre">href</span></code>, as defined in <a class="reference external" href="https://www.w3.org/TR/xlink11#link-locators">Section 5.4</a> of the <a class="reference external" href="https://www.w3.org/TR/xlink11">XLink specification</a> [<a class="reference internal" href="../index.html#ref-xlink"><span class="std std-ref">6</span></a>].</p>
+<p>The <code class="code docutils literal notranslate"><span class="pre">href</span></code> attribute SHALL be treated according to the <a class="reference external" href="https://www.w3.org/TR/xlink11">XLink specification</a> [<a class="reference internal" href="../index.html#ref-xlink"><span class="std std-ref">6</span></a>], by applying the rules for simple-type elements.</p>
+<p>When describing an <code class="code docutils literal notranslate"><span class="pre">import</span></code> element or one of its children, the phrase “imported CellML infoset” SHALL refer to the <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a> obtained by parsing the document referenced by the <code class="code docutils literal notranslate"><span class="pre">href</span></code> attribute.</p>
+</li>
+</ol></div>
+<div class="issue-import-child docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">import</span></code> element MAY contain one or more specific element children, each of which MUST be of one of the following types:</p>
+<ol class="arabic simple">
+<li>
+<p>An <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element; or</p>
+</li>
+<li>
+<p>An <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element.</p>
+</li>
+</ol></li>
+</ol></div>
+<div class="issue-import-circular docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>Any <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a> imported, directly or indirectly, by the imported CellML infoset MUST NOT be semantically equivalent to the importing CellML infoset (see <a class="reference internal" href="../index.html#speca-semantic-equivalence"><span class="std std-ref">1.2.3.3</span></a> regarding semantic equivalence).</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB03"></span>
+<div class="section" id="the-import-units-element"><span id="import-units"></span>
+<h3><span class="section-number">2.3. </span>The <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element<a class="headerlink" href="#the-import-units-element" title="Permalink to this headline">¶</a></h3>
+<p>An <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element information item (referred to in this specification as an <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">units</span></code>, which appears as a child of an <code class="code docutils literal notranslate"><span class="pre">import</span></code> element.</p>
+<div class="issue-import-units-name docutils container"><ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST NOT be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute of any other <code class="code docutils literal notranslate"><span class="pre">units</span></code> or <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element in the <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-import-units-ref docutils container"><ol class="arabic" start="2">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">units_ref</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">units_ref</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">units_ref</span></code> attribute MUST be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute on a <code class="code docutils literal notranslate"><span class="pre">units</span></code> or <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element in the imported <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a>.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB04"></span>
+<div class="section" id="the-import-component-element"><span id="import-component"></span>
+<h3><span class="section-number">2.4. </span>The <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element<a class="headerlink" href="#the-import-component-element" title="Permalink to this headline">¶</a></h3>
+<p>An <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element information item (referred to in this specification as an <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">component</span></code>, which appears as a child of an <code class="code docutils literal notranslate"><span class="pre">import</span></code> element.</p>
+<div class="issue-import-component-name docutils container"><ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST NOT be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute of any other <code class="code docutils literal notranslate"><span class="pre">component</span></code> or <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element in the <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-import-component-ref docutils container"><ol class="arabic" start="2">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> attribute MUST be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute on a <code class="code docutils literal notranslate"><span class="pre">component</span></code> or <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element in the imported <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a>.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB05"></span>
+<div class="section" id="the-units-element"><span id="units"></span>
+<h3><span class="section-number">2.5. </span>The <code class="docutils literal notranslate"><span class="pre">units</span></code> element<a class="headerlink" href="#the-units-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">units</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">units</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">units</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">model</span></code> element.</p>
+<div class="issue-units-name docutils container" id="issue-units-name"><ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">units</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST NOT be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute of any other <code class="code docutils literal notranslate"><span class="pre">units</span></code> element or <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element in the <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-units-standard docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST NOT be identical to the name of any of the units listed in <a class="reference internal" href="../index.html#table-built-in-units"><span class="std std-numref">Table 3.1: Built-in units</span></a> (see <a class="reference internal" href="../index.html#specc-units-reference"><span class="std std-numref">3.2 Units references</span></a>).</p>
+</li>
+</ol></div>
+<div class="issue-units-child docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">units</span></code> element MAY contain one or more <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element children.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB06"></span>
+<div class="section" id="the-unit-element"><span id="unit"></span>
+<h3><span class="section-number">2.6. </span>The <code class="docutils literal notranslate"><span class="pre">unit</span></code> element<a class="headerlink" href="#the-unit-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">unit</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">units</span></code> element.</p>
+<div class="issue-unit-units-ref docutils container"><ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute MUST be a valid units reference, as defined in <a class="reference internal" href="../index.html#specc-units-reference"><span class="std std-numref">3.2 Units references</span></a>.</p>
+<div class="issue-unit-digraph docutils container"><ol class="arabic">
+<li>
+<p>For the purpose of the constraint in the next paragraph, the <code class="code docutils literal notranslate"><span class="pre">units</span></code> element inclusion digraph SHALL be defined as a conceptual digraph which SHALL contain one node for every <code class="code docutils literal notranslate"><span class="pre">units</span></code> element in the <a class="reference internal" href="../index.html#speca-cellml-model"><span class="std std-ref">CellML model</span></a>.</p>
+<p>The <code class="code docutils literal notranslate"><span class="pre">units</span></code> element inclusion digraph SHALL contain an arc from <code class="code docutils literal notranslate"><span class="pre">units</span></code> element <em>A</em> to <code class="code docutils literal notranslate"><span class="pre">units</span></code> element <em>B</em> if and only if <code class="code docutils literal notranslate"><span class="pre">units</span></code> element <em>A</em> contains a <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element with a <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute value that is identical to the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute value of <code class="code docutils literal notranslate"><span class="pre">units</span></code> element <em>B</em>.</p>
+</li>
+</ol></div>
+<div class="issue-unit-circular-ref docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>The element inclusion digraph MUST NOT contain any cycles.</p>
+</li>
+</ol></div>
+</li>
+</ol></div>
+<div class="issue-unit-optional-attribute docutils container"><ol class="arabic" start="2">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element MAY contain any of the following attributes:</p>
+<div class="issue-unit-prefix docutils container"><ol class="arabic simple">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">prefix</span></code> attribute. If present, the value of the attribute MUST meet the constraints specified in <a class="reference internal" href="../index.html#specc-interpretation-of-units"><span class="std std-numref">3.3 Interpretation of units elements</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-unit-multiplier docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">multiplier</span></code> attribute. If present, the value of the attribute MUST be a <a class="reference internal" href="../index.html#speca-real-number"><span class="std std-ref">real number string</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-unit-exponent docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">exponent</span></code> attribute. If present, the value of the attribute MUST be a <a class="reference internal" href="../index.html#speca-real-number"><span class="std std-ref">real number string</span></a>.</p>
+</li>
+</ol></div>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB07"></span>
+<div class="section" id="the-component-element"><span id="component"></span>
+<h3><span class="section-number">2.7. </span>The <code class="docutils literal notranslate"><span class="pre">component</span></code> element<a class="headerlink" href="#the-component-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">component</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">component</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">component</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">model</span></code> element.</p>
+<div class="issue-component-name docutils container" id="issue-component-name"><ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">component</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST NOT be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute on any other <code class="code docutils literal notranslate"><span class="pre">component</span></code> element or <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element in the <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-component-child docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">component</span></code> element MAY contain one or more specific element children, each of which MUST be of one of the following types:</p>
+<ol class="arabic simple">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">math</span></code> element;</p>
+</li>
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element; or</p>
+</li>
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element.</p>
+</li>
+</ol></li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB08"></span>
+<div class="section" id="the-variable-element"><span id="variable"></span>
+<h3><span class="section-number">2.8. </span>The <code class="docutils literal notranslate"><span class="pre">variable</span></code> element<a class="headerlink" href="#the-variable-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">variable</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">component</span></code> element.</p>
+<ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element MUST have exactly one of each of the following attributes:</p>
+<div class="issue-variable-name docutils container"><ol class="arabic">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute. The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute MUST NOT be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute on any sibling <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element.</p>
+</li>
+</ol></div>
+<div class="issue-variable-units docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute. The value of the <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute MUST be a valid units reference, as defined in <a class="reference internal" href="../index.html#specc-units-reference"><span class="std std-numref">3.2 Units references</span></a>.</p>
+</li>
+</ol></div>
+</li>
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element MAY contain one or more of the following attributes:</p>
+<div class="issue-variable-interface docutils container"><ol class="arabic simple">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">interface</span></code> attribute. If the attribute is present, it MUST have value of <code class="code docutils literal notranslate"><span class="pre">public</span></code>, <code class="code docutils literal notranslate"><span class="pre">private</span></code>, <code class="code docutils literal notranslate"><span class="pre">public_and_private</span></code>, or <code class="code docutils literal notranslate"><span class="pre">none</span></code>.</p>
+</li>
+</ol></div>
+<div class="issue-variable-initial-value docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">initial_value</span></code> attribute. If the attribute is present, it MUST meet the requirements described by <a class="reference internal" href="../index.html#specc-interpretation-of-initial-values"><span class="std std-numref">3.6 Interpretation of initial_value attributes</span></a>.</p>
+</li>
+</ol></div>
+</li>
+</ol></div>
+<span id="document-reference/formal_only/specB09"></span>
+<div class="section" id="the-reset-element"><span id="reset"></span>
+<h3><span class="section-number">2.9. </span>The <code class="docutils literal notranslate"><span class="pre">reset</span></code> element<a class="headerlink" href="#the-reset-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">reset</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">component</span></code> element.</p>
+<ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element MUST have exactly one of each of the following attributes:</p>
+<div class="issue-reset-variable-reference docutils container"><ol class="arabic simple">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">variable</span></code> attribute. The value of the <code class="code docutils literal notranslate"><span class="pre">variable</span></code> attribute MUST be a valid variable reference, as defined in <a class="reference internal" href="../index.html#specc-variable-reference"><span class="std std-numref">3.5 Variable references</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-reset-test-variable-reference docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">test_variable</span></code> attribute. The value of the <code class="code docutils literal notranslate"><span class="pre">test_variable</span></code> attribute MUST be a valid variable reference, as defined in <a class="reference internal" href="../index.html#specc-variable-reference"><span class="std std-numref">3.5 Variable references</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-reset-order docutils container"><ol class="arabic" start="3">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">order</span></code> attribute. The value of the <code class="code docutils literal notranslate"><span class="pre">order</span></code> attribute MUST be an <a class="reference internal" href="../index.html#speca-integer"><span class="std std-ref">integer string</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">order</span></code> attribute MUST be unique for all <code class="code docutils literal notranslate"><span class="pre">reset</span></code> elements with <code class="code docutils literal notranslate"><span class="pre">variable</span></code> attributes that reference variables in the same equivalent variable set (see <a class="reference internal" href="../index.html#specc-interpretation-of-map-variables"><span class="std std-numref">3.10 Interpretation of map_variables elements</span></a>).</p>
+</li>
+</ol></div>
+</li>
+</ol>
+<div class="issue-reset-child docutils container"><ol class="arabic" start="2">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element MUST contain exactly two element children, which MUST be one of each of the following types:</p>
+<div class="issue-reset-reset-value docutils container"><ol class="arabic simple">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">reset_value</span></code> element; and</p>
+</li>
+</ol></div>
+<div class="issue-reset-test-value docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">test_value</span></code> element.</p>
+</li>
+</ol></div>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB10"></span>
+<div class="section" id="the-test-value-element"><span id="test-value"></span>
+<h3><span class="section-number">2.10. </span>The <code class="docutils literal notranslate"><span class="pre">test_value</span></code> element<a class="headerlink" href="#the-test-value-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">test_value</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">test_value</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">test_value</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element.</p>
+<div class="issue-test-value docutils container"><ol class="arabic simple">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">test_value</span></code> element MUST contain exactly one <code class="code docutils literal notranslate"><span class="pre">math</span></code> element child.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB11"></span>
+<div class="section" id="the-reset-value-element"><span id="reset-value"></span>
+<h3><span class="section-number">2.11. </span>The <code class="docutils literal notranslate"><span class="pre">reset_value</span></code> element<a class="headerlink" href="#the-reset-value-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">reset_value</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">reset_value</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">reset_value</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element.</p>
+<div class="issue-reset-value docutils container"><ol class="arabic simple">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">reset_value</span></code> element MUST contain exactly one <code class="code docutils literal notranslate"><span class="pre">math</span></code> element child.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB12"></span>
+<div class="section" id="the-math-element"><span id="math"></span>
+<h3><span class="section-number">2.12. </span>The <code class="docutils literal notranslate"><span class="pre">math</span></code> element<a class="headerlink" href="#the-math-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">math</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">math</span></code> element) is an element in the MathML namespace, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">component</span></code> element, a <code class="code docutils literal notranslate"><span class="pre">test_value</span></code> element, or a <code class="code docutils literal notranslate"><span class="pre">reset_value</span></code> element.</p>
+<div class="issue-math-mathml docutils container"><ol class="arabic simple">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">math</span></code> element MUST be the top-level element of a Content MathML tree, as described in <a class="reference external" href="https://www.w3.org/TR/MathML2">MathML 2.0</a> [<a class="reference internal" href="../index.html#ref-mathml2"><span class="std std-ref">7</span></a>].</p>
+</li>
+</ol></div>
+<div class="issue-math-child docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>Each element child of a <code class="code docutils literal notranslate"><span class="pre">math</span></code> element MUST have an element-type name that is listed in <a class="reference internal" href="#table-supported-mathml-elements"><span class="std std-numref">Table 2.1: Supported MathML elements</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-math-ci-variable-reference docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>The contents of a MathML <code class="code docutils literal notranslate"><span class="pre">ci</span></code> element MUST be a valid variable reference, as defined in <a class="reference internal" href="../index.html#specc-variable-reference"><span class="std std-numref">3.5 Variable references</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-math-cn-units-attribute docutils container"><ol class="arabic" start="4">
+<li>
+<p>A MathML <code class="code docutils literal notranslate"><span class="pre">cn</span></code> element MUST have an attribute in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a>, with a local name equal to <code class="code docutils literal notranslate"><span class="pre">units</span></code>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute MUST be a valid units reference, as defined in <a class="reference internal" href="../index.html#specc-units-reference"><span class="std std-numref">3.2 Units references</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-math-cn-type docutils container"><ol class="arabic simple" start="5">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">cn</span></code> element MUST be base 10, and MUST be of the following <a class="reference external" href="https://www.w3.org/TR/MathML2/chapter4.html#contm.typeattrib">types</a>: real or e-notation.</p>
+</li>
+</ol></div>
+<span id="table-supported-mathml-elements"></span>
+<table class="colwidths-auto docutils align-default" id="id1"><caption><span class="caption-number">Table 2.1 </span><span class="caption-text">Supported MathML elements</span><a class="headerlink" href="#id1" title="Permalink to this table">¶</a></caption>
+<tbody>
+<tr class="row-odd">
+<td>
+<p><strong>Element Category</strong></p>
+</td>
+<td>
+<p><strong>Element List</strong></p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p>Simple Operands</p>
+</td>
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">ci</span></code>, <code class="code docutils literal notranslate"><span class="pre">cn</span></code>, <code class="code docutils literal notranslate"><span class="pre">sep</span></code></p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p>Basic Structural</p>
+</td>
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">apply</span></code>, <code class="code docutils literal notranslate"><span class="pre">piecewise</span></code>, <code class="code docutils literal notranslate"><span class="pre">piece</span></code>, <code class="code docutils literal notranslate"><span class="pre">otherwise</span></code></p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p>Relational and Logical Operators</p>
+</td>
+<td>
+<div class="line-block">
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">eq</span></code>, <code class="code docutils literal notranslate"><span class="pre">neq</span></code>, <code class="code docutils literal notranslate"><span class="pre">gt</span></code>, <code class="code docutils literal notranslate"><span class="pre">lt</span></code>, <code class="code docutils literal notranslate"><span class="pre">geq</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">leq</span></code>, <code class="code docutils literal notranslate"><span class="pre">and</span></code>, <code class="code docutils literal notranslate"><span class="pre">or</span></code>, <code class="code docutils literal notranslate"><span class="pre">xor</span></code>, <code class="code docutils literal notranslate"><span class="pre">not</span></code></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p>Arithmetic Operators</p>
+</td>
+<td>
+<div class="line-block">
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">plus</span></code>, <code class="code docutils literal notranslate"><span class="pre">minus</span></code>, <code class="code docutils literal notranslate"><span class="pre">times</span></code>, <code class="code docutils literal notranslate"><span class="pre">divide</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">power</span></code>, <code class="code docutils literal notranslate"><span class="pre">root</span></code>, <code class="code docutils literal notranslate"><span class="pre">abs</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">exp</span></code>, <code class="code docutils literal notranslate"><span class="pre">ln</span></code>, <code class="code docutils literal notranslate"><span class="pre">log</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">floor</span></code>, <code class="code docutils literal notranslate"><span class="pre">ceiling</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">min</span></code>, <code class="code docutils literal notranslate"><span class="pre">max</span></code>, <code class="code docutils literal notranslate"><span class="pre">rem</span></code></div>
+</div>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p>Calculus Elements</p>
+</td>
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">diff</span></code></p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p>Qualifier Elements</p>
+</td>
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">bvar</span></code>, <code class="code docutils literal notranslate"><span class="pre">logbase</span></code>, <code class="code docutils literal notranslate"><span class="pre">degree</span></code> *</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p>Trigonometric Operators</p>
+</td>
+<td>
+<div class="line-block">
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">sin</span></code>, <code class="code docutils literal notranslate"><span class="pre">cos</span></code>, <code class="code docutils literal notranslate"><span class="pre">tan</span></code>, <code class="code docutils literal notranslate"><span class="pre">sec</span></code>, <code class="code docutils literal notranslate"><span class="pre">csc</span></code>, <code class="code docutils literal notranslate"><span class="pre">cot</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">sinh</span></code>, <code class="code docutils literal notranslate"><span class="pre">cosh</span></code>, <code class="code docutils literal notranslate"><span class="pre">tanh</span></code>, <code class="code docutils literal notranslate"><span class="pre">sech</span></code>, <code class="code docutils literal notranslate"><span class="pre">csch</span></code>, <code class="code docutils literal notranslate"><span class="pre">coth</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">arcsin</span></code>, <code class="code docutils literal notranslate"><span class="pre">arccos</span></code>, <code class="code docutils literal notranslate"><span class="pre">arctan</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">arcsec</span></code>, <code class="code docutils literal notranslate"><span class="pre">arccsc</span></code>, <code class="code docutils literal notranslate"><span class="pre">arccot</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">arcsinh</span></code>, <code class="code docutils literal notranslate"><span class="pre">arccosh</span></code>, <code class="code docutils literal notranslate"><span class="pre">arctanh</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">arcsech</span></code>, <code class="code docutils literal notranslate"><span class="pre">arccsch</span></code>, <code class="code docutils literal notranslate"><span class="pre">arccoth</span></code></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p>Mathematical and Logical Constants</p>
+</td>
+<td>
+<div class="line-block">
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">pi</span></code>, <code class="code docutils literal notranslate"><span class="pre">exponentiale</span></code>, <code class="code docutils literal notranslate"><span class="pre">notanumber</span></code>,</div>
+<div class="line"><code class="code docutils literal notranslate"><span class="pre">infinity</span></code>, <code class="code docutils literal notranslate"><span class="pre">true</span></code>, <code class="code docutils literal notranslate"><span class="pre">false</span></code></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>* <code class="code docutils literal notranslate"><span class="pre">degree</span></code> MUST be a child of <code class="code docutils literal notranslate"><span class="pre">root</span></code> or <code class="code docutils literal notranslate"><span class="pre">diff</span></code></p>
+</div>
+<span id="document-reference/formal_only/specB13"></span>
+<div class="section" id="the-encapsulation-element"><span id="encapsulation"></span>
+<h3><span class="section-number">2.13. </span>The <code class="docutils literal notranslate"><span class="pre">encapsulation</span></code> element<a class="headerlink" href="#the-encapsulation-element" title="Permalink to this headline">¶</a></h3>
+<p>An <code class="code docutils literal notranslate"><span class="pre">encapsulation</span></code> element information item (referred to in this specification as an <code class="code docutils literal notranslate"><span class="pre">encapsulation</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">encapsulation</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">model</span></code> element.</p>
+<div class="issue-encapsulation-component-ref docutils container"><ol class="arabic simple">
+<li>
+<p>An <code class="code docutils literal notranslate"><span class="pre">encapsulation</span></code> element MAY contain one or more <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element children.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB14"></span>
+<div class="section" id="the-component-ref-element"><span id="component-ref"></span>
+<h3><span class="section-number">2.14. </span>The <code class="docutils literal notranslate"><span class="pre">component_ref</span></code> element<a class="headerlink" href="#the-component-ref-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code>, which appears as a child of an <code class="code docutils literal notranslate"><span class="pre">encapsulation</span></code> element.</p>
+<div class="issue-component-ref-component-attribute docutils container"><ol class="arabic">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">component</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">component</span></code> attribute MUST be a valid component reference, as defined in <a class="reference internal" href="../index.html#specc-component-reference"><span class="std std-numref">3.4 Component references</span></a>.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">component</span></code> attribute MUST NOT be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">component</span></code> attribute on any other <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element in the <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-component-ref-child docutils container"><ol class="arabic simple" start="2">
+<li>
+<p>Every <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element MAY in turn contain one or more <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element children.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB15"></span>
+<div class="section" id="the-connection-element"><span id="connection"></span>
+<h3><span class="section-number">2.15. </span>The <code class="docutils literal notranslate"><span class="pre">connection</span></code> element<a class="headerlink" href="#the-connection-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">connection</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">model</span></code> element.</p>
+<div class="issue-connection-component1 docutils container"><ol class="arabic">
+<li>
+<p>Each <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">component_1</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">component_1</span></code> attribute MUST be a valid component reference, as defined in <a class="reference internal" href="../index.html#specc-component-reference"><span class="std std-numref">3.4 Component references</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-connection-component2 docutils container"><ol class="arabic" start="2">
+<li>
+<p>Each <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">component_2</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">component_2</span></code> attribute MUST be a valid component reference, as defined in <a class="reference internal" href="../index.html#specc-component-reference"><span class="std std-numref">3.4 Component references</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-todo docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">component_1</span></code> attribute MUST NOT be identical to the value of the <code class="code docutils literal notranslate"><span class="pre">component_2</span></code> attribute.</p>
+</li>
+</ol></div>
+<div class="issue-connection-unique-transitive docutils container"><ol class="arabic simple" start="4">
+<li>
+<p>A <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a> MUST NOT contain more than one <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element with a given pair of components referenced by the <code class="code docutils literal notranslate"><span class="pre">component_1</span></code> and <code class="code docutils literal notranslate"><span class="pre">component_2</span></code> attribute values, in any order.</p>
+</li>
+</ol></div>
+<div class="issue-connection-map-variables docutils container"><ol class="arabic simple" start="5">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element MAY contain one or more <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element children.</p>
+</li>
+</ol></div>
+</div>
+<span id="document-reference/formal_only/specB16"></span>
+<div class="section" id="the-map-variables-element"><span id="map-variables"></span>
+<h3><span class="section-number">2.16. </span>The <code class="docutils literal notranslate"><span class="pre">map_variables</span></code> element<a class="headerlink" href="#the-map-variables-element" title="Permalink to this headline">¶</a></h3>
+<p>A <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element information item (referred to in this specification as a <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element) is an element in the <a class="reference internal" href="../index.html#speca-cellml-namespace"><span class="std std-ref">CellML namespace</span></a> with a local name equal to <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code>, which appears as a child of a <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element.</p>
+<div class="issue-map-variables-variable1 docutils container"><ol class="arabic">
+<li>
+<p>Each <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">variable_1</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">variable_1</span></code> attribute MUST be a valid variable reference, as defined in <a class="reference internal" href="../index.html#specc-variable-reference"><span class="std std-numref">3.5 Variable references</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-map-variables-variable2 docutils container"><ol class="arabic" start="2">
+<li>
+<p>Each <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element MUST contain a <code class="code docutils literal notranslate"><span class="pre">variable_2</span></code> attribute.</p>
+<p>The value of the <code class="code docutils literal notranslate"><span class="pre">variable_2</span></code> attribute MUST be a valid variable reference, as defined in <a class="reference internal" href="../index.html#specc-variable-reference"><span class="std std-numref">3.5 Variable references</span></a>.</p>
+</li>
+</ol></div>
+<div class="issue-map-variables-unique docutils container"><ol class="arabic simple" start="3">
+<li>
+<p>A <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element MUST NOT contain more than one <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element with a given <code class="code docutils literal notranslate"><span class="pre">variable_1</span></code> attribute value and <code class="code docutils literal notranslate"><span class="pre">variable_2</span></code> attribute value pair.</p>
+</li>
+</ol></div>
+</div>
+</div>
+</div>
+<span id="document-reference/formal_sectionC"></span>
+<div class="section" id="interpretation"><span id="sectionc-index-formal"></span>
+<h2><span class="section-number">3. </span>Interpretation<a class="headerlink" href="#interpretation" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound"><span id="document-reference/formal_only/specC01_interpretation_of_imports"></span>
+<div class="section" id="interpretation-of-import-elements"><span id="specc-interpretation-of-imports"></span>
+<h3><span class="section-number">3.1. </span>Interpretation of <code class="docutils literal notranslate"><span class="pre">import</span></code> elements<a class="headerlink" href="#interpretation-of-import-elements" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic simple">
+<li>
+<p>Each <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> or <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element present in a <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a> (the importing infoset) SHALL define a new and distinct instance of the CellML infoset (the imported infoset) that is specified by the parent <code class="code docutils literal notranslate"><span class="pre">import</span></code> element’s <code class="code docutils literal notranslate"><span class="pre">href</span></code> attribute.</p>
+</li>
+<li>
+<p>A <a class="reference internal" href="../index.html#specc-units-reference"><span class="std std-ref">units reference</span></a> occurring within an imported element, SHALL be resolved with respect to the imported infoset.</p>
+</li>
+<li>
+<p>When determining the <a class="reference internal" href="../index.html#specc-equivalent-variable-set"><span class="std std-ref">equivalent variable set</span></a> of a variable in an imported component:</p>
+<ol class="arabic simple">
+<li>
+<p>Connections defined in the importing infoset SHALL be handled as described in <a class="reference internal" href="../index.html#specc-interpretation-of-map-variables"><span class="std std-numref">3.10 Interpretation of map_variables elements</span></a>.</p>
+</li>
+<li>
+<p>Connections defined in the imported infoset SHALL be handled as follows:</p>
+<ol class="arabic simple">
+<li>
+<p>Connections to components in the <a class="reference internal" href="../index.html#specc-encapsulation-set"><span class="std std-ref">encapsulated set</span></a> of the imported component SHALL be maintained, and this rule SHALL be applied recursively; and</p>
+</li>
+<li>
+<p>Connections to components in the <a class="reference internal" href="../index.html#specc-sibling-set"><span class="std std-ref">sibling set</span></a>, or to the <a class="reference internal" href="../index.html#specc-encapsulation-parent"><span class="std std-ref">encapsulation parent</span></a> of the imported component SHALL NOT be maintained.</p>
+</li>
+</ol></li>
+</ol></li>
+</ol></div>
+<span id="document-reference/formal_only/specC02_units_reference"></span>
+<div class="section" id="units-references"><span id="specc-units-reference"></span>
+<h3><span class="section-number">3.2. </span>Units references<a class="headerlink" href="#units-references" title="Permalink to this headline">¶</a></h3>
+<p>A “units reference” is an attribute value that specifies the physical units a variable or number is in.</p>
+<ol class="arabic simple">
+<li>
+<p>A units reference SHALL be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+</li>
+<li>
+<p>The units identified by a units reference SHALL be determined as follows:</p>
+<ol class="arabic simple">
+<li>
+<p>If the units reference is identical to a value in the “Name” column of <a class="reference internal" href="#table-built-in-units"><span class="std std-numref">Table 3.1: Built-in units</span></a>, then it SHALL refer to the built-in units from the same row of the table.</p>
+</li>
+<li>
+<p>If the units reference is identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute of a <code class="code docutils literal notranslate"><span class="pre">units</span></code> element in the same infoset, then it SHALL refer to the units specified by that element.</p>
+</li>
+<li>
+<p>If the units reference is identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute of an <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element in the same infoset, then it SHALL refer to units from the infoset defined by the <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element (see <a class="reference internal" href="../index.html#specc-interpretation-of-imports"><span class="std std-numref">3.1 Interpretation of import elements`</span></a>). The units specified SHALL then be determined by treating the value of the <code class="code docutils literal notranslate"><span class="pre">units_ref</span></code> attribute on the <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">units</span></code> element as a units reference within the imported infoset. If necessary, this rule SHALL be applied recursively.</p>
+</li>
+</ol></li>
+<li>
+<p>If no units can be identified using the rules above, the attribute value SHALL NOT be a valid units reference.</p>
+</li>
+</ol><span id="table-built-in-units"></span>
+<table class="colwidths-given docutils align-default" id="id1"><caption><span class="caption-number">Table 3.1 </span><span class="caption-text">Built-in units</span><a class="headerlink" href="#id1" title="Permalink to this table">¶</a></caption><colgroup> <col /> <col /> </colgroup>
+<tbody>
+<tr class="row-odd">
+<td>
+<div class="line-block">
+<div class="line"><strong>Name</strong></div>
+<div class="line"></div>
+</div>
+</td>
+<td>
+<div class="line-block">
+<div class="line"><strong>Unit reduction tuple</strong></div>
+<div class="line">multiplier⋅(base, exponent)</div>
+</div>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">ampere</span></code></p>
+</td>
+<td>
+<p>-</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">becquerel</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -1)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">candela</span></code></p>
+</td>
+<td>
+<p>-</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">coulomb</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">second</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">ampere</span></code>, 1)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">dimensionless</span></code></p>
+</td>
+<td>
+<p>-</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">farad</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, -1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, -2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, 4), (<code class="code docutils literal notranslate"><span class="pre">ampere</span></code>, 2)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">gram</span></code></p>
+</td>
+<td>
+<p>0.001⋅(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">gray</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -2)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">henry</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -2), (<code class="code docutils literal notranslate"><span class="pre">ampere</span></code>, -2)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">hertz</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -1)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">joule</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -2)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">katal</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -1), (<code class="code docutils literal notranslate"><span class="pre">mole</span></code>, 1)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">kelvin</span></code></p>
+</td>
+<td>
+<p>-</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">kilogram</span></code></p>
+</td>
+<td>
+<p>-</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">litre</span></code></p>
+</td>
+<td>
+<p>0.001⋅(<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 3)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">lumen</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">candela</span></code>, 1)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">lux</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, -2), (<code class="code docutils literal notranslate"><span class="pre">candela</span></code>, 1)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">metre</span></code></p>
+</td>
+<td>
+<p>-</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">mole</span></code></p>
+</td>
+<td>
+<p>-</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">newton</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -2)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">ohm</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -3), (<code class="code docutils literal notranslate"><span class="pre">ampere</span></code>, -2)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">pascal</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, -1), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -2)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">radian</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">dimensionless</span></code>, 1)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">second</span></code></p>
+</td>
+<td>
+<p>-</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">siemens</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, -1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, -2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, 3), (<code class="code docutils literal notranslate"><span class="pre">ampere</span></code>, 2)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">sievert</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -2)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">steradian</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">dimensionless</span></code>, 1)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">tesla</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -2), (<code class="code docutils literal notranslate"><span class="pre">ampere</span></code>, -1)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">volt</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -3), (<code class="code docutils literal notranslate"><span class="pre">ampere</span></code>, -1)</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">watt</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -3)</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">weber</span></code></p>
+</td>
+<td>
+<p>(<code class="code docutils literal notranslate"><span class="pre">kilogram</span></code>, 1), (<code class="code docutils literal notranslate"><span class="pre">metre</span></code>, 2), (<code class="code docutils literal notranslate"><span class="pre">second</span></code>, -2), (<code class="code docutils literal notranslate"><span class="pre">ampere</span></code>, -1)</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<span id="document-reference/formal_only/specC03_interpretation_of_units"></span>
+<div class="section" id="interpretation-of-units-elements"><span id="specc-interpretation-of-units"></span>
+<h3><span class="section-number">3.3. </span>Interpretation of <code class="docutils literal notranslate"><span class="pre">units</span></code> elements<a class="headerlink" href="#interpretation-of-units-elements" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">units</span></code> element SHALL be interpreted as the product of its <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element children, according to the following rules:</p>
+<ol class="arabic">
+<li>
+<p>The prefix term is a conceptual property of <code class="code docutils literal notranslate"><span class="pre">unit</span></code> elements. If the <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element does not have a <code class="code docutils literal notranslate"><span class="pre">prefix</span></code> attribute, the prefix term SHALL have value 0. If the <code class="code docutils literal notranslate"><span class="pre">prefix</span></code> attribute has a value which is an <a class="reference internal" href="../index.html#speca-integer"><span class="std std-ref">integer string</span></a>, then the value of the prefix term SHALL be the numerical value of that string. Otherwise, the <code class="code docutils literal notranslate"><span class="pre">prefix</span></code> attribute MUST have a value taken from the “Name” column of <a class="reference internal" href="#table-prefix-values"><span class="std std-numref">Table 3.2: Prefix values</span></a>, and the prefix term SHALL have the value taken from the “Value” column of the same row.</p>
+</li>
+<li>
+<p>The exponent term is a conceptual property of <code class="code docutils literal notranslate"><span class="pre">unit</span></code> elements. If a <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element has no <code class="code docutils literal notranslate"><span class="pre">exponent</span></code> attribute, the exponent term SHALL have value 1.0. Otherwise, the value of the <code class="code docutils literal notranslate"><span class="pre">exponent</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-real-number"><span class="std std-ref">real number string</span></a>, and the value of the exponent term SHALL be the numerical value of that string.</p>
+</li>
+<li>
+<p>The multiplier term is a conceptual property of <code class="code docutils literal notranslate"><span class="pre">unit</span></code> elements. If a <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element has no <code class="code docutils literal notranslate"><span class="pre">multiplier</span></code> attribute, the multiplier term SHALL have value 1.0. Otherwise, the value of the <code class="code docutils literal notranslate"><span class="pre">multiplier</span></code> attribute MUST be a <a class="reference internal" href="../index.html#speca-real-number"><span class="std std-ref">real number string</span></a>, and the value of the multiplier term SHALL be the numerical value of that string.</p>
+</li>
+<li>
+<p>The relationship between the product, <span class="math notranslate nohighlight">\(P\)</span>, of numerical values given in each and every child <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element’s <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute, to a numerical value, <span class="math notranslate nohighlight">\(x\)</span>, with units given by the encompassing <code class="code docutils literal notranslate"><span class="pre">units</span></code> element, SHALL be</p>
+<div class="math notranslate nohighlight">\[x[u_x] = {\dfrac {1} {m_1 \dotsm m_n(10^{p_1})^{e_1} \dotsm (10^{p_1})^{e_n}}} { \left[ \dfrac {u_x}{u^{e_1} \dotsm u^{e_n}} \right ] }P \left[ u^{e_1} \dotsm u^{e_n} \right]\]</div>
+<p>where <span class="math notranslate nohighlight">\(u_x\)</span> denotes the units of the <code class="code docutils literal notranslate"><span class="pre">units</span></code> element; <span class="math notranslate nohighlight">\(p_i\)</span>, <span class="math notranslate nohighlight">\(e_i\)</span>, <span class="math notranslate nohighlight">\(m_i\)</span> and <span class="math notranslate nohighlight">\(u_i\)</span> refer to the prefix, exponent and multiplier terms and units of the <span class="math notranslate nohighlight">\(i^{th}\)</span> <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child element, respectively. Square brackets encompass the units of numerical values.</p>
+</li>
+</ol></li>
+</ol><ol class="arabic simple" id="specc-irreducible-units" start="2">
+<li>
+<p>For the purposes of this specification, the “irreducible units” of a model SHALL consist of:</p>
+<ol class="arabic simple">
+<li>
+<p>The units defined in a model that are not defined in terms of other units (i.e. the set of <code class="code docutils literal notranslate"><span class="pre">units</span></code> elements in the <a class="reference internal" href="../index.html#speca-cellml-model"><span class="std std-ref">CellML model</span></a> which have no <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child elements).</p>
+</li>
+<li>
+<p>The built-in irreducible units (those built-in units with “-” in the “Unit reduction tuple” column of <a class="reference internal" href="../index.html#table-built-in-units"><span class="std std-numref">Table 3.1: Built-in units</span></a>) referenced by variables or other units in the model.</p>
+</li>
+</ol></li>
+</ol><ol class="arabic" start="3">
+<li>
+<p>The “unit reduction” is a conceptual property of <code class="code docutils literal notranslate"><span class="pre">units</span></code> elements. It consists of a set of tuples where each tuple is composed of a “unit name” and a real-valued “exponent”. The set of tuples SHALL be determined as follows:</p>
+<ol class="arabic">
+<li>
+<p>If the <code class="code docutils literal notranslate"><span class="pre">units</span></code> element has no <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child elements, then the set of tuples SHALL have a single member, which SHALL consist of the name of the <code class="code docutils literal notranslate"><span class="pre">units</span></code> element and the exponent 1.0.</p>
+</li>
+<li>
+<p>If the <code class="code docutils literal notranslate"><span class="pre">units</span></code> element has one or more <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child elements, then the set of tuples SHALL consist of the entire collection of tuples given by all <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child elements.</p>
+<p>Tuples for each <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child element SHALL be determined as follows:</p>
+<ol class="arabic simple" id="id1">
+<li>
+<p>If the <a class="reference internal" href="../index.html#specc-units-reference"><span class="std std-ref">units reference</span></a> of the <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child element is to a single unit which is an irreducible unit, then the set of tuples SHALL have a single member, which SHALL consist of the name of the irreducible unit being referenced and the exponent 1.0.</p>
+</li>
+</ol><ol class="arabic simple" id="id2" start="2">
+<li>
+<p>If the units reference of the <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child element is to built-in units other than an <a class="reference internal" href="#specc-irreducible-units"><span class="std std-ref">irreducible unit</span></a>, then the tuples SHALL be derived directly from <a class="reference internal" href="../index.html#table-built-in-units"><span class="std std-numref">Table 3.1: Built-in units</span></a>. Specifically, the set of tuples SHALL consist of the tuples given in the “Unit reduction tuple” column of the row for which the value in the “Name” column is identical to the name of the units reference.</p>
+</li>
+</ol><ol class="arabic simple" id="id3" start="3">
+<li>
+<p>If the units reference of the <code class="code docutils literal notranslate"><span class="pre">unit</span></code> child element is to a unit which is neither built-in, nor an irreducible unit, then the set of tuples SHALL be defined recursively as the set of tuples for the <code class="code docutils literal notranslate"><span class="pre">units</span></code> element so referenced.</p>
+</li>
+<li>
+<p>The exponents of each tuple in the set for the current <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element, as derived by following rules <a class="reference internal" href="#id1"><span class="std std-ref">3.3.3.2.1</span></a>, <a class="reference internal" href="#id2"><span class="std std-ref">3.3.3.2.2</span></a> or <a class="reference internal" href="#id3"><span class="std std-ref">3.3.3.2.3</span></a> above, SHALL be multiplied by the exponent term of the current, referencing, <code class="code docutils literal notranslate"><span class="pre">unit</span></code> element.</p>
+</li>
+</ol></li>
+<li>
+<p>Tuples which have the unit name of “dimensionless” SHALL be removed from the set of tuples. Note that this can result in the set of tuples being empty.</p>
+</li>
+<li>
+<p>If the set of tuples contains tuples which have the same unit name, then those tuples SHALL be combined into a single tuple with that unit name and an exponent being the sum of those tuples’ exponents. If the resulting tuple’s exponent is zero, then the tuple SHALL be removed from the set of tuples. Note that this can result in the set of tuples being empty.</p>
+</li>
+</ol></li>
+</ol><span id="table-prefix-values"></span>
+<table class="colwidths-auto docutils align-default" id="id4"><caption><span class="caption-number">Table 3.2 </span><span class="caption-text">Prefix values</span><a class="headerlink" href="#id4" title="Permalink to this table">¶</a></caption>
+<tbody>
+<tr class="row-odd">
+<td>
+<p><strong>Name</strong></p>
+</td>
+<td>
+<p><strong>Value</strong></p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">yotta</span></code></p>
+</td>
+<td>
+<p>24</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">zetta</span></code></p>
+</td>
+<td>
+<p>21</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">exa</span></code></p>
+</td>
+<td>
+<p>18</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">peta</span></code></p>
+</td>
+<td>
+<p>15</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">tera</span></code></p>
+</td>
+<td>
+<p>12</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">giga</span></code></p>
+</td>
+<td>
+<p>9</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">mega</span></code></p>
+</td>
+<td>
+<p>6</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">kilo</span></code></p>
+</td>
+<td>
+<p>3</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">hecto</span></code></p>
+</td>
+<td>
+<p>2</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">deca</span></code></p>
+</td>
+<td>
+<p>1</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">deci</span></code></p>
+</td>
+<td>
+<p>−1</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">centi</span></code></p>
+</td>
+<td>
+<p>−2</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">milli</span></code></p>
+</td>
+<td>
+<p>−3</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">micro</span></code></p>
+</td>
+<td>
+<p>−6</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">nano</span></code></p>
+</td>
+<td>
+<p>−9</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">pico</span></code></p>
+</td>
+<td>
+<p>−12</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">femto</span></code></p>
+</td>
+<td>
+<p>−15</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">atto</span></code></p>
+</td>
+<td>
+<p>−18</p>
+</td>
+</tr>
+<tr class="row-even">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">zepto</span></code></p>
+</td>
+<td>
+<p>−21</p>
+</td>
+</tr>
+<tr class="row-odd">
+<td>
+<p><code class="code docutils literal notranslate"><span class="pre">yocto</span></code></p>
+</td>
+<td>
+<p>−24</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<span id="document-reference/formal_only/specC04_component_reference"></span>
+<div class="section" id="component-references"><span id="specc-component-reference"></span>
+<h3><span class="section-number">3.4. </span>Component references<a class="headerlink" href="#component-references" title="Permalink to this headline">¶</a></h3>
+<p>A “component reference” is an attribute value that specifies a CellML component.</p>
+<ol class="arabic simple">
+<li>
+<p>A component reference SHALL be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+</li>
+<li>
+<p>The component identified by a component reference SHALL be determined as follows:</p>
+<ol class="arabic simple">
+<li>
+<p>If the component reference is identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute of a <code class="code docutils literal notranslate"><span class="pre">component</span></code> element in the same infoset, then it SHALL refer to the component specified by that element.</p>
+</li>
+<li>
+<p>If the component reference is identical to the value of the <code class="code docutils literal notranslate"><span class="pre">name</span></code> attribute of an <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element in the same infoset, then it SHALL refer to a component from the infoset defined by the <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element (see <a class="reference internal" href="../index.html#specc-interpretation-of-imports"><span class="std std-numref">3.1 Interpretation of import elements</span></a>). The component specified SHALL then be determined by treating the value of the <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> attribute on the <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> element as a component reference within the imported infoset. If necessary, this rule SHALL be applied recursively.</p>
+</li>
+</ol></li>
+<li>
+<p>If no component can be identified using the rules above, the attribute value SHALL NOT be a valid component reference.</p>
+</li>
+</ol></div>
+<span id="document-reference/formal_only/specC05_variable_reference"></span>
+<div class="section" id="variable-references"><span id="specc-variable-reference"></span>
+<h3><span class="section-number">3.5. </span>Variable references<a class="headerlink" href="#variable-references" title="Permalink to this headline">¶</a></h3>
+<p>A “variable reference” is an attribute value that specifies a CellML variable.</p>
+<ol class="arabic simple">
+<li>
+<p>A variable reference SHALL be a <a class="reference internal" href="../index.html#speca-cellml-identifier"><span class="std std-ref">CellML identifier</span></a>.</p>
+</li>
+<li>
+<p>The variable identified by a variable reference SHALL be determined as follows:</p>
+<ol class="arabic simple">
+<li>
+<p>When present in a descendant of a <code class="code docutils literal notranslate"><span class="pre">component</span></code> element, it SHALL refer to the variable of the same name within that component.</p>
+</li>
+<li>
+<p>When present in the <code class="code docutils literal notranslate"><span class="pre">variable_1</span></code> attribute of a <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element, it SHALL refer to the variable of the same name in the component identified by the <code class="code docutils literal notranslate"><span class="pre">component_1</span></code> attribute in the same <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element.</p>
+</li>
+<li>
+<p>When present in the <code class="code docutils literal notranslate"><span class="pre">variable_2</span></code> attribute of a <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element, it SHALL refer to the variable of the same name in the component identified by the <code class="code docutils literal notranslate"><span class="pre">component_2</span></code> attribute in the same <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element.</p>
+</li>
+</ol></li>
+<li>
+<p>If no variable can be identified using the rules above, the attribute value SHALL NOT be a valid variable reference.</p>
+</li>
+</ol></div>
+<span id="document-reference/formal_only/specC06_interpretation_of_initial_values"></span>
+<div class="section" id="interpretation-of-initial-value-attributes"><span id="specc-interpretation-of-initial-values"></span>
+<h3><span class="section-number">3.6. </span>Interpretation of <code class="docutils literal notranslate"><span class="pre">initial_value</span></code> attributes<a class="headerlink" href="#interpretation-of-initial-value-attributes" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic simple">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">initial_value</span></code> attribute of a <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element MUST either be a <a class="reference internal" href="../index.html#speca-real-number"><span class="std std-ref">real number string</span></a>, or a <a class="reference internal" href="../index.html#specc-variable-reference"><span class="std std-ref">variable reference</span></a>.</p>
+</li>
+<li>
+<p>The conditions under which initial values hold are (by design) not defined in a <a class="reference internal" href="../index.html#speca-cellml-model"><span class="std std-ref">CellML model</span></a>.</p>
+</li>
+<li>
+<p>Where the <code class="code docutils literal notranslate"><span class="pre">initial_value</span></code> attribute is a <a class="reference internal" href="../index.html#speca-real-number"><span class="std std-ref">real number string</span></a>, it SHALL be interpreted as a statement that the variable on which the attribute appears is equal to that real number value when the initial values hold.</p>
+</li>
+<li>
+<p>Where the <code class="code docutils literal notranslate"><span class="pre">initial_value</span></code> attribute is a <a class="reference internal" href="../index.html#specc-variable-reference"><span class="std std-ref">variable reference</span></a>, it SHALL be interpreted as a statement that the variable on which the attribute appears is equal to the referenced variable when the initial values hold.</p>
+</li>
+</ol></div>
+<span id="document-reference/formal_only/specC07_effect_of_units_on_variables"></span>
+<div class="section" id="effect-of-units-on-a-variable"><span id="specc-effect-of-units-on-variables"></span>
+<h3><span class="section-number">3.7. </span>Effect of <code class="docutils literal notranslate"><span class="pre">units</span></code> on a <code class="docutils literal notranslate"><span class="pre">variable</span></code><a class="headerlink" href="#effect-of-units-on-a-variable" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic simple">
+<li>
+<p>The target of the <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute on a variable is referred to as the “variable units”, and the corresponding unit reduction (see <a class="reference internal" href="../index.html#specc-interpretation-of-units"><span class="std std-numref">3.3 Interpretation of units elements</span></a>) is referred to as the “variable unit reduction”.</p>
+</li>
+</ol></div>
+<span id="document-reference/formal_only/specC08_interpretation_of_mathematics"></span>
+<div class="section" id="interpretation-of-math-elements"><span id="specc-interpretation-of-mathematics"></span>
+<h3><span class="section-number">3.8. </span>Interpretation of <code class="docutils literal notranslate"><span class="pre">math</span></code> elements<a class="headerlink" href="#interpretation-of-math-elements" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic simple">
+<li>
+<p>The following <code class="code docutils literal notranslate"><span class="pre">component</span></code> elements SHALL, for the purposes of this specification, be “pertinent component elements”:</p>
+<ol class="arabic simple">
+<li>
+<p>All <code class="code docutils literal notranslate"><span class="pre">component</span></code> elements in the top-level <a class="reference internal" href="../index.html#speca-cellml-infoset"><span class="std std-ref">CellML infoset</span></a> for the <a class="reference internal" href="../index.html#speca-cellml-model"><span class="std std-ref">CellML model</span></a>;</p>
+</li>
+<li>
+<p>All <code class="code docutils literal notranslate"><span class="pre">component</span></code> elements referenced by <code class="code docutils literal notranslate"><span class="pre">import</span> <span class="pre">component</span></code> elements (see <a class="reference internal" href="../index.html#specc-interpretation-of-imports"><span class="std std-numref">3.1 Interpretation of import elements</span></a>) in the top-level CellML infoset; and</p>
+</li>
+<li>
+<p>All <code class="code docutils literal notranslate"><span class="pre">component</span></code> elements which are descendants in the encapsulation digraph (see <a class="reference internal" href="../index.html#specc-interpretation-of-encapsulation"><span class="std std-numref">3.9 Interpretation of encapsulation elements</span></a>) of a pertinent <code class="code docutils literal notranslate"><span class="pre">component</span></code> element.</p>
+</li>
+</ol></li>
+<li>
+<p>Every MathML element in the CellML model which appears as a direct child of a MathML <code class="code docutils literal notranslate"><span class="pre">math</span></code> element, which in turn appears as a child of a pertinent <code class="code docutils literal notranslate"><span class="pre">component</span></code> element, SHALL be treated, in terms of the semantics of the mathematical model, as a statement which holds true unconditionally.</p>
+</li>
+<li>
+<p>Units referenced by a <code class="code docutils literal notranslate"><span class="pre">units</span></code> attribute SHALL NOT affect the mathematical interpretation of the CellML model.</p>
+</li>
+</ol></div>
+<span id="document-reference/formal_only/specC09_interpretation_of_encapsulation"></span>
+<div class="section" id="interpretation-of-encapsulation-elements"><span id="specc-interpretation-of-encapsulation"></span>
+<h3><span class="section-number">3.9. </span>Interpretation of <code class="docutils literal notranslate"><span class="pre">encapsulation</span></code> elements<a class="headerlink" href="#interpretation-of-encapsulation-elements" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic simple">
+<li>
+<p>For the purposes of this specification, there SHALL be a conceptual “encapsulation digraph” in which there is exactly one node for every component in the <a class="reference internal" href="../index.html#speca-cellml-model"><span class="std std-ref">CellML model</span></a>.</p>
+</li>
+<li>
+<p>Where a <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element appears as a child of another <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element, there SHALL be an arc in the encapsulation digraph, and that arc SHALL be from the node corresponding to the component referenced by the parent <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element, and to the node corresponding to the component referenced by the child <code class="code docutils literal notranslate"><span class="pre">component_ref</span></code> element.</p>
+</li>
+</ol><ol class="arabic simple" id="specc-encapsulation-set" start="3">
+<li>
+<p>The “encapsulated set” for a component <em>A</em> SHALL be the set of all components <em>B</em> such that there exists an arc in the encapsulation digraph from the node corresponding to <em>A</em> to the node corresponding to <em>B</em>.</p>
+</li>
+</ol><ol class="arabic simple" id="specc-encapsulation-parent" start="4">
+<li>
+<p>The “encapsulation parent” for a component <em>A</em> SHALL be the component corresponding to the node which is the parent node in the encapsulation digraph of the node corresponding to <em>A</em>. A component SHALL NOT appear as child of more than one encapsulation parent.</p>
+</li>
+</ol><ol class="arabic simple" id="specc-sibling-set" start="5">
+<li>
+<p>The “sibling set” for a component <em>A</em> SHALL be the set of all components which have the same encapsulation parent as <em>A</em>, or in the case that <em>A</em> has no encapsulation parent, SHALL be the set of all components which do not have an encapsulation parent.</p>
+</li>
+</ol><ol class="arabic simple" id="specc-hidden-set" start="6">
+<li>
+<p>The “hidden set” for a component <em>A</em> SHALL be the set of all components <em>B</em> where component <em>B</em> is not in the encapsulated set for component <em>A</em>, and component <em>B</em> is not the encapsulation parent of component <em>A</em>, and component <em>B</em> is not in the sibling set for component <em>A</em>.</p>
+</li>
+</ol></div>
+<span id="document-reference/formal_only/specC10_interpretation_of_map_variables"></span>
+<div class="section" id="interpretation-of-map-variables-elements"><span id="specc-interpretation-of-map-variables"></span>
+<h3><span class="section-number">3.10. </span>Interpretation of <code class="docutils literal notranslate"><span class="pre">map_variables</span></code> elements<a class="headerlink" href="#interpretation-of-map-variables-elements" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic simple">
+<li>
+<p>For the purposes of this specification, the conceptual “variable equivalence network” SHALL be an undirected graph with one node for every <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element in the <a class="reference internal" href="../index.html#speca-cellml-model"><span class="std std-ref">CellML model</span></a>. The arcs of this graph SHALL be equivalences defined in the CellML model.</p>
+</li>
+</ol><ol class="arabic simple" start="2">
+<li>
+<p>For each <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element present in the CellML model, we define variables <em>A</em> and <em>B</em> for use in the rules in this section as follows:</p>
+<ol class="arabic simple">
+<li>
+<p>Variable <em>A</em> SHALL be the variable referenced by the encompassing <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element’s <code class="code docutils literal notranslate"><span class="pre">component_1</span></code> and this <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element’s <code class="code docutils literal notranslate"><span class="pre">variable_1</span></code> attribute; and</p>
+</li>
+<li>
+<p>Variable <em>B</em> SHALL be the variable referenced by the encompassing <code class="code docutils literal notranslate"><span class="pre">connection</span></code> element’s <code class="code docutils literal notranslate"><span class="pre">component_2</span></code> and this <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element’s <code class="code docutils literal notranslate"><span class="pre">variable_2</span></code> attribute.</p>
+</li>
+</ol></li>
+<li>
+<p>For every <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element present in the CellML model, there SHALL be an arc in the variable equivalence network.</p>
+<ol class="arabic simple">
+<li>
+<p>One endpoint of the arc in the variable equivalence network SHALL be the node corresponding to variable <em>A</em>; and</p>
+</li>
+<li>
+<p>One endpoint of the arc in the variable equivalence network SHALL be the node corresponding to variable <em>B</em>.</p>
+</li>
+</ol></li>
+</ol><ol class="arabic simple" start="4">
+<li>
+<p>CellML models MUST NOT contain any pair of <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> elements which duplicates an existing arc in the variable equivalence network.</p>
+</li>
+<li>
+<p>The variable equivalence network MUST NOT contain any cycles.</p>
+</li>
+</ol><ol class="arabic" start="6">
+<li>
+<p>For a given variable, the “available interfaces” SHALL be determined by the value of the <code class="code docutils literal notranslate"><span class="pre">interface</span></code> attribute on the corresponding <code class="code docutils literal notranslate"><span class="pre">variable</span></code> element as follows:</p>
+<ol class="arabic simple">
+<li>
+<p>A value of <code class="code docutils literal notranslate"><span class="pre">public</span></code> specifies that the variable has a public interface;</p>
+</li>
+<li>
+<p>A value of <code class="code docutils literal notranslate"><span class="pre">private</span></code> specifies that the variable has a private interface;</p>
+</li>
+<li>
+<p>A value of <code class="code docutils literal notranslate"><span class="pre">public_and_private</span></code> specifies that the variable has both a public and a private interface;</p>
+</li>
+<li>
+<p>A value of <code class="code docutils literal notranslate"><span class="pre">none</span></code> specifies that the variable has no interface; or</p>
+</li>
+<li>
+<p>If the <code class="code docutils literal notranslate"><span class="pre">interface</span></code> attribute is absent, then the variable has no interface.</p>
+</li>
+</ol></li>
+<li>
+<p>The “applicable interfaces” for variables <em>A</em> and <em>B</em> in components <em>AA</em> and <em>BB</em> respectively SHALL be defined as follows:</p>
+<ol class="arabic simple">
+<li>
+<p>When component <em>AA</em> is in the <a class="reference internal" href="../index.html#specc-sibling-set"><span class="std std-ref">sibling set</span></a> of component <em>BB</em> (and vice versa), the applicable interface for both variables <em>A</em> and <em>B</em> SHALL be the public interface.</p>
+</li>
+<li>
+<p>When component <em>AA</em> is in the <a class="reference internal" href="../index.html#specc-encapsulation-set"><span class="std std-ref">encapsulated set</span></a> of component <em>BB</em>, the applicable interface for variable <em>A</em> SHALL be the public interface, and the applicable interface for variable <em>B</em> SHALL be the private interface.</p>
+</li>
+<li>
+<p>When component <em>BB</em> is in the <a class="reference internal" href="../index.html#specc-encapsulation-set"><span class="std std-ref">encapsulated set</span></a> of component <em>AA</em>, the applicable interface for variable <em>B</em> SHALL be the public interface, and the applicable interface for variable <em>A</em> SHALL be the private interface.</p>
+</li>
+</ol>
+<p>It is noted, for the avoidance of doubt, that if components <em>AA</em> and <em>BB</em> are in each other’s <a class="reference internal" href="../index.html#specc-hidden-set"><span class="std std-ref">hidden set</span></a>, there are no applicable interfaces for the variables <em>A</em> and <em>B</em>.</p>
+</li>
+<li>
+<p>CellML models MUST only contain <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> elements where the applicable interfaces for both variables are available.</p>
+</li>
+</ol><ol class="arabic simple" start="9">
+<li>
+<p>For each <code class="code docutils literal notranslate"><span class="pre">map_variables</span></code> element present in the CellML model, the variable unit reduction (see <a class="reference internal" href="../index.html#specc-effect-of-units-on-variables"><span class="std std-numref">3.7 Effect of units on a variable</span></a>) of variable <em>A</em> MUST have an identical set of tuples to the variable unit reduction of variable <em>B</em>. Two sets of tuples SHALL be considered identical if all of the tuples from each set are present in the other, or if both sets are empty. Two tuples are considered identical if and only if both the unit name and exponent of each tuple are identical.</p>
+</li>
+<li>
+<p>Tuples differing by a multiplying factor in their unit reduction MUST be taken into account when interpreting the numerical values of the variables (see <a class="reference internal" href="../index.html#specc-interpretation-of-units"><span class="std std-numref">3.3 Interpretation of units elements</span></a>).</p>
+</li>
+</ol><ol class="arabic simple" id="specc-equivalent-variable-set" start="11">
+<li>
+<p>The <code class="code docutils literal notranslate"><span class="pre">variable</span></code> elements in a CellML model SHALL be treated as belonging to a single “equivalent variable set”. Each set of equivalent variables is the set of all <code class="code docutils literal notranslate"><span class="pre">variable</span></code> elements for which the corresponding nodes in the variable equivalence network form a connected subgraph. Each set of equivalent variables represents one variable in the underlying mathematical model.</p>
+</li>
+</ol></div>
+<span id="document-reference/formal_only/specC11_interpretation_of_variable_resets"></span>
+<div class="section" id="interpretation-of-reset-elements"><span id="specc-interpretation-of-variable-resets"></span>
+<h3><span class="section-number">3.11. </span>Interpretation of <code class="docutils literal notranslate"><span class="pre">reset</span></code> elements<a class="headerlink" href="#interpretation-of-reset-elements" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic simple">
+<li>
+<p>For the purposes of this section, we define the “reset variable” to be the variable referenced by a <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element’s <code class="code docutils literal notranslate"><span class="pre">variable</span></code> attribute, and the “test variable” to be the variable referenced by its <code class="code docutils literal notranslate"><span class="pre">test_variable</span></code> attribute.</p>
+</li>
+<li>
+<p>Each <code class="code docutils literal notranslate"><span class="pre">reset</span></code> element describes a change to be applied to the reset variable when specified conditions are met during the simulation of the model.</p>
+</li>
+<li>
+<p>All <code class="code docutils literal notranslate"><span class="pre">reset</span></code> elements SHALL be considered sequentially for the equivalent variable set (see <a class="reference internal" href="../index.html#specc-interpretation-of-map-variables"><span class="std std-numref">3.10 Interpretation of map_variables elements</span></a>) to which the reset variable belongs. The sequence SHALL be determined by the value of the reset element’s <code class="code docutils literal notranslate"><span class="pre">order</span></code> attribute, lowest (least positive / most negative) having priority.</p>
+</li>
+<li>
+<p>The condition under which a reset occurs SHALL be defined by the equality of evaluation of the test variable and the evaluation of the MathML expression encoded in the <code class="code docutils literal notranslate"><span class="pre">test_value</span></code>.</p>
+</li>
+<li>
+<p>When a reset occurs, the reset variable SHALL be set to the result of evaluating the MathML expression encoded in the <code class="code docutils literal notranslate"><span class="pre">reset_value</span></code>.</p>
+</li>
+</ol></div>
+</div>
+</div>
+<span id="document-reference/formal_sectionD"></span>
+<div class="section" id="references"><span id="sectiond-index-formal"></span>
+<h2><span class="section-number">4. </span>References<a class="headerlink" href="#references" title="Permalink to this headline">¶</a></h2>
+<span id="sectiond"></span><ol class="arabic simple" id="ref-rfc2119">
+<li>
+<p>RFC 2119: Key words for use in RFCs to Indicate Requirement Levels <a class="reference external" href="https://www.ietf.org/rfc/rfc2119.txt">https://www.ietf.org/rfc/rfc2119.txt</a></p>
+</li>
+</ol><ol class="arabic simple" id="ref-xml-infoset" start="2">
+<li>
+<p>XML Information Set (Second Edition) <a class="reference external" href="https://www.w3.org/TR/2004/REC-xml-infoset-20040204/">https://www.w3.org/TR/2004/REC-xml-infoset-20040204/</a></p>
+</li>
+</ol><ol class="arabic simple" id="ref-xml-namespace-1-1" start="3">
+<li>
+<p>Namespaces in XML 1.1 (Second Edition) <a class="reference external" href="https://www.w3.org/TR/xml-names11/">https://www.w3.org/TR/xml-names11/</a></p>
+</li>
+</ol><ol class="arabic simple" id="ref-unicode" start="4">
+<li>
+<p>Unicode® 13.0.0 <a class="reference external" href="https://www.unicode.org/versions/Unicode13.0.0/">https://www.unicode.org/versions/Unicode13.0.0/</a></p>
+</li>
+</ol><ol class="arabic simple" id="ref-xml-1-1" start="5">
+<li>
+<p>Extensible Markup Language (XML) 1.1 (Second Edition) <a class="reference external" href="https://www.w3.org/TR/xml11/">https://www.w3.org/TR/xml11/</a></p>
+</li>
+</ol><ol class="arabic simple" id="ref-xlink" start="6">
+<li>
+<p>XML Linking Language (XLink) Version 1.1 <a class="reference external" href="https://www.w3.org/TR/xlink11/">https://www.w3.org/TR/xlink11/</a></p>
+</li>
+</ol><ol class="arabic simple" id="ref-mathml2" start="7">
+<li>
+<p>Mathematical Markup Language (MathML) Version 2.0 (Second Edition) <a class="reference external" href="https://www.w3.org/TR/MathML2/">https://www.w3.org/TR/MathML2/</a></p>
+</li>
+</ol></div>
+</div>
+</div>
+</div>

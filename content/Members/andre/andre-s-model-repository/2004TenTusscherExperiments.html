@@ -1,0 +1,42 @@
+---
+title: "2004_tenTusscher/experiments"
+date: "2007-07-02T15:13:50+12:00"
+lastmod: "2007-07-02T15:13:50+12:00"
+url: "/Members/andre/andre-s-model-repository/2004TenTusscherExperiments/"
+weight: 3
+ploneType: "Document"
+plonePath: "/Members/andre/andre-s-model-repository/2004TenTusscherExperiments"
+---
+<p>Specific experiments using either components or entire models. All models import <tt class="docutils literal"><span class="pre">../../common/units.xml</span></tt> to define the required units.</p>
+<dl class="docutils">
+<dt>cellml/models/2004_tenTusscher/experiments/ICaL_gates-calcium_clamp.xml</dt>
+<dd>Ca clamp experiment examining the behaviour of the L-type Ca current gating variables. This reproduces the data for comparison to Fig 2(c) of the original TNNP article. This model imports the Ca-dependent gating variable component from <tt class="docutils literal"><span class="pre">../components/ICaL.xml</span></tt> and defines a Ca clamp protocol to be applied to the gating variable. Outdated simulation metadata is also defined to specify the range of Ca values over which the gating variable is simulated.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/ICaL_gates-voltage_clamp.xml</dt>
+<dd>As above but examining the response of the voltage dependent gating variables. Reproduces data for comparison to Fig 2(a,b,d,e) of original TNNP article. Imports the voltage dependent gating variable components from <tt class="docutils literal"><span class="pre">../components/ICaL.xml</span></tt>.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/IKr_gates-voltage_clamp.xml</dt>
+<dd>As above but for the IKr gating variables. Reproduces the data for comparison to Fig 6 of the original TNNP article. Imports the IKr gating variable components from <tt class="docutils literal"><span class="pre">../components/IKr.xml</span></tt>.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/IKs_gate-voltage_clamp.xml</dt>
+<dd>As above but for IKs gating variable. Reproduces data for comparison to Fig 5 of original TNNP article. Imports IKs gating variable from <tt class="docutils literal"><span class="pre">../components/IKs.xml</span></tt>.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/INa_gates-voltage_clamp.xml</dt>
+<dd>As above but for INa gating variables. Reproduces data for comparison to Fig 1 (a-e) of original TNNP article. Imports gating variable components from <tt class="docutils literal"><span class="pre">../components/INa.xml</span></tt>.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/Ito_gates-voltage_clamp-endo.xml</dt>
+<dd>As above but for the endocardial variant of the Ito current gating variables. Reproduces data for comparison to Fig 3 of original TNNP article. Imports endocardial gating variables from <tt class="docutils literal"><span class="pre">../components/Ito-components.xml</span></tt>.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/Ito_gates-voltage_clamp-epi.xml</dt>
+<dd>As above but for the epicardial (and mid-myocardial) variant of the Ito current gating variables. Reproduces data for comparison to Fig 3 of the original TNNP article. Imports epicardial gating variables from <tt class="docutils literal"><span class="pre">../components/Ito-components.xml</span></tt>.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/single-stimulus-endocardial.xml</dt>
+<dd>Applies a single pulse electrical stimulus to the endocardial variant of the TNNP model. Imports <tt class="docutils literal"><span class="pre">../2004_tenTusscher_noble_noble_panfilov-endo.xml</span></tt> to define the complete TNNP (endo) mathematical model, <tt class="docutils literal"><span class="pre">../../../protocols/single-pulse-IStim.xml</span></tt> to define the single pulse electrical stimulus protocol, and <tt class="docutils literal"><span class="pre">../variable_values.xml</span></tt> to define the default parameters and initial conditions. This model connects all the variable values to the imported model, defines the time variable for use by the model and the stimulus protocol. The g_to parameter is defined locally rather than using the default value (which corresponds to the epicardial variant of the model).</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/single-stimulus-epicardial.xml</dt>
+<dd>As above but for the epicardial variant. In this case all the default parameter values are used.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/single-stimulus-M.xml</dt>
+<dd>As above but for the mid-myocardial variant of the model. For this variant, all default parameters are used except for g_Ks which is set locally.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/periodic-stimulus-endocardial.xml</dt>
+<dd>As for single stimulus experiment above but importing <tt class="docutils literal"><span class="pre">../../../protocols/periodic-IStim.xml</span></tt> to define and apply a periodic stimulus.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/periodic-stimulus-epicardial.xml</dt>
+<dd>As for single stimulus experiment above but importing <tt class="docutils literal"><span class="pre">../../../protocols/periodic-IStim.xml</span></tt> to define and apply a periodic stimulus.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/periodic-stimulus-M.xml</dt>
+<dd>As for single stimulus experiment above but importing <tt class="docutils literal"><span class="pre">../../../protocols/periodic-IStim.xml</span></tt> to define and apply a periodic stimulus.</dd>
+<dt>cellml/models/2004_tenTusscher/experiments/increasing-frequency-epicardial.xml</dt>
+<dd>Imports <tt class="docutils literal"><span class="pre">../2004_tenTusscher_noble_noble_panfilov-epi.xml</span></tt> and <tt class="docutils literal"><span class="pre">../../../protocols/periodic-IStim.xml</span></tt> and applies a periodic stimulus to the epicardial variant of the TNNP model. The period of the stimulus changes over time. This reproduces data for comparison to Fig 9 of the original TNNP article.</dd>
+</dl>
+<p></p>
+

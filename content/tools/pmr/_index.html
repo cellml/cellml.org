@@ -1,0 +1,21 @@
+---
+title: "Physiome Model Repository"
+description: "PMR2 is an open source software suite that integrates Git with Plone to provide a facility to store and manage models.\r\n"
+date: "2009-06-03T02:40:00+00:00"
+lastmod: "2016-04-03T23:04:02+00:00"
+url: "/tools/pmr/"
+weight: 16
+ploneType: "Folder"
+plonePath: "/tools/pmr"
+defaultPage: "/tools/pmr/introduction"
+---
+<h2>Introduction</h2>
+<p>The Physiome Model Repository (PMR) was designed to provide model upload, storage, curation and distribution capabilities. It was also the software that drove the official <a href="http://models.cellml.org/">CellML Model Repository</a>. Since it was not possible to extend it to support to more advanced usage requirements, such as distributed version control and support for <a href="../../specifications/cellml_1.1/">CellML 1.1</a>, a complete rewrite was required, and so PMR2 was created.</p>
+<p>Like its predecessor, PMR2 is built upon <a href="http://plone.org/">Plone</a>, an open source Content Management System (CMS), with integrated support for <a class="external-link" href="https://git-scm.com/" target="_self" title="Git">Git</a>, a Distributed Version Control System (DVCS). PMR2 is open source software, and is tri-licensed under the terms of <a href="http://www.gnu.org/licenses/gpl.html">GPL</a>, <a href="http://www.gnu.org/licenses/lgpl.html">LGPL</a> and <a href="http://www.mozilla.org/MPL/MPL-1.1">MPL</a>.</p>
+<p>Git is chosen as it enables modellers to collaborate on development without reliance on a central repository, allowing them to keep full control over their data, while tracking the development history in a way that can easily be merged back into a centralised system, such as the <a href="http://models.cellml.org/">CellML Model Repository</a>, which uses this software.</p>
+<p>As PMR2 is built on top of Plone, all content management features it provides can be used. PMR2 provides facilities to generate documentation pages (called Exposure Pages) from the metadata presented in a model, which serves as an introduction to the models a modeller might want to present. Along with the curation facilities, which allow grading and categorization of models, this enables PMR2 to be a comprehensive suite of software that stores, tracks and presents models to the world.</p>
+<p>If you wish to cite or reference PMR2, please refer to this citation:</p>
+<p>Yu, T., Lloyd, C.M., Nickerson, D.P., Cooling, M.T., Miller, A.K., Garny, A., Terkildsen, J.R., Lawson, J., Britten, R.D., Hunter, P.J., Nielsen, P.M., <span><strong><a href="http://dx.doi.org/10.1093/bioinformatics/btq723">The Physiome Model Repository 2</a></strong>. </span><i>Bioinformatics,</i> (2011) 27(5): 743-744 doi:10.1093/bioinformatics/btq723.</p>
+<h2>Using PMR2</h2>
+<p>If you wish to simply use PMR2 to browse CellML models, the <a class="external-link" href="https://models.physiomeproject.org" target="_self" title="">Physiome Model Repository</a> is the official instance, where you can find hundreds of CellML model workspaces for you to browse or clone with a Git client. If you wish to install the same software locally on your machine, the <a class="external-link" href="https://github.com/PMR2/pmr2.buildout" target="_self" title="">installation page</a> has details on installing PMR2 onto your machine.</p>
+<p>For any issues dealing with usage of PMR2, please file a tracker item at the <a href="https://tracker.physiomeproject.org/">Physiome Tracker</a>. You may also be interested at the <a href="https://tracker.physiomeproject.org/showdependencytree.cgi?id=195&amp;hide_resolved=1">roadmap</a>, which details the current development plan.</p>

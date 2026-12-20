@@ -1,0 +1,151 @@
+---
+title: "Mike's minutes on CellML best practice / template meeting, Wednesday 2008-07-30"
+description: "Mike's minutes on CellML best practice / template meeting, Wednesday 2008-07-30"
+date: "2008-07-30T15:23:17+12:00"
+lastmod: "2008-08-22T12:18:16+12:00"
+url: "/Members/jlaw060/mike-s-minutes-on-cellml-best-practice-template-meeting-wednesday-2008-07-30/"
+weight: 5
+ploneType: "Document"
+plonePath: "/Members/jlaw060/mike-s-minutes-on-cellml-best-practice-template-meeting-wednesday-2008-07-30"
+---
+<p>Hi</p>
+
+<p> </p>
+
+<p>Here are my recollections. Feel free to suggest
+additions/changes. </p>
+
+<p> </p>
+
+<p>Enclosed is Cell Elite, run it by double clicking on the
+*.jar file. If your system doesn’t allow this, you need to get a recent Java
+Virtual Machine installation, probably best to see the IT people.</p>
+
+<p> </p>
+
+<p>Cheers,</p>
+
+<p> </p>
+
+<p>&lt;minutes&gt;</p>
+
+<p>James calls meeting querying whether the way we do 'best
+practice' models is the same and fits in with Sarala's tool.</p>
+
+<p> </p>
+
+<p>Discussion prompted by Catherine and Mike about how what
+they consider to be entities are also called</p>
+
+<p>'processes' in Sarala's system. Poul made point that a
+differential equation for an entity is a conservation</p>
+
+<p>process. Mike queried about model abstractions that are
+deliberately not conservation (ie species held constant</p>
+
+<p>due to abstracting away some aspect of metabolism). Poul
+makes point that it could be a conservation with some</p>
+
+<p>inputs being negligable or zero. Mike agrees this makes the
+model easy to extend if those previously abstracted-away</p>
+
+<p>metabolic aspects are then modelled.</p>
+
+<p> </p>
+
+<p>Query from Mike about whether the repository should be of
+CellML models or CellMLOWL models. Poul says that it CellML</p>
+
+<p>models can easily be converted to CellMLOWL models and that
+it doesn't matter which is used.</p>
+
+<p> </p>
+
+<p>Sarala and Mike agreed that the ways they consider 'best
+practice' do actually coincide with each other.</p>
+
+<p> </p>
+
+<p>Discussion of use of template cellml components prompted by
+Poul. All agreed it would be a good idea. Mike mentions his</p>
+
+<p>work with Synthetic biology which has yielded some
+templates. Poul asks if they exist as components and Mike says</p>
+
+<p>they're in flat 1.0 format right now as without good tools
+it's painful to do. But conceptually they are there.</p>
+
+<p>Mike mentioned has cut up the Pandit model
+(electrophysiology) into 'atomic' </p>
+
+<p>components. James queries whether Mike used Andre's "decompose"
+tool, Mike says no as it uses encapsulation which is</p>
+
+<p>not desirable.</p>
+
+<p> </p>
+
+<p>Discussion initiated on the merits of encapsulation as
+currently implemented. Main points:</p>
+
+<p> </p>
+
+<p>               
+- encapsulation hides component structure, variables and mathematics, and of
+those one the last is the one</p>
+
+<p>                               
+that we can be sure we want to hide. Component structure may need to change to
+accomodate model</p>
+
+<p>                               
+overlap, and variables of any kind might be useful depending on what else is
+connected (scaffold</p>
+
+<p>                               
+protein modelling for ion channels given as example). </p>
+
+<p>               
+- even if we don't use encapsulation, we still need a way of partitioning up
+models to import a whole bunch </p>
+
+<p>                               
+in one hit with few connections. 'containment' is closer but is being phased
+out and </p>
+
+<p>                               
+has physical containment implications.</p>
+
+<p>               
+- higher level functions, while composed of accesible lower-level atomic
+components, should be importable</p>
+
+<p>               
+  without importing explicitly all 'sub-components'. </p>
+
+<p> </p>
+
+<p>               
+==&gt; We probably need a 'virtual containment' relationship in cellml for this
+new kind of modelling.</p>
+
+<p> </p>
+
+<p>               
+- 1.1 modelling from atomic components means a lot of connection drawing,
+crying out for some visual tool</p>
+
+<p>                               
+to do this. With all of Mikes 1.1 models for example, it is simple to see what
+to do but it takes a week or</p>
+
+<p>                               
+messing around in a txt editor to implement it.</p>
+
+<p>               
+==&gt; The possibility of a full-time tool person was mentioned.</p>
+
+<p>               
+==&gt; Mike to send 'Cell Elite' to James and Catherine</p>
+
+&lt;/minutes&gt;

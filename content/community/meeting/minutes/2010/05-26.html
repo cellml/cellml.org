@@ -1,0 +1,57 @@
+---
+title: "ABI CellML Meeting Minutes, 26th May 2010"
+date: "2010-05-26T11:30:00+12:00"
+lastmod: "2010-06-02T11:55:54+12:00"
+url: "/community/meeting/minutes/2010/05.26/"
+weight: 20
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/05.26"
+---
+<p>Present: Dougal Cowan, Justin Marsh, Andrew Miller, David "Andre" Nickerson, Tommy Yu, <span>Sarala Wimalaratne, Randall Britten, Peter Hunter</span></p>
+<p><span>Apologies: Poul Nielsen, Catherine Lloyd, Mike Cooling<br /></span></p>
+<h3>This week's agenda:</h3>
+<p><b><span>1) Repository contributions - update</span></b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><span><b>2) (Andre) Launching JSim applets for CellML models directly from exposure pages.</b><br /></span></p>
+<ul>
+<li>Andre reported that Erik Butterworth is willing to help someone to develop a view for PMR2 exposures that allows a user to download a model in JSim format, or to launch a JSim applet directly from the exposure page.</li>
+<li>There was a discussion about what other views or apps should be supported for exposure pages.</li>
+</ul>
+<p><span><b>3) PMR2 development - update</b><br /></span></p>
+<ul>
+<li>Tommy reported that release candidate 1 of PMR2 0.3 has been staged.</li>
+<li>Andrew said that the PMR2 (DVCS in model repositories) paper discussion has almost been resolved. Andrew has yet to make any changes to the paper resulting from these discussions.</li>
+</ul>
+<p><span><b>4) OpenCell development</b><br /></span></p>
+<ul>
+<li>Justin has enabled use of the IDA solver from within OpenCell - this is available in current snapshots.</li>
+<li>Andre asked if anyone has tried the Saucerman model with this new feature.</li>
+</ul>
+<p><b>Action item 1)</b> Justin will test the Saucerman model and compare with the output of the MATLAB code.</p>
+<ul>
+<li>Randall mentioned that the Saucerman <a href="https://tracker.physiomeproject.org/attachment.cgi?id=328">MATLAB code is on the tracker</a> - and that it should probably be put into the workspace.</li>
+</ul>
+<p><span><b>5) CellML API - update</b><br /></span></p>
+<ul>
+<li>Andrew reported that initial values can now be given for rates, and that this feature is usable with the IDA solver.</li>
+<li>There was a discussion about where this rate initial condition can be applied.</li>
+<li>Andrew has spoken to Jonna about her (Guyton) model. She needs it to work without initial conditions being supplied, as these are very difficult to work out by hand. Her model works as individual modules if initial conditions are provided.</li>
+<li>There was a discussion about the build environment installer. Andrew has got this working on his VM, having pre-installed Cygwin, MSVC and the SDK. Justin had previously got the installer working after only pre-installing Cygwin.</li>
+<li>There was a discussion about the problems with getting the build environment/installer working on Windows.</li>
+<li>Andrew has been given a Windows 7 VM by Matt, but it doesn't work at the moment (possibly 64bit).</li>
+<li>Justin continues to work on getting the build environment working on Sarala's Win7 64bit machine.</li>
+<li>Sarala said that she can wait perhaps up to three months for the build environment.</li>
+<li>Randall asked if it is worth upgrading Andrew and Justin's hardware so that they can use Win7 64bit. It was agreed that they both need hardware upgrades.</li>
+<li>Andre asked about possible Amazon hosting for a build slave machine - Randall said that they will probably go to ITS first in order to get a build slave hosted there.</li>
+</ul>
+<p><span><b>6) CellML core specs - update</b><br /></span></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><span><b>7) Metadata specifications (general, citations, graphing, simulation, other) - update</b><br /></span></p>
+<ul>
+<li>Andre mentioned that the release of SED-ML level 1 version 1 has been  delayed, in order to fix a few issues.</li>
+</ul>
+<p>&nbsp;</p>

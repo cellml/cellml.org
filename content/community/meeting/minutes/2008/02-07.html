@@ -1,0 +1,82 @@
+---
+title: "Meeting Minutes 2008-02-07"
+date: "2008-02-08T16:47:07+13:00"
+lastmod: "2008-02-08T16:47:07+13:00"
+url: "/community/meeting/minutes/2008/02.07/"
+weight: 17
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/02.07"
+subjects: ["ABI CellML Meeting Minutes"]
+---
+<p>Present: Randall Britten, Michael Cooling, Edmund Crampin,
+Catherine Lloyd, Peter Hunter, James Lawson, Justin Marsh, Andrew
+Miller, Poul Nielsen, Jonna Terkildsen, Anil Wipat, Tommy Yu</p>
+<p><meta http-equiv="CONTENT-TYPE" content="text/html; charset=utf-8" /><title></title><meta name="GENERATOR" content="OpenOffice.org 2.3  (Linux)" />Note: Meeting not held on the day before (2008-02-06) was due to Waitangi Day (NZ public holiday).<br /><br />
+</p>
+<p><b>Action items from previous meeting:</b></p>
+<ul><li><p>Justin and Randall will
+	review the specification draft.</p>
+	<ul><li><p>Randall and Justin have spent some time reviewing the specification draft.</p>
+		</li><li><p>However, Randall noted it would be good to involve more reviewers, especially reviewers who have had a longer background with CellML. Poul said he would join in the review.</p></li><li>Randall also reiterated Alan Garny's suggestion for a way of cross referencing between the CellML 1.1 spec, a version of the draft of 1.2.  There was some discussion about how and whether to do this.<br /></li><li><p>Further discussion was
+		deferred to breakaway session.</p></li></ul></li></ul><br /><p><b>Agenda</b></p>
+<p><i>FieldML URL in the CellML specification.</i></p>
+<ul><li><p>Mike had found a broken hyperlink to FieldML in the CellML 1.1 specification.</p>
+	</li><li><p>Andrew pointed the error out to Gareth, and wanted Gareth to create a page at the targeted URI. However, Gareth changed the URI of link on the specification instead of creating a redirection page.</p>
+	<ul><li><p>This could lead to a problem where a person may have a
+		static version of the specification, and it will not lead to the
+		correct URI. Resolution is to have Gareth create the page at the
+		former link also.</p>
+		<ul><li><p><b>Action item</b>: Randall to speak with Gareth about creating a redirect to the new FieldML page from the old URI.</p></li></ul></li></ul></li></ul><br /><p><i>Mike: Separation of initial
+conditions from the model in CellML</i></p>
+<ul><li><p>Separation of structure from data may be desired to enable overriding of initial value of a model, and changing parameters.<br /></p>
+	<ul><li><p>Andre does this already using CellML 1.1 imports; it works because he built the models with this in mind.</p>
+		</li><li><p>Mike suggests some sort of tags that would make this easier.</p>
+		</li><li><p>However the suggestion is to follow current best practices.</p>
+		</li><li><p>Poul: this would present a major change to the
+		specification, and this is not a good enough reason to add a new
+		tag (when current practices appear to be sufficient).</p></li></ul></li></ul><br /><p><i>Mike: CellML specification "what's new" pages.</i></p>
+<ul><li><p>Mike wants a page that briefly
+	states what has changed between different versions of the CellML
+	specification.</p>
+	<ul><li><p>There is not much between 1.0 and
+		1.1 as only imports are added.</p>
+		</li><li><p>As for the changes to be
+		implemented between 1.1 and 1.2, it's still under discussion.</p>
+		</li><li><p>However such a page will be
+		useful, and can be done later as CellML 1.2 specification becomes
+		more solid.</p></li></ul></li></ul><br /><p><i>Mike: Standard Unit Files online.</i></p>
+<ul><li><p>Poul created a CellML file that defines all the secondary
+	derived units that are based on SI from the standard units that are
+	part of the CellML specification.</p>
+	<ul><li><p>It was pointed out that "block importing" of all
+		these units will be desirable to save time typing all of them out.</p>
+		</li><li><p>This could be automated by software tools so no need to add
+		the feature that allows block importing of units into CellML (plus
+		it's a major change).</p></li></ul></li></ul><br /><p><i>James: SBML to CellML converter</i></p>
+<ul><li><p>James wants to know what
+	kind of priorities this has, how long it will take.</p>
+	</li><li><p>A suggestion was API
+	mappings between data structures</p>
+	</li><li><p>However the implementation
+	are in different languages (C++ vs Java).</p></li><li><p>Peter will speak with Mike Hucka regarding possible ways of jointly funding this; it similar to a previous grant.<br /></p></li></ul><br /><p><i>James: CellML imports into CMISS</i></p>
+<ul><li><p>James proposes having the
+	CellML repository to generate Fortran code will help this.</p>
+	</li><li><p>There are two tasks. Firstly, the repository integration with the code generation service (CCGS) needs to be upgraded to the CellML API version 1.3, which has significant changes. Secondly, a Fortran definition file (.mal file) needs to be written for the CCGS.</p></li></ul><br /><p><i>CellML Specification update</i></p>
+<ul><li><p>Discussed in breakaway
+	session.</p></li></ul><br /><p><i>Peter: Automating the generation of Javascript hooks between
+SVG diagrams in PCEnv.</i></p>
+<ul><li><p>Peter wants to know if this
+	can be automated, as components of the diagram must map to CellML
+	components.</p>
+	</li><li><p>However, the components of
+	the SVG diagram might not use the same identifier (name) as the
+	cmeta:id of the components found in the CellML file, thus render
+	automation of this process difficult or even impossible.</p>
+	</li><li><p>Sarala may have done
+	something in this area that will still allow mapping of identical
+	components identified with different identifiers.</p>
+	</li><li><p><b>Action item</b>:
+	James to organize meeting with Justin and Sarala (and others) to learn about
+	this issue.</p>
+</li></ul>
+<br />

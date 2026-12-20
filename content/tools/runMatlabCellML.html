@@ -1,0 +1,18 @@
+---
+title: "runMatlabCellML"
+description: "Run CellML models in MatLab (using COR MatLab export format)"
+date: "2009-06-16T15:55:00+12:00"
+lastmod: "2012-05-18T15:49:47+12:00"
+url: "/tools/runMatlabCellML/"
+weight: 31
+navExclude: true
+ploneType: "Document"
+plonePath: "/tools/runMatlabCellML"
+---
+<p><a href="../runmatlabcellml1_4.m/download" target="_self">runMatLabCellML</a> will run a CellML model as exported from COR. To use this utility, first load a CellML model in <a href="http://cor.physiol.ox.ac.uk/">COR</a> and export it as MatLab.</p>
+<p>You must enter the 'time' variable name as it is in the CellML file, and you can alter the output times. It will create a temporary file, (the suffix of which you can specify,) in order to perform the integration. All cconstants, computed variables, and state variables will be outputted to the matlab workspace for analysis.</p>
+<p><strong><br /> Variables: </strong></p>
+<p><strong>time</strong>: A string for the operand. Some models use 't', some use 'time' etc.</p>
+<p><strong>lengthToRun</strong>: The length of time you wish to run the model for (e.g.<br /> 0:0.1:10)<br /> <strong>suffix</strong>: A string for the suffix of the temporary file (e.g. '_temp')</p>
+<p>&nbsp;</p>
+<p><a href="../runMatlabCellML1_4.m" target="_self">Download runMatLabCellML</a></p>

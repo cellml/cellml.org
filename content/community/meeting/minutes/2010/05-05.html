@@ -1,0 +1,76 @@
+---
+title: "ABI CellML Meeting Minutes, 5th May 2010  "
+date: "2010-05-05T12:20:00+12:00"
+lastmod: "2010-05-07T13:56:24+12:00"
+url: "/community/meeting/minutes/2010/05.05/"
+weight: 17
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/05.05"
+---
+<p>Present: Randall Britten, Dougal Cowan, Andrew Miller, Mike Cooling, Tommy Yu, Geoff Nunns, Sarala Wimalaratne, Peter Hunter, Poul Nielsen, Justin Marsh</p>
+<p>Apologies: Catherine Lloyd, David "Andre" Nickerson</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Catherine to follow up on membership of biocuration.org.</b></p>
+<ul>
+<li>Catherine will join in July, when the membership year starts.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) PMR2 development - update</b></p>
+<ul>
+<li>Tommy has almost finished writing the application note.</li>
+<li>Randall said that we need to include authors who contributed ideas to PMR2.</li>
+<li>There was a discussion about who to include as authors.</li>
+<li>Peter asked how to get to the CMGUI/FieldML example on the repository.</li>
+<li>Randall said that the example is only up on the staging instance at the moment. There was a discussion about the FieldML viewer, which will be quite basic in the next release of PMR2 - it will only have rotation of an opaque, white representation of the model.</li>
+<li>Peter asked when the example (and the next version of PMR2) will be live.</li>
+<li>Tommy and Randall estimated that there are 2 or so more weeks of development, then a further 2 of staging and testing. It could go live at the end of the month, or a little later.</li>
+<li>Tommy reported that URL shortening has been completed.</li>
+<li>There was a discussion of the PMR2 plan; completed and outstanding items.</li>
+<li>Peter asked if the aliases (models.cellml.org, models.fieldml.org, models.physiomeproject.org) could be implemented. Randall said that the filtering of models needs to be sorted out before these aliases go live.</li>
+<li>Poul suggested that Catherine be reminded to give Tommy the latest version of the terms of use, so that he can put it up on the site.</li>
+<li>Andrew has been analysing the changes in number of revisions being submitted to the repository since the DVCS (Mercurial) has been in place. There is a clear correlation between PMR2 and an increase in the number of revisions being submitted.</li>
+<li>There was a discussion of the analysis presented by Andrew.</li>
+</ul>
+<p><b>2) Repository contributions - update</b></p>
+<ul>
+<li>Geoff has added two models, which are not yet exposed. These are <a href="http://models.cellml.org/workspace/maurya_bornheimer_venkatasubramanian_subramaniam_2005">Maurya et al 2005</a> and <a href="http://models.cellml.org/workspace/bornheimer_maurya_farquhar_subramaniam_2004">Bornheimer et al 2004. </a>Geoff has a lot more of these models to add.</li>
+<li>Geoff has been working through the calcium dynamics section, having finished the metabolism section.</li>
+<li>Peter asked if there are session files for these new models - Geoff said that there are not, due to technical difficulties in validating the results of the models.</li>
+<li>Peter asked how Hanne is being assigned sessions for creation - Catherine is going to be assigning her models by email.</li>
+</ul>
+<p><b>3) CellML core specs - update</b></p>
+<ul>
+<li>Poul reported that there is some urgency in writing up the specs for infintessimal and finite delays, even if they don't currently work in the API.</li>
+<li>Randall said that we could generate fixed delay MATLAB code, which might make our validation of the apporach quicker.</li>
+<li>Randall said that we are close to wrapping up infintessimal delays.</li>
+<li>There was a discussion about developing specifications for delays.</li>
+</ul>
+<p><b>4) OpenCell development - Qt/C++ versus JVM/Scala, and what to do next?</b></p>
+<ul>
+<li>Randall said that support for IDA is important enough to release a new version of the XULRunner OpenCell.</li>
+<li>Justin set up an EVO meeting with Alan Garny, to show Alan the JVM/Scala prototype.</li>
+<li>Alan was amenable to the idea of developing a metadata editor in JVM/Scala, and then assess the potential for using this platform for OpenCell.</li>
+<li>Peter suggested having a meeting on the platform choice issue, including other software development teams from ABI - this is relevant to the CMGUI WX replacement. The meeting will have to wait for Andre to return, and should include Alan Garny by  conference call.</li>
+<li>Mike asked about how the platform change might affect the API, particularly with respect to Java support.</li>
+<li>Randall said that JVM/Scala development would push support for Java.</li>
+<li>Sarala asked if she could have some assistance getting the CellML API working on her Windows 7 64bit machine.</li>
+<li>Peter said that a summary of the Qt/C++ versus JVM/Scala analysis would be useful for other development groups in ABI.</li>
+</ul>
+<p><b>5) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<ul>
+<li>Randall said that we should wait for a report from Andre.</li>
+</ul>
+<p><b>6) CellML API - update</b></p>
+<ul>
+<li>Randall said that it would be very useful to have support for initial conditions metadata, for Geoff's work.</li>
+</ul>
+<p><b>7) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Sarala reported that she is working on a framework to allow searching across multiple databases based on metadata. She requires a metadata spec and API for CellML.</li>
+<li>Sarala described how a grammar is required in order to form useful composite searches from terms such as "blood pressure" where each individual term would be from a different ontology.</li>
+<li>Sarala's goal is to be able to search across a number of databases using MIRIAM annotations.</li>
+<li>Peter asked about how clinical databases are annotated.</li>
+<li>There was a discussion about clinical annotations.</li>
+<li>Peter asked if the MIRIAM standard will be appropriate for annotating FieldML models. Poul could see no reason why CellML and FieldML could not use the same annotation scheme. There followed a discussion about annotation of FieldML and spatial models in general.</li>
+<li>Peter said that a high-level description of the aims of the metadata editor should be developed before the project is started.</li>
+</ul>

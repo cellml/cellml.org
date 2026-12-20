@@ -1,0 +1,121 @@
+---
+title: "CellML 2.0 Specification Release Notes"
+description: "This note accompanies the release of the CellML 2.0 Normative Specification."
+date: "2020-04-18T00:55:00+00:00"
+lastmod: "2020-04-18T01:08:20+00:00"
+url: "/specifications/cellml_2.0/cellml_2.0_release_notes/"
+weight: 4
+ploneType: "Document"
+plonePath: "/specifications/cellml_2.0/cellml_2.0_release_notes"
+---
+<p dir="ltr">Unlike the CellML 1.x specifications, the style of the CellML 2.0 specification is very formal. It follows a "normative" specification approach and consists largely of a list of rules. A less formal, more explanatory "informative" specification is available as a separate, complementary document at <a href="../">https://cellml.org/specifications/cellml_2.0/</a>.</p>
+<h1 dir="ltr"><span>What has changed in CellML 2.0 compared with CellML 1.1?</span></h1>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><strong>General matters:</strong></p>
+</li>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><span>CellML 2.0 is based on XML 1.1 while CellML 1.x is based on XML 1.0. This has almost no effect on the model syntax or semantics, but this may make it easier for some tools to work with CellML.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>CellML 1.1 defined a subset of MathML 2.0 that simulation tools were expected to support, but otherwise allowed all content MathML 2.0 to be used in a CellML 1.1 model. CellML 2.0 instead defines the set of allowed MathML 2.0 elements, largely based on the recommended subset from CellML 1.1 with the changes noted below.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr">CellML 2.0 does not include the <code>reaction</code> element (or any of its child elements).</p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>Extension elements and attributes have been removed.</span></p>
+</li>
+</ol></ol><ol start="2">
+<li dir="ltr">
+<p dir="ltr"><strong>Units:</strong></p>
+</li>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><span>CellML 2.0 allows <code>units</code> </span><span>to be defined as children of the </span><span>model</span><span> only.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>The <code>base_unit</code> </span><span>attribute on a <code>units</code></span><span> element is not present in CellML 2.0 and empty <code>units</code></span><span> elements are by definition base units.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>The <code>offset</code></span><span> attribute has been removed from the <code>unit</code></span><span> element.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>The</span><span> <code>celsius</code> unit has been removed from the list of built-in units.</span></p>
+</li>
+</ol></ol><ol start="3">
+<li dir="ltr">
+<p dir="ltr"><strong>Variables:</strong></p>
+</li>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><span>The <code>public_interface</code></span><span> and <code>private_interface</code></span><span> attributes of a <code>variable</code></span><span> element have been removed. Instead, a <code>variable</code></span><span> element now has an <code>interface</code></span><span> attribute that can have one of the following values: <code>none</code></span><span>, <code>public</code></span><span>, <code>private</code></span><span> or <code>public_and_private</code></span><span>.</span></p>
+</li>
+</ol></ol><ol start="4">
+<li dir="ltr">
+<p dir="ltr"><strong>Mathematics:</strong></p>
+</li>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><span>The <code>min</code></span><span>, <code>max</code></span><span> and <code>rem</code></span><span> MathML elements are allowed.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>The <code>factorial</code></span><span>, <code>semantics</code></span><span>, <code>annotation</code></span><span> and <code>annotation-xml</code></span><span> MathML elements are no longer allowed.</span></p>
+</li>
+</ol></ol><ol start="5">
+<li dir="ltr">
+<p dir="ltr"><strong>Resets:</strong></p>
+</li>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><span>It is now possible to set rules that cause variables to take on a new value when a specified transition occurs. These are known as “resets”.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>A typical use case is cell division where the volume of a cell is halved after it has exceeded a threshold.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>Resets have a defined order of evaluation. This ensures that modularity is maintained and existing resets can be overridden when reusing (importing) a model with resets.</span></p>
+</li>
+</ol></ol><ol start="6">
+<li dir="ltr">
+<p dir="ltr"><strong>Groups:</strong></p>
+</li>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><span>The distinction between </span><code>encapsulation</code><span> and </span><code>containment</code><span> groups has been removed in favour of all groups being </span><code>encapsulation</code><span> hierarchies.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>The top-level element of a hierarchy, previously named </span><code>group</code><span>, has been renamed </span><code>encapsulation</code><span>.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>As such, the </span><code>relationship_ref</code><span> element is not present in CellML 2.0.</span></p>
+</li>
+</ol></ol><ol start="7">
+<li dir="ltr">
+<p dir="ltr"><strong>Connections:</strong></p>
+</li>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><span>The syntax for connections in CellML 2.0 has been simplified. The </span><code>map_components</code><span> element is not used, and instead its </span><code>component_1</code><span> and </span><code>component_2</code><span> attributes have moved to the parent </span><code>connection</code><span> element.</span></p>
+</li>
+</ol></ol><ol start="8">
+<li dir="ltr">
+<p dir="ltr"><strong>Imports:</strong></p>
+</li>
+<ol>
+<li dir="ltr">
+<p dir="ltr"><span>The semantics for importing units and components have been clarified.</span></p>
+</li>
+</ol></ol><ol start="9">
+<li dir="ltr">
+<p dir="ltr"><strong>Metadata:</strong></p>
+</li>
+</ol><ol><ol>
+<li dir="ltr">
+<p dir="ltr"><span>In CellML 1.1, metadata considerations were split between the CellML specification and the CellML metadata specifications. In CellML 2.0, there is a clear separation between a CellML model and its metadata. The CellML 2.0 specification does not allow metadata to be part of a model document.</span></p>
+</li>
+<li dir="ltr">
+<p dir="ltr"><span>The </span><code>id</code><span> attribute, previously in the </span><code>cmeta</code><span> namespace, is now an unprefixed attribute (for metadata specifications, see instead the </span><a href="https://doi.org/10.2390/biecoll-jib-2015-260"><span>CellML Metadata Framework 2.0</span></a><span>).</span></p>
+</li>
+</ol></ol>

@@ -1,0 +1,24 @@
+---
+title: "CellML Metadata"
+date: "2007-03-05T16:08:35+13:00"
+lastmod: "2007-03-05T16:09:27+13:00"
+url: "/Members/halstead/cellml-metadata/"
+weight: 3
+ploneType: "Document"
+plonePath: "/Members/halstead/cellml-metadata"
+subjects: ["rdf", "annotation", "metadata"]
+---
+<h2 class="title">The CellML metadata specification and CellML API</h2>
+<p>This is something we need to debate in the workshop. My own personal opinion is as follows:</p>
+<ul class="simple">
+<li>we need a process to specify recommendations for community wide metadata to stop arbitrary RDF schemas being designed where the intention or current specification in CellML metadata already provides for it or has some base to work from.</li>
+<li>we should write down all the proposals we think need to be addressed - for example: workflow states, simulation, graphing, experimental data, etc.</li>
+<li>we should make sure the correct way to represent community wide metadata is well specified through RDF schemas and perhaps other data modeling formats such as UML.</li>
+<li>we need to make sure there is a method to produce a canonical XML form of metadata so that XSLT/XPATH methods are still useable in a sane way - I imagine something like taking an accepted rdf library, producing rdf-abbreviated form and then reverse engineering a DTD, w3c-XML-Schema, RelaxNG Schema and advertising this would go a long way to aiding metadata tool development for those that don't need ontologically advanced query interfaces. Most of Tommy's work could operate at that level if it needed to for instance.</li>
+<li>I would prefer that models submitted to the repository that have extended metadata are also accompanied by a submission of an associated RDF Schemas so that we can see explicitly the extensions as additional assertions on existing CellML metadata classes and properties (including ones not in our namespace) and begin a dialogue with them about it.</li>
+<li>the CellML API should offer at least two kinds of metadata interface:<ol class="arabic">
+<li>RDF aware - mostly about extracting RDF from a particular CellML/XML document and presenting it in one block, perhaps applying filters first.</li>
+<li>Frame based - i.e. aware of the Rdf Schemas specified and able to produce a generic object oriented frame interface to the metadata in a CellML model.</li>
+</ol>
+</li>
+</ul>

@@ -1,0 +1,106 @@
+---
+title: "ABI CellML Meeting Minutes, 25th of May, 2011"
+date: "2011-05-25T13:45:00+12:00"
+lastmod: "2011-05-27T09:55:24+12:00"
+url: "/community/meeting/minutes/2011/05.25/"
+weight: 21
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/05.25"
+---
+<p>Present: Dougal Cowan, Tommy Yu, David "Andre" Nickerson, Randall Britten, Andrew Miller, Peter Hunter, Poul Nielsen</p>
+<h3>Last week's action items:</h3>
+<p><i>Action item 1: </i><span style="color: #800000;"></span>Randall - get information about hosting of these [CellML workshop EVO] recordings.</p>
+<ul>
+<li>Done, now hosted on BeSTGRID.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) PMR2 issues (Andre)</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Peter: Alan has highlighted issues to do with PMR2 URLs used for publications.</li>
+<li>Andre: Human readable URLs that contain information are not necessary or achievable.</li>
+<li>There was a discussion about "human readable" vs precise URLs.</li>
+<li>Andre: Alan would prefer a date instead of "X time ago" in the workspace listings. This could be provided as an option.</li>
+<li>Andre: a tutorial about embedded workspaces is required.</li>
+<li>Andre: Alan commented that workspace pages are often missing descriptions and have an owner of "admin &lt;&gt;".</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Dougal - update the models that Alan has problems with.</p>
+<p><span style="color: #800000;"><i>Action item 2:</i></span> Dougal - Look at a solution to the imported models lack of descriptions.</p>
+<ul>
+<li>There was a discussion about search features in PMR2. The possibility of removing workspaces from search results was discussed.</li>
+</ul>
+<p><b>2) CellML API future issues (Andre)<br /></b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: questions about the security of the future of the CellML API.</li>
+<li>Randall: Caton Little will be working on the API in a supporting role. If Andrew is no longer able to work on it, Caton will take over and another person may be hired to replace Andrew.</li>
+<li>There was a discussion about Andrew's future work allocation.</li>
+</ul>
+<p><b>3) PMR2 development - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: integrated the subrepository listing into the file browser. There is still a navigation issue which needs sorting out. Did some back-end fixes for exposure filetype. Worked on the exposure rollover issue, which is going to be quite a big job.</li>
+<li>Tommy: helped Ting with some issues around creating exposures for OpenCMISS testing examples. The use-case for these is different to anything currently in the repository.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: Ting needs nested categories for the OpenCMISS testing examples.</li>
+<li>Andre: the hierarchy should not be in PMR2, but should be provided by metadata annotations which PMR2 can present in the way the user wants it.</li>
+<li>There was a discussion about how to use PMR2 to store these testing resources.</li>
+<li>Randall: PMR2 does not have all of the required features for Duane's model segmentation problems. We should perhaps try to address these requirements. VPH share requires us to provide webservices, and these webservices could in turn provide some of the features needed by Duane if he were to integrate his system with PMR2.</li>
+<li>There was a discussion about wider requirements for storage and sharing within the ABI, Duane's requirements, and webservices.</li>
+<li>There was a discussion about getting more people in the ABI to start using DVCSs generally.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: Regarding Ting's use of PMR2 for testing, it must be noted that the OpenCMISS codebase will be moved from Subversion to Git, and hosted on Github. This might require some OpenCMISS developers to use both Mercurial (for testing examples) and Git (for source code). However, PMR2 can be modified to support Git in addition to Mercurial. Recent refactoring work by Tommy has made this more easily achievable.</li>
+<li>Tommy: Is already using Git internally for PMR2 source code. </li>
+<li>Randall: Gave Tommy the go-ahead to move PMR2 source code to GitHub and completely use Git for PMR2 source code. </li>
+</ul>
+<p><b>4) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Dougal: Fixed the Friel 1995 model working with David Friel's corrections. Model now has a new session file and exposure, new curation status, and the workspace includes CSV output which reproduces the paper figure. Working with David on other Friel group models in the repository.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about Google Code web-editing features, and the possibility of adding these kinds of features to PMR2.</li>
+<li>It must be mentioned that early designs for PMR2 included the idea of direct editing via the web interface, and early prototypes of PMR2 had partially complete features for doing this via the "sandbox" feature.</li>
+<li>There was a discussion about being able to push and push to and from other repositories from PMR2.</li>
+</ul>
+<p><b>5) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: tested the binary release candidate 4 with a simple test program - Java and C working. Putting out RC4 of the binary SDK. working on the build system, especially MinGW.</li>
+<li>Andrew: currently the cross-compile for windows on the Linux build system crashes during testing due to the libxml2 in WINE. (?)</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: happy to try RC4 on Windows. Mike Cooling might also be interested.</li>
+<li>Tommy: the default install of the API doesn't provide working Python bindings.</li>
+<li>Andrew: fixing the Python issue would be a new feature, and shouldn't be added to this release.</li>
+</ul>
+<p><b>6) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: emailed Darren Wilkinson to find out about the SBML distribution package, and suggested some possibilities for implementing some of these features.</li>
+</ul>
+<p><b>7) ABI software book (Peter)</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Peter: it would be useful to have input on what technologies could be used to support creation of an electronic textbook which also should contain links to examples and tutorials etc.</li>
+<li>There was an extensive discussion about the format and implementation of this book (or website), as well as the sorts of things it would need to include.</li>
+<ul>
+<li>PDF output for printing</li>
+<li>LaTeX, DocBook, Wiki, etc.</li>
+<li>Format for authors to submit to editor</li>
+<li>Interactive components eg. zinc viewer, dynamic graphs</li>
+<li>Mathematics support</li>
+</ul>
+</ul>
+<p><b>Planning:</b></p>
+<p><span style="color: #800000;"><i>Action item 3:</i></span> Dougal - look at mediawiki as a solution for the ABI software "book".</p>
+<ul>
+<li>Andrew: there may be issues around licensing, copyright etc with a collaboratively produced book.</li>
+</ul>
+<p>&nbsp;</p>

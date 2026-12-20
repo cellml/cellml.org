@@ -1,0 +1,102 @@
+---
+title: "CellML.org - Meeting Minutes 24 May 2002"
+date: "2005-02-23T17:15:03+13:00"
+lastmod: "2005-04-07T18:08:21+12:00"
+url: "/community/meeting/minutes/archive/20020524_meeting_minutes.html"
+weight: 121
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/archive/20020524_meeting_minutes.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><center><a href="../../public/about/what_is_cellml.html"></a></center></td></tr><tr><td class="menuTitle">Developer&nbsp;Docs</td></tr></table><br><div id="rootMenu"><div class="mainMenu">Fundamentals<br>
+<div class="subMenu"><a class="subMenu" href="../fundamentals/scope.html">Scope</a><br>
+<a class="subMenu" href="../fundamentals/requirements.html">Requirements</a><br>
+</div><br>
+</div><div class="mainMenu">Documentation<br>
+<div class="subMenu"><a class="subMenu" href="../documentation/graphical_notation.html">Graphical&nbsp;Notation</a><br>
+<a class="subMenu" href="../documentation/component_reuse.html">L2&nbsp;XML&nbsp;Re-use</a><br>
+<a class="subMenu" href="../documentation/biological_mls.html">Biological&nbsp;MLs</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="../api/index.html">API&nbsp;Development</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_cellml_spec/index.html">Unstable&nbsp;CellML&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../unstable_metadata_spec/index.html">Unstable&nbsp;Metadata&nbsp;Spec</a><br>
+<br>
+</div><div class="mainMenu">Meeting&nbsp;summaries<br>
+<div class="subMenu"><a class="subMenu" href="20030729_meeting_minutes.html">29&nbsp;July&nbsp;2003</a><br>
+<a class="subMenu" href="20030624_meeting_minutes.html">24&nbsp;June&nbsp;2003</a><br>
+<a class="subMenu" href="20030610_meeting_minutes.html">10&nbsp;June&nbsp;2003</a><br>
+</div><br>
+</div><div class="mainMenu"><a class="mainMenu" href="20021220_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2002</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20011012_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2001</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="20001128_meeting_minutes.html">Developer&nbsp;Docs&nbsp;2000</a><br>
+<br>
+</div><div class="mainMenu"><a class="mainMenu" href="../../public/about/what_is_cellml.html">cellml.org&nbsp;(Public&nbsp;Site)</a><br>
+<br>
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">Meeting Minutes 24 May 2002</a></h1><h1>Component Re-use Continued</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a class="printable" href="20020524_meeting_minutes.pdf">Get<br>the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table><div class="version"><p>Author:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Autumn A Cuellar (Bioengineering Institute, University of Auckland)<br>Contributors:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Bullivant (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Catherine Lloyd (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;David Nickerson (Bioengineering Institute, University of Auckland)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Poul Nielsen (Bioengineering Institute, University of Auckland)<br></p></div><h2><a name="sec_contents">Contents</a></h2><ul><li>1&nbsp;&nbsp;<a href="#sec_introduction">Introduction</a></li><li>2&nbsp;&nbsp;<a href="#sec_import_of_units">Importing Units from a Different File</a></li><li>3&nbsp;&nbsp;<a href="#sec_model_import_element">The <code class="xe">&lt;model_import&gt;</code> Element</a></li></ul>
+<h2><a name="sec_introduction">1&nbsp;&nbsp;Introduction</a></h2>
+
+<p class="text">
+These minutes continue the discussions started on <a href="20020508_meeting_minutes.html">May 8</a> concerning component re-use.
+</p>
+
+
+<h2><a name="sec_import_of_units">2&nbsp;&nbsp;Importing Units from a Different File</a></h2>
+
+<p class="text">
+To facilitate component re-use, we need a general way to refer to another model and its sub-elements.  Unfortunately, the method shown in Figure 4 of the <a href="20020508_meeting_minutes.html">May 8 Meeting Minutes</a> just isn't going to cut it because you will not always need to map two existing <code class="xe">&lt;units&gt;</code> or <code class="xe">&lt;component&gt;</code>s.  For instance, if an ontology of units is defined, it would be silly to redefine the units in your model and map them to the ontology's units as in <a href="#fig_mapping_units">Figure 1</a>. 
+</p>
+
+<hr><a name="fig_mapping_units"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">millimole</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+<br>
+</code><code class="xe">&lt;model_import</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">units_ontology</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">uri="</code><code class="xac">http://www.example.com/units.xml</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+<br>
+</code><code class="xe">&lt;connection</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;map_models</code><code class="xec">&nbsp;</code><code class="xa">model_1="</code><code class="xac">units_ontology</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">model_2="</code><code class="xac">.</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;map_units</code><code class="xec">&nbsp;</code><code class="xa">units_1="</code><code class="xac">millimole</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units_2="</code><code class="xac">millimole</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+</code><code class="xe">&lt;/connection&gt;</code>
+</p>
+<p class="caption"><strong>Figure 1</strong> 
+Mapping two units definitions from different models together.  You can see how nonsensical this method is.
+</p><hr>
+
+<p class="text">
+The scheme shown in <a href="#fig_importing_units">Figure 2</a> has been proposed to deal with this issue.  The <code class="xe">&lt;model_ref&gt;</code> of the May 8 Meeting Minutes has been changed to <code class="xe">&lt;model_import&gt;</code>, but the <code class="xa">name</code> and <code class="xa">uri</code> attributes have been kept.  I will further discuss this element in <a href="#sec_model_import_element">Section 3</a>.  The units defined for the variables <code class="xa">"</code><code class="xac">Cm</code><code class="xa">"</code> and <code class="xa">"</code><code class="xac">I_st</code><code class="xa">"</code> refer to units defined in the imported model by first identifying the model by its given name followed by a dot and the units definition contained in the model referenced.  Using this method, we would not need a <code class="xe">&lt;map_models&gt;</code> element as described in the May 8 Meeting Minutes.
+</p>
+
+<hr><a name="fig_importing_units"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;model_import</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">units_ontology</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">uri="</code><code class="xac">http://www.example.com/units.xml</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+<br>
+</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">membrane</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">Cm</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">units_ontology.microF</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">I_st</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">units_ontology.microA_per_microF</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br>
+<br>
+&nbsp;&nbsp;...<br>
+<br>
+</code><code class="xe">&lt;/component&gt;</code>
+</p>
+<p class="caption"><strong>Figure 2</strong> 
+The <code class="xe">&lt;model_import&gt;</code> identifies the URI of the file being imported and gives the model a name by which it will be referred in the current model.  The variable definitions can then refer to <code class="xe">&lt;units&gt;</code> defined in the imported model by using the imported model's name and the <code class="xe">&lt;units&gt;</code>'s name separated by a dot.
+</p><hr>
+
+<p class="text">
+We recognize the need to set limitations on the use of this import method.  This method could only be used to identify <em>top-level</em> elements in an imported model.  In this document, top-level elements are the immediate child elements of the CellML <code class="xe">&lt;model&gt;</code> element: the <code class="xe">&lt;units&gt;</code>, <code class="xe">&lt;component&gt;</code>, <code class="xe">&lt;group&gt;</code>, and <code class="xe">&lt;connection&gt;</code> elements.  Also, we haven't really discussed recursive importing of models, i.e. a model imported into an imported model.  We're saving conversations about how to deal with recursive importation for another day.
+</p>
+
+
+<h2><a name="sec_model_import_element">3&nbsp;&nbsp;The <code class="xe">&lt;model_import&gt;</code> Element</a></h2>
+
+<p class="text">
+Since we've come to the conclusion that a <code class="xe">&lt;model&gt;</code> element is simply a container element, a "CellML model" does not have any singular requirements (besides the rules outlined in the <a href="../../public/specification/cellml_specification.html">CellML Specification</a>).  In other words, no CellML elements are <em>necessary</em> before a model becomes a "CellML model", and a "CellML model" is <em>sufficient</em> even if it only contains one child CellML element so long as it is still valid CellML.  By this reasoning, we feel that we will have to make a restrictive change to the next version of the CellML specification because <a href="../../public/specification/cellml_specification.html#sec_structure_component_element">Section 3.2.2</a> of the CellML 1.0 Specification states that a <code class="xe">&lt;component&gt;</code> element may be used as the root element of a CellML document.  In the future, a <code class="xe">&lt;model&gt;</code> element must be the root element of any CellML document.
+</p>
+
+<p class="text">
+Two other minor clarifications: first, a model can only import another valid CellML model.  Software, of course, would be expected to check for errors in the imported model just as it would for the current model.  Secondly, the <code class="xa">name</code> attribute on the element does not have to be the value of the name attribute of the <code class="xe">&lt;model&gt;</code> root element.  
+</p>
+
+</td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br>Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Mon Feb 02 15:25:02 NZDT 2004</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

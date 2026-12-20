@@ -1,0 +1,74 @@
+---
+title: "ABI CellML meeting minutes 2009-11-18"
+date: "2009-11-18T13:10:00+13:00"
+lastmod: "2009-11-19T13:07:51+13:00"
+url: "/community/meeting/minutes/2009/11.18/"
+weight: 46
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/11.18"
+---
+<p>Present: James Lawson, Geoff Nunns, Justin Marsh, Randall Britten, Andrew Miller, Tommy Yu</p>
+<p>Apologies: Catherine Lloyd, Dougal Cowan, Poul Nielsen, Peter Hunter, David "Andre" Nickerson</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Dougal to make John Davidson's case study the default item for the case studies section.</b></p>
+<p>Done.</p>
+<p>&nbsp;</p>
+<h3>This week's agenda:</h3>
+<p><b>1) <span class="Apple-style-span">CellML core specs - update</span></b></p>
+<p><span class="Apple-style-span">Reset rules and prototype in API:</span></p>
+<ul>
+<li>Randall has been testing the reset rule handling (<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1543">Tracker Item 1543)</a> code recently  committed to the CellML API by Andrew.</li>
+<li>Randall tried <a href="http://cellml-api.hg.sourceforge.net/hgweb/cellml-api/cellml-api/file/7235ed f81ab8/tests/test_xml/reset_rule.xml">Andrew's test model</a> (a simple model where d(x)/d(t) = 1, except when x = 10, at which point x is reset to 0). The reset functionality does not appear to be working correctly at this point, however. Andrew will take a look at this.<span class="Apple-style-span"><br /></span></li>
+</ul>
+<p><b>2) Metadata specifications</b></p>
+<ul>
+<li>No updates this week.</li>
+</ul>
+<p><span class="Apple-style-span"><b>3) OpenCell development update</b></span></p>
+<ul>
+<li>Justin noted that recent versions of xulrunner do not work on OS X  10.6 Snow Leopard, because Snow Leopard and xulrunner try to use two  incompatible sqlite versions. The workaround is to compile xulrunner  with a non-standard patch on OS X </li>
+<li><span class="Apple-style-span">Justin has also removed the faulty syntax highlighting from the TXT (COR-like language) view (<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2089">Tracker Item 2089</a>)<br /></span></li>
+<li><span class="Apple-style-span">Copy/paste functionality appears to work in the TXT editor although find/replace is still missing<br /></span></li>
+<li><span class="Apple-style-span">OpenCell users are encouraged to test the TXT editor</span></li>
+<li><span class="Apple-style-span">It was noted that the syntax is slightly different from the COR language<br /></span></li>
+<li><span class="Apple-style-span">Justin anticipates that the first release candidate of OpenCell 0.7 will be ready for testing by next Tuesday (2009-11-24) morning.</span></li>
+</ul>
+<p><b>4) CellML API development update</b></p>
+<ul>
+<li>Andrew has been running through the tracker addressing items that need to be resolved before the release of CellML API 1.7</li>
+<li>There are 3 remaining bugs (as opposed to feature requests) in the  tracker for the CellML API ( Tracker Items <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2085">2085</a>, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1598">1598</a>, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1497">1497</a>); there are more for OpenCell, however.<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1497"><br /><br /></a></li>
+</ul>
+<p><b>5) cellml.org update</b></p>
+<ul>
+<li>Dougal has put up a <a href="../../../../about/cellmllogos">page with CellML logos</a> in various sizees and formats for publication purposes</li>
+<li>James is reorganising the tools section - specifically, he is currently combining the CellML Environments and Modelling Environments sections into one to allow space for a Visualisation and Annotation section</li>
+<li>It was noted that some information in the Plone software centres needs to be migrated to the tools page</li>
+</ul>
+<p><b>6) Repository contributions</b></p>
+<ul>
+<li>James needs some initial conditions to finish the Lockwood 2006 model</li>
+<li>James has ironed out glitches in SVG session creation and is now creating a session for <a href="http://models.cellml.org/exposure/a9a94b1e172c772a0b0b4eabc39a2df0/">Phillips et al. 2008</a></li>
+<li>He will give Dougal a xul template for sessions</li>
+</ul>
+<p><b>Action item 1) </b>James to give Dougal a xul template for SVG sessions</p>
+<ul>
+<li>James has done some curation work on the <a href="http://models.cellml.org/exposure/91d01673003c044da0576f7f131a67a2">Elowitz 2000</a> model</li>
+<li>Geoff has done work on the Decker 2009 model so that it now runs but does not produce the correct results</li>
+<li>
+<p>Geoff has been working on constitutive law models with Miles Rubin. This<br />is being done initially using CellML, and then generated FORTRAN is modified<br />by hand to be used with CMISS.</p>
+</li>
+</ul>
+<p><b>7) PMR2 development update</b></p>
+<ul>
+<li>Catherine sent to the meeting her request for an aggregated RSS that covers all commits to all workspaces</li>
+</ul>
+<p><b>Action item 2)</b> Tommy to create an aggregated workspace commit RSS after PMR2 0.2 is deployed</p>
+<ul>
+<li>Tommy has added the metadata note view (<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2002">Tracker Item 2002</a>) including the CellML model author information display that Catherine requested</li>
+<li>He is primarily working on the exposure rollover feature (<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1589">Tracker Item 1589</a>) at the moment</li>
+<li>He has also looked at how CellML 1.1 code generation might be catered for but it was decided that this should be deferred until PMR2 0.3</li>
+<li>The projected release date for PMR2 0.3 is mid-late December.</li>
+</ul>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>

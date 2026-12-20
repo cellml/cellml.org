@@ -1,0 +1,26 @@
+---
+title: "Errata"
+description: "Errata to the CellML 1.1 specification"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-07-23T11:32:44+12:00"
+url: "/specifications/cellml_1.1/errata/"
+weight: 51
+ploneType: "Document"
+plonePath: "/specifications/cellml_1.1/errata"
+---
+<h2 class="title">Known issues with the CellML Specification, version 1.1</h2>
+<div id="units-formulae-are-wrong" class="section">
+<h3><a name="units-forumulae-are-wrong">Units forumulae are wrong</a></h3>
+<p>The formulae for computing new values from the units are given incorrectly
+in the CellML specifications, and the specific example relating to the
+definition of litre in terms of cubic metres makes this clear (there are 1000
+L in a cubic metre, not the reverse). The formula should define</p>
+<p>x_new [Units] = (1 / (multiplier * 10^prefix)) [Units / units] x_old[units] + offset[Units]</p>
+</div>
+<div id="metre-and-meter-are-both-base-units" class="section">
+<h3><a name="metre-and-meter-are-both-base-units">Metre and meter are both base units</a></h3>
+<p>Both metre and meter are defined to be base units. This means that it is not
+valid to connect a variable with a value in metres to a variable with a value
+in meters. However, it would be better to nominate one of the two as base
+units, and define the other spelling as being equivalent.</p>
+</div>

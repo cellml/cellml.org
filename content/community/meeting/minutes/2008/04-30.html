@@ -1,0 +1,127 @@
+---
+title: "ABI Meeting Minutes 2008-04-30"
+date: "2008-05-05T12:59:34+12:00"
+lastmod: "2008-05-07T11:18:26+12:00"
+url: "/community/meeting/minutes/2008/04.30/"
+weight: 6
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/04.30"
+---
+<p>Present: Randall Britten, Michael Cooling, Peter Hunter, Justin Marsh, Abhishek Tiwari, Tommy Yu</p>
+<p>Apologies: Poul Nielsen</p>
+<p><b>Action items from previous meeting:</b></p>
+<ul><li><p><b>Item 1</b>: Justin has not sent
+	the email yet, he will do so this week while extending the
+	discussion deadline by another week (now <b>Action Item 1</b>).</p>
+	</li><li><p><b>Item 2</b>:
+	Justin had difficulties building the Mozilla snapshot on Windows,
+	hence the building of PCEnv snapshot was delayed. It will be done
+	this week. (now <b>Action Item 2</b>)</p>
+</li></ul>
+<p><b>Agenda for this week:</b></p>
+<p>Mike
+had a few topics to bring up. While at UK, Mike had a discussion with
+different groups that are keen on using CellML.</p>
+<p><i>Support for Stochastic Modeling</i></p>
+<ul><li><p>Certain
+	groups want to know whether CellML will support stochastic modeling,
+	and they may want to see this feature supported in CellML 1.2.</p>
+	</li><li><p>Randall
+	noted that Andrew is working on the core specification that does not
+	exclude stochastic modeling</p>
+	</li><li><p>A
+	secondary specification could be defined specifically for stochastic
+	modeling, thus no need to force this requirement onto all conforming
+	modeling software.</p>
+	</li><li><p>An
+	option that is worth to exploring is to use a paper that was submitted
+	by the Newcastle group that addresses this issue by extending SBML,
+	perhaps we could use it and adapt it for CellML.</p>
+</li></ul>
+<p><i>Support for Gene Network Modeling</i></p>
+<ul><li><p>Andrew
+	was dealing with this in CellML while working on his PhD. He noted
+	that the CellML that was generated to represent an instance of this
+	network is too verbose to be of practical use.</p>
+	</li><li><p>He
+	ended up creating a custom format that is not as verbose to address
+	his problem.</p>
+</li></ul>
+<p><i>Java Bridge for the CellML API</i></p>
+<ul><li><p>Mike
+	noted that many people see more tools available for SBML without
+	regard to their quality.</p>
+	</li><li><p>He
+	also noted that many groups in UK use Java for the software they
+	develop.</p>
+	</li><li><p>If
+	we have a Java bridge for the CellML API, we can enable them to use
+	CellML to facilitate their research.<br /></p>
+	</li><li><p>Randall said that Andrew previously did work on Python and Java bindings, specifically some way
+	to automatically generate them whenever API changes; however this
+	remains incomplete.</p>
+	</li><li><p>Mike
+	pointed out that another group will finish a graph visualization
+	software by June, and they would also like to have support for
+	CellML. As it is written in Java, they would want to know if Java
+	bindings for CellML will be supported by the API any time soon.</p>
+	<ul><li><p><b>Action Item 3</b>:
+		Randall to speak with Andrew about status of this.</p>
+	</li></ul>
+</li></ul>
+<p><i>Programmatic / Web Service
+Access to the CellML Repository</i></p>
+<ul><li><p>Some
+	group wants to be able to use some sort of web service type access
+	to the CellML Repository for their work. They would like to query
+	the repository for models, for instance.</p>
+	</li><li><p>We
+	do not have support for this exactly.</p>
+	</li><li><p>Randall
+	would like to speak to them directly to seek their requirements.
+	Mike will send him their contact information.</p>
+</li></ul>
+<p><i>Ask Poul about CellML &lt;-&gt;
+SBML Converter / Mid-language Initiative</i></p>
+<ul><li><p>Sarala
+	has been working on the ontology (specifically using OWL) and CellML
+	metadata, which will come into this.</p>
+	</li><li><p>Peter
+	noted that there will be a meeting between himself, Sarala and Matt,
+	and they will discuss some of these issues.</p>
+</li></ul>
+<p><i>CellML Support in BioNessie</i></p>
+<ul><li><p>Randall
+	pointed out we could just show them around the CellML API to help
+	them get started.</p>
+	</li><li><p>Mike
+	noted that they specialize / have support for parameter searching and parallel
+	processing of models, and their models are mostly signal
+	transduction models.</p>
+</li></ul>
+<p>That
+was the topics of interest from Mike.</p>
+<p><i>PCEnv/CellML API progress
+update</i></p>
+<ul><li><p>Justin
+	reports nothing major, aside from building snapshots.</p>
+	</li><li><p>Randall noted that the new snapshot had much improved MathML rendering, but that there still are at least two issues.<br /></p></li><li><p>Firstly, separate pieces of piecewise expressions are not on separate lines, and have no separator at all</p>
+	</li><li><p>Secondly, the square root sign does not stretch, which makes it ambiguous.</p>
+	</li><li><p>Solutions
+	include patching Mozilla up, but requiring us to maintain another
+	separate patch, or we wait for them to fix it but fix up our XSLT to
+	include brackets to make the equation not appear ambiguous.</p>
+	</li><ul><li><p><b>Action item 4</b>:
+	Justin to add a tracker item relating to this.</p>
+	</li></ul><li><p>There
+	was discussion to whether to support replacing the string 'alpha'
+	with the actual Greek letter. In COR there was this feature and it
+	was up to the user to turn it on.</p>
+</li></ul>
+<p><i>PMR 2 Update</i></p>
+<ul><li><p>Tommy
+	has been working with rdflib and figuring out SPARQL</p>
+	</li><li><p>He
+	hopes to have the searching exposed model interface done by next
+	week to finish off the prototyping stage.</p>
+</li></ul>

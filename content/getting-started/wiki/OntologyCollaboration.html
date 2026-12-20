@@ -1,0 +1,20 @@
+---
+title: "OntologyCollaboration"
+date: "2004-05-26T14:34:02+12:00"
+lastmod: "2004-05-26T14:34:02+12:00"
+url: "/getting-started/wiki/OntologyCollaboration/"
+weight: 59
+ploneType: "Document"
+plonePath: "/getting-started/wiki/OntologyCollaboration"
+---
+<p>This concerns at least two perspectives</p>
+<ol class="arabic simple">
+<li>Collaborating on the binding between ontological domains where, for instance, one group wants to integrate their ontological domain with another.  This is a particular use-case of the WebOntologyGroup.</li>
+<li>Collaborating on the same ontological data set to the extent that many people may be changing parts of the same ontology.  Analogous to working on the same codebase using CVS. We should address tools that are useful in this context.  Issues to consider are</li>
+</ol>
+<ul class="simple">
+<li>ontology serialization is typically unordered XML structures.  Classical text merge tools can be difficult to use effectively in these cases, however, we may be able to provide some tool that orders the structures in a way that we can manage.  CVS seems the obvious candidate for managing the ontology as we go, given that we have some merge facility to help us resolve conflicts.</li>
+<li>we are assuming for now that we regard a file serialization as the authoritative resource.  We may in fact find benefit in a database scheme.  This depends on how various ontology management tools handle primary stores of the ontology.  Protege OWL projects can use a backend database store.</li>
+</ul>
+<p></p>
+

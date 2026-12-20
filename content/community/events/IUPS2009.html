@@ -1,0 +1,43 @@
+---
+title: "IUPS 2009 report"
+date: "2009-10-05T12:10:00+13:00"
+lastmod: "2009-10-20T13:41:46+13:00"
+url: "/community/events/IUPS2009/"
+weight: 5
+ploneType: "Document"
+plonePath: "/community/events/IUPS2009"
+---
+<h3 style="text-align: right;"><a href="http://picasaweb.google.com/frncsbacon/CellMLTutorialIUPS2009">More pictures from IUPS2009</a><br /></h3>
+<p></p>
+<p>Several members of the <a href="http://www.bioeng.auckland.ac.nz/home/home.php">ABI</a> CellML team attended the <a href="http://www.iups2009.com/">2009 IUPS</a> meeting in Kyoto, Japan from the 27th of July to the 1st of August.&nbsp; Two talks in particular were of interest to the CellML team.&nbsp; The first was presented by <a href="http://www.bioeng.auckland.ac.nz/People/people_display.php?people_id=353">Professor Peter Hunter</a> from the Auckland Bioengineering Institute, who talked about the Physiome Project, and the second was given by <a href="http://www.cds.caltech.edu/people/portal/?un='mhucka">Dr Mike Hucka</a> from Caltech, as an extension of his talk from the satellite meeting.</p>
+<p>The notes below were taken by members of the CellML team and are subject to personal interpretation. If you have any corrections to make please contact us and we will be happy to incorporate them.</p>
+<p>&nbsp;</p>
+<h3>The Physiome Project</h3>
+<p><b>Professor Peter Hunter, Auckland Bioengineering Institute</b></p>
+<p><br />The <a href="http://www.physiomeproject.org/">Physiome Project</a> is primarily about structure-function relations.&nbsp; Peter began his talk with an introduction to the concept of multi-scale modelling and presented the idea that there are 10 main challenges associated with this task:</p>
+<ol>
+<li>Clinical applications &ndash; The justification for the reseach and oftern the source of research funding.&nbsp; In the longterm we are looking towards personalised models and population scale databases.&nbsp; In the less distant future, the aim is to get to the clinical trial level.</li>
+<li>Coupling physics across all the processes occuring in an organ - For example in the heart, this involves coupling heart mechanics, with cardiac circulation, and electrophysiology.</li>
+<li>Model reporoducibility &ndash; There is a need to ensure that published models can be reproduced.&nbsp; To facilitate this reproducility a published model should be associated with i) minimal requirements of information (MIRIAM), ii) be written in a standard format (eg CellML, FieldML, SBML, etc.), iii) be annotated with ontological terms (eg from SBO, FMA, GO, OPB, etc.), and to reproduce a simulation there needs to be information encoded in MIASE, SEDML and KISAO (for example).&nbsp; Model respositories such as the CellML Model Reposiory and the BioModels Database represent part of the solution towards model reproducibility.</li>
+<li>Model reduction for multiscale modelling &ndash; &ldquo;Modelling is an art&rdquo;.&nbsp; Model complexity needs to be reduced when applied to large, multiscale frameworks for the sake of the model simulation speed.</li>
+<li>Model synthesis &ndash; How can we facilitate the process of model reconstruction?&nbsp; One solution maybe to create libraries of annotated modular components.&nbsp; These libraries would be searchable, such that the modules of interest can be easily found and then combined to form larger, more complex models.</li>
+<li>Error analysis &ndash; parameter sensitivity and confidence limits have to be considered.</li>
+<li>The gap between the models in bioengineering and systems biology needs to be closed.</li>
+<li>Genotype-phenotype mapping needs to take place.</li>
+<li>Structural stability &ndash; cell-to-cell heterogeneity needs to be considered in the models.</li>
+<li>Mechanisms for collaboration &ndash; International collaboration is required for both model and software development. We also need to think about how young researchers are to be rewarded, in an academic environment where traditionally published papers are the measure of success.&nbsp; In the present environment how are software development and the sharing of models in public databases to be rewarded?</li>
+</ol>
+<h3 style="text-align: center;"></h3>
+<p>&nbsp;</p>
+<h3>An overview of several standardization efforts for systems biology<br /></h3>
+<p><b>Dr Michael Hucka, California Institute of Technology</b></p>
+<p><br />Like Peter, Mike began his presentation by introducing the problem &ndash; in this case, the need for a standard model description format to faciliate model exchange.&nbsp; <a href="http://sbml.org">SBML</a> is one potential solution to this problem.<br />Mike went on to briefly discuss the main features of SBML, and highlighted the fact that there are now <a href="http://sbml.org/SBML_Software_Guide">more than 170 tools available</a> for editing and simulating SBML models; a considerable increase since the project started in 2000.&nbsp; In part this success can be attributed to <a href="http://sbml.org/Software/libSBML">libSBML</a> &ndash; a free library written in many languages and available on several different platforms, which allows developers to build their own SBML-compliant tools.</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"></p>
+<ul>
+<li>SBO &ndash; Systems Biology Ontology &ndash; Used to annotate a model with additional information.&nbsp; SBO is aimed at annotating the maths, not the biology.&nbsp; It adds semantic inforamtion to a model.</li>
+<li>MIRIAM &ndash; Minimum Information Requested In the Annotation of biochemical Models &ndash; Adds information such as model provenance.</li>
+<li>MIASE - Minimum Information About a Simulation Experiment &ndash; Captures the simulation information that is needed to recreate a published figure (information which is needed in addition to the core model description).&nbsp; Such information might include the type of simulation, initial conditions, simulation duration, are the axes log scale?, etc.&nbsp; MIASE is used together with SEDML &ndash; the underlying format needed to express MIASE.</li>
+<li>SBGN &ndash; Systems Biology Graphical Notation &ndash; Engineering and software development already have a standard visual language.&nbsp; By contrast biological diagrams vary greatly between textbooks and journals &ndash; even between publications by the same author.&nbsp; This can lead to confusion when interpreting the diagrams.&nbsp; SBGN is a standard set of glyphs used to represent biological entities and processes.&nbsp; Already there are 17 tools which support SBGN.</li>
+</ul>
+<p>In conclusion, all of this is a large, international, community effort involving many different people and research groups.&nbsp; Communication is essential to maintain this collaboration.&nbsp; Every year there is one SBML meeting and one SBML hackathon, plus other ad hoc workshops.</p>

@@ -1,0 +1,81 @@
+---
+title: "ABI CellML Meeting Minutes, 9th February 2011"
+date: "2011-02-09T12:40:00+13:00"
+lastmod: "2011-02-11T13:58:59+13:00"
+url: "/community/meeting/minutes/2011/02.09/"
+weight: 5
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/02.09"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Tommy Yu, David "Andre" Nickerson, Amy You, Randall Britten, Lukas Endler, Poul Nielsen</p>
+<h3>This week's agenda:</h3>
+<p><b>1) ABI summer tutorials:CellML tutorial and PMR2 tutorial</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Randall: Dougal presented the PKPD CellML tutorial on Monday. For the CellML part of the summer tutorial, we can use this PKPD tutorial as well as the electrophysiology tutorial from EMBC.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: Dougal is working on the PMR2 tutorial. Dates need to be set for the tutorials, this will be in early March.</li>
+<li>Poul: may have to book the level 5 room as this is now on the global university booking system.</li>
+</ul>
+<p><b>2) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Poul: Hanne has been creating some hepatocyte models.</li>
+<li>Andre: has submitted a paper about the nephron model interface. This is up on-line but not in PMR2, and it was demonstrated at the meeting.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: who will be exposing the new hepatocyte models?</li>
+<li>There was a discussion about who will be creating exposures, who will be curating models.</li>
+<li>Poul: would rather have all exposure creation go through Dougal for the time being to make sure everything is checked.</li>
+<li>There was a discussion about migration away from tmpdoc, and that HTML documentation is currently the preferred method.</li>
+<li>Randall: Andre's nephron interface represents an example of what mixed FieldML/CellML exposures could look like.</li>
+</ul>
+<p><b>3) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: spent some time getting the CellML API Python bindings working, and wrote up a document on some of the API issues.</li>
+<li>There was a discussion about the C++ and Python bindings.</li>
+<li>Tommy: was able to get the mathematics view working for 1.1 models. Has done some work getting the maths rendering in browsers other than Firefox, using MathJax.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about mathematics display, how useful it is, and  whether it should be performed client or server side. Server side was  decided as the better method as it would allow the mathematics to be  interpreted in the context of the CellML model(s). </li>
+<li>Randall: the aim is to provide server-side rendering with fully component labelled 1.1 compatible mathematics displayed using MathJax.</li>
+</ul>
+<p><b>4) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: worked with Tommy to fix Python bindings issues; name clashes in IDLs and version problems with Python.</li>
+<li>Andrew: working on the SProS (SED-ML processing service), the object model and reference counting that SProS needs to use has now  mostly been designed.</li>
+<li>Andre: managed to build a modified version of the RunCellML test code and get it working on Windows 7 64bit.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>There was a discussion about how Andre got CellML simulator working on Win7 64bit.</li>
+<li>There was a discussion about binary releases of the API, whether there should be a limited release now or to wait for the next API release.</li>
+</ul>
+<p><b>5) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: features discussed at the breakaway last week on the 1.2 spec have now been put into the draft spec, available at http://www.cellml.org/Members/miller/draft-normative-spec-andrews-preferred/toplevel.xhtml . Added type attribute. Andrew also made a branch that would maintain backwards and forwards  compatibility between CellML 1.1 and CellML 1.2, as long as new features  aren't used; this branch has been merged into the andrews-preferred  version.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: maybe the spec drafts could be moved to github, and we could use their commenting features.</li>
+<li>There was a discussion about commenting systems, the tracker, mailing lists, and other methods to get input on the draft specs.</li>
+</ul>
+<p><b>6) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: the announcement for the CellML workshop has gone out, and the room is booked.</li>
+<li>Poul: The CellML tutorial at PAGANZ 2011 went well on Monday.</li>
+</ul>
+<p><i><span style="color: #800000;">Action item 1:</span></i> Dougal - put the PAGANZ PKPD CellML tutorial handouts and files up on the website.</p>
+<p><i><span style="color: #800000;">Action item 2:</span></i> Randall - create tracker item about the unit prefix bug in OpenCell.</p>
+<p><b>Breakaway:</b></p>
+<p>There was a breakaway to discuss initial conditions for derivatives of variables in CellML 1.2, attended by Randall Britten, Andrew Miller, David Nickerson, Poul Nielsen and Lukas Endler. The following is a photo from the whiteboard from this meeting.</p>
+<p><img class="image-inline" src="../breakaway_09022011.JPG" /></p>
+<p>&nbsp;</p>

@@ -1,0 +1,86 @@
+---
+title: "ABI CellML meeting minutes 2010-03-31"
+date: "2010-03-31T14:10:00+13:00"
+lastmod: "2010-04-01T14:49:46+13:00"
+url: "/community/meeting/minutes/2010/03.31/"
+weight: 12
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/03.31"
+---
+<p>Present: Dougal Cowan, Randall Britten, Andrew Miller, Catherine Lloyd, David "Andre" Nickerson, Justin Marsh, Geoff Nunns, Tommy Yu</p>
+<p>Apologies: Poul Nielsen, Peter Hunter</p>
+<h3>Last week's action items:</h3>
+<p><b>1) Someone to contact Saint developers with the offer of a Java shim</b></p>
+<ul>
+<li>There was a discussion about how to provide assistance to the Saint developers; API changes or the Java shim code.</li>
+<li>Randall said that metadata editing should be a top priority.</li>
+<li>There was a discussion about priorities for OpenCell 0.8 and the API. This included some discussion about the re-engineering of OpenCell using a different platform (Qt or Java).</li>
+</ul>
+<p><b>Action item 1)</b> Andrew to get in touch with the Saint developers and offer them the Java shim.</p>
+<h3>This week's agenda:</h3>
+<p><b>1) CellML core specs - update&nbsp;&nbsp; 1. CellML 1.2</b></p>
+<ul>
+<li>Andre reported that the CellML 1.1 best practice meetings have come up with some guidelines, which Andre and Mike Cooling will now test.</li>
+</ul>
+<p><b>&nbsp;&nbsp; 2. ModML</b></p>
+<ul>
+<li>Andrew has been working on a scheme for supporting reactions in  ModML. Reactions are implemented as part of a library included in ModML  models. In order to support reactions (and other biological processes),  the design is as follows: 
+<ul>
+<li>There is a database of Entities. And Entity can correspond to  a chemical species / enzyme in a particular state, for example.</li>
+<li>The modeller declares which Compartments exist. A compartment  can be part of a cell.&nbsp;</li>
+<li>There is a database of Processes. Processes describe the  kinetics by which entities are converted into other entities. Processes  occur as a consequence of the entities present, so can be declared as  happening in any compartment, and will only actually affect the model if  there is a route for the synthesis of all pre-requisite entites. For  example, even though a process might be defined as being possible the  extracellular space, it might never actually happen in models because  the requisite enzyme is absent. In addition, processes can be defined as  happening between explicitly specified entity compartment combinations,  or in terms of the containing and contained compartments.&nbsp;</li>
+<li>The modeller needs to declare the containment relationships of  Compartments for Processes to be used properly.&nbsp;</li>
+<li>EntityInstances describe how an entity / compartment pair fits  in the model - for example, allowing access to fluxes, or requesting  that the reaction network library handle the variable for the amount of  the entity for them and add up the fluxes itself. Clamping to external  variables is also possible. </li>
+</ul>
+</li>
+<li>Randall asked how metadata is handled. Andrew noted that metadata  is described as three string, subject, predicate, and object, similarly  to RDF. It is possible to convert objects like Entities and Processes to  a string so they can be annotated. Andrew noted that annotations can be  computed, rather than just specified, in libraries, making metadata a  lot less hassle than in CellML where annotations on library components  are static. </li>
+</ul>
+<p><b>2) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<ul>
+<li>Catherine reported that Lukas has said that the annotation methods Catherine is currently using need to go back into a spec, so that they can be employed consistently.</li>
+<li>Catherine noted that there is nobody currently working on these specs.</li>
+<li>Randall said the annotation needs to be tested by trying it out at the tasks for which it is intended; model building from components, and searching.</li>
+<li>
+<p>There was a discussion of how often a model can be reproduced directly from a paper with no additional information.  According to Catherine: very rarely.</p>
+</li>
+</ul>
+<p><b>3) cellml.org - update</b></p>
+<ul>
+<li>Catherine met briefly with Gareth. There is very little happening to the site. Catherine continues to update the news items, and has recently done quite a lot of work with the workshop pages - otherwise the site content is quite static.</li>
+<li>Justin has created a news item for the OpenCell and API release.</li>
+</ul>
+<p><b>Action item 2)</b> Dougal to put PDF versions of the OpenCell documentation up somewhere, linked to from the site.</p>
+<p><b>4) Repository contributions - update</b></p>
+<ul>
+<li>Catherine has finished exposing the summer students' models.</li>
+<li>Mike Cooling sent Catherine a 1.1 model to annotate the processes and entities. Catherine had to select another model - a glycolysis pathway model - which in turn has led to her and Geoff curating existing glycolysis models (Bakker et al. 2000) and translating new glycolysis models (including Albert et al. 2005 which Geoff has almost completed).</li>
+<li>Lucian has pulled all the models from the repository and has run them through his translator. Several models "failed" to be read by the API. Lucian provided Catherine with a list of these models and she is currently working her way through them.</li>
+<li>Geoff reported that he is going through the existing endocrine models and is curating them.</li>
+<li>Also the Grandi et al. 2010 cardiac model is complete and Andre is going to show Geoff how to use embedded workspaces in PMR2 (since it is a 1.1 model).</li>
+</ul>
+<p><b>5) OpenCell development - update</b></p>
+<ul>
+<li>Justin has fixed<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2477"> tracker item 2477</a>.</li>
+<li>There was a discussion of code styles, languages and development platforms for the possible re-engineering of OpenCell.</li>
+<li>Justin reported that he has been working on a Scala JVM mockup to  compare with the Qt C++ mockup  that Alan has been working on.</li>
+<li>Andrew noted that he was most concerned about the ability to embed  an HTML browser into a Java environment, which is needed for sessions.  He tried out a browser called Lobo, which uses an embeddable component  called Cobra; his perception was that it kept deadlocking on many sites  on the Internet. However, this may be because they used more complex  Javascript libraries than anything we are likely to use.</li>
+</ul>
+<p><b>6) CellML API - update</b></p>
+<ul>
+<li>Andrew reported that the API paper has been accepted in principle, and is very close to publication.</li>
+<li>Andrew has been continuing to work on IDA support. For the initial  value solver to work, it is necessary to declare which variables have  constraints on their derivatives; Andrew has implemented support for  this over the last week. He has also changed the interfaces for the  CellML Integration Service to allow for IDA style solvers to be used.  However, these interfaces still need to be fully implemented before they  can be used to run simulations with IDA.</li>
+<li>Andre asked if it is currently possible to generate and run code.</li>
+<li>There was a discussion about IDA and solvers.</li>
+<li>Randall said that work on IDA support can be put on hold without losing any progress.</li>
+<li>There was a discussion about priorities; Java code for the Saint developers vs. IDA support.</li>
+<li>A decision was made to delay IDA support and provide some Java code to the Saint developers to enable them to support CellML. Randall said that this decision can be reviewed in a week or two, depending on progress on this Java shim.</li>
+<li>Justin fixed <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2448">tracker item 2448</a> on the trunk API, and asked if Andrew could check the changeset for problems.</li>
+</ul>
+<p><b>7) PMR2 development - update</b></p>
+<ul>
+<li>Tommy discussed an experimental solution to the long exposure URLs, where the first 10 characters of the 32 character ID are used.</li>
+<li>Tommy has started work on exposure profiles, which will provide different views for different model file types such as CellML or FieldML.</li>
+<li>There was an extensive discussion about shortening the exposure URLs or making friendly aliases of them.</li>
+<li>It was decided that a shorter exposure URL scheme should be part of PMR2 0.3, using a base-64 system, with the length reduced to around 8 characters (or whatever is sufficient to avoid collisions). This will require a feature to be added that checks a newly generated ID for collisions.</li>
+<li>There was a discussion about tagging and listing of FieldML, CellML, and mixed workspaces and their exposures.</li>
+</ul>

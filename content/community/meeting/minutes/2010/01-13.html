@@ -1,0 +1,91 @@
+---
+title: "ABI CellML meeting minutes 2010-01-13"
+date: "2010-01-13T14:45:00+13:00"
+lastmod: "2010-01-15T13:56:03+13:00"
+url: "/community/meeting/minutes/2010/01.13/"
+weight: 2
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/01.13"
+---
+<p>Present: Dougal Cowan, Andrew Miller, Catherine Lloyd, Mike Cooling, Justin Marsh, Tommy Yu, James Lawson, David Nickerson, Peter Hunter, Tessa Paris, Mark Hanna, Ethan Cho</p>
+<h3>Last week's action items:</h3>
+<p><b>1) The umbrella spec to be moved to the top of the spec page.</b></p>
+<ul>
+<li>Done.</li>
+</ul>
+<p><b>2) Andrew to work out where to put the drafts and how to link to them. Also to write up some possible definitions of draft vs proposal, endorsed draft, etc.</b></p>
+<ul>
+<li>Done</li>
+</ul>
+<p><b>3) Dougal to create (a) tracker item(s) about these bugs.</b></p>
+<ul>
+<li>Tracker items were created and the bugs were fixed by Andrew.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1. (Andrew) Possible collaboration with other groups - for example, the group from Carnegie-Mellon University working on the ASCEND modelling software (similar to OpenCell in terms of the types of mathematical models it aims to support, but with a primary user base of chemists).</b></p>
+<ul>
+<li>Andrew reported on a package called ASCEND which is an ODE modelling package for non-biological chemistry, which has additional modelling capabilities compared to OpenCell.</li>
+<li>Andrew has contacted the ASCEND group and they have some interest in collaboration, particularly conversion to and from CellML from their internal format.</li>
+<li>Peter asked Andrew to forward him the correspondence and URL.</li>
+</ul>
+<p><b>2. (Catherine) Terms of use for CellML models and associated content hosted on models.cellml.org.&nbsp; Tracker item 2056.&nbsp; Confirmation that we will use Creative Commons Atrribution 3.0 http://creativecommons.org/licenses/by/3.0/ together with a specific statement about attribution. The wording of this statement, and where is should be displayed, has to be decided.</b></p>
+<ul>
+<li>Catherine again re-iterated that we have decided to go with the Creative Commons attribution license, but that we need to specify the wording.</li>
+<li>The bigger problem is the decision of how and where to display the license, and where to include it in the model.</li>
+<li>Peter suggested waiting for Poul and Randall before making decisions.</li>
+<li>David said that to be MIRIAM compliant, the license must be included in the model, whether in RDF, as a separate text file or some other way.</li>
+<li>Andrew said that discussions about inclusion of the license in the model should not delay putting the license up on the site.</li>
+</ul>
+<p><b>3. PMR2 development - update</b></p>
+<ul>
+<li>Tommy has played with PMR2 0.2 with Mike, and subsequently added some missing presentational features. This has been released as 0.2.1.</li>
+<li>Catherine asked whether Tommy has got to the bottom of the crashes issue yet.</li>
+<li>Tommy said that he is still looking into this, although he believes it is something to do with TCP/IP sockets.</li>
+</ul>
+<p><b>4. Repository contributions update</b></p>
+<ul>
+<li>Tessa has pushed 3 Wodarz immunology models, 2 of which have been exposed.</li>
+<li>Ethan has been working on immunology models. He reported that the summer students are now using the latest OpenCell snapshots instead of PCEnv 0.6.</li>
+<li>Mark has been working on java script for the OpenCell sessions with embedded SVG images.</li>
+<li>Hanne has been creating OpenCell sessions for curated pancreatic beta cell models and immunology models.</li>
+<li>Peter asked how the documentation is progressing for SVG sessions. Dougal said that a basic checklist is complete which requires additional details.</li>
+<li>There was a discussion about session files.</li>
+</ul>
+<p><b>5. CellML core specs - update</b></p>
+<ul>
+<li>Andrew has been working on ModML, a Haskell based successor to CellML. The basic language has been laid down.</li>
+<li>Mike asked if anyone can try writing a model in this language. Andrew said that there are no tools yet, but he could discuss with Mike how to implement his work in ModML.</li>
+</ul>
+<p><b>6. Metadata specifications (general, citations, graphing, simulation, other)</b></p>
+<ul>
+<li>James is passing on this work to whoever wants to continue it.</li>
+<li>James has been making sure that everything is in the tracker.</li>
+</ul>
+<p><b>7. OpenCell development update</b></p>
+<ul>
+<li>Justin has been working on documentation; he has written the steps to build the API on OSX, and is working on the OpenCell build procedure.</li>
+<li>Peter asked if there are any plans to improve the graph drawing in OpenCell, which has delays between integrating and drawing graphs, often with glitchy looking results.</li>
+<li>There was a discussion about graph display, and a breakaway was called to discuss this issue further.</li>
+<li>Andrew fixed various bugs reported by Dougal.</li>
+<li>There was a discussion about testing the COR-like view. This will probably be done immediately following the release of 0.7.</li>
+</ul>
+<p><b>8. CellML API - update</b></p>
+<ul>
+<li>Mike asked about the status of Java wrappers on Windows.</li>
+<li>There was an extensive discussion of Java wrappers on Windows.</li>
+<li>Mike will talk to Randall and possibly Sarala about the status of these wrappers.</li>
+<li>Andrew has been working on generating code for use with DAE solvers  like IDA. While there is some common code between the IDA-style code  generator, and the generator that works with GSL and CVODE, the core of  the code generation involves a completely separate code path. This work  is being done on a branch so it will not interfere with the planned  upcoming release.</li>
+</ul>
+<p><b>9. cellml.org update</b></p>
+<ul>
+<li>Catherine noted the decision from last week that weekly meetings  about cellml.org are not required, as the site is mostly stable now, and  any further work can be discussed at the weekly CellML meeting.</li>
+<li>The site has been relatively static recently, although Catherine continues to update the workshop pages.</li>
+</ul>
+<p><b>10. Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>Peter asked about the meeting to discuss building a 1.1 component library.</li>
+<li>Peter reported on the forming of a computational biology journal, in which they want to only accept papers for reproducible models that are MIRIAM and open standard compliant. This could be a way for people to get academic credit for the extra work that goes into producing these models.</li>
+<li>There was a discussion about the publication of models and the ramifications of publications of this type.</li>
+<li>James announced that this was to be his last CellML meeting.</li>
+</ul>
+<p>&nbsp;</p>

@@ -1,0 +1,11 @@
+---
+title: "Meeting Minutes 1st June 2006"
+description: "Meeting Minutes 1st June 2006"
+date: "2005-02-23T17:15:03+13:00"
+lastmod: "2006-06-08T12:45:43+12:00"
+url: "/community/meeting/minutes/2006/06.01/"
+weight: 25
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2006/06.01"
+---
+Present: Dong Zhang, Poul Nielsen, Shane Blackett, Sarala Dissanayake, David (Andre) Nickerson,&nbsp; Andrew Miller<br /><br />Dong: Showed the group a XUL screenshot.<br />Poul: Was concerned that too much screen space was used on functions that users may not need at a particular time.<br />The consensus was that the electrophysiology layout is not intended really for editing the maths, and so the graphs are appropriate. It was decided that we would have a checkbox which defaults to off to show the math, otherwise only show components and variables.<br /><br />It was also decided that it was not feasible to detect voltages, currents, etc... automatically from the units, as they are not always defined in the same way, and some models may be dimensionless. Instead, such information should come from the metadata, when available.<br /><br />It was decided that it should be possible to select multiple models (where model includes the associated integration parameters) and plot them on the same graph, and that there will be a key in a separate splitter to control what lines appear.<br /><br />Shane was concerned that this didn't allow for printing publication quality figures, but consensus was that people should export to CSV and plot from a graphing / typesetting program if they need figures like this.<br /><br />Andrew: Has sent an e-mail to the cellml-discussion list regarding the performance problems that having a live CellML API were creating. The consensus was that the performance with Andrew's caching in the CCGS was not bad enough to worry about. Shane noted that in the future, we could create a separate CellML API implementation (which supported the same interface, but no setters allowed) which was more efficient.<br /><br />Andrew: Asked for opinions on the idea of allowing CellML model serialisation, and loading from serialised text. Consensus was that this was okay.<br /><br />Andrew: Has implemented the unitsName and unitsElement attributes in the CellML API. Consensus was that the naming was okay.

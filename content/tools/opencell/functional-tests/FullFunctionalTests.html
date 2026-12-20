@@ -1,0 +1,35 @@
+---
+title: "Full Functional Tests"
+date: "2006-11-03T11:22:36+13:00"
+lastmod: "2006-11-03T11:22:36+13:00"
+url: "/tools/opencell/functional-tests/FullFunctionalTests/"
+weight: 1
+ploneType: "Document"
+plonePath: "/tools/opencell/functional-tests/FullFunctionalTests"
+---
+<p>To run full functional tests, do the following:</p>
+<blockquote>
+<ul class="simple">
+<li>File =&gt; New. Enter &quot;Test&quot;, and check that the model comes up.</li>
+<li>Right click on the model, and choose Rename. Rename the model to Test 2, and check the name updates.</li>
+<li>Clone the model and check that the clone comes up.</li>
+<li>Switch to the &quot;Latest versions&quot; option, and check only the clone shows up.</li>
+<li>Switch to &quot;History list&quot;, and check that the clone is second in the list.</li>
+<li>Close the cloned model, and check that the clone closes, and the &quot;+&quot; on the tree view disappears.</li>
+<li>Check that all three views show only the original model.</li>
+<li>Open the tutorial model &quot;Coupled Pendulum Model&quot; with File =&gt; Open, and check that it shows up in the model selector.</li>
+<li>Switch between the two loaded models and back, and check that the model tree view updates.</li>
+<li>Check that the graphs from the RDF metadata are showing up in the graph key (note: The tutorial model doesn't actually have the graph metadata anymore, because it confused the tutorial, so another model with this data is needed for the test).</li>
+<li>Integrate the model with default settings, and check that the graphs come up and the buttons in the integration view progress through &quot;Cancel Integration&quot; and then on to &quot;Integration Done&quot;. Also check the graph looks okay.</li>
+<li>Try to edit the stop time on the model to 1000. Check that the &quot;frozen model&quot; dialog box pops up, and choose Ok to make a clone. Switch between the new and old model to make sure that the simulation metadata has updated the end time to be 1000.</li>
+<li>Change the graph lines to &quot;Link selected model&quot; in the key, and check that the X-axis goes to 100.</li>
+<li>Switch back and forwards between the two runs of the integration model, and check that the graph updates.</li>
+<li>Clone coupled pendulum again, and set the end time to 100000000. Check the graph updates while the simulation is running. Press the &quot;Cancel Integration&quot; button, and make sure that the integration stops.</li>
+<li>Clone the model again, and change the &quot;a&quot; initial conditon to 2. Integrate the model, and then plot a vs time from both runs at the same time, and check it works.</li>
+<li>Check the memory usage, close all models, open the coupled pendulum model again, and check that the memory usage seems to have gone back to a normal level.</li>
+<li>Check that the Help menu items (tutorial, about, manual) all work.</li>
+<li>Check that File=&gt;Exit works properly</li>
+</ul>
+</blockquote>
+<p></p>
+

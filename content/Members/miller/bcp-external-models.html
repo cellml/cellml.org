@@ -1,0 +1,43 @@
+---
+title: "Proposal: Best current practice for including external code in CellML models"
+description: "Note: This document is a proposal. The below describes the intended status:\r\n\r\nA document describing the best current practices for including external code in CellML models."
+date: "2007-03-15T13:07:22+13:00"
+lastmod: "2007-03-15T14:04:49+13:00"
+url: "/Members/miller/bcp-external-models/"
+weight: 3
+ploneType: "Document"
+plonePath: "/Members/miller/bcp-external-models"
+---
+<h2>Overview</h2>
+[CellML] models are very good at describing complete mathematical models in a format which can be exchanged between model authors and users. This adds significant value to a model representation, because third parties can take the model, and use it in their preferred software packages to reproduce any results the author published.<br />Parts of CellML models can also be interchanged, as models are broken into components, and CellML components can be imported into other CellML models. However, these mechanisms are currently only useful when the importing model is also written in CellML.<br /><br />Unfortunately, not all types of model can be adequately represented using only CellML. However, it is often the case that individual parts of these models can be isolated out, allowing the remainder of the model to be expressed in CellML. Having part of a model expressed in CellML, and other parts expressed in some more generic language is still useful, because it means that the common part of the model can be re-used more easily, either by providing external code of a different kind, or, where possible by replacing the external code with MathML.<br /><br />To avoid doubt, it should be noted that as much of a model as possible should be represented in CellML. Only those parts of a model which, by their nature, cannot be represented in CellML, should be represented using external code.<br /><br />It is also hoped that this specification will encourage model developers to build up libraries of CellML accessible external code, which can be re-used in a range of CellML models, therefore increasing the range of modelling techniques available to CellML model authors.<br /><br />This document does not attempt to define the actual mechanism by which external code is called (this will depend on the type of CellML processing software being used). Instead, it allows the interface between internal and external code to be clearly defined, and leaves the specifics of how external code is embedded into the model to the CellML processing software.<br /><br />
+<h2>Marking up calls into external code</h2>
+<ol>
+    <li>External code calls are allowed anywhere where other MathML operators (such as the MathML plus operator) are also allowed. Specifically, calls into external code is allowed within MathML in both components and reactions.<br /></li>
+    <li>External code calls are expressed using the MathML csymbol element as the operator of an apply element. For example, an expression declaring that external code can compute the variable y from x1 and x2 would be written something like this:
+    <pre>&lt;apply&gt;&lt;eq/&gt;<br />  &lt;ci&gt;y&lt;/ci&gt;<br />  &lt;apply&gt;<br />    &lt;csymbol definitionURL=&quot;http://www.example.org/external-code/some-noncellml-code&quot;/&gt;<br />    &lt;ci&gt;x1&lt;/ci&gt;<br />    &lt;ci&gt;x2&lt;/ci&gt;<br />  &lt;/apply&gt;<br />&lt;/apply&gt;</pre>
+    </li>
+    <li>External code may compute more than one output simultaneously. However, the concept of a function in mathematics implies that there is only one output for each input. The usual way in mathematics to get around this is to make that one output an object, such as a vector or matrix, which contains more than one entry. Although variables in CellML 1.0 and 1.1 must have scalar real values, this is not contradicted by allowing external code to return a vector (as a special case), and assigning this to equal a vector of variables:
+    <pre>&lt;apply&gt;&lt;eq/&gt;<br />  &lt;vector&gt;<br />    &lt;ci&gt;y1&lt;/ci&gt;<br />    &lt;ci&gt;y2&lt;/ci&gt;<br />  &lt;/vector&gt;<br />  &lt;apply&gt;<br />    &lt;csymbol definitionURL=&quot;http://www.example.org/external-code/some-noncellml-code&quot;/&gt;<br />    &lt;ci&gt;x1&lt;/ci&gt;<br />    &lt;ci&gt;x2&lt;/ci&gt;<br />  &lt;/apply&gt;<br />&lt;/apply&gt;</pre>
+    To simplify the task of CellML processing tools, the vector syntax must not be used in the case that there is only one output.</li>
+</ol>
+<h2>Best practice guidelines for CellML document authors</h2>
+<ol>
+    <li>External code should be used only where a part of a model cannot be adequately expressed in CellML. External code is often non-portable, and using it reduces the re-usability of your model, and so it should only be used when needed.<br /></li>
+    <li>External code should only perform the calculations that CellML is unable to perform, with the rest of the calculations expressed as MathML, in the CellML model. This is important, because increasings the fraction of your model can be more easily re-used by other modellers. It also means that CellML editing and visualisation software will allow your model to be edited and visualised better.</li>
+    <li>Modellers should, where feasible, separate external code into as many different sub-functions as possible. For example, if you have external code to compute y1 from x1 and x2, and y2 from x1 and x2, you should write this as two separate external function applications, unless there is a compelling reason to do otherwise (such as is the case if it is much more efficient to compute them together). Doing this makes it easier to modify the CellML model in the future, and allows the CellML processing software to determine the order in which expressions are evaluated, making your model more flexible.</li>
+    <li>External code should, by itself, meet&nbsp; [MIRIAM] requirements 1 and 2. This means that the external code <span class="articletext">should be encoded in a public, machine-readable format, and it should be valid and compilable.</span></li>
+    <li><span class="articletext">The external code should be treated as part of the model. When a model represented in CellML is published, the external code should be published alongside it, unless it is part of a generally available library of external code.</span></li>
+    <li><span class="articletext">The definitionURL used on csymbol elements should be a URL under the control of the author. It is not necessary for there to actually be a document accessible at the URL, as it is merely intended as a unique identifier.<br /></span></li>
+</ol>
+<br />
+<h2>Best practice guidelines for CellML processing tools</h2>
+Note: CellML processing tools are not required to provide an interface for functions defined in external code. These guidelines only apply to CellML processing software which elects to provide a means to call external code.<br />
+<ol>
+    <li>CellML processing tools should clearly define the interface between external code and the CellML integrator.</li>
+    <li>CellML processing tools should generate an error, but not crash or perform other undefined operations, if they encounter CellML which calls external code with an incorrect numbers of inputs, or incorrect de-vectoring outputs.</li>
+    <li>CellML processing tools should allow any valid URL as the defintionURL, and should clearly define the interface used to associate external code with a particular URL.</li>
+    <li>CellML processing tools may also choose to make use of the encoding attribute of csymbol, in order to describe the format in which external code is represented.</li>
+</ol>
+<br />
+<h2>References</h2>
+[CELLML]: CellML: its future, present and past. <span style="font-style: italic;">Prog. Biophys. Mol. Biol.</span> <span class="ti"><span style="font-weight: bold;">85(2-3)</span>, 433 - 450 (</span><span class="ti">2004).</span><span class="featured_linkouts"></span><br />[MIRIAM]: Minimum information requested in the annotation of biochemical models (MIRIAM). <span class="blacksml"><em>Nature Biotechnology</em> <strong>23</strong>, 1509 - 1515 (2005)</span>.

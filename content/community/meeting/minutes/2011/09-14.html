@@ -1,0 +1,99 @@
+---
+title: "ABI CellML Meeting Minutes, 14th September 2011"
+date: "2011-09-14T11:45:00+12:00"
+lastmod: "2011-09-16T15:45:59+12:00"
+url: "/community/meeting/minutes/2011/09.14/"
+weight: 37
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/09.14"
+---
+<p>Present: Dougal Cowan, Randall Britten, David "Andre" Nickerson, Caton Little, Tommy Yu, Andrew Miller</p>
+<h3>Last week's action items:</h3>
+<p><i>Action item 1:</i> Dougal - put these news items up.</p>
+<ul>
+<li>The RC2 item is up. Forgot to put the PMR2 staging item up.</li>
+</ul>
+</p>
+<p><i>Action item 2:</i> Tommy - investigate building Python eggs with the binary release.</p>
+<ul>
+<li>Created a buildout which locates the API correctly.</li>
+</ul>
+<p>
+<h3>This week's agenda:</h3>
+<p>
+<p><b>1) CellML website front page</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: take down editorial board nominations item.</li>
+</ul>
+</p>
+<p><i>Action item 1:</i>&nbsp;Dougal - make a news item for PMR2 staging, take down nominations item.</p>
+<p>
+<ul>
+</ul>
+<p><b>2) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Randall: created and exposed<a href="http://models.cellml.org/e/7f"> Lorenz attractor model</a>, including SED-ML file.</li>
+</ul>
+<p><b>3) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: made buildout for CellML API. This also lets anyone use the API from Python. Performed more testing, found that embedded workspace links were broken, now fixed. Integration tests updated. Migrating the MathML support to Python.</li>
+</ul>
+</p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: There was an idea to use the SED-ML webservices to generate simulation results as part of exposure creation.</li>
+<li>There was a discussion about using the SED-ML webservices and how this could work.</li>
+</ul>
+<p>
+<ul>
+</ul>
+<p><b>4) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: have put up a draft proposal for 1.2, combining comments from all tracker items. Put together a secondary spec draft.</li>
+</ul>
+</p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: is the core spec 1.2, or a combination of core and secondary?&nbsp;</li>
+<li>Andrew: still to be decided.</li>
+<li>Andre:Wasn't it decided not to use MathML 3.0?</li>
+<li>Andrew: it turns out that using 3.0 will make some things easier due to clearer semantics.</li>
+<li>Andre: closing related tracker items makes the draft seem more official than it really is. Need to discuss how to handle tracker item status.</li>
+<li>Andrew: still need to write an informative spec.</li>
+</ul>
+<p>
+<ul>
+</ul>
+<p><b>5) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: put out release candidate 2. Alan has reported that something is not working in Qt Creator.</li>
+</ul>
+</p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: we should be using exactly what Alan is using to ensure we get the binaries working for him.</li>
+<li>There was a discussion about Alan's requirements and development environment.</li>
+<li>Randall: it should be a minimum requirement to get this working for Alan.</li>
+<li>Randall: there have been discussions about integration of software. Combination of APIs could be via one monolithic binary or access to various APIs via some other service(s). We need to look at what integration layers we would prefer and those users would prefer. The current push is for use of all APIs from a Python environment.</li>
+<li>There was a discussion of rapid prototyping/proof of concept development.</li>
+</ul>
+<p>
+<ul>
+</ul>
+<p><b>6) Report from COMBINE - Andre</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Someone in the Netherlands has created a <a href="http://sed.project.cwi.nl/">SED-ML repository using Plone</a>, which accesses C++ models stored in Google Code. He is looking at extending SED-ML to create movies (virtual leaf).</li>
+<li>There is work going on between SBRML and SED-ML to get them working better together. This will probably involve a new ML to store simulation results. Andre has suggested the use of FieldML for this, but the status of FieldML is possibly not advanced enough at the moment.</li>
+<li>There is a lot of work on SBML packages, for example a package for boolean network models.</li>
+<li>There was talk about SBML-spatial and FieldML, we need to keep these channels open as there is some interest in using FieldML.</li>
+<li>Lots of work on annotations and ontologies. SBML-Harvester is a tool that can perform biological validation of models from BioModels using the extensive annotation of these models.</li>
+</ul>
+<p>&nbsp;</p>
+</p>
+</p>

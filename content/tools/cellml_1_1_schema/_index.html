@@ -1,0 +1,12 @@
+---
+title: "CellML 1.1 XML Schema"
+description: "A CellML 1.1 XSD Schema"
+date: "2006-03-17T11:47:19+13:00"
+lastmod: "2007-03-16T19:39:49+13:00"
+url: "/tools/cellml_1_1_schema/"
+weight: 11
+ploneType: "Folder"
+plonePath: "/tools/cellml_1_1_schema"
+defaultPage: "/tools/cellml_1_1_schema/index_html"
+---
+The CellML 1.1 <a href="http://www.w3.org/XML/Schema">XML Schema Definition</a>(XSD) can be found at <a href="../../cellml_1_1.xsd">http://www.cellml.org/cellml/cellml_1_1.xsd</a>. This schema imports other schemas to deal with MathML and XLink. It will only work if all CellML elements are in the CellML 1.1 namespace(i.e. elements in the CellML 1.0 namespace will be treated as extension elements).<br /><br />You may also wish to use the small Java program which uses this schema for validation. You can download the source code at <a href="validatecellml.java">http://www.cellml.org/tools/cellml_1_1_schema/validatecellml.java</a>. Note that when you save this file, it must be capitalised as ValidateCellML.java. You can download Java bytecode(binaries) at <a href="validatecellml-class">http://www.cellml.org/tools/cellml_1_1_schema/validatecellml-class</a>, which you must save as ValidateCellML.class. You need an implementation of the javax.xml.* classes to use this code. This can come from Apache Xerces or with your Java interpreter.<br /><br />Note that XSD validation checks for XML well-formedness, and the elements and attributes that are present, but it does not validate many other details of CellML documents. It is recommended that you use these tools instead of, or in addition to, XML schema validation, so that more errors can be detected.<br /><br /><br />This schema definition does not currently perform any checks on RDF well-formedness.

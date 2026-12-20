@@ -1,0 +1,59 @@
+---
+title: "Part 3"
+date: "2008-06-03T13:00:00+12:00"
+lastmod: "2009-07-22T12:20:22+12:00"
+url: "/getting-started/tutorials/COR-tutorial/part-3/"
+weight: 8
+ploneType: "Document"
+plonePath: "/getting-started/tutorials/COR-tutorial/part-3"
+---
+<p>Here we dissect the CellML 1.0 model developed in Tutorial 2 into two       separate files and use the CellML 1.1 <i>import</i> construct to connect       them together.</p>
+<p>The architecture of the files will be as follows:</p>
+<p style="text-align: center;"><img src="../COR_tutorial_p3image1.png" /></p>
+<p>At the time of writing COR does not support CellML 1.1 files, so we will       edit the files in a text editor, and will then run the resulting model in <a href="../../../../tools/opencell/">OpenCell</a> instead.</p>
+<h3>Creating the 'sub' file</h3>
+<p>Create a new Cellml file, using just the header and       <code>&lt;model&gt;</code> tag (you can copy from the Cellml file       developed in Tutorial 2. It should look something like this:</p>
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;<br />&lt;!--<br />This CellML file was generated on 27/05/2008 at 11:02:59 at a.m. using:<br />COR (0.9.31.955)<br />Copyright 2002-2008 Dr Alan Garny<br />http://COR.physiol.ox.ac.uk/ - COR@physiol.ox.ac.uk<br />CellML 1.0 was used to generate this model<br />http://www.CellML.org/<br />--&gt;<br />&lt;model<br />    name="submodel"<br />    cmeta:id="submodel"<br />    xmlns="http://www.cellml.org/cellml/1.0#"<br />    xmlns:cellml="http://www.cellml.org/cellml/1.0#"<br />    xmlns:cmeta="http://www.cellml.org/metadata/1.0#"&gt;<br />&lt;/model&gt; <br />
+</pre>
+<p>We need to copy the <code>&lt;component&gt;</code> tag (and its contents)       for the 'firstComponent' and paste it into the inside of the       <code>&lt;model&gt;</code> tag. We also need to copy across all the unit       definitions for the units used in the 'firstComponent' (which is all of       the units defined in Tutorial 2 except millivolt). This is now a       standalone CellML 1.0 model much like that developed in Tutorial 1. It       has the additional feature of 'C' being defined with a public interface       of out, which we use to connect this model to our main model.</p>
+<p>Save it as 'tutorial3sub.cellml'.</p>
+<h3>Creating the 'main' file</h3>
+<p>The main file is a copy of the file from Tutorial 2, with the following       changes:</p>
+<ol>
+<li>
+<p>Strip out the component 'firstComponent', as this is now being           imported from the 'sub' file.</p>
+</li>
+<li>
+<p>Remove any units that aren't used by 'secondComponent'. The units           left should be 'uM' and 'millivolt'.</p>
+</li>
+</ol>
+<p>Save it as 'tutorial3main.cellml'.</p>
+<p>At this point this file comprises the 'secondComponent' with a now-broken       link (via <code>&lt;map&gt;</code>) to the 'firstComponent'. To reconnect       that link we need to import the 'firstComponent' from the 'sub' file.</p>
+<p>Importing is a CellML 1.1 construct. To upgrade the 'main' file to CellML       1.1, adjust the header so that the following two references in the       <code>&lt;model&gt;</code> tag:</p>
+<pre>xmlns="http://www.cellml.org/cellml/1.0#" xmlns:cellml="<a href="../../../../cellml/1.0">http://www.cellml.org/cellml/1.0#</a>"<br />
+</pre>
+<p>reference CellML 1.1 rather than 1.0 thus:</p>
+<pre>xmlns="http://www.cellml.org/cellml/1.1#" xmlns:cellml="<a href="../../../../cellml/1.1">http://www.cellml.org/cellml/1.1#</a>"<br />
+</pre>
+<p>We also add a xlink namespace reference to the <code>&lt;model&gt;</code> tag:</p>
+<pre>xmlns:xlink="<a href="http://www.w3.org/1999/xlink">http://www.w3.org/1999/xlink</a>"<br />
+</pre>
+<p>which allows us to import the 'sub' file via an import tag:</p>
+<pre>&lt;import xlink:href="tutorial3sub.cellml"&gt;<br />  &lt;component name="intracellular" component_ref="firstComponent" /&gt;<br />&lt;/import&gt; <br />
+</pre>
+<p>Here 'name' is the name of the component as this file sees it. I've       called that 'intracellular'. The 'component_ref' is the name that we gave       the component in the 'tutorial3sub.cellml' file. Note - the 'name' could       also have been 'firstComponent' if desired.</p>
+<p>Once imported, the components can be connected together by a &lt;map&gt;       tag, only referencing the name of the components as the current file sees       them:</p>
+<pre>&lt;connection xmlns="http://www.cellml.org/cellml/1.0#"&gt;<br />  &lt;map_components component_1="intracellular" component_2="secondComponent"/&gt;<br />  &lt;map_variables variable_1="C" variable_2="C"/&gt;<br />&lt;/connection&gt;<br />
+</pre>
+<h3>Simulating the model in OpenCell</h3>
+<p>First download and install <a href="../../../../tools/opencell/">OpenCell</a> if it is       not already available on your machine. Run it, and use File/Open to load       the 'tutorial3main.cellml'. If everything is defined correctly, the       'tutorial3sub.cellml' file will be automatically imported</p>
+<p style="text-align: center;"><img src="../COR_tutorial_p3image2.png" /></p>
+<p>Change the 'End t point' (ringed in red above) to 8 seconds to match our       COR simulation duration.</p>
+<p>Right click on the white pane under the black graph pane and select 'New       Trace' to bring up a selection - as shown underlined in red in the image       above. This is where we define a graph to view the output from the model       simulation.</p>
+<p>Left click on the area underneath the 'Y' to select       'secondComponent'-&gt;'V'. Click on the area underneath the 'X' to select       'firstComponent'-&gt;'t'. If you click the coloured square (yellow in the       example above) you can change the colour of the line if you like.</p>
+<p>Then push the big 'Integrate' button in the bottom middle of the window,       and membrane voltage 'V' will be plotted against time 't' for 8 seconds.</p>
+<p style="text-align: center;"><img src="../COR_tutorial_p3image3.png" /></p>
+<p>You can then export the results of the simulation to a .csv file with       'Export CSV'.</p>
+<p>Here our model is varying V based on the concentration of C, the model       for which is held in another file.</p>
+<p>For more information on operating OpenCell, see the Manual or Tutorial under       the Help menu.</p>
+<p>That concludes Tutorial 3. All the cellml files described in this       document should be included in the <a href="../cellml-tutorials.zip">ZIP       file</a> with this document.</p>

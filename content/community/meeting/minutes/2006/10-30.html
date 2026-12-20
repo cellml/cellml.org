@@ -1,0 +1,25 @@
+---
+title: "Meeting Minutes 30th October 2006"
+description: "Meeting Minutes 30th October 2006"
+date: "2005-02-23T17:15:03+13:00"
+lastmod: "2006-10-30T12:37:58+13:00"
+url: "/community/meeting/minutes/2006/10.30/"
+weight: 8
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2006/10.30"
+---
+Present: Sarala Dissanayake, Edmund Crampin, Poul Nielsen, Shane Blackett, Peter Hunter, Andrew Miller<br /><br />Poul thinks that we could move discussions online, although he is not sure if teleconferencing is the right way. It will expand the number of people who are aware of what happens in the meetings.<br />Peter thinks that we can have discussions online, but also believes that face-to-face meetings are important to getting issues resolved.<br />Shane agrees that it would be useful to expand the number of people, but thinks the Campfire based approach is not a good one, because it is too closed.<br />IRC is an option, but Poul didn't like it because you can't see the logs of what has happened when you aren't there.<br />Andrew will look at what approaches we could use to put Jabber/XMPP or IRC based chat logs onto a Plone site (ideally with real-time updates).<br /><br />Sarala is back from Japan. She has tried to be involved in the SBGN specification, but it seems that SBGN is just an attempt to push Kitano's visualisation approach, and she found they were not receptive to her ideas. Kitano is not keen on combining entity and process diagrams together, because SBML cannot properly represent these (e.g. enzymes which have multiple states are always represented as multiple entities in SBML and Kitano's visualisation, whereas Sarala's visualisation can have one entity in the visualisation representing mutliple states, with modifiers acting on it). Kitano was not receptive to the idea of having multiple levels of detail, with details insignificant at a certain scale collapsed off the diagram. Kohn (based in Washington) has his own graphical format which does collapse multiple states.<br /><br />Sarala also talked someone who is working with the BioPAX group. They are keen to use Sarala's visualisation and integrate it into Cytoscape (they are working on a BioPAX plugin for Cytoscape).<br /><br />At the systems biology conference, Sarala met with Jim Schaff, who is working on Virtual Cell. He is keen to use the CellML API to add CellML support to virtual cell.<br /><br />Peter noted that the European Physiome Project are adopting the CellML and FieldML as their preferred formats. NIH also has working groups looking at this.<br />He also met with the authors of CasePath, from Case Western Reserve University, which is a metabolic modelling tool which integrates well with databases. It might be possible to integrate CasePath with some of the CellML tools.<br /><br />Andrew has got the snapshot build process for PCEnv producing working on Linux and Win32 binaries. Andrew has been working on processing feedback on issues on the mailing list.<br />Alan Garny and David Nickerson are concerned about the architecture of having the backend run in a separate process. Peter noted that it is not necessarily a problem now for users, and so it wouldn't be worth changing it, given that it will allow other tools to work with it. Shane thinks we should wait until we have more than one tool which needs to interact before we put any more work into this (Peter suggested CMISS could be made to use CellML CORBA Server, but Shane would prefer to use MPI as part of a parallelisation effort).<br /><br />Andrew also noted that he has now separated out the code in the CCGS which computes the procedural steps (and dependencies between them) from the model, from the code which generates the C code. This gives us several benefits:<br />
+<ul>
+    <li>It is easier to do certain optimisations. This has been used to make computing the Jacobian more efficient.</li>
+    <li>It will be easier to support additional languages.</li>
+    <li>It will be easier to add an API allowing CellML models to be made part of other models (e.g. to embed CellML models into CMISS).</li>
+    <li>The code is easier to read.</li>
+</ul>
+<br />Peter noted that he talked with Claev Moller, from MathWorks, about the possibility of making MATLAB able to read CellML. Peter thinks that, as a first step, we can write CellML =&gt; MATLAB code generation through a modification of CCGS.<br />Andrew asked for an opinion on what the priorities for adding features to CCGS should be. The consensus was (higher priorities first):<br />
+<ol>
+    <li>Make an official release of what we have now, instead of just snapshot releases.</li>
+    <li>Try to improve integration performance, by using CVODE from the SUNDIALS project.</li>
+    <li>Investigate the possibility of getting Mac OSX support - Intel only to start with.</li>
+    <li>Get editing support for MathML and the CellML structure working.</li>
+    <li>Add CellML Metadata support to the backend, and editing support for this to the UI.</li>
+</ol>

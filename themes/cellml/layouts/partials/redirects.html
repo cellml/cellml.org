@@ -1,0 +1,32 @@
+{{- /*
+  Writes a small forwarding page for each old address in data/redirects.json.
+  GitHub Pages cannot send real redirects, so each page forwards the browser
+  and tells search engines not to index it. Like every other link on the site,
+  the forwarding link is relative, so it works at any address.
+*/ -}}
+{{- range hugo.Data.redirects }}
+  {{- $from := strings.TrimPrefix "/" .from }}
+  {{- $file := cond (findRE `\.html?$` $from | len | eq 1) $from (printf "%s/index.html" $from) }}
+  {{- $to := .to }}
+  {{- if not (findRE `^[a-z]+:` $to | len | eq 1) }}
+    {{- /* One "../" for each folder above the forwarding page */ -}}
+    {{- $up := sub (len (split $file "/")) 1 }}
+    {{- $to = printf "%s%s" (strings.Repeat $up "../") (strings.TrimPrefix "/" $to) }}
+    {{- if eq $to "" }}{{ $to = "./" }}{{ end }}
+  {{- end }}
+  {{- $href := $to | htmlEscape }}
+  {{- $html := printf `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page moved</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=%s">
+</head>
+<body>
+<p>This page has moved to <a href="%s">a new address</a>.</p>
+</body>
+</html>
+` $href $href }}
+  {{- (resources.FromString $file $html).Publish }}
+{{- end }}

@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">
+      <img src="{{ "images/cellml-logo.png" | relURL }}" alt="" width="80" height="40">
+      <span>{{ site.Params.description }}</span>
+    </p>
+    <ul class="footer-links">
+      {{- with site.GetPage "/about/contact" }}<li><a href="{{ .RelPermalink }}">Contact</a></li>{{ end }}
+      {{- with site.GetPage "/sitehelp/terms" }}<li><a href="{{ .RelPermalink }}">Terms of use</a></li>{{ end }}
+      <li><a href="{{ "sitemap.xml" | relURL }}">Site map</a></li>
+    </ul>
+  </div>
+</footer>

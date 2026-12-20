@@ -1,0 +1,74 @@
+---
+title: "ABI CellML Meeting Minutes, 15th of June, 2011 "
+date: "2011-06-15T13:15:00+12:00"
+lastmod: "2011-06-17T15:32:10+12:00"
+url: "/community/meeting/minutes/2011/06.15/"
+weight: 24
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/06.15"
+---
+<p>Present:</p>
+<p>Dougal Cowan, David "Andre" Nickerson, Andrew Miller, Randall Britten, Tommy Yu</p>
+<h3>This week's agenda:</h3>
+<p><b>1) Should we rename the CellML API implementation to reflect a broader scope for the project? Tracker item 2955 (Andrew)</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: it makes sense to first decide the scope of the API, and then decide on any name change.</li>
+<li>Andre: the CellML API should contain everything people need to work with CellML.</li>
+<li>There was a discussion about which services should be "inside" or "outside" the API.</li>
+<li>Andrew: one precedent to look at might be the MathML IDL from W3C.</li>
+<li>There was a very extensive discussion about who is using the API, the implementation, and why people are or are not using it.</li>
+<li>There was a discussion about how to potentially improve the language bindings.</li>
+<li>Andre: would like to see current API kept separate, and any additions made on a branch.</li>
+<li>Randall: this is essentially already how the development occurs.</li>
+<li>There was a discussion about how to separate out parts of the API/IDL/implementation.</li>
+<li>Andre: can we decide not to add anything to the interfaces unless a tracker item is made, a discussion occurs and agreement is reached?</li>
+<li>Andrew: a VPH share branch may be required for features required by VPH share.</li>
+</ul>
+<p><b>2) CellML API - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: confirmed that Alan is using a recent version of GCC that comes with Qt Creator.</li>
+<li>Andrew: have been going through tracker items and fixing bugs. Fixed a bug in the integration service that helps the Shi Hose model integrate a little further.</li>
+<li>Andrew: for VPH share - completed xpath implementation. Could not find any test examples, so created some test cases. These all pass - the xpath support is complete. Working on a SED-ML running service.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: is there any chance of getting units inference?</li>
+<li>Andrew: the prototype is written in Ruby, could be possible to add it.</li>
+<li>There was a discussion about SED-ML support.</li>
+<li>Andre: SED-ML support shouldn't be part of the CellML library/API.</li>
+<li>There was a discussion about reasons for the use of xpath and why we have our own DOM implementation. Xerces was discussed as a defacto standard XML library.</li>
+<li>Andre: <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2954">tracker item 2954</a> - inconsistencies in typedefs.</li>
+<li>Andrew: this issue will be documented, but not fixed.</li>
+</ul>
+<p><b>3) CellML core specs - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: have been through the comments on the uncertainty draft spec, made various changes according to these comments, and pushed the new version to github. What should we do with the spec now?</li>
+<li>Working on SED-ML support to enable uncertainty implementation.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: try to get a working implementation prototype of the uncertainty spec.</li>
+</ul>
+<p><b>4) Repository contributions - update<br /></b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Dougal: made a new exposure for Alberto and Alan of the Corrias et al. 2011 model. Also working on a simpler RDF template for adding basic metadata to models.</li>
+</ul>
+<p><b>5) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: working on cleaning up the UI. Added bigger better download buttons. Added direct link from workspace to exposure.</li>
+<li>Tommy: the 0.4 release is waiting on Plone 4.1.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: is the CellML simulator view going to be in 0.4, or wait for the next release?</li>
+<li>Tommy: it is in 0.4 in a basic form, and should work automatically. Currently only using pre-generated output data.</li>
+<li>Randall: VPH share is focused on web-services, so these will be an important priority for future development.</li>
+<li>Randall: there was a long meeting yesterday about features PMR2 would need in order for ABI modellers to use it. A document of requirements will be written, and this may lead to another
+developer working on PMR2.</li>
+<li>There was a discussion about the future of PMR2.</li>
+</ul>

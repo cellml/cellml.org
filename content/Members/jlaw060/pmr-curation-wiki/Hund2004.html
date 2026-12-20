@@ -1,0 +1,63 @@
+---
+title: "hund_2004"
+date: "2007-09-19T09:51:31+12:00"
+lastmod: "2007-09-19T09:51:31+12:00"
+url: "/Members/jlaw060/pmr-curation-wiki/Hund2004/"
+weight: 52
+ploneType: "Document"
+plonePath: "/Members/jlaw060/pmr-curation-wiki/Hund2004"
+---
+<div class="section">
+<h2><a id="history" name="history">History:</a></h2>
+<p>Received two Hund_Rudy_2004 model files from Penny, 08/2007. First was normal cell model, second was a model altered for tissue propagation.</p>
+<p>Inquired as to whether tissue model was published. Received response from Penny as below.</p>
+<p>Put model up but then removed it.</p>
+</div>
+<div class="section">
+<h2><a id="curation-status" name="curation-status">Curation Status:</a></h2>
+<p>Model runs in PCEnv and COR and produces expected, published output, needs documentation.</p>
+</div>
+<div class="section">
+<h2><a id="response" name="response">Response:</a></h2>
+<p>Hi James,</p>
+<p>Here is the 'answer' I got concerning the Hund_Rudy model 'tissue'.
+Maybe for now we leave it as we don't know what is best?!
+OR I would go for 'HRd propagation'.</p>
+<p>Thanks, Penny</p>
+<p>-----Original Message-----
+Sent: 18 September 2007 14:47
+To: Penny Noble
+Subject: Re: Hund_Rudy tissue model</p>
+<p>Hi Penny,</p>
+<p>Glad to hear you have coded up the Hund-Rudy models. As far as I know, the
+&quot;tissue&quot; version has not been published by them. However, they have it on
+their website:</p>
+<p><a class="reference" href="http://rudylab.wustl.edu/research/cell/methodology/cellmodels/HRd/HRD%20on%20the%20web/HRD%20propagation%20simulation.htm">http://rudylab.wustl.edu/research/cell/methodology/cellmodels/HRd/HRD%20on%20the%20web/HRD%20propagation%20simulation.htm</a></p>
+<p>(If the link doesn't work, just google &quot;hund-rudy model&quot; and click the
+relevant link under &quot;simulation notes.&quot;)</p>
+<p>We also used these modifications in our most recent AJP paper, so they
+have been published there with a &quot;personal communication&quot; reference to
+Rudy.</p>
+<p>It might be better to refer to it in some manner more reflective of how
+they call their link, &quot;modifications to HRd code for simulation of
+propagation.&quot; Maybe it should be HR propagation instead of HR tissue? I
+kind of always thought they would hate it being called HR tissue, but at
+the time we were writing the paper it seemed the best way to refer to it,
+and we weren't sure there was any way to refer to it that would not upset
+them! So I'm not sure what is best there.</p>
+<p>Elizabeth</p>
+<div class="section">
+<h3><a id="contents-of-linked-website" name="contents-of-linked-website">Contents of Linked Website:</a></h3>
+<p>The original HRd formulation, without the changes below, was necessary to reproduce the experimental rate dependence of the L-type, of the AP notch (it decreases with increasing rate) and of the dome morphology in epicardial cells with a prominent notch and “spike and dome” morphology. Prior to the HRd model, no published canine models could reproduce this behavior, as well as the rate dependence of the calcium transient. In the tissue, cells do not exhibit such prominent notch and behave somewhat differently (due to many possible factors that are changed by cell isolation). With the adjustments below, the propagating AP model (upstroke, notch, APD, APD rate-dependence) closely matches experimental tissue data from the dog.</p>
+<p>Important Note: These adjustments are intended for simulating conduction properties only, not dynamics of AP repolarization.</p>
+<blockquote>
+<ol class="arabic simple">
+<li>The variable gNa in the formulation of the Na+ current is increased by a factor of 1.4</li>
+<li>The variable 'pow' (dynamic activation gate) in the formulation for the L-type is set to a constant value of 1</li>
+<li>The variable 'vg' (variable gain) in the formulation for calcium release is set to a constant value of 1</li>
+</ol>
+</blockquote>
+<p></p>
+</div>
+</div>
+

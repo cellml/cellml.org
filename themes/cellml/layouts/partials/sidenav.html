@@ -1,0 +1,22 @@
+{{- /* Pages in the current section. News items are listed by their section
+     page instead, and very long sections show only their first entries. */ -}}
+{{- $page := . }}
+{{- $limit := 25 }}
+{{- $section := cond .IsSection . .Parent }}
+{{- if and $section (not $section.IsHome) }}
+{{- $entries := where $section.Pages "Params.navExclude" "!=" true }}
+{{- $entries = where $entries "Params.ploneType" "!=" "News Item" }}
+{{- if $entries }}
+<nav class="side-nav" aria-label="Section">
+  <p class="side-nav-title"><a href="{{ $section.RelPermalink }}"{{ if eq $section $page }} aria-current="page"{{ end }}>{{ $section.LinkTitle }}</a></p>
+  <ul>
+    {{- range first $limit $entries.ByWeight }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+    {{- end }}
+    {{- if gt (len $entries) $limit }}
+    <li><a class="side-nav-more" href="{{ $section.RelPermalink }}">All {{ len $entries }} pages</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}
+{{- end }}

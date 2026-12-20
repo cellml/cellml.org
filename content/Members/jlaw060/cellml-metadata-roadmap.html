@@ -1,0 +1,196 @@
+---
+title: "CellML Metadata Roadmap"
+description: "This is a draft, work-in-progress roadmap for the CellML Metadata Specifications\r\n\r\n(#2 - revised)"
+date: "2008-10-24T14:13:16+13:00"
+lastmod: "2009-07-22T12:15:53+12:00"
+url: "/Members/jlaw060/cellml-metadata-roadmap/"
+weight: 6
+ploneType: "Document"
+plonePath: "/Members/jlaw060/cellml-metadata-roadmap"
+---
+<p>
+
+</p><p style="text-align: center;" class="Heading"><br /></p><h2 align="center" class="Heading">Roadmap
+for CellML Metadata Specification Development</h2>
+<p align="center"></p><p align="center"><br /></p><p align="center">This roadmap primarily focuses on what should be added or rewritten to the current draft CellML Metadata 1.0 Specification<br /></p><p align="center"><br /></p><p align="left">Draft 2, post discussion with Andre and Tommy in Singapore.</p><p align="left"><br /></p><h3 class="Subheading"><b>CellML
+Metadata Specification 1.0</b></h3>
+
+<ul><li><a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1406" target="_self">Tracker Item 1406</a><br /></li><li>BQS link needs to be fixed - <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1424">Tracker Item 1424</a><br /></li><li>draft needs to be finalised</li></ul>
+
+
+<p>=&gt; fix link, finalise as is.</p>
+
+<p><br />
+</p>
+<h3 class="Subheading"><b>CellML
+Metadata Specification 1.1</b></h3><b><br /></b><p align="left"><b>Prime directives: <br /></b>
+</p>
+<ul><li><b>Convert all as much metadata to Dublin Core compliance as possible. t</b></li><li><b>Implement modular specification structure</b></li><li><b>Achieve final draft of Metadata 1.1 specification by 4th April 2009 for presentation at CellML Workshop 2009</b><br />
+  </li></ul>
+
+<br /><ul><li><a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1414" target="_self">Tracker Item 1414</a><br /></li></ul>
+
+<p></p><ul><li>proposal to split into an 'umbrella' specification and submodules</li><ul><li><i>	graphing</i></li><li><i>simulation</i></li><li><i>citation</i></li><li><i>annotation</i></li><li>	<i>biological
+annotation</i></li></ul><li>  in which case 'core' CellML Metadata specification will primarily just define how modules are organised and how the metadata is serialised in RDF/XML.</li></ul><br /><sub><i><b>Graphing</b></i><br /></sub><ul><li><sub>See http://www.cellml.org/specifications/metadata/graphs<br /></sub></li></ul>
+<ul><li><sub>
+current graphing metadata spec draft needs to be implemented (in
+PCEnv or Andre's tools) to be tested before it gets codified in the
+specification</sub></li><li><sub>
+things to add:</sub></li><ul><li><sub>  add ability to represent axes (ticks,
+linear/logarithmic/etc, colour(?))</sub></li><li><sub>  gridlines</sub></li><li><sub>  line thickness</sub></li><li><sub>  background colour</sub></li><li><sub>
+need to rationalise how RDF containers are dealt with in the
+specification</sub></li></ul></ul><sub><br /></sub><p><sub>
+Timeframe: dependent on implementation of current draft
+in PCEnv for testing / ironing. This work is unlikely to be implemented in PCEnv 0.7 and therefore unlikely to be completed by the time of the workshop.<br /></sub></p>
+<p><sub><br /></sub>
+</p>
+<p><sub><i><b>Simulation</b></i></sub></p><ul><li><sub>See <a href="../../../specifications/metadata/simulations/">http://www.cellml.org/specifications/metadata/simulations</a><i><b><br /></b></i></sub></li></ul>
+<ul><li><sub>
+most components of simulation metadata (as currently
+used by PCEnv) are non-standard</sub></li><li><sub>
+should be standardised at some point in the future</sub></li></ul><p>
+
+</p><p>
+<sub><br /></sub>
+</p>
+<p><sub>
+Timeframe: The current simulation spec as is (see link above,) could be finalised pending testing within PCEnv, although it would definitely be advantageous to implement it in David (Andre) Nickerson's CellMLSimulator.
+Andre would like to have CellMLSimulator implement the current
+simulation spec, but does not forsee having time for this between now
+and April 2009. </sub><br /></p>
+<p><br />
+</p><p>
+  
+</p>
+<p><i><b>Annotation</b></i></p>
+<p></p><p>Citations:</p><ul><li>See <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=414">Tracker Item 414</a><br /></li></ul>
+<ul><li>
+remove BQS, replace with DC citations</li><li> adding an URN identifier where one exists as well as the citation would provide for both machine and human readable citations</li><ul><li>
+  e.g. MIRIAM (LSID?)</li></ul></ul>Keywords:<br /><ul><li>
+rework keywords in metadata (currently implemented in
+BQS - use DC citations 'subject')</li><li>
+	serialise keywords, suggest in spec that constrained vocab be used</li><ul><li>
+		e.g. <a href="http://www.ncbi.nlm.nih.gov/Taxonomy/taxonomyhome.html">NCBI's
+Taxonomy Browser</a>, foundational model of anatomy</li></ul></ul>Cross-referencing: <br /><ul><ul><li>to
+allow, for example, a modification note that says "changed value of X
+from 1 to 2, as per [citation]', where in some cases it might also be
+appropriate to make X a reference to the variable in question (e.g., if
+we for some reason, wanted very detailed document histories)<br /><br /></li></ul></ul><p>
+
+
+
+
+
+</p>
+
+Timeframe: DC citations is easily implemented. It would be reasonable
+to use a mixture of DC citations and MIRIAM as discussed in the
+tracker; MIRIAM for citations is also easily implemented.<br /><br /><ul><li>
+model version metadata (see <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1413">Tracker Item 1413)</a></li><ul><li>Model
+version metadata must be VCS-generic and provide ad-hoc 'release'
+versioning</li><li>Should be somewhat informed by PMR2</li><li>Perhaps just add a 'revision identifier' attribute within the 'cmeta:modification' set<br /></li></ul><li><i>modification history metadata should require that the 'contributor' DC / vCard metadata tag be embedded within a modification history note<br /></i><ul><li>(this is possible now but not required - requirements should be implemented by software - a suggestion should be made within the spec that this is useful)</li></ul></li></ul><br /><p>
+</p><p>
+</p>
+
+<p> Timeframe: draft of model version metadata
+by workshop should be reasonable. <br /></p>
+<p><br /></p><ul><li><i>&lt;removed&gt; curation flags (see <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=87">Tracker Item 87</a>)<br /></i><ul><li><i>constrained vocabulary system for representing model curation status, partially informed by MIRIAM</i></li><li><i>At this point it is looking unlikely that curation flags will be included in the CellML Metadata 1.1
+specification, because we would like to test the system within PMR2
+before we do this. At this point a generalised system based on CellML
+Metadata is also not necessary for software other than PMR2.</i></li></ul></li></ul>
+<p>
+</p><ul><ul><li><i>	Curation flags would also only be valid for a specific
+revision of a model, so they would not be 	transferable to the next
+version. Such epheremal metadata may not be worth serialising as CellML Metadata.</i><i> &lt;/removed&gt;</i></li></ul></ul><p><br />
+</p>
+<p><i><b>Biological annotation</b></i></p>
+<p></p><ul><li>See <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1408">Tracker Item 1408</a> <br />
+</li><li>Perhaps clean up this section slightly 
+</li><li>
+	remove cmeta:sex, cmeta:species (?)<br /></li><ul><li>unnecessary to use cmeta for these annotations, should be replaced by an extensible solution - could use keywords, although this is a less granular solution<br /></li></ul></ul><ul><li>
+	change 'bioentity' to 'biological annotation' (?) <br /></li><ul><li>so non-entities can
+be annotated (this is just semantics)<br /></li></ul></ul><p>
+
+
+
+</p><p><br />
+</p>
+<p>
+Timeframe: little to be changed. draft achievable by workshop although controversial.<br /></p><p><br /></p><p><i><b>Defining distribution / usage license of models in metadata</b></i></p><ul><li>See <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1422">Tracker Item 1422</a><br /></li><li>MIRIAM community curation standard requires this</li><li>We currently support dcterms:rights <br /></li><ul><li>Since the draft Metadata 1.0 spec was written, the DC term 'license' (<a href="http://purl.org/dc/terms/license">http://purl.org/dc/terms/license</a>) has been added under dcterms:rights, which allows identification of licenses via their URI</li><li>See <a href="http://www.intertwingly.net/wiki/pie/License">http://www.intertwingly.net/wiki/pie/License</a> and <a href="http://dublincore.org/usage/decisions/2004/2004-01.Rights-terms.shtml">http://dublincore.org/usage/decisions/2004/2004-01.Rights-terms.shtml</a><br /></li></ul><li>We should probably provide a small set of licenses to choose from rather than an open ended framework</li></ul><br />Timeframe: minimal work required - draft possible by Workshop<br />
+<p>
+<br /></p><p></p><h3><i><b>Best
+practices</b></i></h3><p>
+</p><ul><li>
+if we create a
+normative spec in line with proposals for the CellML 1.2 spec, we
+should create an annotated spec that defines best practices</li><li>from David Nickerson:</li></ul>
+
+<p>"I
+think a large part of the individual specifications will be a best practice/worked examples section. These are essential to help ensure
+model users and developers annotate models in a consistent manner - at
+least as consistent as is required to ensure unambiguous
+interpretation of the data. Such examples will also aid tool
+developers in both processing and generating model annotations. Such a
+section in the umbrella specification would then show how to combine
+all the individual annotations. Perhaps this sort of data would be
+better off on the website somewhere outside the specification? but
+there would need to be some clear connections."</p><p><br /></p>
+<p>
+Timeframe: outlines / proposals for draft would be
+reasonable to expect by workshop</p>
+<h3><br />
+</h3>
+<h3><b>CellML
+Metadata Specification 2.0+</b></h3>
+<br /><br /><i><b>CellML-OWL</b></i><br />
+<ul><li>formalise
+Sarala's work on CellML-OWL into CellML metadata<br /></li><li>
+provide a framework for using it appropriately</li></ul>
+
+<br />
+<p>
+Timeframe: optimistically 12-18 months</p>
+<p>
+<br />
+</p>
+<p><i><b>Experimental Protocols<br /></b></i></p>
+<ul><li>
+for conducting electronic experiments</li><li>e.g. integrate across range of variable values</li></ul>
+<p><br /></p>
+<p>
+Timeframe: ?</p><p><br /></p><p>
+</p><p>
+
+
+</p><p><i><b>Model
+Parameterization<br /></b></i></p>
+<ul><li><p>For
+		documenting model assumptions with respect to parameter ranges,
+		which may be interdependent. <br /></p></li><li><p>For more details and some conceptual
+		examples, see page 10, second paragraph of “Beard, D. A.;
+		Britten, R.; Cooling, M. T.; Garny, A.; Halstead, M. D. B.; Hunter,
+		P. J.; Lawson, J.; Lloyd, C. M.; Marsh, J.; Miller, A.; Nickerson,
+		D.; Nielsen, P. M. F.; Nomura, T.; Subramaniam, S.; Wimalaratne, S.
+		M. &amp; Yu, T. CellML metadata: Standards, tools and repositories
+		Transactions of Royal Society, 2008, submitted”.</p></li></ul><br />Timeframe: ?<br /><br /><br />
+<p><i><b>Model
+Behaviour<br /></b></i></p>
+<ul><li>Model behaviour metadata would document the behaviour of the model using given parameters and/or combinations of components.</li><li>This metadata would likely reference simulation and graphing metadata</li><li><p>See
+<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=87#c12">		Tracker Item 87 comment 12</a></p>
+		</li><li><p>Could form part of an automated re-check (or re-definition of
+		model behaviour) after model modification/version update (see
+<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=91#c3">		Tracker Item 91 comment 3)</a></p></li></ul><br />Timeframe: ?<br /><br /><b><br /><i>Model Visual Representation<br /></i></b><ul><li>See <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1464">Tracker Item 1465</a><br /></li><li>A framework to faciltate creating and editing of CellML models visually using software tools</li></ul><ul><li>From Abhishek Tiwari: <br /></li></ul>"As we may have plans to create a visual model design/editing interface 
+for PCEnv, where we can create/edit CellML models simply by drag and 
+drop of nodes(entityies or reactants) and connecting them using 
+edges(interactions or reactions) in an object oriented way.  Such a tool 
+will require to stores fine details of model's visual representation in 
+a specific annotation format, which will reproduce the representation 
+when we reopen the model for editing.  <br /><br />Model visual representation 
+metadata specification can provide annotation about node type (entity or 
+object type, simple or composite), node specification (size, shape, 
+color and coordinates on visual canvas), edge type (interaction, 
+process, complex formation or reaction), and other fine details about 
+visual representation of model. This approach for model visual 
+representation is different from on fly visual representation for CellML 
+models (Sarala Dissanayake's work), but might be useful for future 
+development of CellML related tools."<p></p>

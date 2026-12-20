@@ -1,0 +1,10 @@
+---
+title: "sbml to cellml converter"
+date: "2006-11-16T11:54:50+13:00"
+lastmod: "2006-11-16T11:54:50+13:00"
+url: "/Members/halstead/notes/sbml-to-cellml-converter/"
+weight: 3
+ploneType: "Document"
+plonePath: "/Members/halstead/notes/sbml-to-cellml-converter"
+---
+<p>Matt has done the basis for this in a chunk of work he did converting celldesigner models to CellML models. This does not include the math.</p><br />A key is to maintain enough semantic information for the roundtrip back into SBML and also to not use reaction elements. <br /><br />Where SBML use content mathml, the transformation is not so bad. Where SBML refer to a particular kind of mathematical formulation and simply represent the paremeters, then we need to put together the stock math pieces that we will use to support that.<br />

@@ -1,0 +1,182 @@
+---
+title: "CellMLGraphicalRepresentation"
+date: "2005-03-08T14:39:52+13:00"
+lastmod: "2005-03-08T14:39:52+13:00"
+url: "/getting-started/wiki/CellMLGraphicalRepresentation/"
+weight: 81
+ploneType: "Document"
+plonePath: "/getting-started/wiki/CellMLGraphicalRepresentation"
+---
+<p>This section addresses the graphical representation of CellML models using a biologically relevant visual language.</p>
+<p>This is very much in a draft form.</p>
+<div class="section">
+<h2><a id="a-proposal-for-representing-graphical-representations-of-cellml-models" name="a-proposal-for-representing-graphical-representations-of-cellml-models">A proposal for representing graphical representations of CellML models</a></h2>
+<div class="section">
+<h3><a id="theory" name="theory">Theory</a></h3>
+<p>The goal is to represent CellML models in visual forms that help
+people to comprehend the biology of the model.  Typically these are 2D
+representations that use a visual language familiar to people studying
+a particular area of biology.  This proposal should be flexible enough
+to accommodate any visual language or purpose, but will focus on models
+of cellular physiology.</p>
+<p>The current thinking for <a class="reference" href="http://n2.bioeng5.bioeng.auckland.ac.nz/development/documentation/CellMLOntologies">CellML ontologies</a> (CellMLOntologies) is
+that each biological entity or relation is associated with CellML
+model elements through the use of the <tt class="docutils literal"><span class="pre">cmeta:id</span></tt>.  Appropriate
+abstractions need to be declared in the model so that it can represent
+abstract concepts that may group more than one component.  Given this
+level of annotation to a CellML model, then we should be able to
+address the equivalent graphical representation of the biological
+entities and relations that a CellML model represents.</p>
+<p>For a given instance of a graphical representation, all that would be
+needed is for each rendered object that has biological significance to
+be associated with the relevant <tt class="docutils literal"><span class="pre">cmeta:id</span></tt> of the associated CellML
+element.  But we want to go beyond describing this final instance of a
+graphical representation and also discuss the process for generating
+these and how the ontology data can help with this.  Our chosen
+rendering representation language is SVG, but that should not change
+these ideas being applied to other languages.</p>
+<p>Two aspects of building the graphical representation of a model are :</p>
+<ol class="arabic simple">
+<li>choosing the visual language for the domain of biology</li>
+<li>laying out the graphical objects to form the final rendering</li>
+</ol>
+</div>
+<div class="section">
+<h3><a id="requirements" name="requirements">Requirements</a></h3>
+<p>Our choice of visual language needs to cover the biological entities
+and relations for cellular biology.  We have not yet chosen exact
+visual representations for all of these. One requirement is that all
+instances of graphical representations are easily updated with new
+visual representations for the biological entities and relations as we
+evolve them.</p>
+<p>The layouts for the graphical representations will be generated
+manually and stored in the instance documents.  We will not be
+applying layout algorithms just yet.</p>
+<p>To help build the diagrams, it is useful(almost necessary) that the
+graphical representation of the biological entities involved are
+automatically rendered into a document that can be loaded into the
+layout workspace.</p>
+<p>One caveat, our target renderer at the moment is the intersection of
+what is supported by <a class="reference" href="http://www.mozilla.org/projects/svg/">SVG in Mozilla</a> and <a class="reference" href="http://www.adobe.com/svg/viewer/install/main.html">Adobe SVG 3.0</a>.  This means
+that one useful SVG element, <tt class="docutils literal"><span class="pre">use</span></tt> cannot declare non-local xlink
+attributes, i.e. all xlink targets must be ids within the same
+document.  Xinclude is also not supported, so we cannot use that to
+load external SVG definitions into a local document.  Both non-local
+<tt class="docutils literal"><span class="pre">use</span></tt> xlink targets and xinclude are not supported by either of the
+target platforms.  XSLT is perhaps the best method left for us to
+build local SVG documents using external libraries of SVG elements.</p>
+</div>
+<div class="section">
+<h3><a id="desired-outcome" name="desired-outcome">Desired outcome</a></h3>
+<ol class="arabic">
+<li><p class="first">Each CellML model will have biological annotation added according
+to the CellMLOntologies specification.  The outcome of this is that
+a cellml model will have appropriate <tt class="docutils literal"><span class="pre">cmeta:id</span></tt> attributes on the
+relevant CellML elements in the model.  The biological annotation
+for these elements can be obtained from the relevant instances of
+the model annotation in the ontology.</p>
+</li>
+<li><p class="first">Each biological entity and relation that is present in the CellML
+model will, as an outcome of 1, be represented as instances in the
+ontology.  Each of these instances will have associated rendering
+template information.  These may be available through properties
+that relate this instance to more generic parent instances.  E.g. a
+class of enzymes may have a preferred representation that all
+specific members acquire. The resolution of acquired properties is
+left to the ontology interface to deal with, and is not part of
+this rendering specification.</p>
+</li>
+<li><p class="first">The rendering template is used in combination with a short name, or
+other graphical objects(e.g. a chemical structure) to produce a
+specific graphical object for the final instance of the rendering.</p>
+</li>
+<li><p class="first">The biological annotation of a CellML model is parsed and the
+relevant specific graphical objects generated and accumulated into
+a rendering instance document. It would be nice to support
+libraries of templates dynamically using SVG constructs such as
+<tt class="docutils literal"><span class="pre">use</span></tt> or <tt class="docutils literal"><span class="pre">xinclude</span></tt>, but as the caveat above describes, this is
+not yet possible.  We can however produce an intermediate form that
+does contain <tt class="docutils literal"><span class="pre">use</span></tt> attributes with non-local links into a library
+and use XSLT to transform these into something that works now,
+which means bringing in the element referenced and referencing it
+using local links.</p>
+<p>The graphical objects within this rendering instance document will
+also reference the <tt class="docutils literal"><span class="pre">cmeta:ids</span></tt> of the relevant elements they
+represent in the CellML model.  This close association between the
+rendered objects and the CellML elements suggests there is a 1:1
+relationship between the two.  The discussion in CellMLOntologies
+addresses this.  In summary, biological annotation should add
+CellML structures to a model(e.g. user defined grouping) to
+explicitly declare all biological abstractions that warrant
+annotation.</p>
+</li>
+<li><p class="first">The rendering instance document is edited in an SVG capable editor
+to link up the objects and add any that are missing.  If there are
+objects missing, one needs to question whether all relevant
+biological annotation is present for the model.</p>
+</li>
+<li><p class="first">The final rendering instance document is made available to the
+public as part of the repository.  There should be either explicit
+linking mechanisms(e.g. meta-data references in the CellML model and
+diagram linking the two) or implicit linking(e.g. through relations
+defined in the ontology) or both that link the CellML model and a
+graphical representation.</p>
+</li>
+</ol>
+</div>
+<div class="section">
+<h3><a id="initial-steps-to-implement-this" name="initial-steps-to-implement-this">Initial steps to implement this</a></h3>
+<ol class="arabic simple">
+<li>Research current visual languages for representing cellular
+physiology.  They should cover:<ul>
+<li>biochemical pathways</li>
+<li>cell signalling(includes electrophysiology)</li>
+<li>regulation of gene expression</li>
+</ul>
+</li>
+<li>Assess the outcome of research in 1 and decide whether some set of
+visual languages is adequate.  If not, then set about creating our
+own.</li>
+<li>Take a small group of models from the repository that have diagrams
+associated with them and redraw these using the selected visual
+language set.  Review these.</li>
+<li>Implement an SVG template library for the visual set required to
+cover models in the repository.</li>
+<li>Implement the graphic processor that takes a CellML model's
+biological annotation and creates a document with all the relevant
+graphical structures for the model in it.  This assumes that the
+biological annotation is present in the models in a form that can
+be parsed consistently.  This is addressed in another document on
+<a class="reference" href="http://n2.bioeng5.bioeng.auckland.ac.nz/development/documentation/CellMLRepositoryMigration">CellML repository migration</a> (CellMLRepositoryMigration).  This
+can be done in parallel to item 4 and use what is available for
+testing purposes.</li>
+<li>For each model, render initial sets of graphical objects.  Add
+biological annotation and graphical templates as necessary to
+achieve a full rendering of the model.</li>
+<li>Implement the linking mechanisms between the CellML model and the
+visualisation.  This can be done in parallel with 6.</li>
+</ol>
+</div>
+<div class="section">
+<h3><a id="considerations" name="considerations">Considerations</a></h3>
+<ul class="simple">
+<li>abstractions of groups of entities into biological processes or
+complex biological entities.  This is addressed lightly in the
+discussion above.</li>
+<li>scaling - what happens when we scale back from a model
+representation.  Do we collapse groups of biological entities and
+processes into single glyph representations?  How are these
+collapsible groups defined?</li>
+</ul>
+</div>
+<div class="section">
+<h3><a id="glossary" name="glossary">glossary</a></h3>
+<p>rendering instance</p>
+<p>instance of a graphical representation</p>
+<p>(both of above are the same)</p>
+<p>specific graphical object</p>
+<p>rendering template</p>
+<p></p>
+</div>
+</div>
+

@@ -1,0 +1,103 @@
+---
+title: "ABI CellML Meeting Minutes, 8th June 2011 "
+date: "2011-06-08T14:15:00+12:00"
+lastmod: "2011-06-10T20:13:42+12:00"
+url: "/community/meeting/minutes/2011/06.08/"
+weight: 23
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/06.08"
+---
+<p>Present:&nbsp;Randall Britten, Peter Hunter, Andrew Miller,&nbsp;David "Andre" Nickerson, Poul Nielsen,&nbsp;Tommy Yu</p>
+<p>Apologies: Dougal Cowan</p>
+<p>
+<meta content="text/html; charset=utf-8" http-equiv="content-type" />
+</p>
+<h3>Last week's action items:</h3>
+<p>None.</p>
+<p>
+<meta content="text/html; charset=utf-8" http-equiv="content-type" />
+</p>
+<h3>This week's agenda:</h3>
+<p><strong>1) Repository and database discussion: issues arising from segmentation &amp; mesh generation meeting.&nbsp;</strong></p>
+<ul>
+<li>Andre pointed out the model storage solution was discussed in that meeting, but he is alarmed that PMR2 was not recommended as part of the solution.</li>
+<li>Tommy raised that Duane may have relatively tight timing requirements, and that they feel PMR2 has a steep learning curve to climb before they can do what they want.</li>
+<li>Poul noted that there are also other requirements, such as storage of medical images (DICOM) and movies, both of which are large datasets. These together may require a storage mechanism that is a superset of PMR2.</li>
+<li>Poul suggested that we need to inquire all of ABI to find out what the requirements are for a comprehensive repository for data and models.</li>
+<ul>
+<li>It will be of great benefit if this is achieved as it will mean resources can be pooled together, resulting in a larger pool that can be used to build a common tool.</li>
+</ul>
+<li>Peter also had a discussion with Duane yesterday, giving him the suggestion that he should be building on top of PMR2, and to draw up a list of task including:</li>
+<ul>
+<li>Plan for storing images;</li>
+<li>models;</li>
+<li>and to form a bigger picture as to what ABI needs.</li>
+</ul>
+<li>Randall noted how the CAP project originally considered PMR2, but due to PMR2 still being under development at the time, and the major focus on DICOM data, CAP opted to build on the dcm4chee PAX system. &nbsp;The CAP project is also focussed on cardiac images and models. &nbsp;Some previous work has been done by Roger Clayton that used similar technologies to CAP for a musculoskeletal application, but was discontinued when Roger left the ABI.</li>
+<ul>
+</ul>
+</ul>
+<p><strong>2) PMR2 development - update</strong></p>
+<ul>
+<li>Dougal discovered an issue with cloning any workspace in the staging instance.</li>
+<li>Tommy noted that he was using a newer version of Mercurial/TortoiseHg and a new plugin was causing cloning issues.</li>
+<li>Tommy fixed this issue by relaxing the overly tight constraints on what matches a protocol request.</li>
+<li>Tommy worked on the workspace front page to make it more apparent to end-users that they should refer to the latest exposure when they stumble into a workspace from elsewhere.</li>
+<li>Tommy got the fix to one of the Plone Collective products committed to upstream subversion server as he had obtained committer access.</li>
+</ul>
+<p>&nbsp;</p>
+<p><strong>3) Repository contributions - update</strong></p>
+<ul>
+<li>Dougal gave his apologies via email, and submitted what he had done via email:</li>
+<ul>
+<li>Created an exposure for Winslow et al. 1999</li>
+<li>Documented and exposed Corrias et al. 2011</li>
+<li>Fixed the keyword metadata for and re-exposed Grandi et al. 2009</li>
+<li>Andre made changes to the Colegrove et al. 2000 model which allow it&nbsp;to run in OpenCell, but the model is far from reproducing figure 3 from&nbsp;the paper. It is missing the step function for k_leak for example, and&nbsp;does not produce steady Ca concentrations at rest.</li>
+</ul>
+</ul>
+<p><strong>4) CellML API - update</strong></p>
+<ul>
+<li>Andrew was working on two different parts of the API, including:</li>
+<ul>
+<li>Solution for using xpath with stochastic models;</li>
+<li>Some bugs were reported with the Python bindings, but Andrew discovered that the version of Python involved was older than what is supported. Due to time constraints that will be marked as unsupported.</li>
+</ul>
+<li>Andrew is continuing with MinGW API build:</li>
+<ul>
+<li>Been fraught with difficulty so far.</li>
+<li>There are two versions of MinGW, the one that comes with Cygwin or Ubuntu.</li>
+<li>The one that comes with Ubuntu couldn't pass exception between DLL's which causes problems.</li>
+<ul>
+<li>The workaround is to build a custom MinGW that enables this functionality.</li>
+</ul>
+<li>Another workaround is to only distribute the MSVC built binaries with hooks MinGW expect in place</li>
+<ul>
+<li>This is noted to be incompatible with Alan Garny's development environment.</li>
+<li>Still have to determine if this satisifies all linking issues.</li>
+</ul>
+<li>Andre suggested to Andrew that he should ask Alan exactly what he needs to avoid wasted effort.</li>
+<li>Randall seconded this motion.</li>
+</ul>
+<li>Andre played with the API, noted lots of errors with one of his custom code.</li>
+<ul>
+<li>After some length of time, he determined the cause to be the order the headers are included matter, specifically the excections must be the first include statement in his source file.</li>
+<li>He suggested that this be documented.</li>
+<li>Andrew suggested that this may be fixed by having the auto generated header files include these in the specific order such that end users of the API don't have to deal with this.</li>
+<li>Andre noted that the order of the header files shouldn't matter and it should be investigated regardless.</li>
+</ul>
+<li>Andre also found that one specific TeLICeMS related source file included Utilities.hxx even though it didn't need any of its functionalities.</li>
+</ul>
+<p><strong>5) CellML core specs - update</strong></p>
+<ul>
+<li>Randall had a teleconferece call that discussed VPH share guidelines amongst multiple other topics.</li>
+<ul>
+<li>Usage of CellML and FieldML with best practices were discussed.</li>
+<li>Yubing Shi's cardiac models are being used as an example that followed a set of modelling guidelines.</li>
+<li>However, to handle the reset rules for the valve model, Yubing followed our suggestion that some non-standard CellML prototype features have been used. This enabled one variant of the model to be successfully simulated, but another variant still can't be simulated using the CellML API CIS.</li>
+<li>Andre suggested this is an example of the extensibility of CellML and it can still be used as best practice - use what CellML provide by default and use that as a best practice example as to when or how to extend the language when the feature needed is absent.</li>
+<li>Peter agrees that this is just a small extension to get the model working, so it is fine.</li>
+<li>CellML model repository also applies licencing guidelines which can also be used there.</li>
+<li>Randall noted that there is also a data guideline, we may need more examples to include it.</li>
+</ul>
+</ul>

@@ -1,0 +1,28 @@
+---
+title: "HowToInstall"
+date: "2006-06-01T14:35:00+12:00"
+lastmod: "2009-06-03T14:39:15+12:00"
+url: "/tools/pmr/HowToInstall/"
+weight: 2
+ploneType: "Document"
+plonePath: "/tools/pmr/HowToInstall"
+---
+<h1 class="title">Obtaining the source</h1>
+<p>The Physiome Model Repository is open source software. However, the Subversion server on which it resides is currently only available within the University, and it doesn't support anonymous access, so you need to get an account first (our IT group are working on this, and anonymous access from anywhere will be available at some point in time).</p>
+<p>The instructions here currently require that you have the appropriate access. If you don't, you can e-mail <a class="reference" href="mailto:ak.miller@auckland.ac.nz">ak.miller@auckland.ac.nz</a> and ask for a checkout from SVN to be performed (if you want a specific branch, or the source from a particular time, you can ask for this too).</p>
+<p>Note that cvs means cvs.bioeng.auckland.ac.nz.</p>
+<dl class="docutils"> <dt>This assumes you already have a working Zope 2 (e.g. 2.7.8 and 2.8.7 are known to work) and Plone (e.g. 2.1.2, 2.0.* probably also okay). You also need to have installed:</dt> <dd> 
+<ul class="first last simple">
+<li>The <a class="reference" href="http://www.4suite.org">4suite python library</a>. Note that the full version with RDF support seems to lag behind the 4Suite XML-only release. Make sure you get a full release, rather than an 4Suite XML release.</li>
+<li><a class="reference" href="http://sourceforge.net/project/showfiles.php?group_id=6473">PyXML</a>.</li>
+<li><a class="reference" href="http://sourceforge.net/project/showfiles.php?group_id=50052">TextIndexNG</a>.</li>
+<li><a class="reference" href="http://sourceforge.net/project/showfiles.php?group_id=55262&amp;package_id=96051">Plone Collector NG</a>. This needs to be installed into your Products directory.</li>
+</ul>
+</dd> </dl>
+<p>I assume zope_instance is your Zope instance directory, obviously you need to fix this to be the correct directory.</p>
+<pre class="literal-block">cd zope_instance/Products
+svn co svn+ssh://cvs/svn/physiome/plone_products/cellmlmetadatautils/trunk cellmlmetadatautils
+svn co svn+ssh://cvs/svn/physiome/plone_products/PhysiomeModelRepository/trunk PhysiomeModelRepository
+touch PortalTransforms/unsafe_transforms/__init__.py
+</pre>
+<p>&nbsp;</p>

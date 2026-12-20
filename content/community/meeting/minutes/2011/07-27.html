@@ -1,0 +1,76 @@
+---
+title: "ABI CellML Meeting Minutes, 27th July, 2011"
+date: "2011-07-27T12:30:00+12:00"
+lastmod: "2011-07-29T13:56:08+12:00"
+url: "/community/meeting/minutes/2011/07.27/"
+weight: 30
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2011/07.27"
+---
+<p>Present: Dougal Cowan, David "Andre" Nickerson, Andrew Miller, Caton Little, Tommy Yu, Poul Nielsen, Randall Britten</p>
+<h3>Last week's action items:</h3>
+<p><span><em>Action item 1:</em>&nbsp;Andrew - write a summer student project for the session to SED-ML converter.</span></p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><strong>1) PMR2 development - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Tommy: continued development of webservices. Can now extract values from any of the views. Working on how to integrate the security features of the security plugin.</li>
+</ul>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Andre: any news on the Plone 4.1 release date?</li>
+<li>Tommy: the release candidate has been out for a while, no idea on a final date.</li>
+<li>There was a discussion about Plone 4.1 and the release of PMR2 0.4</li>
+<li>Andre: we probably need a meeting to discuss features for PMR2 0.5. Is there any plan to add more features to 0.4? What is the schedule for the next release?</li>
+<li>Poul: has there been any further discussion of features with Duane or Thor? It would be good for Tommy to keep abreast of their thoughts.</li>
+<li>There was a discussion about other groups and their requirements for PMR2.</li>
+<li>Randall: an obvious need is support for storing large binary data, not necessarily version controlled.</li>
+<li>There was a discussion about storage of large files, possibly in separate locations, and issues with referencing these files in exposures.</li>
+<li>Poul: a good test case for this would be the CAP project.</li>
+<li>There was a discussion about the CAP project requirements and current status.</li>
+<li>Poul: would like to see more interaction with other groups who have requirements that seem to match PMR2.</li>
+<li>Andre: this is probably not the right meeting to be discussing PMR2. A separate meeting might be required.</li>
+<li>Andrew: perhaps try to find groups outside the ABI who have requirements that more closely match what PMR2 provides already.</li>
+<li>Randall: the process of integrating other groups has begun, with Thor &amp; Dougal's requirements analysis for workflows.</li>
+<li>Poul: has anyone responded to the discussion list email about uploading models?</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Dougal - email Sanjay Kharche with information about how to create and upload to a workspace, and get him to upload code &amp; data.</p>
+<ul>
+</ul>
+<p><strong>2) Repository contributions - update</strong></p>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Dougal: Hanne has been working on models and has been having a problem with some session files.</li>
+<li>Andrew: do we want to have SED-ML files for all new models?</li>
+<li>Andre: Andre: Frank's tools (libsedml) now support CellML models. CellML 1.0 models generally work better in these tools. </li>
+<li>There was a discussion about how to get Hanne up and running with SED-ML.</li>
+</ul>
+<p><strong>3) CellML API - update</strong></p>
+<p><strong>Progress:</strong></p>
+<ul>
+<li>Andrew: working on build system. Everything except packaging now working on Mac 32bit. Linux 32bit working. Windows has problems with cppunit, fixed now by including cppunit in source. Windows also has a problem with libxml2 binaries not covered by MSVC2010.</li>
+</ul>
+<p><strong>Discussion:</strong></p>
+<ul>
+<li>Andrew: could consider replacing cppunit with something that is better maintained.</li>
+<li>Randall: do we know if libsbml uses cppunit?</li>
+<li>There was a discussion about build slave machines for Mac (the two Mac Minis)</li>
+<li>There was discussion about the recent removal of the autoconf based build system while the cmake build system is still incomplete (in-tree builds work, but out of tree builds do not work yet).</li>
+</ul>
+<p><strong>Planning:</strong></p>
+<ul>
+<li>Randall: could Caton take a look at the CMake build system, to make it build out of source?</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 2: </i></span>Caton - put some time into trying to get the CMake to build out of source.</p>
+<ul>
+<li>Andre: TeLICeMS is broken: bracket precedence and confusion over subtraction and negative numbers.</li>
+<li>Randall: Andrew could put a small amount of time into checking new tracker items and seeing if any need to be prioritized over the build system and binary releases. The TeLICeMS problems probably do need to be prioritized.</li>
+</ul>
+<p><strong>4) CellML core specs - update</strong></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p>&nbsp;</p>

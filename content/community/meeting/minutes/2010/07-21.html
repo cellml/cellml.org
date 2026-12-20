@@ -1,0 +1,94 @@
+---
+title: "ABI CellML Meeting Minutes, 21st July 2010"
+date: "2010-07-21T12:10:00+12:00"
+lastmod: "2010-07-23T10:42:10+12:00"
+url: "/community/meeting/minutes/2010/07.21/"
+weight: 29
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/07.21"
+---
+<p>Present: Dougal Cowan, Randall Britten, Andrew Miller, David "Andre" Nickerson, Tommy Yu, Justin Marsh</p>
+<p>Apologies: Peter Hunter</p>
+<h3>Last week's action items:</h3>
+<p>1) Randall - ask Mike Cooling about containment in metadata.</p>
+<ul>
+<li>Randall has been in touch with Mike about this, and Mike is looking at it.</li>
+</ul>
+<p>2) Justin - find out what version of the API and model Geoff was using by  looking at his machine/VM.</p>
+<ul>
+<li>Not done, but will be done today.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Penny has updated several cardiac electrophysiology models which are now running at steady-state.&nbsp; Further changes were made to some of the models and all of these alterations have been documented in the PMR2 commit messages. </li>
+<li>Hanne: continuing to create SVG diagrams and OpenCell session files for the curated neurobiology models. </li>
+<li>Catherine: encoded a multi-cellular neuronal model (Butera et al. II 1999) using CellML 1.1.&nbsp; She's now systematically going through the metabolism section curating the models which haven't been looked at since PMR0.</li>
+</ul>
+<p><b>2) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: working on the curation module. Has been cleaning up the codebase for interoperability with Plone, some of these changes are required for the curation module.</li>
+<li>Justin: has done a lot of work on tracker item 1703, the e-notation fixing script.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andre: The current e-notation fixing script changes a lot of the text formatting around namespaces.</li>
+<li>Andre: Hugh Sorby has helped out with a sed regex script which only changes &lt;cn&gt; elements and makes no changes to the XML formatting.</li>
+<li>There was a discussion about sed vs tool-based fix scripts.</li>
+<li>Andrew: has had feedback from Alan about the paper, and these changes are now processed.</li>
+<li>Andrew: needs to know if anyone else has any changes to suggest.</li>
+</ul>
+<p><span style="color: #800000;"><i>Action item 1:</i></span> Tommy - edit the authorship information in the application note using MS Word.</p>
+<p><b>Planning:</b></p>
+<ul>
+<li>The work done on the e-notation script will be put on hold for the time being, although this code may be useful in future.</li>
+<li>Randall: Suggested that we shelve the idea of doing batch conversion, and make both the regex script and Justin's Scala/Java tool available for curators to use on a case by case basis. </li>
+</ul>
+<p><b>3) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>4) CellML core specs - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: received an e-mail from Poul work done by Robert  Muetzelfeldt on "Handling structural complexity in System Dynamics  models" and the Simile environment. Andrew is reading the paper and will  reply to Poul.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: could ModML be done in Scala?</li>
+<li>Andrew: ModML could be done in any language that supports functional programming, but the fact that Haskell is a pure  functional language helps to ensure models created are declarative in  nature.</li>
+</ul>
+<p><b>5) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: finished a feature to allow "custom code generation", where the user can select computation targets that are known, wanted, or unwanted.</li>
+<li>Andrew: has notified the OpenCMISS developers, and also the Continuity  developers (via Andrew McCulloch) of this feature, and asked for  feedback on the API that has been developed for it. </li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: could custom code generation be announced more widely?</li>
+<li>Andrew: this feature could be announced. An application note could be written on this feature.</li>
+<li>Andre: the API needs user documentation.</li>
+<li>There was a discussion about user-documentation of the API.</li>
+<li>Andrew: Reference documentation of the API already exists.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: This would meet the requirement: "user guide" style documentation to the API, i.e. documentation for possible usages of the API, e.g. how to use the API to generate code; how to use the API to support the development of a GUI modelling tool. Documentation for usage from C++. Separate documentation showing how usage from C++ maps to usage from other supported languages.</li>
+</ul>
+<p><b>6) OpenCell development</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Justin: working on the non-admin install for OpenCell on Windows.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Justin: is it worth spending a day on the non-admin install?</li>
+<li>Randall: yes.</li>
+<li>Randall: IDA support is now the priority - getting some repository models to work with IDA is important for 0.8.</li>
+<li>Andre: a simple model that doesn't work with IDA should be the target to fix, rather than something complex such as Saucerman.</li>
+<li>Andrew / Justin: Will try to get in touch with Peter while he is in  Auckland to discuss the use of the Scala platform for OpenCell. </li>
+</ul>
+<p>&nbsp;</p>

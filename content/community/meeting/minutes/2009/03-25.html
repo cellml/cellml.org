@@ -1,0 +1,100 @@
+---
+title: "ABI Meeting minutes 2009-03-25"
+date: "2009-03-30T07:23:58+13:00"
+lastmod: "2009-03-30T07:23:58+13:00"
+url: "/community/meeting/minutes/2009/03.25/"
+weight: 12
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/03.25"
+---
+Present: Andrew Miller, Dougal Cowan, Michael Backhaus, Justin Marsh, Alan Garny, Randall Britten, Tommy Yu, Poul Nielsen, Jonna Terkildsen, James Lawson<br />Apologies: Catherine Lloyd<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1.) Website working group to create a tools page layout template.<br /></span>
+<ul>
+    <li>Done, sent to Gareth.</li>
+</ul>
+<span style="font-weight: bold;">2.) Tommy to setup Mercurial wrapped in Apache for push access on staging server.<br /></span>
+<ul>
+    <li>Done via Plone, not Apache.</li>
+</ul>
+<span style="font-weight: bold;">3.) Peter will get Suman to list names of those accepted and who has funding for IUPS. </span><br />
+<ul>
+    <li>Unknown whether Peter has done this.&nbsp; This item carries over. <span style="font-weight: bold;">Action item 1)</span></li>
+</ul>
+<span style="font-weight: bold;">4.) Justin to roll the Java binding support for Windows into the build process.</span><br />
+<ul>
+    <li>Justin reported that this is problematic, even on Linux.&nbsp; It can eventually be built manually, but is not repeatable.</li>
+    <li>Randall said to defer this task.</li>
+    <li>
+    <p wrap="">Andrew created a tracker item on changing the build system (<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1679">tracker item #1679</a>) with the hope that it will make things like this easier to cope with.</p>
+    </li>
+    <li>Randall suggested a breakaway meeting on this topic.</li>
+</ul>
+<span style="font-weight: bold;">5.)  Justin to build a stable snapshot with the Java wrapper with all options for Windows. </span><br />
+<ul>
+    <li>Covered under AA4.</li>
+</ul>
+<span style="font-weight: bold;">6.) Dougal to track down the PMR2 prototype document</span><br />
+<ul>
+    <li>This has been found; requires updating for PMR2 0.1.</li>
+</ul>
+<br />
+<h3>This week's agenda:</h3>
+<br /><span style="font-weight: bold;">1) CellML API - update</span>
+<ul>
+    <li>Andrew added the ability to set metadata using RDF to provide initial values.</li>
+</ul>
+<span style="font-weight: bold;">Action item 2)</span> Justin to provide Jonna with a snapshot that has this ability.<br />
+<ul>
+    <li>Jonna asked if there was any way to identify the equations that are DAEs. (?)</li>
+    <li>Randall said that generated code identifies variables.</li>
+    <li>There was a discussion of the problems around providing initial values, especially where the model is altered.</li>
+    <li>Justin has suspended the work on building Java bindings.</li>
+</ul>
+<br /><span style="font-weight: bold;">2) OpenCell development - update</span><br />
+<ul>
+    <li>
+    <p wrap="">Justin and Alan have been working on the Windows build environment. It has been decided to use the XULRunner SDK, as per MacOS (and Ubuntu 8.10).</p>
+    </li>
+    <li>Justin has committed the Greasemonkey-like system for changing the layout of OpenCell; this allows the editing and saving of layouts.</li>
+    <li>Andrew has been looking at how to implement a metadata editing interface, possibly a new icon in the tree view.</li>
+    <li>Randall suggested it may be worth backing out of the build environment effort if it is taking too long, as Alan's time here is valuable and might be better spent developing the COR-like text perspective.</li>
+</ul>
+<br style="font-weight: bold;" /><span style="font-weight: bold;">3) PMR2 update</span><br />
+<ul>
+    <li>Tommy has got Mercurial push and pull working through Plone.</li>
+    <li>The owner of a workspace can grant permissions to users, groups, etc.</li>
+    <li>Randall suggested that James, Catherine, Mike, and Jonna could give this a try.</li>
+    <li>Tommy has also been working on: imports, curation interface, rendering of metadata, search, pdf rendering of MathML.</li>
+    <li>Randall said that it is very important to do an import of the repository for the staging site.</li>
+    <li>Tommy said that the import will probably be done by Friday.</li>
+    <li>Tommy has been working on the facility to generate exposures.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) Website redesign - update</span><br />
+<ul>
+    <li>James has been working on content, awaiting a styled staging site.</li>
+    <li>Andrew said that the tracker is no longer the most recent stable release and should probably be updated, although this is not urgent and could be done some time in the next 12 months.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) CellML Specs - update</span><br />
+<ul>
+    <li>James has been working on metadata examples.&nbsp; Current examples are very verbose, and explaining the RDF language is now no longer so critical.</li>
+    <li>Andrew has his own git repository of the metadata spec and has been making changes, eg. refers to elements instead of triplets.</li>
+    <li>James has merged Andrew's changes.</li>
+    <li>James is currently using HTML, and will change to DocBook when it is feasible.</li>
+    <li>Randall suggested deferring the documentation until after the workshop.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) Repository contributions - update</span><br />
+<ul>
+    <li>James has made no additions, but Jeelean has been working on curation.</li>
+    <li>Alan mentioned that the current version of the Hodgkin-Huxley model in the repository is wrong.&nbsp; Catherine will be working on this.</li>
+    <li>James explained the problem with the HH model, and the variants of it.</li>
+    <li>Poul suggested that this model and its variants be used as an example of the strengths of PMR2 at the workshop.</li>
+    <li>Andrew said that &quot;variants&quot; such as this should probably be put in separate workspaces. (forked)</li>
+    <li>Alan asked if it will be possible to view simulation graphs from PMR2, Tommy said yes but not in PMR2 0.1.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) Time permitting: Updates or additional items from volunteering attendees</span><br />
+<ul>
+    <li>James asked if people want to get together to practice presentations for the workshop.</li>
+    <li>Alan suggested going through all the programmes to see if there is any overlap, or if anything could be changed.</li>
+    <li>There was a discussion about workshop talk timetables and topics.</li>
+</ul>

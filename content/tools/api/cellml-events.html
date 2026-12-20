@@ -1,0 +1,56 @@
+---
+title: "Events in CellML "
+description: "CellML Events provide a mechanism by which changes to a CellML Document can be monitored. This could, for example, be used to update a graphical display of a model when mathematics changes."
+date: "2006-06-15T12:35:00+12:00"
+lastmod: "2009-09-16T15:36:00+12:00"
+url: "/tools/api/cellml-events/"
+weight: 5
+ploneType: "Document"
+plonePath: "/tools/api/cellml-events"
+---
+<h2>Abstract</h2>
+<p>CellML Events provide a mechanism by which changes to a CellML Document can be monitored. This could, for example, be used to update a graphical display of a model when mathematics changes.<br /></p>
+<h2>General approach</h2>
+<p>CellML Events are defined based on the DOM Level 2 Events defined by the World Wide Web Consortium. The events::EventListener, events::EventTarget, and events::Event interfaces defined by that specification are used in this specification. However, a new interface, inheriting from events::Event, is defined for handling CellML Events.<br /><br />Although DOM events were originally designed to be used with the Document Object Model, the interfaces used in this specification do not reference the DOM at all. Instead, they define a general base class called EventTarget, and the specification stipulates that conforming implementations make DOM nodes support this interface. In this specification, however, EventTargets are implemented by both DOM nodes and CellMLElements.<br /><br />The events specified in this specification can only be registered by addEventListener on EventTargets which are CellMLElement objects. They cannot be registered on DOM nodes, even when those DOM nodes represent MathML, extension elements, RDF elements(or even CellML elements, if an application is dealing with the DOM as well as the CellML API). Applications wanting detail on changes to extension elements, MathML elements, or RDF elements should use the DOM Level 2 Events API instead.<br /><br />CellML events always follow the dispatch procedure for event bubbling; event capture is never supported and attempting to call addListener with useCapture set to true will result in an exception being raised.<br /><br />In some situations, the target attribute of an Event is defined as a DOM node. In this case, the order of dispatch operations will remain unchanged, but CellML events will not actually be dispatched to EventTargets which are not CellMLElement objects. This means that the first element on which listeners may be called(if present) is the first CellMLElement ancestor of the target. The currentTarget will always be set to the CellMLElement to which the event is being dispatched.<br /></p>
+<h2>CellML MutationEvent interface</h2>
+<div style="margin-left: 40px; font-family: Lucida Console,Courier New,Courier;">module cellml_events<br />{<br />/*<br />&nbsp;*&nbsp; This interface represents an modification event in the cellml document<br />&nbsp;*/<br />interface MutationEvent : events::Event<br />{<br />&nbsp; /**<br />&nbsp;&nbsp; * For an attribute change notification, describes the type of change...<br />&nbsp;&nbsp; */<br />&nbsp; const unsigned short&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MODIFICATION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 1;<br />&nbsp; const unsigned short&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ADDITION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; = 2;<br />&nbsp; const unsigned short&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; REMOVAL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; = 3;<br /><br />&nbsp; /**<br />&nbsp;&nbsp; * The CellML Element which is related to this change(see specification for<br />&nbsp;&nbsp; *&nbsp;&nbsp; details on when this is present, and its exact value).<br />&nbsp;&nbsp; */<br />&nbsp; readonly attribute CellMLElement&nbsp;&nbsp;&nbsp; relatedElement;<br /><br />&nbsp; /**<br />&nbsp;&nbsp; * Previous value of an attribute being changed.<br />&nbsp;&nbsp; */<br />&nbsp; readonly attribute DOMString&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; prevValue;<br /><br />&nbsp; /**<br />&nbsp;&nbsp; * New value of an attribute being changed.<br />&nbsp;&nbsp; */<br />&nbsp; readonly attribute DOMString&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; newValue;<br /><br />&nbsp; /**<br />&nbsp;&nbsp; * The localName of the attribute being changed(or the nodeName if the<br />&nbsp;&nbsp; *&nbsp; localName is null or the empty string).<br />&nbsp;&nbsp; */<br />&nbsp; readonly attribute DOMString&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; attrLocalName;<br /><br />&nbsp; /**<br />&nbsp;&nbsp; * The namespaceURI of the attribute being changed.<br />&nbsp;&nbsp; */<br />&nbsp; readonly attribute DOMString&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; attrNamespaceURI;<br /><br />&nbsp; /**<br />&nbsp;&nbsp; * For an attribute change, one of ADDITION, REMOVAL, or MODIFICATION.<br />&nbsp;&nbsp; */<br />&nbsp; readonly attribute unsigned short&nbsp;&nbsp; attrChange;<br />};<br />};<br /></div>
+<p>&nbsp;</p>
+<h2>Supported types of CellML Events</h2>
+<ul>
+<li>MathModified</li>
+</ul>
+<div style="margin-left: 40px;">This event occurs when:<br /> 
+<ul>
+<li>A DOM node 'A' (of type text or element) is inserted into or removed from a parent node 'B' in the MathML namespace, and the nearest ancestor 'C' of 'B', such that 'C' is not in the MathML namespace, is in a CellML namespace.</li>
+<li>An attribute 'A' is modified on an element 'B' in the MathML namespace, and the nearest ancestor 'C' of 'B', such that 'C' is not in the MathML namespace, is in a CellML namespace.</li>
+<li>A DOM Text node 'A'(including CDATASection text nodes), with a parent node 'B' in the MathML namespace, is modified, and the nearest ancestor 'C' of 'B', such that 'C' is not in the MathML namespace, is in a CellML namespace.</li>
+</ul>
+The target of the event 'D' is the MathML element ancestor of 'B' such that 'C' is the parent of 'D'. The relatedElement holds the CellMLElement corresponding to 'C'.<br /><br />Applications wishing to receive finer grained notifications of MathML changes should use DOM Level 2 mutation events instead.</div>
+<ul>
+<li>MathInserted</li>
+</ul>
+<div style="margin-left: 40px;">This event occurs when a MathMLMathElement 'A' is inserted into a CellMLElement 'B'. The target of the event is 'A'. The relatedElement holds 'B'.<br /></div>
+<ul>
+<li>MathRemoved</li>
+</ul>
+<div style="margin-left: 40px;">This event occurs when a MathMLMathElement 'A' is removed from a CellMLElement parent 'B'. The target of the event is 'A'. The relatedElement holds 'B'.<br /></div>
+<ul>
+<li>CellMLElementInserted</li>
+</ul>
+<div style="margin-left: 40px;">This event occurs when a CellMLElement 'A' is inserted into a CellMLElement 'B'. The target of the event is 'A'. The relatedElement holds 'B'.<br /></div>
+<ul>
+<li>CellMLElementRemoved</li>
+</ul>
+<div style="margin-left: 40px;">This event occurs when a CellMLElement 'A' is removed from a CellMLElement parent 'B'. The target of the event is 'A'. The relatedElement holds 'B'.<br /></div>
+<ul>
+<li>CellMLAttributeChanged</li>
+</ul>
+<div style="margin-left: 40px;">This event occurs when an attribute 'A' on a CellMLElement 'B' is added, modified, or removed. The target is 'B'. The attrLocalName attribute holds the localName of 'A', or where the localName is null or the empty string, holds the nodeName of 'A', The attrNamespaceURI attribute holds the namespaceURI of 'A'. The attrChange attribute holds one of the constant values ADDITION, REMOVAL, or MODIFICATION. prevValue holds the previous value of 'A'(or the empty string in the case of addition). newValue holds the new value of 'A'(or the empty string in the case of removal).<br /></div>
+<ul>
+<li>ExtensionElementInserted</li>
+</ul>
+<div style="margin-left: 40px;">This event occurs when an element not in the CellML, MathML, or RDF namespaces 'A' is inserted into a CellMLElement 'B'. The target of the event is 'A'. The relatedElement holds 'B'.<br /></div>
+<ul>
+<li>ExtensionElementRemoved</li>
+</ul>
+<div style="margin-left: 40px;">This event occurs when an element not in the CellML, MathML, or RDF namespaces 'A' is removed from a CellMLElement parent 'B'. The target of the event is 'A'. The relatedElement holds 'B'.</div>

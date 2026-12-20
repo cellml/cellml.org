@@ -1,0 +1,317 @@
+---
+title: "ABI Meeting Minutes 2008-03-19"
+date: "2008-04-02T16:19:30+13:00"
+lastmod: "2008-05-05T12:51:47+12:00"
+url: "/community/meeting/minutes/2008/19.03/"
+weight: 11
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/19.03"
+---
+<p>Present: Alan Garny, Catherine Lloyd,
+Andrew Miller, Justin Marsh, James Lawson, Peter Hunter, Poul
+Nielsen, Randall Britten, Tommy Yu</p>
+<p><br />
+</p>
+<h3 class="western">Review of last week's action items:</h3>
+<p><br /><br />
+</p>
+<p><b>1.)</b>  <i>Poul will do this
+following the meeting.</i></p>
+<ul><li><p>Referring to emailing Herbert
+	Sauro regarding the University of Washington synthetic biology
+	standards workshop.</p>
+	</li><li><p>Poul has done this.</p>
+</li></ul>
+<p><br />
+</p>
+<p><b>2.)</b> <i>Andrew will discuss his thoughts on this matter with
+Justin.</i> 
+</p>
+<ul><li><p>This referring to the non-linear solver Justin is working on
+	implementing in PCEnv.</p>
+	</li><li><p>Justin has talked to Andrew.</p>
+</li></ul>
+<p><br /><br />
+</p>
+<p><b>3.) </b><i>Poul will send an email to the CellML discussion
+list detailing our intentions and soliciting feedback.</i></p>
+<ul><li><p>Poul will do this after the
+	meeting.</p>
+</li></ul>
+<p><br /><br />
+</p>
+<h3 class="western">Agenda for this week:</h3>
+<p><br />
+</p>
+<p><b>Agenda
+Item 1 - Catherine: CellML workshop, reminder</b></p>
+<ul><li><p>Catherine
+	thanked everyone who helped her to organise the workshop, and the
+	group thanked her for her hard work and dedication.</p>
+	</li><li><p>If
+	anyone knows where we might be able to find the Penguin Timer to
+	time the presentations, we would very much like to have it.</p>
+	</li><li><p>Catherine
+	noted that several people were to be coming to the Institute on
+	Tuesday 25/03/08, which is a university holiday, including David
+	Nickerson and Jose Puglisi, but that the lifts and entry to the
+	building would be locked. She has given them her cellphone number to
+	call her when they get here and she will let them in.</p>
+	</li><li><p>Tommy
+	will also be in on that day, and will be able to answer his phone if
+	anyone calls.</p>
+</li></ul>
+<p><b>Action
+Item 1.)</b>
+<i>Catherine to send
+out an email informing potential visitors of the university holiday
+and notifying them that they can call her or Tommy. </i>
+</p>
+<ul><li><p>Catherine
+	has arranged for the use of a PC laptop and Poul's old Mac for the
+	conference. She has asked people to bring their talk files on flash
+	drives rather than bringing their laptops, as we have a tight
+	schedule on the workshop day.</p>
+</li></ul>
+<p><br />
+</p>
+<p><b>Agenda
+Item 2 - PCEnv / CellML API progress update</b></p>
+<ul><li><p>Justin
+	has been working on the non-linear solver for PCEnv.</p>
+	</li><li><p>He
+	talked with Andrew, who pointed out areas that he should concentrate
+	on, and is working on a straight-forward implementation of the
+	solver before he begins work on identification by the software of
+	sets of non-linear algebraic equations.</p>
+	</li><li><p>Alan
+	has also talked to Justin, and noted that Sundials, who make CVODE,
+	may also have software which Justin could use.</p>
+	</li><li><p>Alan
+	asked whether the CellML API should be supporting both GSL and
+	CVODE libraries. He recalls that in early versions of PCEnv, which
+	used GSL, integration was slow.</p>
+	</li><li><p>Andrew
+	made the point that the CellML API should attempt to provide options
+	to developers in this respect and should not necessarily restrict
+	itself to one solver library.</p>
+	</li><li><p>Andrew
+	also mentioned that we might want to actually mix and match
+	components of both GSL and CVODE for the proposed non-linear solver.</p>
+	</li><li><p>GSL
+	currently provides a fully implemented quasi-Newton non-linear
+	solver, whereas CVODE does not quite provide for our requirements.</p>
+	</li><li><p>Interested
+	parties to form a breakaway session after this meeting to discuss
+	these issues.</p>
+	
+	</li><li><p>Alan
+	has been discussing with the Oxford group what they would like to
+	see in terms of future tools</p>
+	</li><li><p>He
+	mentioned that the Oxford group would like a tool that is able to
+	convert CellML 1.0 models to a 1.1 form.</p>
+	<ul><li><p>Peter
+		noted that what they are probably referring to is related to our
+		plans to decompose models in the repository into modules which can
+		be used to construct or modify models.</p>
+		</li><li><p>James
+		discussed some of his ideas about how such a library of components
+		might look, and Catherine noted that the curation requirements for
+		single components would be very different from whole models as
+		components could not be tested in the same manner.</p>
+		</li><li><p>Poul
+		suggested that we would need to develop some kind of platform to
+		test components individually.</p>
+		</li><li><p>Peter
+		made the analogy to a patch clamp experiment for experimentation on
+		membrane channels. 
+		</p>
+		</li><li><p>Poul
+		suggested that such a platform could be provided within PCEnv that
+		could be used to put components through batteries of standardised
+		tests.</p>
+	</li></ul>
+	</li><li><p>The
+	Oxford group would like to be able to add metadata comments to
+	CellML elements within PCEnv.</p>
+	<ul><li><p>Catherine
+		brought up Peter's idea of being able to click on an entity in an
+		SVG diagram within PCEnv and seeing associated metadata. This could
+		also provide a platform for editing this information.</p>
+		</li><li><p>Andrew
+		noted that plans for a metadata viewer/editor have been in the
+		tracker for a long time.</p>
+		</li><li><p>It
+		would be best to start with a freeform generic field which can be
+		used to view and edit metadata comments and then increase
+		specificity from there.</p>
+		</li><li><p>James
+		noted that this would be useful for providing URLs to database
+		entries.</p>
+	</li></ul>
+</li></ul>
+<p><br />
+</p>
+<ul><li><p>Andrew
+	is still working on implementing rules for the validator in the
+	CellML API.</p>
+	</li><li><p>Alan
+	mentioned that it would be useful to get an idea of what rules were
+	going to be implemented in the validation service.</p>
+	<ul><li><p>Andrew
+		replied that he is basing his validation rules on a CellML 1.2
+		normative specification draft.</p>
+	</li></ul>
+	</li><li><p>Randall
+	noted that the SBML specification has in it a list of validation
+	rules</p>
+	<ul><li><p>Andrew
+		suggested that the normative specification draft he is working from
+		is essentially a set of rules anyway.</p>
+	</li></ul>
+</li></ul>
+<p><br />
+</p>
+<p><b>Agenda
+Item 3 - PMR2 progress update</b></p>
+<ul><li><p>Tommy
+	said that the web interface to the Mercurial system for uploading
+	models is about half done.</p>
+	</li><li><p>Tommy
+	has updated the Plone3 buildout to include the Mercurial based PMR2
+	as part of its installation process. 
+	</p>
+	</li><li><p>He
+	and Randall have been investigating cloning temporary Mercurial
+	repositories for uploading and also talking further about how
+	version conflict handling</p>
+	</li><li><p>Peter
+	asked if there was a URL he could go to for a demonstration.</p>
+	<ul><li><p>Tommy
+		has shown a demonstration to Randall, but it requires his admin
+		password and is probably not quite ready to show Peter.</p>
+	</li></ul>
+	</li><li><p>Randall
+	suggested that Tommy putting a buildout up onto a test server so
+	that people could play around with this.</p>
+	</li><li><p>Tommy
+	is not quite at this point yet and is concentrating on getting
+	things ready for the CellML Workshop.</p>
+	</li><li><p>James
+	suggested that he and Tommy get together when the prototype is of
+	sufficient maturity and start testing it.</p>
+</li></ul>
+<p><br />
+</p>
+<p><b>Agenda
+Item 4 - CellML Spec version 1.2 progress update</b></p>
+<ul><li><p>Andrew
+	has written up a proposal for the typing system in CellML 1.2</p>
+	</li><li><p>The
+	document is referred to in a tracker item but the item is not new,
+	so people who may now be interested are not aware that the proposal
+	has been written.</p>
+	</li><li><p>Poul
+	and Randall suggested that perhaps an email should be sent out in
+	these sorts of situations.</p>
+	</li><li><p>Alan
+mentioned his conversations with colleagues in the scientific community
+regarding CellML. It would seem that some of the CellML community do
+not believe that their opinions would carry much weight were they to
+voice them.</p>
+	<ul><li><p>James
+		suggested that perhaps we are engaging in false economy. We have
+		been working hard to make proposal and decision process more fair
+		and consultative of the community, but perhaps people are not as
+		aware of this as they could be. 
+		</p>
+		</li><li><p>Peter
+		suggested that the workshop was the time to talk about our efforts
+		in this regard.</p>
+	</li></ul>
+	</li><li><p>Alan
+	also asked how we might reach people who investigated CellML several
+	years ago but found it not yet fit to their purposes.</p>
+	<ul><li><p>Peter
+		suggested that there is probably not much we can do about this but
+		keep pushing forward with the specification. The European Network
+		of Excellence of which the ABI is now a part presents a good
+		opportunity to keep others updated about the CellML project.</p>
+	</li></ul>
+	</li><li><p>Andrew
+	noted that he thought it was important to design the specification
+	so that it is easy for others to get involved. Specifically, he
+	thinks that splitting up the specification into a broad primary
+	specification and more specialised secondary specifications is a way
+	to achieve this.</p>
+	</li><li><p>Andrew
+	asked whether there was any feedback on the proposal for the typing
+	system that he has proposed. 
+	</p>
+	<ul><li><p>Randall
+		suggested that there is a need here for some concrete examples of
+		what the CellML could look like using the proposed typing system.</p>
+		</li><li><p>He
+		also asked if there would be a chance at the workshop to discuss
+		these issues. Catherine said that there is time for discussion
+		after each group of presentations.</p>
+		</li><li><p>Some
+		people will be staying for the Multiscale Heart Modelling Workshop
+		and so will be available to talk there. Others are staying for
+		still longer to discuss CellML with us.</p>
+	</li></ul>
+</li></ul>
+<p><br />
+</p>
+<h3 class="western"><b>Further
+Items:</b></h3>
+<p><br /><br />
+</p>
+<ul><li><p>Peter
+	has read James' documents discussing his survey of the attitudes and
+	policies of journals to co-publication of CellML models and code for
+	computational models in internet repositories.</p>
+	<ul><li><p>He
+		has sent it to Grace Peng, who will be attending a meeting in
+		Montreal with the scientific publishing industry.</p>
+	</li></ul>
+</li></ul>
+<p><br /><br />
+</p>
+<ul><li><p>Peter
+	has asked Catherine to create a document describing the curation
+	process which will be linked to on the page that discusses the
+	meaning of curation levels.</p>
+	</li><li><p>Catherine
+	will base this document off her presentation at the workshop, and
+	she will send it to James and Penny Noble for comments and additions when
+	she has drafted it.</p>
+</li></ul>
+<p><br /><br />
+</p>
+<ul><li><p>Jonna
+	has been working on the Guyton model and has coded most of the
+	individual models comprising this model .</p>
+	</li><li><p>She
+	will probably want to talk to Catherine and Pulasthi about getting
+	some SVG diagrams of the model created.</p>
+	</li><li><p>Peter
+	is keen to put these models up in the repository as a classic
+	demonstration of CellML's utlity in describing systems physiology.</p>
+</li></ul>
+<p><br /><br />
+</p>
+<ul><li><p>Catherine
+	noted that a new PhD student Abhishek Tiwari has started at the
+	Institute and will be working on endocrine modelling. He also has a
+	strong background in computation and is interested in visualisation
+	of models.</p>
+	<ul><li><p>She
+		will encourage him to come to our meetings, and also suggested that
+		we allow him to post to team@cellml.org. The group concurred.
+		Andrew will wait until Abhishek asks him to join, however.</p>
+	</li></ul>
+</li></ul>
+<p><br />
+</p>

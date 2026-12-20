@@ -1,0 +1,214 @@
+---
+title: "Meeting Minutes 2008-03-12"
+date: "2008-03-19T14:12:00+13:00"
+lastmod: "2008-03-19T14:12:00+13:00"
+url: "/community/meeting/minutes/2008/03.12/"
+weight: 12
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/03.12"
+---
+<p>Present:
+Poul Nielsen, Randall Britten, Catherine Lloyd, Andrew Miller, Tommy
+Yu, James Lawson</p>
+<p>Apologies:
+Peter Hunter, Mike Cooling, Justin Marsh</p><p><br />									</p>
+<h3>Review of last week's action
+items:</h3>
+<p><br />
+</p>
+<p><b>1.)</b> <i>Catherine will carry out these modifications.</i></p>
+<ul><li><p>Catherine has made the changes.</p>
+	</li><li><p>Randall and David Nickerson have also made some edits to this
+	page.</p>
+</li></ul>
+<p><br />
+</p>
+<p><b>2.) </b><i>Poul will email Herbert Sauro</i></p>
+<p><b>Action Item 1.)</b> <i>Poul will do
+this following the meeting.</i></p>
+<p><br />
+</p>
+<p><b>3.)</b>  <i>Carrying over
+action item from last week. </i>[investigation
+into support of CellML in journals' policy]</p>
+<ul><li><p>James
+	discussed his work with the group.</p>
+	</li><li><p>While
+	he found no journals that specifically support CellML files being
+	linked to, there were several notable publications which encourage
+	users to submit SBML files to the Biomodels database.</p>
+</li></ul>
+<p><br />
+</p>
+<p><b>4.) </b>
+<i>James will CC himself to the tracker item and add example
+models to this item.</i></p>
+<ul><li><p>James has cc'd
+	himself to this tracker item and met with Justin to discuss this
+	issue. This item is ongoing.</p>
+</li></ul>
+<p><br />
+</p>
+<p><b>5.)</b> 
+<i>James to get in touch with Gareth and learn to use the camera</i></p>
+<ul><li><p>Gareth is currently on parental leave and is only in the
+	office on Mondays and Tuesdays.</p>
+	</li><li><p>James has the manual for the camera and will read through it
+	before next Monday.</p>
+	</li><li><p>He needs a key to lock the drawer in his desk so he can store
+	the camera there. The key is unavailable, so he has asked Mohini to
+	see what she can do. Mohini will probably arrange for a locksmith to
+	come and replace the lock.</p>
+</li></ul>
+<p><br /><br />
+</p>
+<h3>Agenda
+for this week:</h3>
+<p><br /><br />
+</p>
+<p><b>Agenda Item 1 - Andrew:
+</b><b>Discussion about the talk and poster for the synthetic
+biology workshop.</b></p>
+<ul><li><p>Andrew
+	printed out his proposed abstracts for both the talk and the poster
+	that he intends to present at the upcoming synthetic biology
+	standards meeting at the University of Washington.</p>
+	</li><li><p>Next
+	Tuesday (20/03/08) is the deadline for abstracts for this meeting.</p>
+	</li><li><p>Andrew
+	will give a talk on the current and future CellML specifications,
+	and how CellML is useful for describing synthetic biological
+	systems.</p>
+	</li><li><p>His
+	poster will deal more with the software and tools available to the
+	CellML community</p>
+	</li><li><p>He
+	has enquired but has not yet heard how long his talk should be.</p>
+	</li><li><p>Andrew
+	will talk to Mike Cooling to see if he can present some of Mike's
+	work on modelling synthetic biology in CellML.</p>
+</li></ul>
+<p><br />
+</p>
+<p><b>Agenda Item 2 - PCEnv / CellML
+API progress update</b></p>
+<ul><li><p>Justin
+	is sick today, but Randall recently met with him and discussed
+	Justin's approach to coding the non-linear solver in PCEnv. Randall
+	encouraged him to reduce the scope of what MathML representations
+	can  be handled a little and make some simplifying assumptions.</p>
+	</li><li><p>We
+	need to identify better what cases we want to address.</p>
+</li></ul>
+<p><b>Action Item 2.)</b>
+<i>Andrew will
+discuss his thoughts on this matter with Justin.</i>
+
+</p>
+<ul><li><p>Andrew
+	has been working on the validation service in the CellML API.</p>
+	</li><li><p> Andrew noted that initially, he was not implementing MathML and 
+RDF/XML validation, although validation of MathML is important to do 
+eventually because it allows for units validation. He also noted that if 
+we created an API-side RDF/XML parser as part of the validator, it would 
+make sense to expose the RDF/XML parsing functionality as part of the 
+API. Randall noted that it would also be good to validate the RDF 
+metadata itself.
+</p>
+	</li><li><p>Andrew
+	suggested that it might be worth creating a generic RDF API</p>
+	</li><li><p>Randall
+	asked if the current validation service can be used yet in any form.</p>
+	<ul><li><p>Andrew
+		said that there is a command line tool available called
+		ValidateCellML.</p>
+	</li></ul>
+</li></ul>
+<p><br />
+</p>
+<p><b>Agenda Item 3 - </b><b>PMR2
+progress update</b></p>
+<ul><li><p>Tommy is working on the web
+	interface for uploading files independently of the Mercurial client.</p>
+	</li><li><p>Distributed versioning
+	system clients like Git and Mercurial have in-built features that
+	cater for conflict detection. Randall and Tommy have discussed how
+	to keep this feature in the web interface. This would ensure that
+	when people are making changes to a file simultaneously, only
+	modifications of the current latest version will be able to be
+	uploaded.</p>
+	</li><li><p>Tommy, Poul, Andrew and
+	Randall had a breakaway session after the meeting to discuss how
+	such a system might be implemented.<br /><br />
+</p>
+</li></ul>
+
+<p><b>Agenda Item 4 - CellML Spec version 1.2 progress update</b></p>
+<ul><li><p> Andrew has written up a
+	proposal for removing generalised groups from the specification,
+	leaving only functionality for encapsulation.</p>
+	</li><li><p>Poul asked how much and in
+	what capacity containment is used.</p>
+	<ul><li><p>James noted that it only
+		appears to be used in the models in the repository where
+		encapsulation is also used.</p></li><li>Andrew noted that we shouldn't use encapsulation to imply 
+containment, but rather, we should be putting containment information in 
+metadata.</li><li>Poul noted that other types of metadata, like anatomical metadata, 
+already imply containment information.</li><li>Andrew noted that this meant that tools which wanted to infer 
+containment needed to infer it from a wide range of different 
+specifications. One option would be for metadata specifications to 
+describe the propositional rules to infer containment.
+</li></ul>
+	</li><li><p>The process of decision
+	making regarding changes to the CellML specification was raised
+	again.</p>
+	</li><li><p>Poul said that he
+	understood why David Nickerson was upset that we made a binding
+	decision regarding this process at last week's meeting without
+	consulting the community first.</p>
+	</li><li><p>The group decided to
+	revisit the decision and consult the community on this matter.</p>
+</li></ul>
+<p><b>Action Item 3.) </b><i>Poul
+will send an email to the CellML discussion list detailing our
+intentions and soliciting feedback.</i></p>
+<ul><li><p>Andrew noted that there
+	have been no objections to the list of changes that he has proposed
+	to make to the CellML specification in version 1.2 and that the
+	deadline for submissions on these items will pass this afternoon.</p>
+	<ul><li><p>However because we are
+		re-visiting the decision making process, the deadline should be
+		extended.</p>
+		</li><li><p>Andrew needs to have these
+		issues decided on before he can do further work on the
+		specification. Randall suggested that he make the assumption that
+		because these items are apparently not contentious, that they will
+		be approved for inclusion in the CellML 1.2 specification, and
+		continue his work.</p>
+	</li></ul>
+</li></ul>
+<h3><b><br /></b>Further Items:</h3>
+<ul><li><p>David
+	Nickerson recently encouraged the Auckland group to further consider
+	the role of their meetings in governance of the CellML community.</p>
+	</li><li><p>Randall
+	suggested that the Auckland group are contributing significant resources to the project
+	and community and that the focus of the Auckland meetings is on
+	managing our contribution.</p>
+	</li><li><p>James
+	said that there is a dichotomy between what we manage but also
+	belongs to the CellML community, such as the cellml.org website.
+	Since the website is such an important asset to the community.</p></li><li>Andrew also raised the point that because the website is run using 
+University of Auckland resources, the ABI IT group also has a stake on 
+issues like the software running the website.
+</li><li><p>It
+	is possible that we could extend the decision making process that we
+	have discussed for the CellML specification to other matters.</p>
+	</li><li><p>Andrew
+	suggested that we might want to create a CellML foundation that
+	manages the community in an official capacity, and takes
+	contributions of work.</p></li><li><p>It
+	is clear that we need to think futher about how decisions are made
+	within the community.</p></li></ul><br /><br />
+
+<br />

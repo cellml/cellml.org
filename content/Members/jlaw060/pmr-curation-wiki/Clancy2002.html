@@ -1,0 +1,55 @@
+---
+title: "clancy_2002"
+date: "2007-08-16T12:42:38+12:00"
+lastmod: "2007-08-16T12:42:38+12:00"
+url: "/Members/jlaw060/pmr-curation-wiki/Clancy2002/"
+weight: 43
+ploneType: "Document"
+plonePath: "/Members/jlaw060/pmr-curation-wiki/Clancy2002"
+---
+<h1 class="title">Na Channel Mutation That Causes Both Brugada Syndrome and Long-QT Syndrome Phenotypes: A Simulation Study of Mechanism - Clancy &amp; Rudy 2002</h1>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="section">
+<h2><a id="original-model-status" name="original-model-status">Original Model Status:</a></h2>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Model contains Markov model of fast sodium current embedded in the LR94 dynamic model. Unfortunately the LR94 model contains a delay element representation of calcium induced calcium release (CICR) which can not yet be represented in CellML (as of version 1.1). The model is therefore underconstrained.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="work-done-on-model" name="work-done-on-model">Work done on model:</a></h2>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Found XPP .ode file describing just the markov state model of the fast sodium channel. Coded this up and replaced the i_Na component in the original model. This didn't work. Realised the above.</p>
+<p>Found a missing value for the variable I_NaK in the LR94 model and added it.</p>
+<p>Added modification history entry and also a model status comment in the model metadata.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="curation-status" name="curation-status">Curation Status:</a></h2>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Model is non-functional, due to the use of the LR94 model as a base.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="work-required" name="work-required">Work required:</a></h2>
+<p>When the CellML specification allows for delay elements, fix LR94 and re-embed markov state model describing fast sodium channel.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Return to <a href="../PMRCurationWiki/">PMR Curation Wiki</a>
+</p>
+</div>
+

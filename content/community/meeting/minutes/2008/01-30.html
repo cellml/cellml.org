@@ -1,0 +1,122 @@
+---
+title: "Meeting Minutes 2008-01-30"
+date: "2008-02-01T16:31:08+13:00"
+lastmod: "2008-02-01T16:31:08+13:00"
+url: "/community/meeting/minutes/2008/01.30/"
+weight: 18
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2008/01.30"
+---
+<p>Present: Randall Britten, Michael Cooling, Edmund Crampin, John
+Davidson, Sarala Dissanayake, Catherine Lloyd, Justin Marsh, Andrew
+Miller, Poul Nielsen, Jonna Terkildsen, Anil Wipat, Tommy Yu</p>
+<br />
+<p><b>Agenda</b></p>
+<p><i>Mike: BioBricks</i></p>
+<ul><li><p>David Gilbert is interested in using CellML for the models
+	they are developing, as they were pleased with the results of the
+	translation of one of their models to CellML.</p>
+	<ul><li><p>They are interested in the metadata to represent information
+		that could not be translated into CellML.</p>
+		</li><li><p>Sarala pointed out that she needs to know the structure of
+		the RDF graph.</p>
+		</li><li><p>Mike said he will annotate some BioBricks model with RDF to
+		see how it works.</p>
+		</li><li><p>Mike pointed out that when he uploaded some model with
+		metadata to the model repository, it insists on using its format
+		and not pick up the RDF metadata he already has in the file.</p>
+		<ul><li><p>Tommy pointed out that it may be the cmeta:id that didn't
+			match, or that the RDF graph that was presented was not what the
+			repository software expects. He also points out that there is a
+			separate metadata specification that may be of use.</p></li><li>Randall suggested Mike try XmlSpy's RDF viewer on a 30 day trial.<br /></li></ul>
+		</li><li><p>Metadata specification</p>
+		<ul><li><p>Poul noted that it could use an upgrade in the light of all
+			this</p>
+			</li><li><p>Tommy pointed out that the definitions for the graphs are
+			quite ambiguous, thus difficult for software tools to work with
+			it.</p>
+			</li><li><p>Poul also pointed out that Andre is working on the metadata
+			specification.</p>
+		</li></ul>
+		</li><li><p>Mike would like to have some examples to pass off to David's
+		group. He doesn't want to create ad-hoc examples that may not reflect what the specification may say.</p>
+		<ul><li><p>Poul noted that Matt, Sarala, Andre and Catherine are all
+			good people to pass ideas to, as they all have extensive
+			experience in working with metadata.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><p>Another topic was a tool that would convert SBML to CellML,
+	but it seems that one may not exist, as conversion between the two
+	will be lossy, unless associated metadata was somehow maintained.<br /></p></li></ul><br /><i>Mike: Copyright for the CellML
+workshop online presentations</i>
+<ul><li><p>Mike pointed
+	out that he will be organizing a copyright seminar which he already
+	notified others on the institute mailing list.</p>
+	<ul><li><p>The
+		copyright of the presentation - as a precaution we don't want to infringe on the rights of the presenters. Catherine sent out email to all of them and most do
+		not mind being on camera.</p>
+		</li><li><p>However,
+		Mike pointed out that if someone used material that is covered by
+		some other publisher's copyright, and it was recorded in the
+		presentation there will be liability issues.</p>
+		</li><li><p>It may be
+		worthwhile to get people to sign a waiver to assert that their
+		presentation does not contain diagrams or other materials that they
+		do not have permissions from the copyright holders to use.</p></li><ul><li>Mike points out that the University requires special waivers be signed, and thinks they should be sent to the presenters, otherwise it isn't worthwhile.<br /></li></ul></ul></li></ul><br />
+
+<p><i>Catherine: CellML Workshop 2008 Update</i></p>
+<ul><li><p>Got all the abstracts and the program ready.</p>
+	</li><li><p>Catherine passed the draft to Andre, Peter and Poul, and
+	Andre got back to her with some changes but otherwise it is ready.</p></li></ul><br />
+
+<p><i>PMR2 Update</i></p>
+<ul><li><p>Tommy is working on getting
+	Mercurial working within the product.</p></li></ul><br />
+
+<p><i>CellML 1.2 Specification Update</i></p>
+<ul><li><p>Over the last week, Andrew has been through his draft text of the CellML Specification to identify any discrepancies with the CellML 1.1 specification, and a few minor technical differences were identified and corrected.</p>
+	<ul><li><p>He is getting the document into a state that is ready for
+		others to contribute more easily.</p>
+	</li></ul>
+	</li><li><p>Mike wondered if compatibility has been broken yet.</p>
+	<ul><li><p>Andrew said not yet, aside from aspects of CellML which are unlikely to be maintained in CellML 1.2, because we haven't made a decision on all of these aspects yet.</p>
+	</li></ul>
+	</li><li><p>It was pointed out that it would be nice for more eyes to
+	look at the document to point out errors that may have been in
+	there.</p>
+	<ul><li><p><b>Action item</b>: Justin and Randall will review the
+		specification draft.</p>
+	</li></ul>
+	</li><li><p>Andrew: Secondary specification</p></li><ul><li><p>Andrew has a number of issues to work on over the next week. One of these would be to add text requiring that CellML models comply with a secondary specification, and state what secondary specifications should say. These secondary specifications would narrow the general, primary CellML specification to specific types of problems such as ODE Initial Value Problems (but not contradict with it), and individual software packages would be able to implement specific sets of secondary specifications.</p></li><li><p>Poul noted that the arguments for this should be put forward on the mailing list to start off discussions, alongside any concrete specification text Andrew comes up with.</p></li><li><p>Andrew will work on the text in the primary specification about the secondary specifications, but will not at this stage put the effort into writing up a secondary specification.<br /></p></li></ul></ul><br />
+
+<p><i>Buffer overflow issue in CellML API</i></p>
+<ul><li><p>Certain Unicode characters cause buffer overflow in CellML API on Linux.</p>
+	</li><li><p>The question was whether it
+	is worth the effort to make a minor point release.</p>
+	</li><li><p>Alan mailed the mailing list
+	and he would like a security update release.</p>
+	</li><li><p>Justin pointed out it will
+	take about two to three days total.</p>
+	</li><li><p>Andrew pointed out that this
+	bug fix also fixes another issue where a model didn't load.</p>
+	</li><li><p>This is to be decided later
+	in the after meeting, and discussion will happen on <a href="mailto:team@cellml.org">team@cellml.org</a></p></li></ul><br />
+
+<p><i>John Davidson on CMISS</i></p>
+<ul><li><p>Most models in the CellML Model do not work out of the box in CMISS.</p>
+	</li><li><p>Andrew noted that CMISS currently uses the code written by David Nickerson (Andre) some time ago, and requires CellML models to be in a very specific form to work correctly with CMISS.<br /></p>
+	</li><li><p>Andrew noted that Andre is now using the CellML API implementation. The exact details of whether he has integrated this with CMISS were not known to anyone at the meeting.<br /></p>
+	</li><li><p>The older CellML code currently in CMISS also only supports CellML 1.0. It was noted that not having imports (CellML 1.1) makes it harder to separate stimulus protocols from the core of the model<br /></p>
+	</li><li><p>Poul wondered how much
+	effort is involved in getting the CellML API into CMISS.</p>
+	</li><li><p>Andrew noted that we don't really have anyone working on both CellML and CMISS.<br /></p>
+	<ul><li><p>To answer the question,
+		CMISS and the CellML API are written in different languages
+		(Fortran and C++), so it would be difficult.</p>
+		</li><li><p>However it is possible to
+		use the CellML API to generate Fortran code, which CMISS can import
+		as a module and execute. This would require a Fortran definition
+		file written for the CellML API so it can be used to translate
+		CellML code into Fortran.</p>
+	</li></ul>
+</li></ul>

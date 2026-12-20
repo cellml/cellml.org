@@ -1,0 +1,16 @@
+{{- $current := . }}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ "/" | relURL }}">
+      <img src="{{ "images/cellml-logo.png" | relURL }}" alt="CellML home" width="120" height="60">
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        {{- range site.Menus.main }}
+        {{- $active := and .Page $current.Section (eq .Page.Section $current.Section) }}
+        <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>

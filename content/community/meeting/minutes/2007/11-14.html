@@ -1,0 +1,132 @@
+---
+title: "Meeting Minutes 14 November 2007"
+date: "2007-11-19T09:51:33+13:00"
+lastmod: "2007-11-19T09:51:33+13:00"
+url: "/community/meeting/minutes/2007/11.14/"
+weight: 6
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2007/11.14"
+---
+<p>Present: Randall Britten, Peter Hunter, James Lawson, Catherine
+Lloyd, Justin Marsh, Andrew Miller, Poul Nielsen, Tommy Yu</p>
+
+<p>Apologies: Vignesh Kumar<br /><br />
+</p>
+<p><b>Review of last week's action items</b></p>
+<ul><li><p>Poul will gather those material about CellML 1.1.1/1.2</p>
+	<ul><li><p>Still need the documents and waiting on Sarala's diagrams</p>
+		</li><li><p><b>Action item</b>: Poul will organize meeting with James
+		and Sarala on the materials and diagrams.</p>
+	</li></ul>
+	</li><li><p>Andrew will set a public Git repository for the development
+	of this document as a trial.</p>
+	<ul><li><p>The Git repository has been set up to assist development of
+		the CellML 1.2 specification</p>
+	</li></ul>
+	</li><li><p>Poul will send email about starting the drafting of the next
+	CellML specification</p>
+	<ul><li><p>This has been done.</p>
+	</li></ul>
+</li></ul>
+<p><br />
+</p>
+<p><b>Agenda</b></p>
+<p><i>Update on CellML 1.1.1 and 1.2</i></p>
+<ul><li><p>Peter suggests that we notify sites that use CellML about how
+	deprecating reaction elements may impact them</p>
+	<ul><li><p>James sent the CSML group (<a class="moz-txt-link-freetext" href="http://www.csml.org/">http://www.csml.org/</a>) an email mentioning 
+that the repository has changed significantly since the date that they 
+imported files from it (and converted to their format) - 13th Sept 06. He also mentioned 
+that we are updating our repository and since this is likely to change 
+our versioning system, it is probably better if they defer the re-import of models until the next version of the repository is implemented. James will notify them when the new software goes live.<br /></p></li><li><b>Action item</b>: James will add an issue in Bugzilla pertaining to above.<br /></li><li><p><b>Action item</b>: James will also look at/notify other
+		repositories about deprecation of reaction elements.</p>
+	</li></ul>
+	</li><li><p>Poul is leaning on going straight towards CellML 1.2, as the
+	time remaining towards the final specification for that is not too
+	far away; having CellML 1.1.1 between now and CellML 1.2 may give
+	the users the impression that the CellML specification is unstable.</p>
+	<ul><li><p>Creating the CellML 1.1.1 specification will take some time,
+		even if it may not be much.</p>
+	</li></ul>
+	</li><li><p>Community input will be needed, and Andrew's Git repository
+	will be able to distribute drafts and facilitate discussion in
+	getting this new specification up and running.</p>
+	<ul><li><p>Time will be spent gathering feedback</p>
+		</li><li><p>Then the specification will be drafted up.</p>
+	</li></ul>
+	</li><li><p>Andrew raised the issue about making the normative
+	specification split out from the informative section</p>
+	<ul><li><p>He is currently working with that while making commits to
+		Git.</p>
+		</li><li><p>Using other specifications and RFC's as guidelines to polish
+		the final form of the specification.</p>
+		</li><li><p>The format is being discussed on. There has been no major
+		objection on using Docbook as the base format for the
+		specification, but will allow objections/other suggestions to be
+		raised against this choice until next week.</p>
+		</li><li><p>The version management using Git is still under discussion,
+		as people may not want to deal with yet another piece of software.</p>
+		<ul><li><p>It was suggested that we can allow people who would love to
+			contribute to put in suggestions in the mailing list, and delegate
+			specific individuals who will use Git to update for that
+			individual who contributed.</p>
+			</li><li><p>The choice to use Git is still in the open; someone will
+			need to send the email to summarize the available choices, and set
+			date to close off any objections</p>
+			</li><li><p><b>Action item</b>: Randall will send out the above email.</p>
+		</li></ul>
+	</li></ul>
+</li></ul>
+<p><i>Update on PMR for CellML 1.1</i></p>
+<ul><li><p>Tommy noted that he has gotten more Git features integrating
+	into Plone.</p>
+	</li><li><p>Randall noted the need to give this product a name.  The consensus was that it will be called PMR version 2, abbreviated PMR2.  It was agreed that this decision did not warrant community discussion.</p>
+	</li><li><p>Poul wanted to know how and why any model can be allowed in
+	the repository</p>
+	<ul><li><p>Rationale was the repository was originally planned to be a
+		place where anybody can contribute their model, but most cases most
+		new models are not release quality.</p>
+		</li><li><p>To address this problem there will be multiple views to the
+		repository, where one view will be for models that are high quality
+		(curated view).</p>
+		</li><li><p>There will also be guidelines and minimal requirements to
+		allow inclusion of models that are not ready to be published.</p>
+	</li></ul>
+	</li><li><p>Peter wanted to know how components will be broken up and how
+	they will be presented.</p>
+	<ul><li><p>Currently the models are in CellML 1.0, or flattened models
+		that will need to be broken into components. Those components will
+		then be labeled and be published to the component view, which users
+		can see available components that are usable by them.</p>
+	</li></ul>
+	</li><li><p>Randall noted that the current process to upload the model
+	will not result in the same model the user uploaded because the
+	process involves addition of metadata on the fly, which will be
+	incompatible with a source code management system.</p>
+	<ul><li><p>He suggested that PCEnv may include metadata editing
+		capabilities.</p>
+		</li><li><p>However Andrew noted that not everyone uses PCEnv to edit
+		metadata</p>
+		</li><li><p>To address this, Randall explained the following approach: the PMR2 prototype will commit the submitted version to the repository, and prompt the user to use the web-based metadata editor.  Once the metadata editor changes are saved, this will be committed as the next version of the model file.  This allows the version history to capture the state of the model before and after the use of the metadata editor.</p>
+		</li><li><p>Poul noted that the required metadata must satisfy the
+		requirements of MIRIAM.</p></li><ul><li>Randall explained that Git or Subversion usage would allow for the following metadata out-of-the-box: author of each version, date of each version, change notice for each version.<br /></li></ul></ul>
+</li></ul>
+<p><i>Updates on PCEnv 0.3</i></p>
+<ul><li><p>Justin noted that he still need to create a branch for
+	functional testing</p>
+	</li><li><p>Imports are broken under certain circumstances (regression),
+	and this is marked as a blocker in the tracker.</p>
+	</li><li><p>This release will include Javascript with SVG</p>
+	<ul><li><p>Justin created a model with SVG with Javascript to
+		demonstrate this feature</p>
+		</li><li><p><b>Action item</b>: James will put this demo up on the
+		CellML site. The demo currently would trigger Javascript errors in PCEnv 0.2, since it is designed for PCEnv 0.3.  These could either be ignored, or the demo modified to detect the necessary API to avoid the 0.2 errors being listed in the Javascript console.<br /></p>
+	</li></ul>
+</li></ul>
+<p><i>SVG diagram creation</i></p>
+<ul><li><p>James is in the process of fixing the missing arrows caused
+	by importing diagrams into Adobe Illustrator from Inkscape.</p>
+	<ul><li><p>Justin noted that there is an extended SVG format that
+		Inkscape uses that would cause this incompatibility problem. However, Inkscape can be set to save to generic SVG, so that extensions are not used.<br /></p>
+	</li></ul>
+</li></ul>

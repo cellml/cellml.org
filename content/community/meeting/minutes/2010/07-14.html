@@ -1,0 +1,114 @@
+---
+title: "ABI CellML Meeting Minutes, 14th July 2010"
+date: "2010-07-14T13:25:00+12:00"
+lastmod: "2010-07-16T16:56:19+12:00"
+url: "/community/meeting/minutes/2010/07.14/"
+weight: 28
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2010/07.14"
+---
+<p>Present: Dougal Cowan, Randall Britten, Andrew Miller, Tommy Yu, Justin Marsh, David "Andre" Nickerson</p>
+<p>Apologies: Peter Hunter, Mike Cooling</p>
+<h3>Last week's action items:</h3>
+<p>1) Dougal - ask Catherine whether it is worth bulk-converting the  e-notation if the XML formatting is changed significantly.</p>
+<ul>
+<li>Done by Justin as part of action item 2.</li>
+</ul>
+<p>2) Justin - test the script on an example model, send to Catherine to show  formatting of output.</p>
+<ul>
+<li>The script has been tested, and does not change the formatting of models tested so far. It will change the formatting of certain types of whitespace. See <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1703">tracker item 1703.</a></li>
+</ul>
+<p>3)  Justin: make a tracker item about Catherine's email, re: units  checking.</p>
+<ul>
+<li>Done, <a href="https://tracker.physiomeproject.org/show_bug.cgi?id=2651">tracker item 2651</a>. Examples will be put up.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<p><b>1) (Catherine) How hard would it be to write a script to search for the following: xml:base="" xml:base="file.</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Justin: It would be very easy to automatically convert. This could be done at the same time as the e-notation changes.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li>Randall: Perform e-notation and xml:base conversions separately. An Hg commit for each change would be useful.</li>
+</ul>
+<p><b>2) (Catherine) Does anyone know the current status of the containment grouping in the specification?&nbsp; I've been leaving it out recently as I thought it was going to be deprecated and the (spatial) information it contains replaced with a FieldML description or something else...&nbsp; Am I wrong?</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Andrew: Containment is deprecated, as it represents metadata that should not be in the model. This should be gone in CellML 1.2.</li>
+<li>Randall: Is there any metadata that Catherine could use in place of containment?</li>
+<li>Andrew: SBML metadata may be usable.</li>
+<li>Randall: Mike may be working on this now that he has begun work on CellML metadata.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li><i><span style="color: #800000;">Action item 1</span></i>: Randall - ask Mike Cooling about containment in metadata.</li>
+</ul>
+<p><b>3) (Catherine) Discussion of a model describing a population of neurons.</b></p>
+<p><b>Discussion:</b></p>
+<ul>
+<li>Randall: There has been discussion of implementing this kind of agent-based modelling in OpenCMISS. Gib Bogle has code which may make it into OpenCMISS, that is the closest we have to this sort of modelling.</li>
+<li>Andrew: It depends on whether the values selected from normal distributions are parameters or part of the model. Parameters should be part of the simulation metadata.</li>
+<li>The paper was discussed (Butera et al. 1999).</li>
+<li>Randall: This might be able to be done using insilicoIDE, which can import CellML.</li>
+<li>Andrew: There are ways this could be done with ModML.</li>
+</ul>
+<p><b>4) PMR2 Application note</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: Still waiting on feedback from some authors.</li>
+<li>Andre: There have been some comments from Alan Garny which should be included.</li>
+</ul>
+<p><b>Discussion</b>:</p>
+<ul>
+<li>There was a discussion of format standards for papers, TeX, PDF, Word etc.</li>
+<li>A private repository for author collaboration, such as a Mercurial repository or even using PMR2 was discussed.</li>
+</ul>
+<p><b>5) CellML core specs - update</b></p>
+<ul>
+<li>No update.</li>
+</ul>
+<p><b>6) Metadata specifications (general, citations, graphing, simulation, other) - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Randall: Mike Cooling has begun work on the metadata spec.</li>
+</ul>
+<p><b>7) CellML API - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Andrew: Has been through the tracker and fixed a number of smaller issues. </li>
+<li>Andrew: Has been working on 'custom' code generation, where the user can  choose to generate code to compute a specified set of unknowns from a  specified set of known variables. This is something that the OpenCMISS  developers and several other people have asked for (<a href="https://tracker.physiomeproject.org/show_bug.cgi?id=1952">tracker item 1952</a>).</li>
+<li>Randall: Still awaiting a response from Geoff Nunns about the Saucerman/IDA problem.</li>
+</ul>
+<p><b>Discussion:</b></p>
+<ul>
+<li>The Saucerman model was discussed.</li>
+<li>Andre: The API and model version used by Geoff should still be on his machine. It should be possible to run the model there.</li>
+<li>Andrew: Has seen some correspondence with Peter Hunter as he has  talked to a group which would like to simulate many CellML models in  parallel using CUDA. Andrew has replied to note that the CellML Code  Generation Service might be useful for this purpose.</li>
+<li>Randall: Andrew should get in touch with Jin who is using CUDA for  his Master's project.</li>
+</ul>
+<p><b>Planning:</b></p>
+<ul>
+<li><i><span style="color: #800000;">Action item 2</span></i>: Justin - find out what version of the API and model Geoff was using by looking at his machine/VM.</li>
+</ul>
+<p><b>8) OpenCell development</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Randall: The document recommending Scala/Java has been sent out. No response as yet.</li>
+</ul>
+<ul>
+</ul>
+<p><b>9) PMR2 development - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Tommy: Finalising the way to store configuration settings and set curation flags.</li>
+<li>Randall: No reply yet about CellML Simulator style exposures.</li>
+<li>Andrew: Probably no further major changes to make to the paper. Still waiting on response from some authors.</li>
+<li>Dougal: Some PMR2 documentation is now going up on the site, as private documents until they are complete. The first of these was shown.</li>
+</ul>
+<p><b>10) Repository contributions - update</b></p>
+<p><b>Progress:</b></p>
+<ul>
+<li>Catherine has been translating new models and curating existing models under the Neurobiology section. </li>
+<li>Hanne has been creating SVG sessions for the Cell Cycle, Immunology and Neurobiology sections. </li>
+</ul>

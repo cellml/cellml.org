@@ -1,0 +1,26 @@
+{{- /* Items a folder or collection listed. Arguments: items, view */ -}}
+{{- $view := .view | default "folder_listing" }}
+{{- if eq $view "atct_album_view" }}
+<ul class="album">
+  {{- range .items }}
+  <li>
+    <a href="{{ .url }}">
+      {{- if eq .type "Image" }}<img src="{{ .url }}" alt="" loading="lazy">{{ end }}
+      <span>{{ .title }}</span>
+    </a>
+  </li>
+  {{- end }}
+</ul>
+{{- else }}
+<ul class="listing{{ if eq $view "folder_summary_view" }} listing-summary{{ end }}">
+  {{- range .items }}
+  <li>
+    <a class="listing-title" href="{{ .url }}">{{ .title }}</a>
+    {{- if and .date (in (slice "News Item" "Document") .type) }}
+    <time class="listing-date" datetime="{{ time.Format "2006-01-02" .date }}">{{ time.Format "2 Jan 2006" .date }}</time>
+    {{- end }}
+    {{- with .description }}<p>{{ . }}</p>{{ end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end }}

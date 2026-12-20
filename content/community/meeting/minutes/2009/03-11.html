@@ -1,0 +1,95 @@
+---
+title: "ABI Meeting minutes 2009-03-11"
+date: "2009-03-12T10:24:17+13:00"
+lastmod: "2009-03-12T10:24:17+13:00"
+url: "/community/meeting/minutes/2009/03.11/"
+weight: 10
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/03.11"
+---
+Present: Randall Britten, Dougal Cowan, Justin Marsh, Julian Eden, Tommy Yu, James Lawson, Andrew Miller, Mike Cooling, Jonna Terkildsen<br />Apologies: Catherine Lloyd<br /><br />
+<h3>Last week's action items:</h3>
+<span style="font-weight: bold;">1.)  Catherine to inform other people who may be interested in attending OpenCell 0.7 CellML API 1.7 planning meeting.</span><br />
+<ul>
+    <li>Partially done.&nbsp; There will be another planning meeting.</li>
+</ul>
+<span style="font-weight: bold;">2.) James to create a past contributors/team members page, and update the team and past contributors pages. This will involve checking with Jonna as to whether she is part of the team.<br /></span>
+<ul>
+    <li>Done.</li>
+</ul>
+<span style="font-weight: bold;">3.) Catherine to send James the new profile pictures.<br /></span>
+<ul>
+    <li>Done.</li>
+</ul>
+<h3>This week's agenda:</h3>
+<span style="font-weight: bold;">1) Discussion of the new CellML website.</span><br />
+<ul>
+    <li>James reported that Gareth wants to know the features the software pages will need.</li>
+    <li>Andrew said he thinks it is a bad idea to radically change everything at once.</li>
+    <li>James thinks the current software page is less than ideal.</li>
+    <li>Randall suggested that the working group could come up with a layout for the tools page.&nbsp; He prefers an all on one page layout.</li>
+</ul>
+<span style="font-weight: bold;">Action item 1.) </span>Website working group to create a tools page layout template.<br /><br /><span style="font-weight: bold;">2) Website redesign - update</span><br /><span style="font-weight: bold;">Action item 2.)</span> URLs for the new templates to be distributed.<br />
+<ul>
+    <li>Randall suggested that Tommy put the templates up on the staging site for the benefit of external people.</li>
+    <li>Randall asked how easy it is to create a skin for the actual site from the templates.</li>
+    <li>Dougal reported that Gareth is working on this; templates to skin.</li>
+</ul>
+<br /><span style="font-weight: bold;">3) Planning discussion for Auckland contribution to OpenCell 0.7 and CellML API 1.7</span><br />
+<ul>
+    <li>Randall reported that the following items were made interim priorities at the meeting;</li>
+    <ul>
+        <ul>
+            <ul>
+                <li>Renaming to OpenCell</li>
+                <li>KINSOL</li>
+                <li>Unambiguous component naming for graphing</li>
+                <li>COR-like text language</li>
+                <li>Simplify development environment using Mozilla builds of XULRunner for Win32 and Linux (already doing this for Mac).</li>
+                <li>Rudimentary IDA support (DAE solving)</li>
+                <li>Add automated regression testing of numerical parts of CellML-API i.e. CCGS/CIS</li>
+                <li>Reduce trajectory jumping from random guesses (done)</li>
+                <li>2D layout is seen as a relatively large task, and likely to be deferred due to its relative priority.</li>
+            </ul>
+        </ul>
+    </ul>
+    <li>Planning will continue at another meeting when Alan is in Auckland.</li>
+</ul>
+<br /><span style="font-weight: bold;">4) CellML API - update</span><br />
+<ul>
+    <li>Randall made the random guesses change such that CIS now accepts the first solution from the non-linear solver that is within the tolerance.&nbsp; Since this is hopefully the solution obtained by using the previous timestep's values as the initial guess, this addresses trajectory jumping in some cases.&nbsp; Jonna suggested that it might also speed up solving.&nbsp; Randall agreed that in cases where the trajectory doesn't jump, it would be faster, since 1 non-linear solve would be being used per timestep rather than 100 non-linear solves.</li>
+</ul>
+<br /><span style="font-weight: bold;">5) OpenCell development - update</span><br />
+<ul>
+    <li>Justin has been working on multiple equation input; almost finished.</li>
+    <li>James reported that Glenn Ramsey was interested in whether he could use OpenCell to generate content MathML.</li>
+    <li>Randall asked whether it would be worth making the infix-to-MathML converter available as a stand-alone tool.</li>
+    <li>Andrew has been making further improvements to the text editor; now has reasonably efficient scrolling.</li>
+    <li>Randall suggested that a fixed-width font should be used, and that it would be nice to be able to choose the font.</li>
+    <li>Andrew has been working on renaming, PCEnv to OpenCell.</li>
+</ul>
+<br /><span style="font-weight: bold;">6) CellML Specs - update</span><br />
+<ul>
+    <li>James has been investigating restructured text and DocBook, as well as XML editing tools.<br /></li>
+    <li>Randall said that it is worth going into DocBook sooner rather than later.</li>
+    <li>Randall suggested James use Mercurial instead of git; now has free hosting, and is much easier to use on Windows.</li>
+    <li>There was a discussion on version control systems for use with the specs documents.</li>
+</ul>
+<br /><span style="font-weight: bold;">7) Repository contributions - update</span><br />
+<ul>
+    <li>James reported that Jeelean and Linda are still making contributions.</li>
+</ul>
+<br /><span style="font-weight: bold;">8) PMR2 update</span><br />
+<ul>
+    <li>Tommy has got the CellML metadata library going - to render the metadata in a CellML file.</li>
+    <li>Metadata will be indexed and searchable, with a clean URI able to be used as a search on indexed fields.</li>
+    <li>An advanced search interface will be available for searching on non-indexed fields.</li>
+    <li>Randall asked if there will be push access to the Mercurial repository.</li>
+    <li>Tommy said that there are security issues with this - Hg would have to be wrapped in Apache for security.</li>
+    <li>Randall said it is worth spending time on this ability, as it is required for the launch of PMR2.</li>
+</ul>
+<span style="font-weight: bold;">Action item 3.)</span> Tommy to setup Mercurial wrapped in Apache for push access on staging server.&nbsp; <br /><br />This will need to be test-driven by model authors such as James, Catherine, and possibly Mike, Jonna.&nbsp; This has been given a high priority, since it will be the only method for modifying repository models for the first version of PMR2.<br /><br /><span style="font-weight: bold;">9) Updates or additional items</span><br />
+<ul>
+    <li>Poul highlighted Alan's request for prompt minutes.</li>
+    <li>It was suggested that comments or corrections be given 24 hours to speed up the process.</li>
+</ul>

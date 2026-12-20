@@ -1,0 +1,70 @@
+---
+title: "gardner_1998"
+date: "2007-07-27T11:51:43+12:00"
+lastmod: "2007-07-27T11:51:43+12:00"
+url: "/Members/jlaw060/pmr-curation-wiki/Gardner1998/"
+weight: 35
+ploneType: "Document"
+plonePath: "/Members/jlaw060/pmr-curation-wiki/Gardner1998"
+---
+<h1 class="title">A theory for controlling cell cycle dynamics using a reversibly binding inhibitor - Gardner, Dolnik and Collins - 1998</h1>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="section">
+<h2><a id="original-model-status" name="original-model-status">Original Model Status</a></h2>
+<p>The Gardner et al. 98 model makes use of the existing Gold Beter 91 model of cell division; the previous implementation of the Gardner 98 model on the CellML repository had utilized the parameter set of values from the Gold Beter 91 model (coded up by Catherine). Although  valid to an extent, the results were not similar to those published in the Gardner et al. paper; and so the model was reviewed.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="work-done-on-model" name="work-done-on-model">Work done on model:</a></h2>
+<p>Upon reviewing, it was decided to rewrite the model and start from the beginning.
+The following major changes were made:</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul class="simple">
+<li>Parameters in all simulations were normalized and therefore all concentrations were dimensionless and rate constants were set to dimensions of min-1</li>
+<li>The variables vd, Kd, Vm1 and Vm3 (in the Gold Beter 91 model) were renamed to k1, K5, V1' and V3' respectively, as specified in the Gardner et al. Paper.</li>
+<li>The existence of a variable Kd in the Gardner et al. 98 model, which is the ration of rate constants a1 and a2. It is imperative that this variable should not be confused with the variable of same notation Kd used in the Gold Beter 91 model.</li>
+<li>Utilized the parameter set for the Gardner model that was used by BioModels; obtained results that were very similar to those published in the paper.</li>
+</ul>
+<p>Apart from this, there were no other significant changes from the previous model which was available on the repository.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="curation-status" name="curation-status">Curation Status:</a></h2>
+<p>Model curated, runs in PCEnv simulator, produces very similar results to those in the publication. Correct output now produced.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="section">
+<h2><a id="further-work-required" name="further-work-required">Further work required:</a></h2>
+<p>The coded model exhibits some slight differences and inaccuracies when compared to the published results.
+Ultimately it all comes down to one issue: the CellML model seems to oscillate more vigorously than the model described in the paper.</p>
+<p>Although all effort has been made to correct the model for this one minor discrepancy, the source(s) of this discrepancy could not be located and rectified at this particular point in time; and it has been concluded that the model will be reviewed in due course to correct this.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field"><th class="field-name">Added by:</th><td class="field-body">Vignesh Kumar</td>
+</tr>
+<tr class="field"><th class="field-name">Date:</th><td class="field-body">31/01/2008</td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Return to <a href="../PMRCurationWiki/">PMR Curation Wiki</a>
+</p>
+</div>
+

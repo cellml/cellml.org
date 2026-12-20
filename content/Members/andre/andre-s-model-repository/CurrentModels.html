@@ -1,0 +1,42 @@
+---
+title: "current models"
+date: "2007-06-29T19:51:06+12:00"
+lastmod: "2007-06-29T19:51:06+12:00"
+url: "/Members/andre/andre-s-model-repository/CurrentModels/"
+weight: 1
+ploneType: "Document"
+plonePath: "/Members/andre/andre-s-model-repository/CurrentModels"
+---
+<p>This is a simple description of my own current local &quot;repository&quot; consisting of a mix of CellML 1.0 and 1.1 model. Just trying a wiki system as one way to look at this - might end up being more useful to present more detail at each level?</p>
+<p>So, basically my repository consists of XML files under subversion revision management. The main reason I use subversion is simply so I can easily keep my models in sync across the various machines I work on. It also provides a convenient way to keep remote backups, and if I really mess up I can go back to previous versions. In all my work I am using the current checked out versions of the models and as a single user I control when and if interfaces withing each model change. I imagine that if I get around to publishing any more papers I'd tag the versions of all the models I used in the paper so I can go back to them if required, but hopefully they'll be in a real repository by then.</p>
+<p>In all the following I talk about XML files stored on the local file system.</p>
+<p>I have three main top-level directories:</p>
+<dl class="docutils">
+<dt>cellml/<a href="../Models/">models</a></dt>
+<dd>This is my primary repository of published models. These are versions of the models which I have either written from scratch or taken from the cellml.org model repository (long ago) and corrected. These are a mix of CellML 1.0 and 1.1 models.</dd>
+<dt>cellml/<a href="../Protocols/">protocols</a></dt>
+<dd>This directory contains some standard experimental protocols that I frequently use. They are all designed to be imported into specific experiment models, which should set the appropriate protocol parameters.</dd>
+<dt>papers</dt>
+<dd>Here is where I keep the papers I am working on - i.e., the new models I am developing. The actual location doesn't matter, although if the relative location between this and the cellml directory changes I need to update all the imports.</dd>
+</dl>
+<p></p>
+
+<div class="subtopics">
+<a name="subtopics"></a>
+<h4>subtopics:</h4>
+<ul class="outline expandable">
+  <li><a href="../Models/" name="Models">models</a>
+<ul class="outline expandable">
+  <li><a href="../Common/" name="Common">common</a></li>
+  <li><a href="../1962Noble/" name="1962Noble">1962_noble</a></li>
+   <li><a href="../2004TenTusscher/" name="2004TenTusscher">2004_tenTusscher</a>
+<ul class="outline expandable">
+   <li><a href="../2004TenTusscherComponents/" name="2004TenTusscherComponents">2004_tenTusscher/components</a></li>
+   <li><a href="../2004TenTusscherExperiments/" name="2004TenTusscherExperiments">2004_tenTusscher/experiments</a></li>
+</ul>
+   </li>
+</ul>
+  </li>
+ <li><a href="../Protocols/" name="Protocols">protocols</a></li>
+</ul>
+</div>

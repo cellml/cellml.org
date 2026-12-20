@@ -1,0 +1,64 @@
+---
+title: "Translating a mathematical model into CellML"
+date: "2009-01-08T09:55:00+13:00"
+lastmod: "2009-07-03T11:20:29+12:00"
+url: "/getting-started/tutorials/the-process-of-creating-a-cellml-model/"
+weight: 18
+ploneType: "Document"
+plonePath: "/getting-started/tutorials/the-process-of-creating-a-cellml-model"
+---
+<h2>About this Tutorial</h2>
+<p>The creation of a CellML model is a multi-step process which starts with the identification of a model in a published paper, followed by its translation into CellML, simulation, and curation, and finally, ends with the model being uploaded into the CellML Model Repository. Having said that, the process doesn&rsquo;t really end here either. The models in the repository are free for download, and can be further modified and subsequently re-submitted as a new version.</p>
+<p>This document is intended to discuss, in slightly more detail, the multi-step process we undertake to create a CellML model.</p>
+<p>&nbsp;</p>
+<h2 id="identification">Identification</h2>
+<p>A mathematical model of interest is identified for translation into CellML. The usual source of such models is peer reviewed publications.</p>
+<p><img alt="model paper" src="../modelFromPaper.png" /></p>
+<p>CellML can be used to express models describing a wide range of physiological processes, including metabolism, electrophysiology, signalling, cell division, immunology, muscle contraction, etc.</p>
+<p>The suitability of a published model for translation into CellML is assessed by criteria such as:</p>
+<ul>
+<li>Does the paper contain a complete &ndash; or near complete &ndash;     mathematical description of the model?</li>
+<li>Does the paper include a full set of parameter values?</li>
+<li>Have unit definitions been considered?</li>
+<li>Is the model within the scope of CellML? For example, models containing     spatial elements and/or time delays are currently not supported.</li>
+</ul>
+<p>&nbsp;</p>
+<h2 id="creation">Creation</h2>
+<p>The published model is translated into CellML using the editing tools <a href="../../../tools/opencell/">OpenCell</a>, <a href="http://cor.physiol.ox.ac.uk/">Cellular Open Resource (COR)</a> and <a href="http://nsr.bioeng.washington.edu/jsim/">JSim</a>, and/or a simple text editor such as <a href="http://notepad-plus.sourceforge.net/uk/site.htm">Notepad++</a>.</p>
+<p class="centeredimage" style="text-align: center;"><img alt="Editing with PCEnv" src="../editPCEnv.png" /></p>
+<p class="imagecaption" style="text-align: center;"><i>Editing a model in </i>OpenCell</p>
+<p>&nbsp;</p>
+<p class="centeredimage" style="text-align: center;"><img alt="COR edit mode" src="../editCOR.png" /></p>
+<p class="imagecaption" style="text-align: center;"><i>Editing a model in COR</i></p>
+<p>&nbsp;</p>
+<p>Mathematical equations are expressed in MathML, and metadata are expressed using Resource Description Framework (RDF) and the Web Ontology Language (OWL). Metadata may include the identity of the model author, details of the original publication, and biological data such as species, cell type, molecular IDs, etc. Currently the tools OpenCell and COR will support the presence of metadata in a model, however there are no facilities for annotating models with this type of information. Therefore this kind of data has to be added to a model by hand in a text editor. Alternatively, citation information, modification history, and cutation status metadata can also be added to a model via a web interface when uploading a model into the repository (see <a href="#repository">section 7</a> below for more information).</p>
+<p>&nbsp;</p>
+<h2 id="simulation">Simulation</h2>
+<p>Once the translation into CellML is complete, the model is loaded into the tools OpenCell and/or COR and is simulated. Simulation parameters are defined with the intention of recreating the original results from the published paper.</p>
+<p>&nbsp;</p>
+<p class="centeredimage" style="text-align: center;"><img alt="Simulation in PCEnv" height="504" src="../simulationPCEnv.png" width="644" /></p>
+<p class="imagecaption" style="text-align: center;"><i>Simulation in </i>OpenCell</p>
+<p>&nbsp;</p>
+<p class="centeredimage" style="text-align: center;"><img alt="Simulation in COR" height="516" src="../simulationCOR.png" width="644" /><span class="centeredImage"></span></p>
+<p class="imagecaption" style="text-align: center;"><i>Simulation in COR</i></p>
+<p>&nbsp;</p>
+<p>The ultimate aim is to get the graphical output from the CellML model to match the graphical simulation figures in the published paper:</p>
+<p class="centeredimage" style="text-align: center;"><img alt="Compare results" src="../resultsCompare.png" /></p>
+<h2 id="curation">Curation</h2>
+<p>It is rare for a CellML model to reproduce the published results at the first iteration.</p>
+<p>Type errors in the paper, or missing parameters, equations or unit definitions, mean the CellML model is often incomplete, contains errors, or unit inconsistencies. At this point we seek help from the original model author and, where possible, obtain a copy of their original code.</p>
+<p>A &lsquo;star' system signiﬁes the curation status of a CellML model:</p>
+<p class="centeredimage" style="text-align: center;"><img alt="curation stars" src="../stars1.png" /></p>
+<p>&nbsp;</p>
+<p>Of the approximately 360 models in the model repository, more than half have been curated to some degree (one star or more), and a third have two stars, implying they recreate the published results in the original paper. For more details on curation and the star system please refer to the <a href="../cellml-model-curation/">document on model curation</a>.</p>
+<p>&nbsp;</p>
+<h2 id="documentation">Documentation</h2>
+<p>For each model, we endeavour to produce an abstract-style description, together with links to the original publication, and a schematic diagram. Further, where possible, we create a OpenCell session file, which includes an embedded SVG diagram to facilitate navigation of the model.</p>
+<p class="centeredimage" style="text-align: center;"><img alt="Schematic" src="../schematic.png" /></p>
+<p class="imagecaption" style="text-align: center;"><i>Schematic diagram for the Saucerman-McCulloch 2004 cardiac myocyte model</i></p>
+<p>&nbsp;</p>
+<h2 id="repository">Repository</h2>
+<p>Once the model is complete it is loaded into the model repository.</p>
+<p class="centeredimage" style="text-align: center;"><img alt="Model repository homepage" src="../modelRepository.png" /></p>
+<p class="imagecaption" style="text-align: center;"><i>A snapshot of the model list in the repository.</i></p>
+<p>Once it is loaded into the repository, the model is available for free download. It can be used, potentially updated, and a new version can be uploaded into the repository.</p>

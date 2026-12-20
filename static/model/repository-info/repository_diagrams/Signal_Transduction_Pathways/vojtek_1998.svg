@@ -1,0 +1,3518 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:i="http://ns.adobe.com/AdobeIllustrator/10.0/"
+   xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/"
+   xmlns:xml="http://www.w3.org/XML/1998/namespace"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://web.resource.org/cc/"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://inkscape.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   sodipodi:docname="vojtek_1998.svg"
+   sodipodi:docbase="C:\Documents and Settings\pvil005\Desktop\Repository_diagrams\Signal_Transduction_Pathways"
+   inkscape:version="0.40+cvs"
+   sodipodi:version="0.32"
+   id="svg40460"
+   height="297mm"
+   width="210mm">
+  <defs
+     id="defs3">
+    <radialGradient
+       gradientUnits="userSpaceOnUse"
+       fy="220.124"
+       fx="316.333"
+       r="9.1884"
+       cy="220.124"
+       cx="316.333"
+       id="XMLID_56_">
+      <stop
+         id="stop12131"
+         style="stop-color:#A2FF5F"
+         offset="0" />
+      <stop
+         id="stop12133"
+         style="stop-color:#A0FF5F"
+         offset="0.3165" />
+      <stop
+         id="stop12135"
+         style="stop-color:#98FD5F"
+         offset="0.472" />
+      <stop
+         id="stop12137"
+         style="stop-color:#8BFA5E"
+         offset="0.5923" />
+      <stop
+         id="stop12139"
+         style="stop-color:#78F75E"
+         offset="0.6947" />
+      <stop
+         id="stop12141"
+         style="stop-color:#60F25D"
+         offset="0.7855" />
+      <stop
+         id="stop12143"
+         style="stop-color:#42EC5C"
+         offset="0.8682" />
+      <stop
+         id="stop12145"
+         style="stop-color:#20E55B"
+         offset="0.9432" />
+      <stop
+         id="stop12147"
+         style="stop-color:#00DF5A"
+         offset="1" />
+      <a:midPointStop
+         id="midPointStop12149"
+         style="stop-color:#A2FF5F"
+         offset="0" />
+      <a:midPointStop
+         id="midPointStop12151"
+         style="stop-color:#A2FF5F"
+         offset="0.8305" />
+      <a:midPointStop
+         id="midPointStop12153"
+         style="stop-color:#00DF5A"
+         offset="1" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#XMLID_56_"
+       id="radialGradient8295"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(47.75347,86.77622)"
+       cx="316.333"
+       cy="220.124"
+       fx="316.333"
+       fy="220.124"
+       r="9.1884" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#XMLID_40_"
+       id="radialGradient8305"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.810736,0.000000,0.000000,0.810736,192.2679,73.46683)"
+       cx="227.7021"
+       cy="218.3076"
+       fx="227.7021"
+       fy="218.3076"
+       r="10.9454" />
+    <radialGradient
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1 0 0 -1 217.041 1022.3447)"
+       fy="410.2817"
+       fx="103.6157"
+       r="11.9646"
+       cy="410.2817"
+       cx="103.6157"
+       id="path32439_1_">
+      <stop
+         id="stop1524"
+         style="stop-color:#A2FF5F"
+         offset="0" />
+      <stop
+         id="stop1526"
+         style="stop-color:#A0FF5F"
+         offset="0.4082" />
+      <stop
+         id="stop1528"
+         style="stop-color:#99FD5F"
+         offset="0.5552" />
+      <stop
+         id="stop1530"
+         style="stop-color:#8EFB5E"
+         offset="0.66" />
+      <stop
+         id="stop1532"
+         style="stop-color:#7DF85E"
+         offset="0.7448" />
+      <stop
+         id="stop1534"
+         style="stop-color:#67F35D"
+         offset="0.8174" />
+      <stop
+         id="stop1536"
+         style="stop-color:#4BEE5C"
+         offset="0.8817" />
+      <stop
+         id="stop1538"
+         style="stop-color:#2BE85B"
+         offset="0.9398" />
+      <stop
+         id="stop1540"
+         style="stop-color:#07E05A"
+         offset="0.9915" />
+      <stop
+         id="stop1542"
+         style="stop-color:#00DF5A"
+         offset="1" />
+      <a:midPointStop
+         id="midPointStop1544"
+         style="stop-color:#A2FF5F"
+         offset="0" />
+      <a:midPointStop
+         id="midPointStop1546"
+         style="stop-color:#A2FF5F"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1548"
+         style="stop-color:#A0FF5F"
+         offset="0.4082" />
+      <a:midPointStop
+         id="midPointStop1550"
+         style="stop-color:#A0FF5F"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1552"
+         style="stop-color:#99FD5F"
+         offset="0.5552" />
+      <a:midPointStop
+         id="midPointStop1554"
+         style="stop-color:#99FD5F"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1556"
+         style="stop-color:#8EFB5E"
+         offset="0.66" />
+      <a:midPointStop
+         id="midPointStop1558"
+         style="stop-color:#8EFB5E"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1560"
+         style="stop-color:#7DF85E"
+         offset="0.7448" />
+      <a:midPointStop
+         id="midPointStop1562"
+         style="stop-color:#7DF85E"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1564"
+         style="stop-color:#67F35D"
+         offset="0.8174" />
+      <a:midPointStop
+         id="midPointStop1566"
+         style="stop-color:#67F35D"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1568"
+         style="stop-color:#4BEE5C"
+         offset="0.8817" />
+      <a:midPointStop
+         id="midPointStop1570"
+         style="stop-color:#4BEE5C"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1572"
+         style="stop-color:#2BE85B"
+         offset="0.9398" />
+      <a:midPointStop
+         id="midPointStop1574"
+         style="stop-color:#2BE85B"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1576"
+         style="stop-color:#07E05A"
+         offset="0.9915" />
+      <a:midPointStop
+         id="midPointStop1578"
+         style="stop-color:#07E05A"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1580"
+         style="stop-color:#00DF5A"
+         offset="1" />
+    </radialGradient>
+    <radialGradient
+       r="11.9646"
+       fy="410.2817"
+       fx="103.6157"
+       cy="410.2817"
+       cx="103.6157"
+       gradientTransform="matrix(1.000000,0.000000,0.000000,-1.000000,288.6264,781.5801)"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient8500"
+       xlink:href="#path32439_1_"
+       inkscape:collect="always" />
+    <radialGradient
+       id="XMLID_22_"
+       cx="350.6938"
+       cy="180.3472"
+       r="11.1343"
+       fx="350.6938"
+       fy="180.3472"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         style="stop-color:#FFDD9F"
+         id="stop69831" />
+      <stop
+         offset="0.2912"
+         style="stop-color:#FFDB9D"
+         id="stop69833" />
+      <stop
+         offset="0.4343"
+         style="stop-color:#FFD398"
+         id="stop69835" />
+      <stop
+         offset="0.545"
+         style="stop-color:#FFC68E"
+         id="stop69837" />
+      <stop
+         offset="0.6392"
+         style="stop-color:#FFB381"
+         id="stop69839" />
+      <stop
+         offset="0.7229"
+         style="stop-color:#FF9B70"
+         id="stop69841" />
+      <stop
+         offset="0.799"
+         style="stop-color:#FF7D5A"
+         id="stop69843" />
+      <stop
+         offset="0.8695"
+         style="stop-color:#FF5A41"
+         id="stop69845" />
+      <stop
+         offset="0.9348"
+         style="stop-color:#FF3123"
+         id="stop69847" />
+      <stop
+         offset="0.9951"
+         style="stop-color:#FF0403"
+         id="stop69849" />
+      <stop
+         offset="1"
+         style="stop-color:#FF0000"
+         id="stop69851" />
+      <a:midPointStop
+         offset="0"
+         style="stop-color:#FFDD9F"
+         id="midPointStop69853" />
+      <a:midPointStop
+         offset="0.8305"
+         style="stop-color:#FFDD9F"
+         id="midPointStop69855" />
+      <a:midPointStop
+         offset="1"
+         style="stop-color:#FF0000"
+         id="midPointStop69857" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#XMLID_22_"
+       id="radialGradient74343"
+       gradientUnits="userSpaceOnUse"
+       cx="350.6938"
+       cy="180.3472"
+       fx="350.6938"
+       fy="180.3472"
+       r="11.1343" />
+    <radialGradient
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1 0 0 -1 -122.5127 1348.0732)"
+       fy="802.8374"
+       fx="393.7329"
+       r="12.2671"
+       cy="802.8374"
+       cx="393.7329"
+       id="path30540_1_">
+      <stop
+         id="stop1325"
+         style="stop-color:#BFD4FF"
+         offset="0" />
+      <stop
+         id="stop1327"
+         style="stop-color:#BDD3FF"
+         offset="0.3949" />
+      <stop
+         id="stop1329"
+         style="stop-color:#B6CFFF"
+         offset="0.5372" />
+      <stop
+         id="stop1331"
+         style="stop-color:#ABC7FF"
+         offset="0.6386" />
+      <stop
+         id="stop1333"
+         style="stop-color:#9ABDFF"
+         offset="0.7206" />
+      <stop
+         id="stop1335"
+         style="stop-color:#84AFFF"
+         offset="0.7909" />
+      <stop
+         id="stop1337"
+         style="stop-color:#689EFF"
+         offset="0.8531" />
+      <stop
+         id="stop1339"
+         style="stop-color:#488AFF"
+         offset="0.9093" />
+      <stop
+         id="stop1341"
+         style="stop-color:#2474FF"
+         offset="0.9593" />
+      <stop
+         id="stop1343"
+         style="stop-color:#005EFF"
+         offset="1" />
+      <a:midPointStop
+         id="midPointStop1345"
+         style="stop-color:#BFD4FF"
+         offset="0" />
+      <a:midPointStop
+         id="midPointStop1347"
+         style="stop-color:#BFD4FF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1349"
+         style="stop-color:#BDD3FF"
+         offset="0.3949" />
+      <a:midPointStop
+         id="midPointStop1351"
+         style="stop-color:#BDD3FF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1353"
+         style="stop-color:#B6CFFF"
+         offset="0.5372" />
+      <a:midPointStop
+         id="midPointStop1355"
+         style="stop-color:#B6CFFF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1357"
+         style="stop-color:#ABC7FF"
+         offset="0.6386" />
+      <a:midPointStop
+         id="midPointStop1359"
+         style="stop-color:#ABC7FF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1361"
+         style="stop-color:#9ABDFF"
+         offset="0.7206" />
+      <a:midPointStop
+         id="midPointStop1363"
+         style="stop-color:#9ABDFF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1365"
+         style="stop-color:#84AFFF"
+         offset="0.7909" />
+      <a:midPointStop
+         id="midPointStop1367"
+         style="stop-color:#84AFFF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1369"
+         style="stop-color:#689EFF"
+         offset="0.8531" />
+      <a:midPointStop
+         id="midPointStop1371"
+         style="stop-color:#689EFF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1373"
+         style="stop-color:#488AFF"
+         offset="0.9093" />
+      <a:midPointStop
+         id="midPointStop1375"
+         style="stop-color:#488AFF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1377"
+         style="stop-color:#2474FF"
+         offset="0.9593" />
+      <a:midPointStop
+         id="midPointStop1379"
+         style="stop-color:#2474FF"
+         offset="0.5" />
+      <a:midPointStop
+         id="midPointStop1381"
+         style="stop-color:#005EFF"
+         offset="1" />
+    </radialGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#path30540_1_"
+       id="radialGradient11294"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.916852,0.000000,0.000000,-0.916852,6.363291,-71.02149)"
+       cx="264.22519"
+       cy="-327.21439"
+       fx="264.04092"
+       fy="-326.65976"
+       r="12.267100" />
+    <radialGradient
+       r="12.2921"
+       fy="244.1245"
+       fx="274.2666"
+       cy="244.1245"
+       cx="274.2666"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient17715"
+       xlink:href="#XMLID_41_"
+       inkscape:collect="always" />
+    <radialGradient
+       gradientUnits="userSpaceOnUse"
+       fy="244.1245"
+       fx="274.2666"
+       r="12.2921"
+       cy="244.1245"
+       cx="274.2666"
+       id="XMLID_41_">
+      <stop
+         id="stop11600"
+         style="stop-color:#FDFFDF"
+         offset="0" />
+      <stop
+         id="stop11602"
+         style="stop-color:#FDFFDC"
+         offset="0.1857" />
+      <stop
+         id="stop11604"
+         style="stop-color:#FBFFD2"
+         offset="0.3249" />
+      <stop
+         id="stop11606"
+         style="stop-color:#F9FFC2"
+         offset="0.4489" />
+      <stop
+         id="stop11608"
+         style="stop-color:#F7FFAB"
+         offset="0.5642" />
+      <stop
+         id="stop11610"
+         style="stop-color:#F3FF8E"
+         offset="0.6733" />
+      <stop
+         id="stop11612"
+         style="stop-color:#EEFF6A"
+         offset="0.7779" />
+      <stop
+         id="stop11614"
+         style="stop-color:#E9FF3F"
+         offset="0.8789" />
+      <stop
+         id="stop11616"
+         style="stop-color:#E3FF0E"
+         offset="0.9746" />
+      <stop
+         id="stop11618"
+         style="stop-color:#E1FF00"
+         offset="1" />
+      <a:midPointStop
+         id="midPointStop11620"
+         style="stop-color:#FDFFDF"
+         offset="0" />
+      <a:midPointStop
+         id="midPointStop11622"
+         style="stop-color:#FDFFDF"
+         offset="0.7627" />
+      <a:midPointStop
+         id="midPointStop11624"
+         style="stop-color:#E1FF00"
+         offset="1" />
+    </radialGradient>
+    <radialGradient
+       r="12.2921"
+       fy="244.1245"
+       fx="274.2666"
+       cy="244.1245"
+       cx="274.2666"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient17755"
+       xlink:href="#XMLID_41_"
+       inkscape:collect="always" />
+    <radialGradient
+       gradientUnits="userSpaceOnUse"
+       fy="218.3076"
+       fx="227.7021"
+       r="10.9454"
+       cy="218.3076"
+       cx="227.7021"
+       id="XMLID_40_">
+      <stop
+         id="stop11565"
+         style="stop-color:#FDFFDF"
+         offset="0" />
+      <stop
+         id="stop11567"
+         style="stop-color:#FDFFDC"
+         offset="0.1857" />
+      <stop
+         id="stop11569"
+         style="stop-color:#FBFFD2"
+         offset="0.3249" />
+      <stop
+         id="stop11571"
+         style="stop-color:#F9FFC2"
+         offset="0.4489" />
+      <stop
+         id="stop11573"
+         style="stop-color:#F7FFAB"
+         offset="0.5642" />
+      <stop
+         id="stop11575"
+         style="stop-color:#F3FF8E"
+         offset="0.6733" />
+      <stop
+         id="stop11577"
+         style="stop-color:#EEFF6A"
+         offset="0.7779" />
+      <stop
+         id="stop11579"
+         style="stop-color:#E9FF3F"
+         offset="0.8789" />
+      <stop
+         id="stop11581"
+         style="stop-color:#E3FF0E"
+         offset="0.9746" />
+      <stop
+         id="stop11583"
+         style="stop-color:#E1FF00"
+         offset="1" />
+      <a:midPointStop
+         id="midPointStop11585"
+         style="stop-color:#FDFFDF"
+         offset="0" />
+      <a:midPointStop
+         id="midPointStop11587"
+         style="stop-color:#FDFFDF"
+         offset="0.7627" />
+      <a:midPointStop
+         id="midPointStop11589"
+         style="stop-color:#E1FF00"
+         offset="1" />
+    </radialGradient>
+    <radialGradient
+       r="10.9454"
+       fy="218.3076"
+       fx="227.7021"
+       cy="218.3076"
+       cx="227.7021"
+       gradientTransform="matrix(1.050271,0.000000,0.000000,0.680552,140.1064,101.7170)"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient17566"
+       xlink:href="#XMLID_40_"
+       inkscape:collect="always" />
+    <linearGradient
+       id="linearGradient80697">
+      <stop
+         offset="0.00000000"
+         style="stop-color:#d3c6ff;stop-opacity:1.0000000;"
+         id="stop80717" />
+      <stop
+         offset="0.39489999"
+         style="stop-color:#bdd3ff;stop-opacity:1.0000000;"
+         id="stop80715" />
+      <stop
+         offset="0.53719997"
+         style="stop-color:#b6cfff;stop-opacity:1.0000000;"
+         id="stop80713" />
+      <stop
+         offset="0.63859999"
+         style="stop-color:#abc7ff;stop-opacity:1.0000000;"
+         id="stop80711" />
+      <stop
+         offset="0.72060001"
+         style="stop-color:#9abdff;stop-opacity:1.0000000;"
+         id="stop80709" />
+      <stop
+         offset="0.79089999"
+         style="stop-color:#84afff;stop-opacity:1.0000000;"
+         id="stop80707" />
+      <stop
+         offset="0.85310000"
+         style="stop-color:#689eff;stop-opacity:1.0000000;"
+         id="stop80705" />
+      <stop
+         offset="0.90930003"
+         style="stop-color:#488aff;stop-opacity:1.0000000;"
+         id="stop80703" />
+      <stop
+         offset="0.95929998"
+         style="stop-color:#2474ff;stop-opacity:1.0000000;"
+         id="stop80701" />
+      <stop
+         offset="1.0000000"
+         style="stop-color:#005eff;stop-opacity:1.0000000;"
+         id="stop80699" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient80697"
+       id="radialGradient45703"
+       gradientUnits="userSpaceOnUse"
+       cx="536.78046"
+       cy="446.31866"
+       fx="537.07196"
+       fy="446.31799"
+       r="10.512324" />
+    <radialGradient
+       r="12.267100"
+       fy="-326.65976"
+       fx="264.04092"
+       cy="-327.21439"
+       cx="264.22519"
+       gradientTransform="matrix(0.916852,0.000000,0.000000,-0.916852,6.363291,-71.02149)"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient43120"
+       xlink:href="#XMLID_41_"
+       inkscape:collect="always" />
+    <radialGradient
+       r="12.267100"
+       fy="-326.65976"
+       fx="264.04092"
+       cy="-327.21439"
+       cx="264.22519"
+       gradientTransform="matrix(0.916852,0.000000,0.000000,-0.916852,6.363291,-71.02149)"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient43134"
+       xlink:href="#XMLID_41_"
+       inkscape:collect="always" />
+    <radialGradient
+       r="11.1343"
+       fy="180.3472"
+       fx="350.6938"
+       cy="180.3472"
+       cx="350.6938"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient43967"
+       xlink:href="#XMLID_22_"
+       inkscape:collect="always" />
+    <radialGradient
+       r="11.1343"
+       fy="180.3472"
+       fx="350.6938"
+       cy="180.3472"
+       cx="350.6938"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient44007"
+       xlink:href="#XMLID_22_"
+       inkscape:collect="always" />
+    <radialGradient
+       r="11.1343"
+       fy="180.3472"
+       fx="350.6938"
+       cy="180.3472"
+       cx="350.6938"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient44047"
+       xlink:href="#XMLID_22_"
+       inkscape:collect="always" />
+    <radialGradient
+       r="11.1343"
+       fy="180.3472"
+       fx="350.6938"
+       cy="180.3472"
+       cx="350.6938"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient44087"
+       xlink:href="#XMLID_22_"
+       inkscape:collect="always" />
+    <radialGradient
+       r="11.1343"
+       fy="180.3472"
+       fx="350.6938"
+       cy="180.3472"
+       cx="350.6938"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient44127"
+       xlink:href="#XMLID_22_"
+       inkscape:collect="always" />
+    <radialGradient
+       r="11.9646"
+       fy="410.2817"
+       fx="103.6157"
+       cy="410.2817"
+       cx="103.6157"
+       gradientTransform="matrix(1.000000,0.000000,0.000000,-1.000000,288.6264,781.5801)"
+       gradientUnits="userSpaceOnUse"
+       id="radialGradient44928"
+       xlink:href="#path32439_1_"
+       inkscape:collect="always" />
+  </defs>
+  <sodipodi:namedview
+     inkscape:window-y="11"
+     inkscape:window-x="5"
+     inkscape:window-height="928"
+     inkscape:window-width="1230"
+     inkscape:current-layer="layer1"
+     inkscape:document-units="px"
+     inkscape:cy="697.46865"
+     inkscape:cx="362.79186"
+     inkscape:zoom="2.2040274"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     borderopacity="1.0"
+     bordercolor="#666666"
+     pagecolor="#ffffff"
+     id="base" />
+  <metadata
+     id="metadata4">
+    <rdf:RDF
+       id="RDF5">
+      <cc:Work
+         id="Work6"
+         rdf:about="">
+        <dc:format
+           id="format7">image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage"
+           id="type9" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     id="layer1"
+     inkscape:groupmode="layer"
+     inkscape:label="Layer 1">
+    <path
+       transform="matrix(0.857104,0.000000,0.000000,0.781760,-186.0314,23.72141)"
+       d="M 758.57489 567.10571 A 95.158508 70.471161 0 1 1  568.25787,567.10571 A 95.158508 70.471161 0 1 1  758.57489 567.10571 z"
+       sodipodi:ry="70.471161"
+       sodipodi:rx="95.158508"
+       sodipodi:cy="567.10571"
+       sodipodi:cx="663.41638"
+       id="path11218"
+       style="fill:#bfddff;fill-opacity:1.0000000;stroke:#0092df;stroke-width:6.4900136;stroke-miterlimit:4.0000000;stroke-dashoffset:0.00000000;stroke-opacity:1.0000000"
+       sodipodi:type="arc" />
+    <g
+       id="g25066"
+       transform="translate(-5.350189,47.19983)">
+      <g
+         id="g59398"
+         i:knockout="Off"
+         transform="translate(156.3508,80.45991)">
+        <g
+           id="g7045"
+           i:knockout="Off">
+          <g
+             id="g7047"
+             i:knockout="Off">
+            <path
+               id="path7049"
+               i:knockout="Off"
+               d="M 194.07100,117.40900 C 194.07100,116.12100 193.02600,115.07600 191.73800,115.07600 C 190.45000,115.07600 189.40500,116.12100 189.40500,117.40900 C 189.40500,118.69700 190.45000,119.74200 191.73800,119.74200 C 193.02600,119.74200 194.07100,118.69700 194.07100,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7051"
+               i:knockout="Off"
+               d="M 191.73800,115.07600 L 191.73800,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7053"
+             i:knockout="Off">
+            <path
+               id="path7055"
+               i:knockout="Off"
+               d="M 188.72100,117.40900 C 188.72100,116.12100 187.67600,115.07600 186.38800,115.07600 C 185.10000,115.07600 184.05500,116.12100 184.05500,117.40900 C 184.05500,118.69700 185.10000,119.74200 186.38800,119.74200 C 187.67600,119.74200 188.72100,118.69700 188.72100,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7057"
+               i:knockout="Off"
+               d="M 186.38800,115.07600 L 186.38800,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7059"
+             i:knockout="Off">
+            <path
+               id="path7061"
+               i:knockout="Off"
+               d="M 183.37100,117.40900 C 183.37100,116.12100 182.32600,115.07600 181.03800,115.07600 C 179.75000,115.07600 178.70500,116.12100 178.70500,117.40900 C 178.70500,118.69700 179.75000,119.74200 181.03800,119.74200 C 182.32600,119.74200 183.37100,118.69700 183.37100,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7063"
+               i:knockout="Off"
+               d="M 181.03800,115.07600 L 181.03800,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7065"
+             i:knockout="Off">
+            <path
+               id="path7067"
+               i:knockout="Off"
+               d="M 210.12300,117.40900 C 210.12300,116.12100 209.07800,115.07600 207.79000,115.07600 C 206.50200,115.07600 205.45700,116.12100 205.45700,117.40900 C 205.45700,118.69700 206.50200,119.74200 207.79000,119.74200 C 209.07800,119.74200 210.12300,118.69700 210.12300,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7069"
+               i:knockout="Off"
+               d="M 207.79000,115.07600 L 207.79000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7071"
+             i:knockout="Off">
+            <path
+               id="path7073"
+               i:knockout="Off"
+               d="M 204.77200,117.40900 C 204.77200,116.12100 203.72700,115.07600 202.43900,115.07600 C 201.15100,115.07600 200.10600,116.12100 200.10600,117.40900 C 200.10600,118.69700 201.15100,119.74200 202.43900,119.74200 C 203.72700,119.74200 204.77200,118.69700 204.77200,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7075"
+               i:knockout="Off"
+               d="M 202.43900,115.07600 L 202.43900,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7077"
+             i:knockout="Off">
+            <path
+               id="path7079"
+               i:knockout="Off"
+               d="M 199.42200,117.40900 C 199.42200,116.12100 198.37700,115.07600 197.08900,115.07600 C 195.80100,115.07600 194.75600,116.12100 194.75600,117.40900 C 194.75600,118.69700 195.80100,119.74200 197.08900,119.74200 C 198.37700,119.74200 199.42200,118.69700 199.42200,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7081"
+               i:knockout="Off"
+               d="M 197.08900,115.07600 L 197.08900,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7083"
+             i:knockout="Off">
+            <path
+               id="path7085"
+               i:knockout="Off"
+               d="M 196.74700,94.508000 C 196.74700,95.796000 195.70200,96.841000 194.41400,96.841000 C 193.12600,96.841000 192.08100,95.796000 192.08100,94.508000 C 192.08100,93.220000 193.12600,92.175000 194.41400,92.175000 C 195.70200,92.175000 196.74700,93.221000 196.74700,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7087"
+               i:knockout="Off"
+               d="M 194.41400,96.841000 L 194.41400,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7089"
+             i:knockout="Off">
+            <path
+               id="path7091"
+               i:knockout="Off"
+               d="M 191.39600,94.508000 C 191.39600,95.796000 190.35100,96.841000 189.06300,96.841000 C 187.77500,96.841000 186.73000,95.796000 186.73000,94.508000 C 186.73000,93.220000 187.77500,92.175000 189.06300,92.175000 C 190.35100,92.175000 191.39600,93.221000 191.39600,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7093"
+               i:knockout="Off"
+               d="M 189.06300,96.841000 L 189.06300,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7095"
+             i:knockout="Off">
+            <path
+               id="path7097"
+               i:knockout="Off"
+               d="M 186.04600,94.508000 C 186.04600,95.796000 185.00100,96.841000 183.71300,96.841000 C 182.42500,96.841000 181.38000,95.796000 181.38000,94.508000 C 181.38000,93.220000 182.42500,92.175000 183.71300,92.175000 C 185.00100,92.175000 186.04600,93.221000 186.04600,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7099"
+               i:knockout="Off"
+               d="M 183.71300,96.841000 L 183.71300,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7101"
+             i:knockout="Off">
+            <path
+               id="path7103"
+               i:knockout="Off"
+               d="M 212.79800,94.508000 C 212.79800,95.796000 211.75300,96.841000 210.46500,96.841000 C 209.17700,96.841000 208.13200,95.796000 208.13200,94.508000 C 208.13200,93.220000 209.17700,92.175000 210.46500,92.175000 C 211.75300,92.175000 212.79800,93.221000 212.79800,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7105"
+               i:knockout="Off"
+               d="M 210.46500,96.841000 L 210.46500,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7107"
+             i:knockout="Off">
+            <path
+               id="path7109"
+               i:knockout="Off"
+               d="M 207.44800,94.508000 C 207.44800,95.796000 206.40300,96.841000 205.11500,96.841000 C 203.82700,96.841000 202.78200,95.796000 202.78200,94.508000 C 202.78200,93.220000 203.82700,92.175000 205.11500,92.175000 C 206.40300,92.175000 207.44800,93.221000 207.44800,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7111"
+               i:knockout="Off"
+               d="M 205.11500,96.841000 L 205.11500,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7113"
+             i:knockout="Off">
+            <path
+               id="path7115"
+               i:knockout="Off"
+               d="M 202.09700,94.508000 C 202.09700,95.796000 201.05200,96.841000 199.76400,96.841000 C 198.47600,96.841000 197.43100,95.796000 197.43100,94.508000 C 197.43100,93.220000 198.47600,92.175000 199.76400,92.175000 C 201.05200,92.175000 202.09700,93.221000 202.09700,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7117"
+               i:knockout="Off"
+               d="M 199.76400,96.841000 L 199.76400,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g7119"
+           i:knockout="Off">
+          <g
+             id="g7121"
+             i:knockout="Off">
+            <path
+               id="path7123"
+               i:knockout="Off"
+               d="M 162.07500,117.40900 C 162.07500,116.12100 161.03000,115.07600 159.74200,115.07600 C 158.45400,115.07600 157.40900,116.12100 157.40900,117.40900 C 157.40900,118.69700 158.45400,119.74200 159.74200,119.74200 C 161.03000,119.74200 162.07500,118.69700 162.07500,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7125"
+               i:knockout="Off"
+               d="M 159.74200,115.07600 L 159.74200,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7127"
+             i:knockout="Off">
+            <path
+               id="path7129"
+               i:knockout="Off"
+               d="M 156.72500,117.40900 C 156.72500,116.12100 155.68000,115.07600 154.39200,115.07600 C 153.10400,115.07600 152.05900,116.12100 152.05900,117.40900 C 152.05900,118.69700 153.10400,119.74200 154.39200,119.74200 C 155.67900,119.74200 156.72500,118.69700 156.72500,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7131"
+               i:knockout="Off"
+               d="M 154.39200,115.07600 L 154.39200,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7133"
+             i:knockout="Off">
+            <path
+               id="path7135"
+               i:knockout="Off"
+               d="M 151.37400,117.40900 C 151.37400,116.12100 150.32900,115.07600 149.04100,115.07600 C 147.75300,115.07600 146.70800,116.12100 146.70800,117.40900 C 146.70800,118.69700 147.75300,119.74200 149.04100,119.74200 C 150.32900,119.74200 151.37400,118.69700 151.37400,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7137"
+               i:knockout="Off"
+               d="M 149.04100,115.07600 L 149.04100,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7139"
+             i:knockout="Off">
+            <path
+               id="path7141"
+               i:knockout="Off"
+               d="M 178.12600,117.40900 C 178.12600,116.12100 177.08100,115.07600 175.79300,115.07600 C 174.50500,115.07600 173.46000,116.12100 173.46000,117.40900 C 173.46000,118.69700 174.50500,119.74200 175.79300,119.74200 C 177.08100,119.74200 178.12600,118.69700 178.12600,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7143"
+               i:knockout="Off"
+               d="M 175.79300,115.07600 L 175.79300,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7145"
+             i:knockout="Off">
+            <path
+               id="path7147"
+               i:knockout="Off"
+               d="M 172.77600,117.40900 C 172.77600,116.12100 171.73100,115.07600 170.44300,115.07600 C 169.15500,115.07600 168.11000,116.12100 168.11000,117.40900 C 168.11000,118.69700 169.15500,119.74200 170.44300,119.74200 C 171.73100,119.74200 172.77600,118.69700 172.77600,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7149"
+               i:knockout="Off"
+               d="M 170.44300,115.07600 L 170.44300,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7151"
+             i:knockout="Off">
+            <path
+               id="path7153"
+               i:knockout="Off"
+               d="M 167.42500,117.40900 C 167.42500,116.12100 166.38000,115.07600 165.09200,115.07600 C 163.80400,115.07600 162.75900,116.12100 162.75900,117.40900 C 162.75900,118.69700 163.80400,119.74200 165.09200,119.74200 C 166.38000,119.74200 167.42500,118.69700 167.42500,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7155"
+               i:knockout="Off"
+               d="M 165.09200,115.07600 L 165.09200,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7157"
+             i:knockout="Off">
+            <path
+               id="path7159"
+               i:knockout="Off"
+               d="M 164.75000,94.508000 C 164.75000,95.796000 163.70500,96.841000 162.41700,96.841000 C 161.12900,96.841000 160.08400,95.796000 160.08400,94.508000 C 160.08400,93.220000 161.12900,92.175000 162.41700,92.175000 C 163.70500,92.175000 164.75000,93.221000 164.75000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7161"
+               i:knockout="Off"
+               d="M 162.41700,96.841000 L 162.41700,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7163"
+             i:knockout="Off">
+            <path
+               id="path7165"
+               i:knockout="Off"
+               d="M 159.39900,94.508000 C 159.39900,95.796000 158.35400,96.841000 157.06600,96.841000 C 155.77800,96.841000 154.73300,95.796000 154.73300,94.508000 C 154.73300,93.220000 155.77800,92.175000 157.06600,92.175000 C 158.35400,92.175000 159.39900,93.221000 159.39900,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7167"
+               i:knockout="Off"
+               d="M 157.06700,96.841000 L 157.06700,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7169"
+             i:knockout="Off">
+            <path
+               id="path7171"
+               i:knockout="Off"
+               d="M 154.04900,94.508000 C 154.04900,95.796000 153.00400,96.841000 151.71600,96.841000 C 150.42800,96.841000 149.38300,95.796000 149.38300,94.508000 C 149.38300,93.220000 150.42800,92.175000 151.71600,92.175000 C 153.00400,92.175000 154.04900,93.221000 154.04900,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7173"
+               i:knockout="Off"
+               d="M 151.71600,96.841000 L 151.71600,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7175"
+             i:knockout="Off">
+            <path
+               id="path7177"
+               i:knockout="Off"
+               d="M 180.80100,94.508000 C 180.80100,95.796000 179.75600,96.841000 178.46800,96.841000 C 177.18000,96.841000 176.13500,95.796000 176.13500,94.508000 C 176.13500,93.220000 177.18000,92.175000 178.46800,92.175000 C 179.75600,92.175000 180.80100,93.221000 180.80100,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7179"
+               i:knockout="Off"
+               d="M 178.46900,96.841000 L 178.46900,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7181"
+             i:knockout="Off">
+            <path
+               id="path7183"
+               i:knockout="Off"
+               d="M 175.45100,94.508000 C 175.45100,95.796000 174.40600,96.841000 173.11800,96.841000 C 171.83000,96.841000 170.78500,95.796000 170.78500,94.508000 C 170.78500,93.220000 171.83000,92.175000 173.11800,92.175000 C 174.40600,92.175000 175.45100,93.221000 175.45100,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7185"
+               i:knockout="Off"
+               d="M 173.11800,96.841000 L 173.11800,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7187"
+             i:knockout="Off">
+            <path
+               id="path7189"
+               i:knockout="Off"
+               d="M 170.10100,94.508000 C 170.10100,95.796000 169.05600,96.841000 167.76800,96.841000 C 166.48000,96.841000 165.43500,95.796000 165.43500,94.508000 C 165.43500,93.220000 166.48000,92.175000 167.76800,92.175000 C 169.05600,92.175000 170.10100,93.221000 170.10100,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7191"
+               i:knockout="Off"
+               d="M 167.76800,96.841000 L 167.76800,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g7193"
+           i:knockout="Off">
+          <g
+             id="g7195"
+             i:knockout="Off">
+            <path
+               id="path7197"
+               i:knockout="Off"
+               d="M 130.07800,117.40900 C 130.07800,116.12100 129.03300,115.07600 127.74500,115.07600 C 126.45700,115.07600 125.41200,116.12100 125.41200,117.40900 C 125.41200,118.69700 126.45700,119.74200 127.74500,119.74200 C 129.03300,119.74200 130.07800,118.69700 130.07800,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7199"
+               i:knockout="Off"
+               d="M 127.74500,115.07600 L 127.74500,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7201"
+             i:knockout="Off">
+            <path
+               id="path7203"
+               i:knockout="Off"
+               d="M 124.72800,117.40900 C 124.72800,116.12100 123.68300,115.07600 122.39500,115.07600 C 121.10700,115.07600 120.06200,116.12100 120.06200,117.40900 C 120.06200,118.69700 121.10700,119.74200 122.39500,119.74200 C 123.68300,119.74200 124.72800,118.69700 124.72800,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7205"
+               i:knockout="Off"
+               d="M 122.39500,115.07600 L 122.39500,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7207"
+             i:knockout="Off">
+            <path
+               id="path7209"
+               i:knockout="Off"
+               d="M 119.37700,117.40900 C 119.37700,116.12100 118.33200,115.07600 117.04400,115.07600 C 115.75600,115.07600 114.71100,116.12100 114.71100,117.40900 C 114.71100,118.69700 115.75600,119.74200 117.04400,119.74200 C 118.33200,119.74200 119.37700,118.69700 119.37700,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7211"
+               i:knockout="Off"
+               d="M 117.04400,115.07600 L 117.04400,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7213"
+             i:knockout="Off">
+            <path
+               id="path7215"
+               i:knockout="Off"
+               d="M 146.13000,117.40900 C 146.13000,116.12100 145.08500,115.07600 143.79700,115.07600 C 142.50900,115.07600 141.46400,116.12100 141.46400,117.40900 C 141.46400,118.69700 142.50900,119.74200 143.79700,119.74200 C 145.08400,119.74200 146.13000,118.69700 146.13000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7217"
+               i:knockout="Off"
+               d="M 143.79700,115.07600 L 143.79700,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7219"
+             i:knockout="Off">
+            <path
+               id="path7221"
+               i:knockout="Off"
+               d="M 140.77900,117.40900 C 140.77900,116.12100 139.73400,115.07600 138.44600,115.07600 C 137.15800,115.07600 136.11300,116.12100 136.11300,117.40900 C 136.11300,118.69700 137.15800,119.74200 138.44600,119.74200 C 139.73400,119.74200 140.77900,118.69700 140.77900,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7223"
+               i:knockout="Off"
+               d="M 138.44600,115.07600 L 138.44600,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7225"
+             i:knockout="Off">
+            <path
+               id="path7227"
+               i:knockout="Off"
+               d="M 135.42900,117.40900 C 135.42900,116.12100 134.38400,115.07600 133.09600,115.07600 C 131.80800,115.07600 130.76300,116.12100 130.76300,117.40900 C 130.76300,118.69700 131.80800,119.74200 133.09600,119.74200 C 134.38400,119.74200 135.42900,118.69700 135.42900,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7229"
+               i:knockout="Off"
+               d="M 133.09600,115.07600 L 133.09600,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7231"
+             i:knockout="Off">
+            <path
+               id="path7233"
+               i:knockout="Off"
+               d="M 132.75300,94.508000 C 132.75300,95.796000 131.70800,96.841000 130.42000,96.841000 C 129.13200,96.841000 128.08700,95.796000 128.08700,94.508000 C 128.08700,93.220000 129.13200,92.175000 130.42000,92.175000 C 131.70800,92.175000 132.75300,93.221000 132.75300,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7235"
+               i:knockout="Off"
+               d="M 130.42000,96.841000 L 130.42000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7237"
+             i:knockout="Off">
+            <path
+               id="path7239"
+               i:knockout="Off"
+               d="M 127.40300,94.508000 C 127.40300,95.796000 126.35800,96.841000 125.07000,96.841000 C 123.78200,96.841000 122.73700,95.796000 122.73700,94.508000 C 122.73700,93.220000 123.78200,92.175000 125.07000,92.175000 C 126.35800,92.175000 127.40300,93.221000 127.40300,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7241"
+               i:knockout="Off"
+               d="M 125.07000,96.841000 L 125.07000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7243"
+             i:knockout="Off">
+            <path
+               id="path7245"
+               i:knockout="Off"
+               d="M 122.05300,94.508000 C 122.05300,95.796000 121.00800,96.841000 119.72000,96.841000 C 118.43200,96.841000 117.38700,95.796000 117.38700,94.508000 C 117.38700,93.220000 118.43200,92.175000 119.72000,92.175000 C 121.00800,92.175000 122.05300,93.221000 122.05300,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7247"
+               i:knockout="Off"
+               d="M 119.72000,96.841000 L 119.72000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7249"
+             i:knockout="Off">
+            <path
+               id="path7251"
+               i:knockout="Off"
+               d="M 148.80500,94.508000 C 148.80500,95.796000 147.76000,96.841000 146.47200,96.841000 C 145.18400,96.841000 144.13900,95.796000 144.13900,94.508000 C 144.13900,93.220000 145.18400,92.175000 146.47200,92.175000 C 147.76000,92.175000 148.80500,93.221000 148.80500,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7253"
+               i:knockout="Off"
+               d="M 146.47200,96.841000 L 146.47200,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7255"
+             i:knockout="Off">
+            <path
+               id="path7257"
+               i:knockout="Off"
+               d="M 143.45500,94.508000 C 143.45500,95.796000 142.41000,96.841000 141.12200,96.841000 C 139.83400,96.841000 138.78900,95.796000 138.78900,94.508000 C 138.78900,93.220000 139.83400,92.175000 141.12200,92.175000 C 142.41000,92.175000 143.45500,93.221000 143.45500,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7259"
+               i:knockout="Off"
+               d="M 141.12200,96.841000 L 141.12200,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7261"
+             i:knockout="Off">
+            <path
+               id="path7263"
+               i:knockout="Off"
+               d="M 138.10400,94.508000 C 138.10400,95.796000 137.05900,96.841000 135.77100,96.841000 C 134.48300,96.841000 133.43800,95.796000 133.43800,94.508000 C 133.43800,93.220000 134.48300,92.175000 135.77100,92.175000 C 137.05900,92.175000 138.10400,93.221000 138.10400,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7265"
+               i:knockout="Off"
+               d="M 135.77100,96.841000 L 135.77100,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g7267"
+           i:knockout="Off">
+          <g
+             id="g7269"
+             i:knockout="Off">
+            <path
+               id="path7271"
+               i:knockout="Off"
+               d="M 98.082000,117.40900 C 98.082000,116.12100 97.037000,115.07600 95.749000,115.07600 C 94.461000,115.07600 93.416000,116.12100 93.416000,117.40900 C 93.416000,118.69700 94.461000,119.74200 95.749000,119.74200 C 97.037000,119.74200 98.082000,118.69700 98.082000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7273"
+               i:knockout="Off"
+               d="M 95.749000,115.07600 L 95.749000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7275"
+             i:knockout="Off">
+            <path
+               id="path7277"
+               i:knockout="Off"
+               d="M 92.731000,117.40900 C 92.731000,116.12100 91.686000,115.07600 90.398000,115.07600 C 89.110000,115.07600 88.065000,116.12100 88.065000,117.40900 C 88.065000,118.69700 89.110000,119.74200 90.398000,119.74200 C 91.686000,119.74200 92.731000,118.69700 92.731000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7279"
+               i:knockout="Off"
+               d="M 90.398000,115.07600 L 90.398000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7281"
+             i:knockout="Off">
+            <path
+               id="path7283"
+               i:knockout="Off"
+               d="M 87.381000,117.40900 C 87.381000,116.12100 86.336000,115.07600 85.048000,115.07600 C 83.760000,115.07600 82.715000,116.12100 82.715000,117.40900 C 82.715000,118.69700 83.760000,119.74200 85.048000,119.74200 C 86.336000,119.74200 87.381000,118.69700 87.381000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7285"
+               i:knockout="Off"
+               d="M 85.048000,115.07600 L 85.048000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7287"
+             i:knockout="Off">
+            <path
+               id="path7289"
+               i:knockout="Off"
+               d="M 114.13300,117.40900 C 114.13300,116.12100 113.08800,115.07600 111.80000,115.07600 C 110.51200,115.07600 109.46700,116.12100 109.46700,117.40900 C 109.46700,118.69700 110.51200,119.74200 111.80000,119.74200 C 113.08800,119.74200 114.13300,118.69700 114.13300,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7291"
+               i:knockout="Off"
+               d="M 111.80000,115.07600 L 111.80000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7293"
+             i:knockout="Off">
+            <path
+               id="path7295"
+               i:knockout="Off"
+               d="M 108.78300,117.40900 C 108.78300,116.12100 107.73800,115.07600 106.45000,115.07600 C 105.16200,115.07600 104.11700,116.12100 104.11700,117.40900 C 104.11700,118.69700 105.16200,119.74200 106.45000,119.74200 C 107.73800,119.74200 108.78300,118.69700 108.78300,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7297"
+               i:knockout="Off"
+               d="M 106.45000,115.07600 L 106.45000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7299"
+             i:knockout="Off">
+            <path
+               id="path7301"
+               i:knockout="Off"
+               d="M 103.43200,117.40900 C 103.43200,116.12100 102.38700,115.07600 101.09900,115.07600 C 99.811000,115.07600 98.766000,116.12100 98.766000,117.40900 C 98.766000,118.69700 99.811000,119.74200 101.09900,119.74200 C 102.38700,119.74200 103.43200,118.69700 103.43200,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7303"
+               i:knockout="Off"
+               d="M 101.09900,115.07600 L 101.09900,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7305"
+             i:knockout="Off">
+            <path
+               id="path7307"
+               i:knockout="Off"
+               d="M 100.75700,94.508000 C 100.75700,95.796000 99.712000,96.841000 98.424000,96.841000 C 97.136000,96.841000 96.091000,95.796000 96.091000,94.508000 C 96.091000,93.220000 97.136000,92.175000 98.424000,92.175000 C 99.712000,92.175000 100.75700,93.221000 100.75700,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7309"
+               i:knockout="Off"
+               d="M 98.424000,96.841000 L 98.424000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7311"
+             i:knockout="Off">
+            <path
+               id="path7313"
+               i:knockout="Off"
+               d="M 95.406000,94.508000 C 95.406000,95.796000 94.361000,96.841000 93.073000,96.841000 C 91.785000,96.841000 90.740000,95.796000 90.740000,94.508000 C 90.740000,93.220000 91.785000,92.175000 93.073000,92.175000 C 94.361000,92.175000 95.406000,93.221000 95.406000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7315"
+               i:knockout="Off"
+               d="M 93.073000,96.841000 L 93.073000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7317"
+             i:knockout="Off">
+            <path
+               id="path7319"
+               i:knockout="Off"
+               d="M 90.056000,94.508000 C 90.056000,95.796000 89.011000,96.841000 87.723000,96.841000 C 86.435000,96.841000 85.390000,95.796000 85.390000,94.508000 C 85.390000,93.220000 86.435000,92.175000 87.723000,92.175000 C 89.011000,92.175000 90.056000,93.221000 90.056000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7321"
+               i:knockout="Off"
+               d="M 87.723000,96.841000 L 87.723000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7323"
+             i:knockout="Off">
+            <path
+               id="path7325"
+               i:knockout="Off"
+               d="M 116.80800,94.508000 C 116.80800,95.796000 115.76300,96.841000 114.47500,96.841000 C 113.18700,96.841000 112.14200,95.796000 112.14200,94.508000 C 112.14200,93.220000 113.18700,92.175000 114.47500,92.175000 C 115.76300,92.175000 116.80800,93.221000 116.80800,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7327"
+               i:knockout="Off"
+               d="M 114.47600,96.841000 L 114.47600,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7329"
+             i:knockout="Off">
+            <path
+               id="path7331"
+               i:knockout="Off"
+               d="M 111.45800,94.508000 C 111.45800,95.796000 110.41300,96.841000 109.12500,96.841000 C 107.83700,96.841000 106.79200,95.796000 106.79200,94.508000 C 106.79200,93.220000 107.83700,92.175000 109.12500,92.175000 C 110.41300,92.175000 111.45800,93.221000 111.45800,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7333"
+               i:knockout="Off"
+               d="M 109.12500,96.841000 L 109.12500,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7335"
+             i:knockout="Off">
+            <path
+               id="path7337"
+               i:knockout="Off"
+               d="M 106.10700,94.508000 C 106.10700,95.796000 105.06200,96.841000 103.77400,96.841000 C 102.48600,96.841000 101.44100,95.796000 101.44100,94.508000 C 101.44100,93.220000 102.48600,92.175000 103.77400,92.175000 C 105.06200,92.175000 106.10700,93.221000 106.10700,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7339"
+               i:knockout="Off"
+               d="M 103.77400,96.841000 L 103.77400,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g7341"
+           i:knockout="Off">
+          <g
+             id="g7343"
+             i:knockout="Off">
+            <path
+               id="path7345"
+               i:knockout="Off"
+               d="M 66.085000,117.40900 C 66.085000,116.12100 65.040000,115.07600 63.752000,115.07600 C 62.464000,115.07600 61.419000,116.12100 61.419000,117.40900 C 61.419000,118.69700 62.464000,119.74200 63.752000,119.74200 C 65.040000,119.74200 66.085000,118.69700 66.085000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7347"
+               i:knockout="Off"
+               d="M 63.752000,115.07600 L 63.752000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7349"
+             i:knockout="Off">
+            <path
+               id="path7351"
+               i:knockout="Off"
+               d="M 60.735000,117.40900 C 60.735000,116.12100 59.690000,115.07600 58.402000,115.07600 C 57.114000,115.07600 56.069000,116.12100 56.069000,117.40900 C 56.069000,118.69700 57.114000,119.74200 58.402000,119.74200 C 59.689000,119.74200 60.735000,118.69700 60.735000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7353"
+               i:knockout="Off"
+               d="M 58.402000,115.07600 L 58.402000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7355"
+             i:knockout="Off">
+            <path
+               id="path7357"
+               i:knockout="Off"
+               d="M 55.384000,117.40900 C 55.384000,116.12100 54.339000,115.07600 53.051000,115.07600 C 51.763000,115.07600 50.718000,116.12100 50.718000,117.40900 C 50.718000,118.69700 51.763000,119.74200 53.051000,119.74200 C 54.339000,119.74200 55.384000,118.69700 55.384000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7359"
+               i:knockout="Off"
+               d="M 53.051000,115.07600 L 53.051000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7361"
+             i:knockout="Off">
+            <path
+               id="path7363"
+               i:knockout="Off"
+               d="M 82.137000,117.40900 C 82.137000,116.12100 81.092000,115.07600 79.804000,115.07600 C 78.516000,115.07600 77.471000,116.12100 77.471000,117.40900 C 77.471000,118.69700 78.516000,119.74200 79.804000,119.74200 C 81.092000,119.74200 82.137000,118.69700 82.137000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7365"
+               i:knockout="Off"
+               d="M 79.804000,115.07600 L 79.804000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7367"
+             i:knockout="Off">
+            <path
+               id="path7369"
+               i:knockout="Off"
+               d="M 76.786000,117.40900 C 76.786000,116.12100 75.741000,115.07600 74.453000,115.07600 C 73.165000,115.07600 72.120000,116.12100 72.120000,117.40900 C 72.120000,118.69700 73.165000,119.74200 74.453000,119.74200 C 75.741000,119.74200 76.786000,118.69700 76.786000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7371"
+               i:knockout="Off"
+               d="M 74.453000,115.07600 L 74.453000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7373"
+             i:knockout="Off">
+            <path
+               id="path7375"
+               i:knockout="Off"
+               d="M 71.436000,117.40900 C 71.436000,116.12100 70.391000,115.07600 69.103000,115.07600 C 67.815000,115.07600 66.770000,116.12100 66.770000,117.40900 C 66.770000,118.69700 67.815000,119.74200 69.103000,119.74200 C 70.391000,119.74200 71.436000,118.69700 71.436000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7377"
+               i:knockout="Off"
+               d="M 69.103000,115.07600 L 69.103000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7379"
+             i:knockout="Off">
+            <path
+               id="path7381"
+               i:knockout="Off"
+               d="M 68.760000,94.508000 C 68.760000,95.796000 67.715000,96.841000 66.427000,96.841000 C 65.139000,96.841000 64.094000,95.796000 64.094000,94.508000 C 64.094000,93.220000 65.139000,92.175000 66.427000,92.175000 C 67.715000,92.175000 68.760000,93.221000 68.760000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7383"
+               i:knockout="Off"
+               d="M 66.427000,96.841000 L 66.427000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7385"
+             i:knockout="Off">
+            <path
+               id="path7387"
+               i:knockout="Off"
+               d="M 63.410000,94.508000 C 63.410000,95.796000 62.365000,96.841000 61.077000,96.841000 C 59.789000,96.841000 58.744000,95.796000 58.744000,94.508000 C 58.744000,93.220000 59.789000,92.175000 61.077000,92.175000 C 62.365000,92.175000 63.410000,93.221000 63.410000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7389"
+               i:knockout="Off"
+               d="M 61.077000,96.841000 L 61.077000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7391"
+             i:knockout="Off">
+            <path
+               id="path7393"
+               i:knockout="Off"
+               d="M 58.060000,94.508000 C 58.060000,95.796000 57.015000,96.841000 55.727000,96.841000 C 54.439000,96.841000 53.394000,95.796000 53.394000,94.508000 C 53.394000,93.220000 54.439000,92.175000 55.727000,92.175000 C 57.015000,92.175000 58.060000,93.221000 58.060000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7395"
+               i:knockout="Off"
+               d="M 55.727000,96.841000 L 55.727000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7397"
+             i:knockout="Off">
+            <path
+               id="path7399"
+               i:knockout="Off"
+               d="M 84.812000,94.508000 C 84.812000,95.796000 83.767000,96.841000 82.479000,96.841000 C 81.191000,96.841000 80.146000,95.796000 80.146000,94.508000 C 80.146000,93.220000 81.191000,92.175000 82.479000,92.175000 C 83.767000,92.175000 84.812000,93.221000 84.812000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7401"
+               i:knockout="Off"
+               d="M 82.479000,96.841000 L 82.479000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7403"
+             i:knockout="Off">
+            <path
+               id="path7405"
+               i:knockout="Off"
+               d="M 79.461000,94.508000 C 79.461000,95.796000 78.416000,96.841000 77.128000,96.841000 C 75.840000,96.841000 74.795000,95.796000 74.795000,94.508000 C 74.795000,93.220000 75.840000,92.175000 77.128000,92.175000 C 78.416000,92.175000 79.461000,93.221000 79.461000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7407"
+               i:knockout="Off"
+               d="M 77.128000,96.841000 L 77.128000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7409"
+             i:knockout="Off">
+            <path
+               id="path7411"
+               i:knockout="Off"
+               d="M 74.111000,94.508000 C 74.111000,95.796000 73.066000,96.841000 71.778000,96.841000 C 70.490000,96.841000 69.445000,95.796000 69.445000,94.508000 C 69.445000,93.220000 70.490000,92.175000 71.778000,92.175000 C 73.066000,92.175000 74.111000,93.221000 74.111000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7413"
+               i:knockout="Off"
+               d="M 71.778000,96.841000 L 71.778000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g7415"
+           i:knockout="Off">
+          <g
+             id="g7417"
+             i:knockout="Off">
+            <path
+               id="path7419"
+               i:knockout="Off"
+               d="M 34.088000,117.40900 C 34.088000,116.12100 33.043000,115.07600 31.755000,115.07600 C 30.467000,115.07600 29.422000,116.12100 29.422000,117.40900 C 29.422000,118.69700 30.467000,119.74200 31.755000,119.74200 C 33.043000,119.74200 34.088000,118.69700 34.088000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7421"
+               i:knockout="Off"
+               d="M 31.755000,115.07600 L 31.755000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7423"
+             i:knockout="Off">
+            <path
+               id="path7425"
+               i:knockout="Off"
+               d="M 28.738000,117.40900 C 28.738000,116.12100 27.693000,115.07600 26.405000,115.07600 C 25.117000,115.07600 24.072000,116.12100 24.072000,117.40900 C 24.072000,118.69700 25.117000,119.74200 26.405000,119.74200 C 27.693000,119.74200 28.738000,118.69700 28.738000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7427"
+               i:knockout="Off"
+               d="M 26.405000,115.07600 L 26.405000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7429"
+             i:knockout="Off">
+            <path
+               id="path7431"
+               i:knockout="Off"
+               d="M 23.388000,117.40900 C 23.388000,116.12100 22.343000,115.07600 21.055000,115.07600 C 19.767000,115.07600 18.722000,116.12100 18.722000,117.40900 C 18.722000,118.69700 19.767000,119.74200 21.055000,119.74200 C 22.343000,119.74200 23.388000,118.69700 23.388000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7433"
+               i:knockout="Off"
+               d="M 21.055000,115.07600 L 21.055000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7435"
+             i:knockout="Off">
+            <path
+               id="path7437"
+               i:knockout="Off"
+               d="M 50.140000,117.40900 C 50.140000,116.12100 49.095000,115.07600 47.807000,115.07600 C 46.519000,115.07600 45.474000,116.12100 45.474000,117.40900 C 45.474000,118.69700 46.519000,119.74200 47.807000,119.74200 C 49.095000,119.74200 50.140000,118.69700 50.140000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7439"
+               i:knockout="Off"
+               d="M 47.807000,115.07600 L 47.807000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7441"
+             i:knockout="Off">
+            <path
+               id="path7443"
+               i:knockout="Off"
+               d="M 44.790000,117.40900 C 44.790000,116.12100 43.745000,115.07600 42.457000,115.07600 C 41.169000,115.07600 40.124000,116.12100 40.124000,117.40900 C 40.124000,118.69700 41.169000,119.74200 42.457000,119.74200 C 43.745000,119.74200 44.790000,118.69700 44.790000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7445"
+               i:knockout="Off"
+               d="M 42.457000,115.07600 L 42.457000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7447"
+             i:knockout="Off">
+            <path
+               id="path7449"
+               i:knockout="Off"
+               d="M 39.439000,117.40900 C 39.439000,116.12100 38.394000,115.07600 37.106000,115.07600 C 35.818000,115.07600 34.773000,116.12100 34.773000,117.40900 C 34.773000,118.69700 35.818000,119.74200 37.106000,119.74200 C 38.394000,119.74200 39.439000,118.69700 39.439000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7451"
+               i:knockout="Off"
+               d="M 37.106000,115.07600 L 37.106000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7453"
+             i:knockout="Off">
+            <path
+               id="path7455"
+               i:knockout="Off"
+               d="M 36.764000,94.508000 C 36.764000,95.796000 35.719000,96.841000 34.431000,96.841000 C 33.143000,96.841000 32.098000,95.796000 32.098000,94.508000 C 32.098000,93.220000 33.143000,92.175000 34.431000,92.175000 C 35.719000,92.175000 36.764000,93.221000 36.764000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7457"
+               i:knockout="Off"
+               d="M 34.431000,96.841000 L 34.431000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7459"
+             i:knockout="Off">
+            <path
+               id="path7461"
+               i:knockout="Off"
+               d="M 31.413000,94.508000 C 31.413000,95.796000 30.368000,96.841000 29.080000,96.841000 C 27.792000,96.841000 26.747000,95.796000 26.747000,94.508000 C 26.747000,93.220000 27.792000,92.175000 29.080000,92.175000 C 30.368000,92.175000 31.413000,93.221000 31.413000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7463"
+               i:knockout="Off"
+               d="M 29.080000,96.841000 L 29.080000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7465"
+             i:knockout="Off">
+            <path
+               id="path7467"
+               i:knockout="Off"
+               d="M 26.063000,94.508000 C 26.063000,95.796000 25.018000,96.841000 23.730000,96.841000 C 22.442000,96.841000 21.397000,95.796000 21.397000,94.508000 C 21.397000,93.220000 22.442000,92.175000 23.730000,92.175000 C 25.018000,92.175000 26.063000,93.221000 26.063000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7469"
+               i:knockout="Off"
+               d="M 23.730000,96.841000 L 23.730000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7471"
+             i:knockout="Off">
+            <path
+               id="path7473"
+               i:knockout="Off"
+               d="M 52.815000,94.508000 C 52.815000,95.796000 51.770000,96.841000 50.482000,96.841000 C 49.194000,96.841000 48.149000,95.796000 48.149000,94.508000 C 48.149000,93.220000 49.194000,92.175000 50.482000,92.175000 C 51.770000,92.175000 52.815000,93.221000 52.815000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7475"
+               i:knockout="Off"
+               d="M 50.482000,96.841000 L 50.482000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7477"
+             i:knockout="Off">
+            <path
+               id="path7479"
+               i:knockout="Off"
+               d="M 47.465000,94.508000 C 47.465000,95.796000 46.420000,96.841000 45.132000,96.841000 C 43.844000,96.841000 42.799000,95.796000 42.799000,94.508000 C 42.799000,93.220000 43.844000,92.175000 45.132000,92.175000 C 46.420000,92.175000 47.465000,93.221000 47.465000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7481"
+               i:knockout="Off"
+               d="M 45.132000,96.841000 L 45.132000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g7483"
+             i:knockout="Off">
+            <path
+               id="path7485"
+               i:knockout="Off"
+               d="M 42.114000,94.508000 C 42.114000,95.796000 41.069000,96.841000 39.781000,96.841000 C 38.493000,96.841000 37.448000,95.796000 37.448000,94.508000 C 37.448000,93.220000 38.493000,92.175000 39.781000,92.175000 C 41.069000,92.175000 42.114000,93.221000 42.114000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path7487"
+               i:knockout="Off"
+               d="M 39.781000,96.841000 L 39.781000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+      </g>
+      <g
+         id="g10441"
+         i:knockout="Off"
+         transform="translate(348.4133,80.45994)">
+        <g
+           id="g10443"
+           i:knockout="Off">
+          <g
+             id="g10445"
+             i:knockout="Off">
+            <path
+               id="path10447"
+               i:knockout="Off"
+               d="M 194.07100,117.40900 C 194.07100,116.12100 193.02600,115.07600 191.73800,115.07600 C 190.45000,115.07600 189.40500,116.12100 189.40500,117.40900 C 189.40500,118.69700 190.45000,119.74200 191.73800,119.74200 C 193.02600,119.74200 194.07100,118.69700 194.07100,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10449"
+               i:knockout="Off"
+               d="M 191.73800,115.07600 L 191.73800,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10451"
+             i:knockout="Off">
+            <path
+               id="path10453"
+               i:knockout="Off"
+               d="M 188.72100,117.40900 C 188.72100,116.12100 187.67600,115.07600 186.38800,115.07600 C 185.10000,115.07600 184.05500,116.12100 184.05500,117.40900 C 184.05500,118.69700 185.10000,119.74200 186.38800,119.74200 C 187.67600,119.74200 188.72100,118.69700 188.72100,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10455"
+               i:knockout="Off"
+               d="M 186.38800,115.07600 L 186.38800,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10457"
+             i:knockout="Off">
+            <path
+               id="path10459"
+               i:knockout="Off"
+               d="M 183.37100,117.40900 C 183.37100,116.12100 182.32600,115.07600 181.03800,115.07600 C 179.75000,115.07600 178.70500,116.12100 178.70500,117.40900 C 178.70500,118.69700 179.75000,119.74200 181.03800,119.74200 C 182.32600,119.74200 183.37100,118.69700 183.37100,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10461"
+               i:knockout="Off"
+               d="M 181.03800,115.07600 L 181.03800,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10463"
+             i:knockout="Off">
+            <path
+               id="path10465"
+               i:knockout="Off"
+               d="M 210.12300,117.40900 C 210.12300,116.12100 209.07800,115.07600 207.79000,115.07600 C 206.50200,115.07600 205.45700,116.12100 205.45700,117.40900 C 205.45700,118.69700 206.50200,119.74200 207.79000,119.74200 C 209.07800,119.74200 210.12300,118.69700 210.12300,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10467"
+               i:knockout="Off"
+               d="M 207.79000,115.07600 L 207.79000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10469"
+             i:knockout="Off">
+            <path
+               id="path10471"
+               i:knockout="Off"
+               d="M 204.77200,117.40900 C 204.77200,116.12100 203.72700,115.07600 202.43900,115.07600 C 201.15100,115.07600 200.10600,116.12100 200.10600,117.40900 C 200.10600,118.69700 201.15100,119.74200 202.43900,119.74200 C 203.72700,119.74200 204.77200,118.69700 204.77200,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10473"
+               i:knockout="Off"
+               d="M 202.43900,115.07600 L 202.43900,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10475"
+             i:knockout="Off">
+            <path
+               id="path10477"
+               i:knockout="Off"
+               d="M 199.42200,117.40900 C 199.42200,116.12100 198.37700,115.07600 197.08900,115.07600 C 195.80100,115.07600 194.75600,116.12100 194.75600,117.40900 C 194.75600,118.69700 195.80100,119.74200 197.08900,119.74200 C 198.37700,119.74200 199.42200,118.69700 199.42200,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10479"
+               i:knockout="Off"
+               d="M 197.08900,115.07600 L 197.08900,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10481"
+             i:knockout="Off">
+            <path
+               id="path10483"
+               i:knockout="Off"
+               d="M 196.74700,94.508000 C 196.74700,95.796000 195.70200,96.841000 194.41400,96.841000 C 193.12600,96.841000 192.08100,95.796000 192.08100,94.508000 C 192.08100,93.220000 193.12600,92.175000 194.41400,92.175000 C 195.70200,92.175000 196.74700,93.221000 196.74700,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10485"
+               i:knockout="Off"
+               d="M 194.41400,96.841000 L 194.41400,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10487"
+             i:knockout="Off">
+            <path
+               id="path10489"
+               i:knockout="Off"
+               d="M 191.39600,94.508000 C 191.39600,95.796000 190.35100,96.841000 189.06300,96.841000 C 187.77500,96.841000 186.73000,95.796000 186.73000,94.508000 C 186.73000,93.220000 187.77500,92.175000 189.06300,92.175000 C 190.35100,92.175000 191.39600,93.221000 191.39600,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10491"
+               i:knockout="Off"
+               d="M 189.06300,96.841000 L 189.06300,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10493"
+             i:knockout="Off">
+            <path
+               id="path10495"
+               i:knockout="Off"
+               d="M 186.04600,94.508000 C 186.04600,95.796000 185.00100,96.841000 183.71300,96.841000 C 182.42500,96.841000 181.38000,95.796000 181.38000,94.508000 C 181.38000,93.220000 182.42500,92.175000 183.71300,92.175000 C 185.00100,92.175000 186.04600,93.221000 186.04600,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10497"
+               i:knockout="Off"
+               d="M 183.71300,96.841000 L 183.71300,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10499"
+             i:knockout="Off">
+            <path
+               id="path10501"
+               i:knockout="Off"
+               d="M 212.79800,94.508000 C 212.79800,95.796000 211.75300,96.841000 210.46500,96.841000 C 209.17700,96.841000 208.13200,95.796000 208.13200,94.508000 C 208.13200,93.220000 209.17700,92.175000 210.46500,92.175000 C 211.75300,92.175000 212.79800,93.221000 212.79800,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10503"
+               i:knockout="Off"
+               d="M 210.46500,96.841000 L 210.46500,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10505"
+             i:knockout="Off">
+            <path
+               id="path10507"
+               i:knockout="Off"
+               d="M 207.44800,94.508000 C 207.44800,95.796000 206.40300,96.841000 205.11500,96.841000 C 203.82700,96.841000 202.78200,95.796000 202.78200,94.508000 C 202.78200,93.220000 203.82700,92.175000 205.11500,92.175000 C 206.40300,92.175000 207.44800,93.221000 207.44800,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10509"
+               i:knockout="Off"
+               d="M 205.11500,96.841000 L 205.11500,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10511"
+             i:knockout="Off">
+            <path
+               id="path10513"
+               i:knockout="Off"
+               d="M 202.09700,94.508000 C 202.09700,95.796000 201.05200,96.841000 199.76400,96.841000 C 198.47600,96.841000 197.43100,95.796000 197.43100,94.508000 C 197.43100,93.220000 198.47600,92.175000 199.76400,92.175000 C 201.05200,92.175000 202.09700,93.221000 202.09700,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10515"
+               i:knockout="Off"
+               d="M 199.76400,96.841000 L 199.76400,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g10517"
+           i:knockout="Off">
+          <g
+             id="g10519"
+             i:knockout="Off">
+            <path
+               id="path10521"
+               i:knockout="Off"
+               d="M 162.07500,117.40900 C 162.07500,116.12100 161.03000,115.07600 159.74200,115.07600 C 158.45400,115.07600 157.40900,116.12100 157.40900,117.40900 C 157.40900,118.69700 158.45400,119.74200 159.74200,119.74200 C 161.03000,119.74200 162.07500,118.69700 162.07500,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10523"
+               i:knockout="Off"
+               d="M 159.74200,115.07600 L 159.74200,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10525"
+             i:knockout="Off">
+            <path
+               id="path10527"
+               i:knockout="Off"
+               d="M 156.72500,117.40900 C 156.72500,116.12100 155.68000,115.07600 154.39200,115.07600 C 153.10400,115.07600 152.05900,116.12100 152.05900,117.40900 C 152.05900,118.69700 153.10400,119.74200 154.39200,119.74200 C 155.67900,119.74200 156.72500,118.69700 156.72500,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10529"
+               i:knockout="Off"
+               d="M 154.39200,115.07600 L 154.39200,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10531"
+             i:knockout="Off">
+            <path
+               id="path10533"
+               i:knockout="Off"
+               d="M 151.37400,117.40900 C 151.37400,116.12100 150.32900,115.07600 149.04100,115.07600 C 147.75300,115.07600 146.70800,116.12100 146.70800,117.40900 C 146.70800,118.69700 147.75300,119.74200 149.04100,119.74200 C 150.32900,119.74200 151.37400,118.69700 151.37400,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10535"
+               i:knockout="Off"
+               d="M 149.04100,115.07600 L 149.04100,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10537"
+             i:knockout="Off">
+            <path
+               id="path10539"
+               i:knockout="Off"
+               d="M 178.12600,117.40900 C 178.12600,116.12100 177.08100,115.07600 175.79300,115.07600 C 174.50500,115.07600 173.46000,116.12100 173.46000,117.40900 C 173.46000,118.69700 174.50500,119.74200 175.79300,119.74200 C 177.08100,119.74200 178.12600,118.69700 178.12600,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10541"
+               i:knockout="Off"
+               d="M 175.79300,115.07600 L 175.79300,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10543"
+             i:knockout="Off">
+            <path
+               id="path10545"
+               i:knockout="Off"
+               d="M 172.77600,117.40900 C 172.77600,116.12100 171.73100,115.07600 170.44300,115.07600 C 169.15500,115.07600 168.11000,116.12100 168.11000,117.40900 C 168.11000,118.69700 169.15500,119.74200 170.44300,119.74200 C 171.73100,119.74200 172.77600,118.69700 172.77600,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10547"
+               i:knockout="Off"
+               d="M 170.44300,115.07600 L 170.44300,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10549"
+             i:knockout="Off">
+            <path
+               id="path10551"
+               i:knockout="Off"
+               d="M 167.42500,117.40900 C 167.42500,116.12100 166.38000,115.07600 165.09200,115.07600 C 163.80400,115.07600 162.75900,116.12100 162.75900,117.40900 C 162.75900,118.69700 163.80400,119.74200 165.09200,119.74200 C 166.38000,119.74200 167.42500,118.69700 167.42500,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10553"
+               i:knockout="Off"
+               d="M 165.09200,115.07600 L 165.09200,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10555"
+             i:knockout="Off">
+            <path
+               id="path10557"
+               i:knockout="Off"
+               d="M 164.75000,94.508000 C 164.75000,95.796000 163.70500,96.841000 162.41700,96.841000 C 161.12900,96.841000 160.08400,95.796000 160.08400,94.508000 C 160.08400,93.220000 161.12900,92.175000 162.41700,92.175000 C 163.70500,92.175000 164.75000,93.221000 164.75000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10559"
+               i:knockout="Off"
+               d="M 162.41700,96.841000 L 162.41700,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10561"
+             i:knockout="Off">
+            <path
+               id="path10563"
+               i:knockout="Off"
+               d="M 159.39900,94.508000 C 159.39900,95.796000 158.35400,96.841000 157.06600,96.841000 C 155.77800,96.841000 154.73300,95.796000 154.73300,94.508000 C 154.73300,93.220000 155.77800,92.175000 157.06600,92.175000 C 158.35400,92.175000 159.39900,93.221000 159.39900,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10565"
+               i:knockout="Off"
+               d="M 157.06700,96.841000 L 157.06700,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10567"
+             i:knockout="Off">
+            <path
+               id="path10569"
+               i:knockout="Off"
+               d="M 154.04900,94.508000 C 154.04900,95.796000 153.00400,96.841000 151.71600,96.841000 C 150.42800,96.841000 149.38300,95.796000 149.38300,94.508000 C 149.38300,93.220000 150.42800,92.175000 151.71600,92.175000 C 153.00400,92.175000 154.04900,93.221000 154.04900,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10571"
+               i:knockout="Off"
+               d="M 151.71600,96.841000 L 151.71600,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10573"
+             i:knockout="Off">
+            <path
+               id="path10575"
+               i:knockout="Off"
+               d="M 180.80100,94.508000 C 180.80100,95.796000 179.75600,96.841000 178.46800,96.841000 C 177.18000,96.841000 176.13500,95.796000 176.13500,94.508000 C 176.13500,93.220000 177.18000,92.175000 178.46800,92.175000 C 179.75600,92.175000 180.80100,93.221000 180.80100,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10577"
+               i:knockout="Off"
+               d="M 178.46900,96.841000 L 178.46900,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10579"
+             i:knockout="Off">
+            <path
+               id="path10581"
+               i:knockout="Off"
+               d="M 175.45100,94.508000 C 175.45100,95.796000 174.40600,96.841000 173.11800,96.841000 C 171.83000,96.841000 170.78500,95.796000 170.78500,94.508000 C 170.78500,93.220000 171.83000,92.175000 173.11800,92.175000 C 174.40600,92.175000 175.45100,93.221000 175.45100,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10583"
+               i:knockout="Off"
+               d="M 173.11800,96.841000 L 173.11800,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10585"
+             i:knockout="Off">
+            <path
+               id="path10587"
+               i:knockout="Off"
+               d="M 170.10100,94.508000 C 170.10100,95.796000 169.05600,96.841000 167.76800,96.841000 C 166.48000,96.841000 165.43500,95.796000 165.43500,94.508000 C 165.43500,93.220000 166.48000,92.175000 167.76800,92.175000 C 169.05600,92.175000 170.10100,93.221000 170.10100,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10589"
+               i:knockout="Off"
+               d="M 167.76800,96.841000 L 167.76800,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g10591"
+           i:knockout="Off">
+          <g
+             id="g10593"
+             i:knockout="Off">
+            <path
+               id="path10595"
+               i:knockout="Off"
+               d="M 130.07800,117.40900 C 130.07800,116.12100 129.03300,115.07600 127.74500,115.07600 C 126.45700,115.07600 125.41200,116.12100 125.41200,117.40900 C 125.41200,118.69700 126.45700,119.74200 127.74500,119.74200 C 129.03300,119.74200 130.07800,118.69700 130.07800,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10597"
+               i:knockout="Off"
+               d="M 127.74500,115.07600 L 127.74500,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10599"
+             i:knockout="Off">
+            <path
+               id="path10601"
+               i:knockout="Off"
+               d="M 124.72800,117.40900 C 124.72800,116.12100 123.68300,115.07600 122.39500,115.07600 C 121.10700,115.07600 120.06200,116.12100 120.06200,117.40900 C 120.06200,118.69700 121.10700,119.74200 122.39500,119.74200 C 123.68300,119.74200 124.72800,118.69700 124.72800,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10603"
+               i:knockout="Off"
+               d="M 122.39500,115.07600 L 122.39500,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10605"
+             i:knockout="Off">
+            <path
+               id="path10607"
+               i:knockout="Off"
+               d="M 119.37700,117.40900 C 119.37700,116.12100 118.33200,115.07600 117.04400,115.07600 C 115.75600,115.07600 114.71100,116.12100 114.71100,117.40900 C 114.71100,118.69700 115.75600,119.74200 117.04400,119.74200 C 118.33200,119.74200 119.37700,118.69700 119.37700,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10609"
+               i:knockout="Off"
+               d="M 117.04400,115.07600 L 117.04400,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10611"
+             i:knockout="Off">
+            <path
+               id="path10613"
+               i:knockout="Off"
+               d="M 146.13000,117.40900 C 146.13000,116.12100 145.08500,115.07600 143.79700,115.07600 C 142.50900,115.07600 141.46400,116.12100 141.46400,117.40900 C 141.46400,118.69700 142.50900,119.74200 143.79700,119.74200 C 145.08400,119.74200 146.13000,118.69700 146.13000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10615"
+               i:knockout="Off"
+               d="M 143.79700,115.07600 L 143.79700,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10617"
+             i:knockout="Off">
+            <path
+               id="path10619"
+               i:knockout="Off"
+               d="M 140.77900,117.40900 C 140.77900,116.12100 139.73400,115.07600 138.44600,115.07600 C 137.15800,115.07600 136.11300,116.12100 136.11300,117.40900 C 136.11300,118.69700 137.15800,119.74200 138.44600,119.74200 C 139.73400,119.74200 140.77900,118.69700 140.77900,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10621"
+               i:knockout="Off"
+               d="M 138.44600,115.07600 L 138.44600,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10623"
+             i:knockout="Off">
+            <path
+               id="path10625"
+               i:knockout="Off"
+               d="M 135.42900,117.40900 C 135.42900,116.12100 134.38400,115.07600 133.09600,115.07600 C 131.80800,115.07600 130.76300,116.12100 130.76300,117.40900 C 130.76300,118.69700 131.80800,119.74200 133.09600,119.74200 C 134.38400,119.74200 135.42900,118.69700 135.42900,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10627"
+               i:knockout="Off"
+               d="M 133.09600,115.07600 L 133.09600,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10629"
+             i:knockout="Off">
+            <path
+               id="path10631"
+               i:knockout="Off"
+               d="M 132.75300,94.508000 C 132.75300,95.796000 131.70800,96.841000 130.42000,96.841000 C 129.13200,96.841000 128.08700,95.796000 128.08700,94.508000 C 128.08700,93.220000 129.13200,92.175000 130.42000,92.175000 C 131.70800,92.175000 132.75300,93.221000 132.75300,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10633"
+               i:knockout="Off"
+               d="M 130.42000,96.841000 L 130.42000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10635"
+             i:knockout="Off">
+            <path
+               id="path10637"
+               i:knockout="Off"
+               d="M 127.40300,94.508000 C 127.40300,95.796000 126.35800,96.841000 125.07000,96.841000 C 123.78200,96.841000 122.73700,95.796000 122.73700,94.508000 C 122.73700,93.220000 123.78200,92.175000 125.07000,92.175000 C 126.35800,92.175000 127.40300,93.221000 127.40300,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10639"
+               i:knockout="Off"
+               d="M 125.07000,96.841000 L 125.07000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10641"
+             i:knockout="Off">
+            <path
+               id="path10643"
+               i:knockout="Off"
+               d="M 122.05300,94.508000 C 122.05300,95.796000 121.00800,96.841000 119.72000,96.841000 C 118.43200,96.841000 117.38700,95.796000 117.38700,94.508000 C 117.38700,93.220000 118.43200,92.175000 119.72000,92.175000 C 121.00800,92.175000 122.05300,93.221000 122.05300,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10645"
+               i:knockout="Off"
+               d="M 119.72000,96.841000 L 119.72000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10647"
+             i:knockout="Off">
+            <path
+               id="path10649"
+               i:knockout="Off"
+               d="M 148.80500,94.508000 C 148.80500,95.796000 147.76000,96.841000 146.47200,96.841000 C 145.18400,96.841000 144.13900,95.796000 144.13900,94.508000 C 144.13900,93.220000 145.18400,92.175000 146.47200,92.175000 C 147.76000,92.175000 148.80500,93.221000 148.80500,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10651"
+               i:knockout="Off"
+               d="M 146.47200,96.841000 L 146.47200,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10653"
+             i:knockout="Off">
+            <path
+               id="path10655"
+               i:knockout="Off"
+               d="M 143.45500,94.508000 C 143.45500,95.796000 142.41000,96.841000 141.12200,96.841000 C 139.83400,96.841000 138.78900,95.796000 138.78900,94.508000 C 138.78900,93.220000 139.83400,92.175000 141.12200,92.175000 C 142.41000,92.175000 143.45500,93.221000 143.45500,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10657"
+               i:knockout="Off"
+               d="M 141.12200,96.841000 L 141.12200,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10659"
+             i:knockout="Off">
+            <path
+               id="path10661"
+               i:knockout="Off"
+               d="M 138.10400,94.508000 C 138.10400,95.796000 137.05900,96.841000 135.77100,96.841000 C 134.48300,96.841000 133.43800,95.796000 133.43800,94.508000 C 133.43800,93.220000 134.48300,92.175000 135.77100,92.175000 C 137.05900,92.175000 138.10400,93.221000 138.10400,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10663"
+               i:knockout="Off"
+               d="M 135.77100,96.841000 L 135.77100,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g10665"
+           i:knockout="Off">
+          <g
+             id="g10667"
+             i:knockout="Off">
+            <path
+               id="path10669"
+               i:knockout="Off"
+               d="M 98.082000,117.40900 C 98.082000,116.12100 97.037000,115.07600 95.749000,115.07600 C 94.461000,115.07600 93.416000,116.12100 93.416000,117.40900 C 93.416000,118.69700 94.461000,119.74200 95.749000,119.74200 C 97.037000,119.74200 98.082000,118.69700 98.082000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10671"
+               i:knockout="Off"
+               d="M 95.749000,115.07600 L 95.749000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10673"
+             i:knockout="Off">
+            <path
+               id="path10675"
+               i:knockout="Off"
+               d="M 92.731000,117.40900 C 92.731000,116.12100 91.686000,115.07600 90.398000,115.07600 C 89.110000,115.07600 88.065000,116.12100 88.065000,117.40900 C 88.065000,118.69700 89.110000,119.74200 90.398000,119.74200 C 91.686000,119.74200 92.731000,118.69700 92.731000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10677"
+               i:knockout="Off"
+               d="M 90.398000,115.07600 L 90.398000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10679"
+             i:knockout="Off">
+            <path
+               id="path10681"
+               i:knockout="Off"
+               d="M 87.381000,117.40900 C 87.381000,116.12100 86.336000,115.07600 85.048000,115.07600 C 83.760000,115.07600 82.715000,116.12100 82.715000,117.40900 C 82.715000,118.69700 83.760000,119.74200 85.048000,119.74200 C 86.336000,119.74200 87.381000,118.69700 87.381000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10683"
+               i:knockout="Off"
+               d="M 85.048000,115.07600 L 85.048000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10685"
+             i:knockout="Off">
+            <path
+               id="path10687"
+               i:knockout="Off"
+               d="M 114.13300,117.40900 C 114.13300,116.12100 113.08800,115.07600 111.80000,115.07600 C 110.51200,115.07600 109.46700,116.12100 109.46700,117.40900 C 109.46700,118.69700 110.51200,119.74200 111.80000,119.74200 C 113.08800,119.74200 114.13300,118.69700 114.13300,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10689"
+               i:knockout="Off"
+               d="M 111.80000,115.07600 L 111.80000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10691"
+             i:knockout="Off">
+            <path
+               id="path10693"
+               i:knockout="Off"
+               d="M 108.78300,117.40900 C 108.78300,116.12100 107.73800,115.07600 106.45000,115.07600 C 105.16200,115.07600 104.11700,116.12100 104.11700,117.40900 C 104.11700,118.69700 105.16200,119.74200 106.45000,119.74200 C 107.73800,119.74200 108.78300,118.69700 108.78300,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10695"
+               i:knockout="Off"
+               d="M 106.45000,115.07600 L 106.45000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10697"
+             i:knockout="Off">
+            <path
+               id="path10699"
+               i:knockout="Off"
+               d="M 103.43200,117.40900 C 103.43200,116.12100 102.38700,115.07600 101.09900,115.07600 C 99.811000,115.07600 98.766000,116.12100 98.766000,117.40900 C 98.766000,118.69700 99.811000,119.74200 101.09900,119.74200 C 102.38700,119.74200 103.43200,118.69700 103.43200,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10701"
+               i:knockout="Off"
+               d="M 101.09900,115.07600 L 101.09900,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10703"
+             i:knockout="Off">
+            <path
+               id="path10705"
+               i:knockout="Off"
+               d="M 100.75700,94.508000 C 100.75700,95.796000 99.712000,96.841000 98.424000,96.841000 C 97.136000,96.841000 96.091000,95.796000 96.091000,94.508000 C 96.091000,93.220000 97.136000,92.175000 98.424000,92.175000 C 99.712000,92.175000 100.75700,93.221000 100.75700,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10707"
+               i:knockout="Off"
+               d="M 98.424000,96.841000 L 98.424000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10709"
+             i:knockout="Off">
+            <path
+               id="path10711"
+               i:knockout="Off"
+               d="M 95.406000,94.508000 C 95.406000,95.796000 94.361000,96.841000 93.073000,96.841000 C 91.785000,96.841000 90.740000,95.796000 90.740000,94.508000 C 90.740000,93.220000 91.785000,92.175000 93.073000,92.175000 C 94.361000,92.175000 95.406000,93.221000 95.406000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10713"
+               i:knockout="Off"
+               d="M 93.073000,96.841000 L 93.073000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10715"
+             i:knockout="Off">
+            <path
+               id="path10717"
+               i:knockout="Off"
+               d="M 90.056000,94.508000 C 90.056000,95.796000 89.011000,96.841000 87.723000,96.841000 C 86.435000,96.841000 85.390000,95.796000 85.390000,94.508000 C 85.390000,93.220000 86.435000,92.175000 87.723000,92.175000 C 89.011000,92.175000 90.056000,93.221000 90.056000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10719"
+               i:knockout="Off"
+               d="M 87.723000,96.841000 L 87.723000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10721"
+             i:knockout="Off">
+            <path
+               id="path10723"
+               i:knockout="Off"
+               d="M 116.80800,94.508000 C 116.80800,95.796000 115.76300,96.841000 114.47500,96.841000 C 113.18700,96.841000 112.14200,95.796000 112.14200,94.508000 C 112.14200,93.220000 113.18700,92.175000 114.47500,92.175000 C 115.76300,92.175000 116.80800,93.221000 116.80800,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10725"
+               i:knockout="Off"
+               d="M 114.47600,96.841000 L 114.47600,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10727"
+             i:knockout="Off">
+            <path
+               id="path10729"
+               i:knockout="Off"
+               d="M 111.45800,94.508000 C 111.45800,95.796000 110.41300,96.841000 109.12500,96.841000 C 107.83700,96.841000 106.79200,95.796000 106.79200,94.508000 C 106.79200,93.220000 107.83700,92.175000 109.12500,92.175000 C 110.41300,92.175000 111.45800,93.221000 111.45800,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10731"
+               i:knockout="Off"
+               d="M 109.12500,96.841000 L 109.12500,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10733"
+             i:knockout="Off">
+            <path
+               id="path10735"
+               i:knockout="Off"
+               d="M 106.10700,94.508000 C 106.10700,95.796000 105.06200,96.841000 103.77400,96.841000 C 102.48600,96.841000 101.44100,95.796000 101.44100,94.508000 C 101.44100,93.220000 102.48600,92.175000 103.77400,92.175000 C 105.06200,92.175000 106.10700,93.221000 106.10700,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10737"
+               i:knockout="Off"
+               d="M 103.77400,96.841000 L 103.77400,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g10739"
+           i:knockout="Off">
+          <g
+             id="g10741"
+             i:knockout="Off">
+            <path
+               id="path10743"
+               i:knockout="Off"
+               d="M 66.085000,117.40900 C 66.085000,116.12100 65.040000,115.07600 63.752000,115.07600 C 62.464000,115.07600 61.419000,116.12100 61.419000,117.40900 C 61.419000,118.69700 62.464000,119.74200 63.752000,119.74200 C 65.040000,119.74200 66.085000,118.69700 66.085000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10745"
+               i:knockout="Off"
+               d="M 63.752000,115.07600 L 63.752000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10747"
+             i:knockout="Off">
+            <path
+               id="path10749"
+               i:knockout="Off"
+               d="M 60.735000,117.40900 C 60.735000,116.12100 59.690000,115.07600 58.402000,115.07600 C 57.114000,115.07600 56.069000,116.12100 56.069000,117.40900 C 56.069000,118.69700 57.114000,119.74200 58.402000,119.74200 C 59.689000,119.74200 60.735000,118.69700 60.735000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10751"
+               i:knockout="Off"
+               d="M 58.402000,115.07600 L 58.402000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10753"
+             i:knockout="Off">
+            <path
+               id="path10755"
+               i:knockout="Off"
+               d="M 55.384000,117.40900 C 55.384000,116.12100 54.339000,115.07600 53.051000,115.07600 C 51.763000,115.07600 50.718000,116.12100 50.718000,117.40900 C 50.718000,118.69700 51.763000,119.74200 53.051000,119.74200 C 54.339000,119.74200 55.384000,118.69700 55.384000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10757"
+               i:knockout="Off"
+               d="M 53.051000,115.07600 L 53.051000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10759"
+             i:knockout="Off">
+            <path
+               id="path10761"
+               i:knockout="Off"
+               d="M 82.137000,117.40900 C 82.137000,116.12100 81.092000,115.07600 79.804000,115.07600 C 78.516000,115.07600 77.471000,116.12100 77.471000,117.40900 C 77.471000,118.69700 78.516000,119.74200 79.804000,119.74200 C 81.092000,119.74200 82.137000,118.69700 82.137000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10763"
+               i:knockout="Off"
+               d="M 79.804000,115.07600 L 79.804000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10765"
+             i:knockout="Off">
+            <path
+               id="path10767"
+               i:knockout="Off"
+               d="M 76.786000,117.40900 C 76.786000,116.12100 75.741000,115.07600 74.453000,115.07600 C 73.165000,115.07600 72.120000,116.12100 72.120000,117.40900 C 72.120000,118.69700 73.165000,119.74200 74.453000,119.74200 C 75.741000,119.74200 76.786000,118.69700 76.786000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10769"
+               i:knockout="Off"
+               d="M 74.453000,115.07600 L 74.453000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10771"
+             i:knockout="Off">
+            <path
+               id="path10773"
+               i:knockout="Off"
+               d="M 71.436000,117.40900 C 71.436000,116.12100 70.391000,115.07600 69.103000,115.07600 C 67.815000,115.07600 66.770000,116.12100 66.770000,117.40900 C 66.770000,118.69700 67.815000,119.74200 69.103000,119.74200 C 70.391000,119.74200 71.436000,118.69700 71.436000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10775"
+               i:knockout="Off"
+               d="M 69.103000,115.07600 L 69.103000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10777"
+             i:knockout="Off">
+            <path
+               id="path10779"
+               i:knockout="Off"
+               d="M 68.760000,94.508000 C 68.760000,95.796000 67.715000,96.841000 66.427000,96.841000 C 65.139000,96.841000 64.094000,95.796000 64.094000,94.508000 C 64.094000,93.220000 65.139000,92.175000 66.427000,92.175000 C 67.715000,92.175000 68.760000,93.221000 68.760000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10781"
+               i:knockout="Off"
+               d="M 66.427000,96.841000 L 66.427000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10783"
+             i:knockout="Off">
+            <path
+               id="path10785"
+               i:knockout="Off"
+               d="M 63.410000,94.508000 C 63.410000,95.796000 62.365000,96.841000 61.077000,96.841000 C 59.789000,96.841000 58.744000,95.796000 58.744000,94.508000 C 58.744000,93.220000 59.789000,92.175000 61.077000,92.175000 C 62.365000,92.175000 63.410000,93.221000 63.410000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10787"
+               i:knockout="Off"
+               d="M 61.077000,96.841000 L 61.077000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10789"
+             i:knockout="Off">
+            <path
+               id="path10791"
+               i:knockout="Off"
+               d="M 58.060000,94.508000 C 58.060000,95.796000 57.015000,96.841000 55.727000,96.841000 C 54.439000,96.841000 53.394000,95.796000 53.394000,94.508000 C 53.394000,93.220000 54.439000,92.175000 55.727000,92.175000 C 57.015000,92.175000 58.060000,93.221000 58.060000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10793"
+               i:knockout="Off"
+               d="M 55.727000,96.841000 L 55.727000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10795"
+             i:knockout="Off">
+            <path
+               id="path10797"
+               i:knockout="Off"
+               d="M 84.812000,94.508000 C 84.812000,95.796000 83.767000,96.841000 82.479000,96.841000 C 81.191000,96.841000 80.146000,95.796000 80.146000,94.508000 C 80.146000,93.220000 81.191000,92.175000 82.479000,92.175000 C 83.767000,92.175000 84.812000,93.221000 84.812000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10799"
+               i:knockout="Off"
+               d="M 82.479000,96.841000 L 82.479000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10801"
+             i:knockout="Off">
+            <path
+               id="path10803"
+               i:knockout="Off"
+               d="M 79.461000,94.508000 C 79.461000,95.796000 78.416000,96.841000 77.128000,96.841000 C 75.840000,96.841000 74.795000,95.796000 74.795000,94.508000 C 74.795000,93.220000 75.840000,92.175000 77.128000,92.175000 C 78.416000,92.175000 79.461000,93.221000 79.461000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10805"
+               i:knockout="Off"
+               d="M 77.128000,96.841000 L 77.128000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10807"
+             i:knockout="Off">
+            <path
+               id="path10809"
+               i:knockout="Off"
+               d="M 74.111000,94.508000 C 74.111000,95.796000 73.066000,96.841000 71.778000,96.841000 C 70.490000,96.841000 69.445000,95.796000 69.445000,94.508000 C 69.445000,93.220000 70.490000,92.175000 71.778000,92.175000 C 73.066000,92.175000 74.111000,93.221000 74.111000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10811"
+               i:knockout="Off"
+               d="M 71.778000,96.841000 L 71.778000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+        <g
+           id="g10813"
+           i:knockout="Off">
+          <g
+             id="g10815"
+             i:knockout="Off">
+            <path
+               id="path10817"
+               i:knockout="Off"
+               d="M 34.088000,117.40900 C 34.088000,116.12100 33.043000,115.07600 31.755000,115.07600 C 30.467000,115.07600 29.422000,116.12100 29.422000,117.40900 C 29.422000,118.69700 30.467000,119.74200 31.755000,119.74200 C 33.043000,119.74200 34.088000,118.69700 34.088000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10819"
+               i:knockout="Off"
+               d="M 31.755000,115.07600 L 31.755000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10821"
+             i:knockout="Off">
+            <path
+               id="path10823"
+               i:knockout="Off"
+               d="M 28.738000,117.40900 C 28.738000,116.12100 27.693000,115.07600 26.405000,115.07600 C 25.117000,115.07600 24.072000,116.12100 24.072000,117.40900 C 24.072000,118.69700 25.117000,119.74200 26.405000,119.74200 C 27.693000,119.74200 28.738000,118.69700 28.738000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10825"
+               i:knockout="Off"
+               d="M 26.405000,115.07600 L 26.405000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10827"
+             i:knockout="Off">
+            <path
+               id="path10829"
+               i:knockout="Off"
+               d="M 23.388000,117.40900 C 23.388000,116.12100 22.343000,115.07600 21.055000,115.07600 C 19.767000,115.07600 18.722000,116.12100 18.722000,117.40900 C 18.722000,118.69700 19.767000,119.74200 21.055000,119.74200 C 22.343000,119.74200 23.388000,118.69700 23.388000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10831"
+               i:knockout="Off"
+               d="M 21.055000,115.07600 L 21.055000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10833"
+             i:knockout="Off">
+            <path
+               id="path10835"
+               i:knockout="Off"
+               d="M 50.140000,117.40900 C 50.140000,116.12100 49.095000,115.07600 47.807000,115.07600 C 46.519000,115.07600 45.474000,116.12100 45.474000,117.40900 C 45.474000,118.69700 46.519000,119.74200 47.807000,119.74200 C 49.095000,119.74200 50.140000,118.69700 50.140000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10837"
+               i:knockout="Off"
+               d="M 47.807000,115.07600 L 47.807000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10839"
+             i:knockout="Off">
+            <path
+               id="path10841"
+               i:knockout="Off"
+               d="M 44.790000,117.40900 C 44.790000,116.12100 43.745000,115.07600 42.457000,115.07600 C 41.169000,115.07600 40.124000,116.12100 40.124000,117.40900 C 40.124000,118.69700 41.169000,119.74200 42.457000,119.74200 C 43.745000,119.74200 44.790000,118.69700 44.790000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10843"
+               i:knockout="Off"
+               d="M 42.457000,115.07600 L 42.457000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10845"
+             i:knockout="Off">
+            <path
+               id="path10847"
+               i:knockout="Off"
+               d="M 39.439000,117.40900 C 39.439000,116.12100 38.394000,115.07600 37.106000,115.07600 C 35.818000,115.07600 34.773000,116.12100 34.773000,117.40900 C 34.773000,118.69700 35.818000,119.74200 37.106000,119.74200 C 38.394000,119.74200 39.439000,118.69700 39.439000,117.40900 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10849"
+               i:knockout="Off"
+               d="M 37.106000,115.07600 L 37.106000,98.742000"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10851"
+             i:knockout="Off">
+            <path
+               id="path10853"
+               i:knockout="Off"
+               d="M 36.764000,94.508000 C 36.764000,95.796000 35.719000,96.841000 34.431000,96.841000 C 33.143000,96.841000 32.098000,95.796000 32.098000,94.508000 C 32.098000,93.220000 33.143000,92.175000 34.431000,92.175000 C 35.719000,92.175000 36.764000,93.221000 36.764000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10855"
+               i:knockout="Off"
+               d="M 34.431000,96.841000 L 34.431000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10857"
+             i:knockout="Off">
+            <path
+               id="path10859"
+               i:knockout="Off"
+               d="M 31.413000,94.508000 C 31.413000,95.796000 30.368000,96.841000 29.080000,96.841000 C 27.792000,96.841000 26.747000,95.796000 26.747000,94.508000 C 26.747000,93.220000 27.792000,92.175000 29.080000,92.175000 C 30.368000,92.175000 31.413000,93.221000 31.413000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10861"
+               i:knockout="Off"
+               d="M 29.080000,96.841000 L 29.080000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10863"
+             i:knockout="Off">
+            <path
+               id="path10865"
+               i:knockout="Off"
+               d="M 26.063000,94.508000 C 26.063000,95.796000 25.018000,96.841000 23.730000,96.841000 C 22.442000,96.841000 21.397000,95.796000 21.397000,94.508000 C 21.397000,93.220000 22.442000,92.175000 23.730000,92.175000 C 25.018000,92.175000 26.063000,93.221000 26.063000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10867"
+               i:knockout="Off"
+               d="M 23.730000,96.841000 L 23.730000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10869"
+             i:knockout="Off">
+            <path
+               id="path10871"
+               i:knockout="Off"
+               d="M 52.815000,94.508000 C 52.815000,95.796000 51.770000,96.841000 50.482000,96.841000 C 49.194000,96.841000 48.149000,95.796000 48.149000,94.508000 C 48.149000,93.220000 49.194000,92.175000 50.482000,92.175000 C 51.770000,92.175000 52.815000,93.221000 52.815000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10873"
+               i:knockout="Off"
+               d="M 50.482000,96.841000 L 50.482000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10875"
+             i:knockout="Off">
+            <path
+               id="path10877"
+               i:knockout="Off"
+               d="M 47.465000,94.508000 C 47.465000,95.796000 46.420000,96.841000 45.132000,96.841000 C 43.844000,96.841000 42.799000,95.796000 42.799000,94.508000 C 42.799000,93.220000 43.844000,92.175000 45.132000,92.175000 C 46.420000,92.175000 47.465000,93.221000 47.465000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10879"
+               i:knockout="Off"
+               d="M 45.132000,96.841000 L 45.132000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+          <g
+             id="g10881"
+             i:knockout="Off">
+            <path
+               id="path10883"
+               i:knockout="Off"
+               d="M 42.114000,94.508000 C 42.114000,95.796000 41.069000,96.841000 39.781000,96.841000 C 38.493000,96.841000 37.448000,95.796000 37.448000,94.508000 C 37.448000,93.220000 38.493000,92.175000 39.781000,92.175000 C 41.069000,92.175000 42.114000,93.221000 42.114000,94.508000 z "
+               style="fill:#bfddff;stroke:#0092df" />
+            <path
+               id="path10885"
+               i:knockout="Off"
+               d="M 39.781000,96.841000 L 39.781000,113.17500"
+               style="fill:none;stroke:#0092df" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g
+       id="g45685"
+       transform="translate(-89.69518,-36.44609)">
+      <g
+         id="g45687"
+         transform="translate(-0.347087,102.7112)">
+        <g
+           transform="translate(307.3706,-563.3914)"
+           id="g45689">
+          <path
+             d="M 76.821674,699.89033 L 64.770000,711.94200 L 64.668000,712.99600 L 64.668000,757.21500"
+             stroke-miterlimit="1"
+             i:knockout="Off"
+             id="path45691"
+             style="fill:none;stroke:#000000;stroke-width:3.1250000;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4.0000000"
+             sodipodi:nodetypes="cccc" />
+          <rect
+             style="fill:url(#radialGradient45703);fill-opacity:1.0000000;stroke:#000000;stroke-width:0.99999994;stroke-miterlimit:4.0000000;stroke-dashoffset:0.00000000;stroke-opacity:1.0000000"
+             id="rect45693"
+             width="19.775677"
+             height="19.775677"
+             x="526.89264"
+             y="436.43082"
+             rx="3.1249986"
+             ry="3.1249986"
+             transform="matrix(0.705544,0.708666,-0.708666,0.705544,0.000000,0.000000)" />
+          <path
+             d="M 47.116931,699.64737 L 59.168611,711.69904 L 59.270611,712.75304 L 59.270611,756.97204"
+             stroke-miterlimit="1"
+             i:knockout="Off"
+             id="path45695"
+             style="fill:none;stroke:#000000;stroke-width:3.1250000;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4.0000000"
+             sodipodi:nodetypes="cccc" />
+        </g>
+        <g
+           id="g45697" />
+      </g>
+    </g>
+    <g
+       transform="translate(36.31102,-105.5662)"
+       id="g19816">
+      <path
+         style="fill:#ffff00;stroke:#000000"
+         id="path19818"
+         d="M 239.50200,368.68300 C 239.50200,371.36400 237.40600,373.53600 234.82200,373.53600 C 232.23700,373.53600 230.14200,371.36400 230.14200,368.68300 C 230.14200,366.00300 232.23700,363.83000 234.82200,363.83000 C 237.40600,363.83000 239.50200,366.00300 239.50200,368.68300 z " />
+      <text
+         id="text19820"
+         enable-background="new    "
+         transform="matrix(0.964300,0.000000,0.000000,1.000000,232.9365,371.6611)"><tspan
+           style="font-size:7.9401999;fill:#ff3399;font-family:'Myriad-Roman'"
+           id="tspan19822"
+           font-size="7.9402"
+           y="0"
+           x="0">P</tspan></text>
+    </g>
+    <text
+       id="text40966"
+       y="201.2018"
+       x="271.47321"
+       style="font-size:8.0000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;fill:#000000;fill-opacity:1.0000000;stroke:none;stroke-width:1.0000000px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1.0000000;font-family:Bitstream Vera Sans;text-anchor:start;writing-mode:lr-tb"
+       xml:space="preserve"><tspan
+         y="201.20180"
+         x="271.47321"
+         id="tspan40968"
+         sodipodi:role="line">EGF</tspan></text>
+    <text
+       id="text40970"
+       y="216.51042"
+       x="253.10284"
+       style="font-size:8.0000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;fill:#000000;fill-opacity:1.0000000;stroke:none;stroke-width:1.0000000px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1.0000000;font-family:Bitstream Vera Sans;text-anchor:start;writing-mode:lr-tb"
+       xml:space="preserve"><tspan
+         y="216.51042"
+         x="253.10284"
+         id="tspan40972"
+         sodipodi:role="line">RTK</tspan></text>
+    <g
+       transform="translate(9.922956,10.10516)"
+       id="g17558">
+      <path
+         style="fill:url(#radialGradient17566);stroke:#000000"
+         id="path17560"
+         d="M 390.54046,250.28621 C 390.54046,254.47433 385.48761,257.86960 379.25636,257.86960 C 373.02195,257.86960 367.97014,254.47501 367.97014,250.28621 C 367.97014,246.09741 373.02300,242.70350 379.25636,242.70350 C 385.48866,242.70418 390.54046,246.09809 390.54046,250.28621 z " />
+      <text
+         y="249.13638"
+         x="376.54218"
+         id="text17562"
+         enable-background="new    "
+         transform="scale(0.981988,1.018343)"><tspan
+           style="font-size:7.2944012;font-family:'Myriad-Roman'"
+           id="tspan17564"
+           font-size="7.4282"
+           y="249.13638"
+           x="376.54218">GAPs</tspan></text>
+    </g>
+    <g
+       transform="translate(233.3978,-378.5624)"
+       i:knockout="Off"
+       id="g66038">
+      <g
+         i:knockout="Off"
+         id="g14215">
+        <path
+           style="fill:none;stroke:#000000"
+           d="M 176.19500,627.30200 L 134.81800,627.30200"
+           i:knockout="Off"
+           id="path14211" />
+        <path
+           d="M 130.29100,627.30200 C 132.42100,626.51100 135.06300,625.16300 136.70100,623.73600 L 135.41100,627.30200 L 136.70100,630.86800 C 135.06400,629.44100 132.42100,628.09200 130.29100,627.30200 z "
+           i:knockout="Off"
+           id="path14213" />
+      </g>
+      <path
+         d="M 179.91200,627.48000 C 177.78200,628.27100 175.14000,629.61900 173.50200,631.04600 L 174.79200,627.48000 L 173.50200,623.91400 C 175.13900,625.34100 177.78200,626.69000 179.91200,627.48000 z "
+         i:knockout="Off"
+         id="path66036" />
+    </g>
+    <g
+       transform="translate(45.24554,-35.03978)"
+       id="g43113">
+      <g
+         id="g11286"
+         transform="translate(57.55635,53.46858)">
+        <path
+           style="fill:url(#radialGradient43120);fill-opacity:1.0000000;stroke:#000000"
+           d="M 260.99991,230.70583 C 260.99991,235.40103 257.19588,239.20596 252.49976,239.20596 L 245.41342,239.20596 C 240.71913,239.20596 236.91328,235.40103 236.91328,230.70583 L 236.91328,226.92748 C 236.91328,222.23228 240.71822,218.42642 245.41342,218.42642 L 252.49976,218.42642 C 257.19497,218.42642 260.99991,222.23228 260.99991,226.92748 L 260.99991,230.70583 z "
+           i:knockout="Off"
+           id="path11288" />
+      </g>
+      <text
+         y="275.9769"
+         x="304.92557"
+         id="text43107"
+         enable-background="new    "
+         transform="scale(0.981988,1.018343)"><tspan
+           style="font-size:7.2944059;font-family:'Myriad-Roman'"
+           id="tspan43109"
+           font-size="7.4282"
+           y="275.9769"
+           x="304.92557">Ras</tspan><tspan
+           style="font-size:7.2944059;font-family:'Myriad-Roman'"
+           id="tspan43111"
+           font-size="7.4282"
+           y="284.74408"
+           x="303.87485">GDP</tspan></text>
+    </g>
+    <g
+       transform="translate(119.0672,-34.81687)"
+       id="g43122">
+      <g
+         id="g43124"
+         transform="translate(57.55635,53.46858)">
+        <path
+           style="fill:url(#radialGradient43134);fill-opacity:1.0000000;stroke:#000000"
+           d="M 260.99991,230.70583 C 260.99991,235.40103 257.19588,239.20596 252.49976,239.20596 L 245.41342,239.20596 C 240.71913,239.20596 236.91328,235.40103 236.91328,230.70583 L 236.91328,226.92748 C 236.91328,222.23228 240.71822,218.42642 245.41342,218.42642 L 252.49976,218.42642 C 257.19497,218.42642 260.99991,222.23228 260.99991,226.92748 L 260.99991,230.70583 z "
+           i:knockout="Off"
+           id="path43126" />
+      </g>
+      <text
+         y="275.9769"
+         x="304.92557"
+         id="text43128"
+         enable-background="new    "
+         transform="scale(0.981988,1.018343)"><tspan
+           style="font-size:7.2944059;font-family:'Myriad-Roman'"
+           id="tspan43130"
+           font-size="7.4282"
+           y="275.9769"
+           x="304.92557">Ras</tspan><tspan
+           style="font-size:7.2944059;font-family:'Myriad-Roman'"
+           id="tspan43132"
+           font-size="7.4282"
+           y="284.74408"
+           x="303.87485">GTP</tspan></text>
+    </g>
+    <g
+       id="g69828"
+       transform="translate(37.80578,150.1278)">
+      <radialGradient
+         id="radialGradient74310"
+         cx="350.69379"
+         cy="180.34720"
+         r="11.134300"
+         fx="350.69379"
+         fy="180.34720"
+         gradientUnits="userSpaceOnUse">
+        <stop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="stop74312" />
+        <stop
+           offset="0.2912"
+           style="stop-color:#FFDB9D"
+           id="stop74314" />
+        <stop
+           offset="0.4343"
+           style="stop-color:#FFD398"
+           id="stop74316" />
+        <stop
+           offset="0.545"
+           style="stop-color:#FFC68E"
+           id="stop74318" />
+        <stop
+           offset="0.6392"
+           style="stop-color:#FFB381"
+           id="stop74320" />
+        <stop
+           offset="0.7229"
+           style="stop-color:#FF9B70"
+           id="stop74322" />
+        <stop
+           offset="0.799"
+           style="stop-color:#FF7D5A"
+           id="stop74324" />
+        <stop
+           offset="0.8695"
+           style="stop-color:#FF5A41"
+           id="stop74326" />
+        <stop
+           offset="0.9348"
+           style="stop-color:#FF3123"
+           id="stop74328" />
+        <stop
+           offset="0.9951"
+           style="stop-color:#FF0403"
+           id="stop74330" />
+        <stop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="stop74332" />
+        <a:midPointStop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="midPointStop74334" />
+        <a:midPointStop
+           offset="0.8305"
+           style="stop-color:#FFDD9F"
+           id="midPointStop74336" />
+        <a:midPointStop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="midPointStop74338" />
+      </radialGradient>
+      <path
+         d="M 359.42800,175.87900 L 364.46500,180.30000 L 360.00600,184.34500 L 359.53100,184.61600 C 357.31000,186.64700 353.54900,187.98200 349.28100,187.98200 C 342.45700,187.98200 336.92200,184.56400 336.92200,180.34800 C 336.92200,176.13000 342.45700,172.71200 349.28100,172.71200 C 353.20500,172.71200 356.70100,173.84100 358.96500,175.60300 L 359.42800,175.87900 z "
+         id="path69859"
+         style="fill:url(#radialGradient74343);stroke:#000000" />
+      <text
+         transform="translate(343.4165,183.1934)"
+         id="text69861"><tspan
+           x="0"
+           y="0"
+           font-size="7"
+           id="tspan69863"
+           style="font-size:7.0000000;font-family:'Myriad-Roman'">Raf</tspan></text>
+    </g>
+    <g
+       id="g43929"
+       transform="translate(-11.06647,180.8582)">
+      <radialGradient
+         id="radialGradient43931"
+         cx="350.69379"
+         cy="180.34720"
+         r="11.134300"
+         fx="350.69379"
+         fy="180.34720"
+         gradientUnits="userSpaceOnUse">
+        <stop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="stop43933" />
+        <stop
+           offset="0.2912"
+           style="stop-color:#FFDB9D"
+           id="stop43935" />
+        <stop
+           offset="0.4343"
+           style="stop-color:#FFD398"
+           id="stop43937" />
+        <stop
+           offset="0.545"
+           style="stop-color:#FFC68E"
+           id="stop43939" />
+        <stop
+           offset="0.6392"
+           style="stop-color:#FFB381"
+           id="stop43941" />
+        <stop
+           offset="0.7229"
+           style="stop-color:#FF9B70"
+           id="stop43943" />
+        <stop
+           offset="0.799"
+           style="stop-color:#FF7D5A"
+           id="stop43945" />
+        <stop
+           offset="0.8695"
+           style="stop-color:#FF5A41"
+           id="stop43947" />
+        <stop
+           offset="0.9348"
+           style="stop-color:#FF3123"
+           id="stop43949" />
+        <stop
+           offset="0.9951"
+           style="stop-color:#FF0403"
+           id="stop43951" />
+        <stop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="stop43953" />
+        <a:midPointStop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="midPointStop43955" />
+        <a:midPointStop
+           offset="0.8305"
+           style="stop-color:#FFDD9F"
+           id="midPointStop43957" />
+        <a:midPointStop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="midPointStop43959" />
+      </radialGradient>
+      <path
+         d="M 359.42800,175.87900 L 364.46500,180.30000 L 360.00600,184.34500 L 359.53100,184.61600 C 357.31000,186.64700 353.54900,187.98200 349.28100,187.98200 C 342.45700,187.98200 336.92200,184.56400 336.92200,180.34800 C 336.92200,176.13000 342.45700,172.71200 349.28100,172.71200 C 353.20500,172.71200 356.70100,173.84100 358.96500,175.60300 L 359.42800,175.87900 z "
+         id="path43961"
+         style="fill:url(#radialGradient43967);stroke:#000000" />
+      <text
+         transform="translate(343.4165,183.1934)"
+         id="text43963"><tspan
+           x="0"
+           y="0"
+           font-size="7"
+           id="tspan43965"
+           style="font-size:7.0000000;font-family:'Myriad-Roman'">MEK</tspan></text>
+    </g>
+    <g
+       id="g43969"
+       transform="translate(-64.25183,215.7849)">
+      <radialGradient
+         id="radialGradient43971"
+         cx="350.69379"
+         cy="180.34720"
+         r="11.134300"
+         fx="350.69379"
+         fy="180.34720"
+         gradientUnits="userSpaceOnUse">
+        <stop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="stop43973" />
+        <stop
+           offset="0.2912"
+           style="stop-color:#FFDB9D"
+           id="stop43975" />
+        <stop
+           offset="0.4343"
+           style="stop-color:#FFD398"
+           id="stop43977" />
+        <stop
+           offset="0.545"
+           style="stop-color:#FFC68E"
+           id="stop43979" />
+        <stop
+           offset="0.6392"
+           style="stop-color:#FFB381"
+           id="stop43981" />
+        <stop
+           offset="0.7229"
+           style="stop-color:#FF9B70"
+           id="stop43983" />
+        <stop
+           offset="0.799"
+           style="stop-color:#FF7D5A"
+           id="stop43985" />
+        <stop
+           offset="0.8695"
+           style="stop-color:#FF5A41"
+           id="stop43987" />
+        <stop
+           offset="0.9348"
+           style="stop-color:#FF3123"
+           id="stop43989" />
+        <stop
+           offset="0.9951"
+           style="stop-color:#FF0403"
+           id="stop43991" />
+        <stop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="stop43993" />
+        <a:midPointStop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="midPointStop43995" />
+        <a:midPointStop
+           offset="0.8305"
+           style="stop-color:#FFDD9F"
+           id="midPointStop43997" />
+        <a:midPointStop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="midPointStop43999" />
+      </radialGradient>
+      <path
+         d="M 359.42800,175.87900 L 364.46500,180.30000 L 360.00600,184.34500 L 359.53100,184.61600 C 357.31000,186.64700 353.54900,187.98200 349.28100,187.98200 C 342.45700,187.98200 336.92200,184.56400 336.92200,180.34800 C 336.92200,176.13000 342.45700,172.71200 349.28100,172.71200 C 353.20500,172.71200 356.70100,173.84100 358.96500,175.60300 L 359.42800,175.87900 z "
+         id="path44001"
+         style="fill:url(#radialGradient44007);stroke:#000000" />
+      <text
+         transform="translate(343.4165,183.1934)"
+         id="text44003"><tspan
+           x="0"
+           y="0"
+           font-size="7"
+           id="tspan44005"
+           style="font-size:7.0000000;font-family:'Myriad-Roman'">ERK</tspan></text>
+    </g>
+    <g
+       id="g44009"
+       transform="translate(-117.6620,257.2882)">
+      <radialGradient
+         id="radialGradient44011"
+         cx="350.69379"
+         cy="180.34720"
+         r="11.134300"
+         fx="350.69379"
+         fy="180.34720"
+         gradientUnits="userSpaceOnUse">
+        <stop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="stop44013" />
+        <stop
+           offset="0.2912"
+           style="stop-color:#FFDB9D"
+           id="stop44015" />
+        <stop
+           offset="0.4343"
+           style="stop-color:#FFD398"
+           id="stop44017" />
+        <stop
+           offset="0.545"
+           style="stop-color:#FFC68E"
+           id="stop44019" />
+        <stop
+           offset="0.6392"
+           style="stop-color:#FFB381"
+           id="stop44021" />
+        <stop
+           offset="0.7229"
+           style="stop-color:#FF9B70"
+           id="stop44023" />
+        <stop
+           offset="0.799"
+           style="stop-color:#FF7D5A"
+           id="stop44025" />
+        <stop
+           offset="0.8695"
+           style="stop-color:#FF5A41"
+           id="stop44027" />
+        <stop
+           offset="0.9348"
+           style="stop-color:#FF3123"
+           id="stop44029" />
+        <stop
+           offset="0.9951"
+           style="stop-color:#FF0403"
+           id="stop44031" />
+        <stop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="stop44033" />
+        <a:midPointStop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="midPointStop44035" />
+        <a:midPointStop
+           offset="0.8305"
+           style="stop-color:#FFDD9F"
+           id="midPointStop44037" />
+        <a:midPointStop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="midPointStop44039" />
+      </radialGradient>
+      <path
+         d="M 359.42800,175.87900 L 364.46500,180.30000 L 360.00600,184.34500 L 359.53100,184.61600 C 357.31000,186.64700 353.54900,187.98200 349.28100,187.98200 C 342.45700,187.98200 336.92200,184.56400 336.92200,180.34800 C 336.92200,176.13000 342.45700,172.71200 349.28100,172.71200 C 353.20500,172.71200 356.70100,173.84100 358.96500,175.60300 L 359.42800,175.87900 z "
+         id="path44041"
+         style="fill:url(#radialGradient44047);stroke:#000000" />
+      <text
+         transform="translate(343.4165,183.1934)"
+         id="text44043"><tspan
+           x="0"
+           y="0"
+           font-size="7"
+           id="tspan44045"
+           style="font-size:7.0000000;font-family:'Myriad-Roman'">Mnk</tspan></text>
+    </g>
+    <g
+       id="g44049"
+       transform="translate(-16.28476,271.2361)">
+      <radialGradient
+         id="radialGradient44051"
+         cx="350.69379"
+         cy="180.34720"
+         r="11.134300"
+         fx="350.69379"
+         fy="180.34720"
+         gradientUnits="userSpaceOnUse">
+        <stop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="stop44053" />
+        <stop
+           offset="0.2912"
+           style="stop-color:#FFDB9D"
+           id="stop44055" />
+        <stop
+           offset="0.4343"
+           style="stop-color:#FFD398"
+           id="stop44057" />
+        <stop
+           offset="0.545"
+           style="stop-color:#FFC68E"
+           id="stop44059" />
+        <stop
+           offset="0.6392"
+           style="stop-color:#FFB381"
+           id="stop44061" />
+        <stop
+           offset="0.7229"
+           style="stop-color:#FF9B70"
+           id="stop44063" />
+        <stop
+           offset="0.799"
+           style="stop-color:#FF7D5A"
+           id="stop44065" />
+        <stop
+           offset="0.8695"
+           style="stop-color:#FF5A41"
+           id="stop44067" />
+        <stop
+           offset="0.9348"
+           style="stop-color:#FF3123"
+           id="stop44069" />
+        <stop
+           offset="0.9951"
+           style="stop-color:#FF0403"
+           id="stop44071" />
+        <stop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="stop44073" />
+        <a:midPointStop
+           offset="0"
+           style="stop-color:#FFDD9F"
+           id="midPointStop44075" />
+        <a:midPointStop
+           offset="0.8305"
+           style="stop-color:#FFDD9F"
+           id="midPointStop44077" />
+        <a:midPointStop
+           offset="1"
+           style="stop-color:#FF0000"
+           id="midPointStop44079" />
+      </radialGradient>
+      <path
+         d="M 359.42800,175.87900 L 364.46500,180.30000 L 360.00600,184.34500 L 359.53100,184.61600 C 357.31000,186.64700 353.54900,187.98200 349.28100,187.98200 C 342.45700,187.98200 336.92200,184.56400 336.92200,180.34800 C 336.92200,176.13000 342.45700,172.71200 349.28100,172.71200 C 353.20500,172.71200 356.70100,173.84100 358.96500,175.60300 L 359.42800,175.87900 z "
+         id="path44081"
+         style="fill:url(#radialGradient44087);stroke:#000000" />
+      <text
+         transform="translate(343.4165,183.1934)"
+         id="text44083"><tspan
+           x="0"
+           y="0"
+           font-size="7"
+           id="tspan44085"
+           style="font-size:7.0000000;font-family:'Myriad-Roman'">ERK</tspan></text>
+    </g>
+    <g
+       transform="translate(-14.28806,80.62550)"
+       id="g44923">
+      <path
+         style="fill:url(#radialGradient44928);stroke:#000000"
+         d="M 378.07438,371.37579 C 378.07438,366.22379 384.41838,362.04579 392.24138,362.04579 C 400.06538,362.04579 406.40838,366.22379 406.40838,371.37579 C 406.40838,372.90279 405.85138,372.60979 404.86338,373.88279 C 404.86338,373.88279 394.84438,370.71879 391.37538,373.88279 C 389.45438,375.63479 391.37538,380.54979 391.37538,380.54979 C 384.79338,379.74379 378.07438,375.94379 378.07438,371.37579 z "
+         stroke-miterlimit="3.8637"
+         i:knockout="Off"
+         id="path32439" />
+      <text
+         sodipodi:linespacing="100%"
+         id="text44161"
+         y="370.27722"
+         x="383.05618"
+         style="font-size:6.0000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;fill:#000000;fill-opacity:1.0000000;stroke:none;stroke-width:1.0000000px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1.0000000;font-family:Bitstream Vera Sans;text-anchor:start;writing-mode:lr-tb"
+         xml:space="preserve"><tspan
+           y="370.27722"
+           x="383.05618"
+           id="tspan44163"
+           sodipodi:role="line">Elk-1</tspan></text>
+    </g>
+    <g
+       transform="translate(-64.26237,-6.222884)"
+       id="g8281">
+      <path
+         style="fill:url(#radialGradient8295);stroke:#000000"
+         id="path8283"
+         d="M 375.41947,306.90022 C 375.41947,310.41022 370.34747,313.25722 364.08747,313.25722 C 357.82747,313.25722 352.75347,310.41022 352.75347,306.90022 C 352.75347,303.38822 357.82747,300.54322 364.08747,300.54322 C 370.34747,300.54322 375.41947,303.38822 375.41947,306.90022" />
+      <g
+         transform="translate(-1.695002,-0.339000)"
+         id="g8285">
+        <text
+           y="303.63925"
+           x="363.63538"
+           id="text8287"
+           transform="scale(0.981988,1.018343)"><tspan
+             style="font-size:7.2944012;font-family:'Myriad-Roman'"
+             id="tspan8289"
+             font-size="7.4282"
+             y="303.63925"
+             x="363.63538">Grb</tspan></text>
+        <text
+           sodipodi:linespacing="100%"
+           id="text8291"
+           y="311.64621"
+           x="369.51047"
+           style="font-size:6.0000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;fill:#000000;fill-opacity:1.0000000;stroke:none;stroke-width:1.0000000px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1.0000000;font-family:Bitstream Vera Sans;text-anchor:start;writing-mode:lr-tb"
+           xml:space="preserve"><tspan
+             y="311.64621"
+             x="369.51047"
+             id="tspan8293"
+             sodipodi:role="line">2</tspan></text>
+      </g>
+    </g>
+    <g
+       transform="translate(-61.53118,61.21303)"
+       id="g8297">
+      <path
+         style="fill:url(#radialGradient8305);stroke:#000000"
+         id="path8299"
+         d="M 385.58548,250.45618 C 385.58548,255.44545 381.68503,259.49021 376.87494,259.49021 C 372.06241,259.49021 368.16277,255.44626 368.16277,250.45618 C 368.16277,245.46610 372.06322,241.42296 376.87494,241.42296 C 381.68584,241.42377 385.58548,245.46691 385.58548,250.45618 z " />
+      <text
+         y="249.13638"
+         x="376.54218"
+         id="text8301"
+         enable-background="new    "
+         transform="scale(0.981988,1.018343)"><tspan
+           style="font-size:7.2944012;font-family:'Myriad-Roman'"
+           id="tspan8303"
+           font-size="7.4282"
+           y="249.13638"
+           x="376.54218">SOS</tspan></text>
+    </g>
+  </g>
+</svg>

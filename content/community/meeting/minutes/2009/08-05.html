@@ -1,0 +1,112 @@
+---
+title: "ABI CellML Meeting minutes 2009-08-05"
+date: "2009-08-10T11:14:51+12:00"
+lastmod: "2009-08-10T11:14:51+12:00"
+url: "/community/meeting/minutes/2009/08.05/"
+weight: 31
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2009/08.05"
+---
+<p>Present: Dougal Cowan, Amir Shirkhani, David "Andre" Nickerson, Peter Hunter, Poul Nielsen, Randall Britten, Andrew Miller, Justin Marsh, Jonna Terkildsen</p>
+<p>Apologies: James Lawson, Catherine Lloyd, Tommy Yu</p>
+<h4>Last week's action items:</h4>
+<p><b>1)</b> James to change the Waiheke workshop blurb to an IUPS tutorial blurb.</p>
+<ul>
+<li>Done.</li>
+</ul>
+<h3 class="Subheading">This week's agenda:</h3>
+<p><b>1) Come up with a consistent method to make referencing between the Sourceforge repository and the tracker more useful</b></p>
+<ul>
+<li>Andre asked if it was possible to create these links - Andrew said that it is. Andrew suggested that we make another prefix.</li>
+<li>There was an extensive discussion about what the prefix should be; it was decided to use CA (CellML API) OC (OpenCell) and CB (CellML build).</li>
+</ul>
+<p><b>2) A bug on the new website where the 'home page' reverts to the models top page instead of the CellML home page. </b></p>
+<ul>
+<li>Peter thinks that the "Home" navigation button on the bar (and clicking on the CellML logo) should return to the cellml.org homepage instead of the models page.</li>
+<li>Andre asked whether models.cellml.org should be a separate site.</li>
+<li>Poul agreed that the home link should return to the cellml.org home page.</li>
+<li>There was discussion about repositories (CellML, FieldML, etc) having different pages.</li>
+</ul>
+<p><b>Action item 1)</b> Randall to create a tracker item to make the home page links return to the cellml.org home.</p>
+<p><b>3) A plea from users for implementation of more session files. In particular the Iribe et al model needs to be setup for OpenCell.</b></p>
+<ul>
+<li>Peter says that session files are very important for users, even though he is aware of the tools issues with creating sessions.</li>
+<li>Randall said that session files are very sensitive to changes in OpenCell - they break.</li>
+<li>Andrew said that old sessions should still work.</li>
+<li>Jonna is getting extra graph panes in old sessions.</li>
+<li>There was a discussion on how to lay out session files, and problems with graphs/diagrams etc.</li>
+<li>Peter said that we should be taking note of desirable features for the interface, to be implemented in the future.</li>
+<li>Peter asked what plans there are to make session creation easier.</li>
+<li>Randall said that there have been discussions about session editing features, but none of these things are part of a roadmap or plan yet.</li>
+<li>The desired editing features for SVG diagram features were discussed; clicking for traces on/off, highlighting components, variables, showing maths, etc.</li>
+<li>Randall said that some easier way to select SVG nodes and link them to functions without hand editing is required.</li>
+<li>Peter suggested that we put some documentation on the website about how to create session files.</li>
+<li>Justin described some ideas of how to implement SVG clickability editing into OpenCell.</li>
+<li>There was a discussion about current problems with the way PMR2 selects session files for linking on exposure pages. This is currently bugged.</li>
+</ul>
+<p><b>4) Has the implementation of the SBML API been discussed for OpenCell?</b></p>
+<ul>
+<li>Peter Hunter thinks it would be good for OpenCell to be able to read SBML - are there any plans for this?</li>
+<li>Poul suggests that first we work on providing a translation tool for SBML to CellML; this facility can then be included as part of OpenCell. This is one of the things Sarala will be working on.</li>
+</ul>
+<p><b>5) Cake! A number of comments from people who attended the IUPS workshop about the great job you guys did.</b></p>
+<ul>
+<li>Cake was eaten.</li>
+</ul>
+<p><b>6) The handling of events in a CellML model</b></p>
+<ul>
+<li>Randall reported that the team has been working on ideas of how to represent events/delays in CellML and has picked a favourite to try out. An implementation of these ideas is required for testing and for the API.</li>
+<li>Peter Hunter stressed that the neuro community need events/delays for their models.</li>
+<li>There was an extensive discussion about events and delays; this was pushed to a breakaway meeting.</li>
+</ul>
+<p><b>7) IUPS feedback</b></p>
+<ul>
+<li>Covered by cake.</li>
+</ul>
+<p><b>8) Getting more ABI models into CellML</b></p>
+<ul>
+<li>Peter said that we need to push for more ABI models to be coded into CellML. This depends on the curators and the tools; it is a process of having more CellML experts.</li>
+<li>Andre said that we also need to have more pressure to include CellML code for review processes.</li>
+<li>Peter said that we are trying to encourage the use of standards - ABI should be using these standards.</li>
+<li>Randall said that we need to continue to help people out with getting their models into CellML.</li>
+</ul>
+<p><b>9) PMR2 update</b></p>
+<ul>
+<li>No updates.</li>
+</ul>
+<p><b>10) Repository contributions - update</b></p>
+<ul>
+<li>Jonna is updating her models.</li>
+</ul>
+<p><b>11) Website redesign - update</b></p>
+<ul>
+<li>Randall asked if this could be removed from the agenda.</li>
+<li>Poul suggested that as there will be ongoing changes/fixes, that this stay on the agenda for now.</li>
+</ul>
+<p><b>12) OpenCell development - update</b></p>
+<ul>
+<li>Justin has added and updated renderings (information pane).</li>
+<li>Justin has implemented an auto-add variables feature for copy/pasting MATLAB etc. This does not auto-connect.</li>
+<li>Browse for imports has been added, with much rejoicing.</li>
+<li>Justin has fixed some RDF problems.</li>
+<li>Andre asked if the browse for imports could be used to enter URLS - this is future work.</li>
+<li>Jonna wanted to know what the status of an RDF viewer in OpenCell is.</li>
+<li>Andrew has written code to make RDF viewing easier to implement - changes to the tree view. Various branches of OpenCell need to be merged before these features become available.</li>
+<li>Andrew says that only Windows Java build is not working. All others are working - binaries are being produced for all 3 platforms.</li>
+<li>Randall suggested that we wait a month or so before concentrating on the Java for Windows issue. This should provide enough time to complete the tree view code for metadata support in OpenCell.</li>
+<li>There was a discussion about RDF/metadata editing/viewing in the tree view.</li>
+</ul>
+<p><b>13) CellML API - update</b></p>
+<ul>
+<li>Andrew has been fixing minor issues.</li>
+<li>Amir has set up a basic structure for the Python bindings, and has written some code. He has also fixed a bug in Continuity</li>
+</ul>
+<p><b>14) CellML Specs - update</b></p>
+<ul>
+<li>No reports.</li>
+</ul>
+<p><b>15) Time permitting: Updates or additional items from volunteering attendees</b></p>
+<ul>
+<li>ABI brochure - Randall will send through a draft. We still need some screenshots/graphics to represent CellML.</li>
+</ul>
+<p>&nbsp;</p>

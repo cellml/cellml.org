@@ -1,0 +1,20 @@
+---
+title: "fitMatLabCellML"
+description: "Parameter estimation of CellML files in MatLab. Tool by David Cumin, ABI."
+date: "2009-06-16T14:45:00+12:00"
+lastmod: "2011-11-25T14:43:18+13:00"
+url: "/tools/fitMatLabCellML/"
+weight: 30
+navExclude: true
+ploneType: "Document"
+plonePath: "/tools/fitMatLabCellML"
+---
+<p><a href="../fitMatLabCellML.zip" target="_self">fitMatLabCellML</a> is a MatLab utility that performs parameter estimation of CellML models. Note that the input format is the COR MatLab export format. To use this utility, load a CellML model in <a href="http://cor.physiol.ox.ac.uk/">COR</a> and export it as MatLab.</p>
+<p>fitMatlabCellML1_5.m (together with DCsGUI.m, objectiveFunction.m, fminbndsearch.m (optional), and writeascii.m)<br />will read in a CellML model and allow a user to select which of the constant variables to use for the parameter estimation.</p>
+<p>The objective function will be minimised. This must be written as a string of MatLab code, which returns a single value (e.g. if we wished to solve for x=5, then the objective function would read 'mean((5-x).^2)'). A temporary file will be created (the suffix of which can be specified,) and at the completion of the parameter estimation the new values will be displayed and<br />the user will be asked if you wish to save the new values in another m-file.</p>
+<p><strong>Variables:</strong></p>
+<p><strong>time</strong>: A string for the operand. Some models use 't', some use 'time' etc<br /><strong>lengthToRun</strong>: The length of time you wish to run the model for (e.g. 0:0.1:10)<br /><strong>suffix</strong>: A string for the suffix of the temporary file (e.g. '_temp')<br /><strong>objF</strong>: The m-file name of the objective function (e.g. objectivefunction) <br /><strong>boundSearch</strong>: Boolean value: true if you want to bound the parameter estimation search (uses fminsearchbnd.m); false if you do not (uses fminsearch.m). fminsearch will converge slightly faster but may give unrealistic values.<br /><strong>constantMultipliers</strong>: if using fminsearchbnd.m, the multiple of each parameter to bound the search by (e.g. if this value is 2 then the search will be bounded to +-twice the value of each parameter).</p>
+<p>&nbsp;</p>
+<p><a href="../fitMatLabCellML.zip" target="_self">Download fitMatLabCellML</a></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>

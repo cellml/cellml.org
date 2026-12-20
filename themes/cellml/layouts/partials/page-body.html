@@ -1,0 +1,32 @@
+<div class="container">
+  {{- partial "breadcrumbs.html" . }}
+  <div class="layout">
+    {{- partial "sidenav.html" . }}
+    <main id="main" class="content">
+      <article>
+        <header class="page-header">
+          <h1>{{ .Title }}</h1>
+          {{- if and (eq .Params.ploneType "News Item") (not .Date.IsZero) }}
+          <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+          {{- end }}
+          {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+        </header>
+        {{- with .Params.image }}
+        <figure class="lead-image">
+          <img src="{{ . }}" alt="">
+          {{- with $.Params.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
+        </figure>
+        {{- end }}
+        <div class="prose">
+          {{ .Content }}
+        </div>
+        {{- with .Params.items }}
+        {{ partial "listing.html" (dict "items" . "view" $.Params.view) }}
+        {{- end }}
+      </article>
+      {{- if not .Lastmod.IsZero }}
+      <p class="page-updated">Last updated {{ .Lastmod.Format "2 January 2006" }}</p>
+      {{- end }}
+    </main>
+  </div>
+</div>

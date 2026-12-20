@@ -1,0 +1,816 @@
+---
+title: "appendices.html"
+date: "2005-02-16T14:47:50+13:00"
+lastmod: "2009-12-08T14:30:02+13:00"
+url: "/specifications/archive/20030930/appendices.html"
+weight: 24
+ploneType: "Document"
+plonePath: "/specifications/archive/20030930/appendices.html"
+---
+<table cellspacing="0" cellpadding="0" border="0"><tr><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="1" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="6" bgcolor="#ffffff"></td><td height="6" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="3" cellpadding="2"><tr><td><a href="http://nohost/cellml/specifications/about/what_is_cellml.html"></a></td></tr><tr><td class="menuTitle">CellML&nbsp;2003/09/30</td></tr></table><br /><div id="rootMenu"><div class="mainMenu">CellML&nbsp;Specification<br />
+<div class="subMenu"><a href="http://nohost/cellml/specifications/archive/20030930/index.html" class="subMenu">Overview</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/cellml_specification.html" class="subMenu">Entire&nbsp;Specification</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/introduction.html" class="subMenu">Introduction</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/fundamentals.html" class="subMenu">Fundamentals</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/model_structure.html" class="subMenu">Model&nbsp;Structure</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/mathematics.html" class="subMenu">Mathematics</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/units.html" class="subMenu">Units</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/grouping.html" class="subMenu">Grouping</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/reactions.html" class="subMenu">Reactions</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/metadata.html" class="subMenu">Metadata&nbsp;Framework</a><br />
+<a href="http://nohost/cellml/specifications/archive/20030930/import_model.html" class="subMenu">Importing&nbsp;Models</a><br />
+<span class="activePage">Appendices</span><br />
+</div><br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/metadata/index.html" class="mainMenu">Metadata&nbsp;Specification</a><br />
+<br />
+</div><div class="mainMenu"><a href="http://nohost/cellml/specifications/archive/index.html" class="mainMenu">Other&nbsp;Specifications</a><br />
+<br />
+</div></div></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr valign="top"><td><table border="0" cellspacing="0" cellpadding="0"><tr><td></td></tr></table></td><td align="center"><h1><a name="_top">CellML Specification</a></h1><h1>Draft  &#8212;  30 September 2003</h1></td><td align="right"><table border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" class="center"><a href="http://nohost/cellml/specifications/archive/20030930/appendices.pdf" class="printable">Get<br />the&nbsp;PDF!</a></td><td></td><td></td></tr></table></td></tr></table>
+<h2><a name="sec_using_the_cellml_1_1_dtd">A&nbsp;&nbsp;Using The CellML 1.1 DTD</a></h2></p>
+<p><h3><a name="sec_dtd_introduction">A.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+This section contains some recommendations on the use and referencing of the CellML 1.1 DTD, the full text of which is given in <a href="#sec_cellml_1_1_dtd">Appendix A.6</a>. The document rules and processor behaviour described in this section are not required in valid CellML documents and from CellML conformant processing software, respectively.
+</p></p>
+<p><h3><a name="sec_dtd_doctype_declaration">A.2&nbsp;&nbsp;The CellML DOCTYPE Declaration</a></h3></p>
+<p><p class="text">
+CellML documents may reference the version of the CellML 1.1 DTD maintained on the CellML website with a DOCTYPE declaration of the following form:
+</p></p>
+<p><p class="embedded-dtd">
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!DOCTYPE</code><code class="dtd">&nbsp;model&nbsp;</code><code class="dtd-keyword">SYSTEM</code><code class="dtd">&nbsp;</code><code class="dtd-quoted">"http://www.cellml.org/cellml/cellml_1_1.dtd"</code><code class="dtd">&gt;</code><br /></p>
+<p></p></p>
+<p><p class="text">
+"<code>model</code>" may be changed to match the root element of the CellML document.
+</p></p>
+<p><p class="text">
+CellML document authors may change the value of the system identifier to point to a copy of the DTD cached on a local filesystem if this is available. This specification does not define a public identifier for CellML 1.1. For interoperability, CellML document authors should not define one unless specifically needed for a parser that makes use of SGML catalog files.
+</p></p>
+<p><h3><a name="sec_dtd_cellml_without_a_dtd">A.3&nbsp;&nbsp;CellML without a DTD</a></h3></p>
+<p><p class="text">
+CellML documents are not required to contain a DOCTYPE declaration. In the absence of a DTD, CellML processing software needs to take into account the following important points:
+</p></p>
+<p><ul><li>All <code class="xa">cmeta:id</code> attributes are of type ID.</li><li>All <code class="xa">id</code> attributes on MathML elements are of type ID.</li></ul></p>
+<p><p class="text">
+The CellML DTD does not define the default values for CellML attributes that are defined in the specification. With or without a DTD, CellML processing software is responsible for setting these values, if not specified.
+</p></p>
+<p><h3><a name="sec_dtd_use_of_mathml">A.4&nbsp;&nbsp;Use of MathML within CellML</a></h3></p>
+<p><p class="text">
+The CellML 1.1 DTD can be used in conjunction with the <a href="http://www.w3.org/TR/MathML2/dtd/mathml2.dtd">MathML 2.0 DTD</a> to validate any MathML content within a CellML document. The CellML DTD contains a reference to the MathML 2.0 DTD, which is maintained at the <a href="http://www.w3.org/">World Wide Web Consortium's website</a>, inside a conditional section, which by default is not included in the CellML DTD. CellML document authors may cause the conditional section to be included by setting the value of the "<code>use_mathml_dtd</code>" entity to "<code>INCLUDE</code>" inside the internal subset of their CellML document, as shown below:
+</p></p>
+<p><p class="embedded-dtd">
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!DOCTYPE</code><code class="dtd">&nbsp;model&nbsp;</code><code class="dtd-keyword">SYSTEM</code><code class="dtd">&nbsp;</code><code class="dtd-quoted">"http://www.cellml.org/cellml/cellml_1_1.dtd"</code><code class="dtd"></code>&nbsp;<code class="dtd-square-brackets">[</code><br />
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;use_mathml_dtd&nbsp;</code><code class="dtd-quoted">"INCLUDE"</code><code class="dtd">&gt;</code><br />
+<code class="dtd-square-brackets">]</code><code class="dtd">&gt;</code><br /></p>
+<p></p></p>
+<p><p class="text">
+If copies of both the CellML 1.1 DTD and the MathML 2.0 DTD are available on the local filesystem, it is possible to conveniently override the reference to the MathML 2.0 DTD by setting the value of the "<code>mathml_dtd_path</code>" entity to the appropriate relative path from the CellML DTD to the MathML DTD, as shown below:
+</p></p>
+<p><p class="embedded-dtd">
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!DOCTYPE</code><code class="dtd">&nbsp;model&nbsp;</code><code class="dtd-keyword">SYSTEM</code><code class="dtd">&nbsp;</code><code class="dtd-quoted">"/my/local/copy/of/the/cellml_1_1.dtd"</code><code class="dtd"></code>&nbsp;<code class="dtd-square-brackets">[</code><br />
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;mathml_dtd_path&nbsp;</code><code class="dtd-quoted">"'relative/path/to/mathml2.dtd'"</code><code class="dtd">&gt;</code><br />
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;use_mathml_dtd&nbsp;</code><code class="dtd-quoted">"INCLUDE"</code><code class="dtd">&gt;</code><br />
+<code class="dtd-square-brackets">]</code><code class="dtd">&gt;</code><br /></p>
+<p></p></p>
+<p><p class="text">
+The MathML 2.0 DTD is not on the CellML website, so DOCTYPE declarations of this form will fail when referencing the DTD on the CellML website. The MathML 2.0 DTDs are available as a ZIP archive, a link to which is given in <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221/appendixa.html#parsing_dtd">Appendix A.6 of the MathML 2.0 Recommendation</a>.
+</p></p>
+<p><p class="text">
+The CellML specification requires a <code class="xa">cellml:units</code> attribute to be defined on all <code class="xe">&lt;mathml:cn&gt;</code> elements (where the <code class="xns">cellml</code> and <code class="xns">mathml</code> prefixes are mapped to the URIs for the CellML and MathML namespaces, respectively). For this reason, the conditional section of the CellML DTD in which the MathML DTD is referenced also redeclares the list of attributes on the <code class="xe">&lt;mathml:cn&gt;</code> element to include the <code class="xa">cellml:units</code> attribute. This will prevent XML parsers from finding errors when validating valid CellML documents against the MathML DTD.
+</p></p>
+<p><h3><a name="sec_dtd_namespace_handling">A.5&nbsp;&nbsp;Treatment of Namespaces</a></h3></p>
+<p><p class="text">
+In <a href="http://nohost/cellml/specifications/archive/cellml_specification.html#sec_fundamentals_namespaces">Section 2.2.2</a>, it was suggested that the root element of a CellML document set the default namespace and map the <code class="xns">cellml</code> prefix to the CellML namespace URI. Use of unprefixed element names (i.e., default namespaces) is encouraged to ensure DTD-based validation will work correctly. The CellML 1.1 DTD defines three optional attributes on every CellML element that can be used to set namespaces where necessary. These are <code class="xa">xmlns</code>, <code class="xa">xmlns:cellml</code> and <code class="xa">xmlns:cmeta</code>.
+</p></p>
+<p><h3><a name="sec_cellml_1_1_dtd">A.6&nbsp;&nbsp;The CellML 1.1 DTD</a></h3></p>
+<p><p class="text">
+The CellML 1.1 DTD is available at the following URI:
+</p></p>
+<p><div class="center"><p class="text">
+<a href="http://nohost/cellml/cellml/cellml_1_1.dtd">http://www.cellml.org/cellml/cellml_1_1.dtd</a>
+</p></div></p>
+<p><p class="text">
+The CellML 1.1 DTD does not attempt to declare or reference declarations for the metadata framework elements in the RDF namespace. It also doesn't declare the default values of any of the attributes on the CellML elements.
+</p></p>
+<p><p class="text">
+For convenient reference, the text of the DTD is given below. 
+</p></p>
+<p><p class="embedded-dtd">
+<code class="dtd-comment">&lt;!--<br />
+FILE&nbsp;:&nbsp;cellml_1_1.dtd<br />
+<br />
+CREATED&nbsp;:&nbsp;26&nbsp;August&nbsp;2002<br />
+<br />
+LAST&nbsp;MODIFIED&nbsp;:&nbsp;29&nbsp;September&nbsp;2003<br />
+<br />
+AUTHOR&nbsp;:&nbsp;Autumn&nbsp;A.&nbsp;Cuellar&nbsp;(a.cuellar@auckland.ac.nz)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Warren&nbsp;Hedley<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;Bioengineering&nbsp;Institute<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;University&nbsp;of&nbsp;Auckland<br />
+<br />
+DESCRIPTION&nbsp;:&nbsp;This&nbsp;document&nbsp;contains&nbsp;a&nbsp;DTD&nbsp;corresponding&nbsp;to&nbsp;the&nbsp;syntax&nbsp;rules<br />
+&nbsp;&nbsp;defined&nbsp;in&nbsp;the&nbsp;Developer's&nbsp;Specification&nbsp;for&nbsp;CellML&nbsp;1.1.&nbsp;This<br />
+&nbsp;&nbsp;specification&nbsp;is&nbsp;available&nbsp;at<br />
+&nbsp;&nbsp;&nbsp;&nbsp;http://www.cellml.org/private/specification/unstable/index.html<br />
+<br />
+SYSTEM&nbsp;IDENTIFIER&nbsp;:&nbsp;http://www.cellml.org/cellml/cellml_1_1.dtd<br />
+<br />
+COPYRIGHT&nbsp;:&nbsp;(2002)&nbsp;Bioengineering&nbsp;Institute,&nbsp;The&nbsp;University&nbsp;of&nbsp;Auckland.<br />
+--&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;use_mathml_dtd&nbsp;</code><code class="dtd-quoted">"IGNORE"</code><code class="dtd">&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!</code><code class="dtd-square-brackets">[</code><code class="dtd-entityref">%use_mathml_dtd;</code><code class="dtd-square-brackets">[</code><br />
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;mathml-charent.module&nbsp;</code><code class="dtd-quoted">"IGNORE"</code><code class="dtd">&gt;</code><br />
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;mathml_dtd_path<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-quoted">"'http://www.w3.org/TR/MathML2/dtd/mathml2.dtd'"</code><code class="dtd">&gt;</code><br />
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;mathml_dtd&nbsp;</code><code class="dtd-keyword">PUBLIC</code><code class="dtd">&nbsp;</code><code class="dtd-quoted">"-//W3C//DTD&nbsp;MathML&nbsp;2.0//EN"</code><code class="dtd"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-entityref">%mathml_dtd_path;</code><code class="dtd">&gt;</code><br />
+<br />
+&nbsp;&nbsp;<code class="dtd-entityref">%mathml_dtd;</code><br />
+<br />
+&nbsp;&nbsp;<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;</code><code class="dtd-entityref">%cn.qname;</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-entityref">%MATHML.Common.attrib;</code><code class="dtd"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-entityref">%att-type;</code><code class="dtd"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-entityref">%att-base;</code><code class="dtd"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-entityref">%att-definition;</code><code class="dtd"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-entityref">%att-encoding;</code><code class="dtd"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;cellml:units&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;&gt;</code><br />
+<code class="dtd-square-brackets">]]</code><code class="dtd">&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ENTITY</code><code class="dtd">&nbsp;%&nbsp;cellml_common_attributes&nbsp;</code><code class="dtd-quoted">"<br />
+&nbsp;&nbsp;xmlns&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd-quoted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd-quoted"><br />
+&nbsp;&nbsp;xmlns:cellml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd-quoted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd-quoted"><br />
+&nbsp;&nbsp;xmlns:cmeta&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd-quoted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd-quoted"><br />
+&nbsp;&nbsp;cmeta:id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">ID</code><code class="dtd-quoted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd-quoted"><br />
+"</code><code class="dtd">&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;model&nbsp;(import&nbsp;|&nbsp;units&nbsp;|&nbsp;component&nbsp;|&nbsp;group&nbsp;|&nbsp;connection)*&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;model<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;import&nbsp;(units&nbsp;|&nbsp;component)*&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;import<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;xlink:type&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(simple)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#FIXED</code><code class="dtd">&nbsp;</code><code class="dtd-quoted">"simple"</code><code class="dtd"><br />
+&nbsp;&nbsp;xlink:href&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;component&nbsp;(units&nbsp;|&nbsp;variable&nbsp;|&nbsp;reaction&nbsp;|&nbsp;math)*&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;component<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;component_ref&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;variable&nbsp;</code><code class="dtd-keyword">EMPTY</code><code class="dtd">&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;variable<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;public_interface&nbsp;&nbsp;&nbsp;&nbsp;(in|out|none)&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&nbsp;&nbsp;private_interface&nbsp;&nbsp;&nbsp;(in|out|none)&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&nbsp;&nbsp;units&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;initial_value&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;connection&nbsp;(map_components&nbsp;|&nbsp;map_variables+)&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;connection<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;map_components&nbsp;</code><code class="dtd-keyword">EMPTY</code><code class="dtd">&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;map_components<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;component_1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;component_2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;map_variables&nbsp;</code><code class="dtd-keyword">EMPTY</code><code class="dtd">&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;map_variables<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;variable_1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;variable_2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;units&nbsp;(unit*)&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;units<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;units_ref&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&nbsp;&nbsp;base_units&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(yes|no)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;unit&nbsp;</code><code class="dtd-keyword">EMPTY</code><code class="dtd">&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;unit<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;multiplier&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&nbsp;&nbsp;prefix&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&nbsp;&nbsp;units&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;exponent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&nbsp;&nbsp;offset&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;group&nbsp;(relationship_ref&nbsp;|&nbsp;component_ref)+&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;group<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;relationship_ref&nbsp;</code><code class="dtd-keyword">EMPTY</code><code class="dtd">&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;relationship_ref<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;relationship&nbsp;(encapsulation|containment)&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;component_ref&nbsp;(component_ref*)&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;component_ref<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;component&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;reaction&nbsp;(variable_ref+)&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;reaction<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;reversible&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(yes|no)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&gt;</code>&nbsp;&nbsp;&nbsp;<br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;variable_ref&nbsp;(role+)&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;variable_ref<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;variable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&gt;</code><br />
+<br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ELEMENT</code><code class="dtd">&nbsp;role&nbsp;(math?)&gt;</code><br />
+<code class="dtd">&lt;</code><code class="dtd-typedef">!ATTLIST</code><code class="dtd">&nbsp;role<br />
+&nbsp;&nbsp;</code><code class="dtd-entityref">%cellml_common_attributes;</code><code class="dtd"><br />
+&nbsp;&nbsp;role&nbsp;(reactant|product|activator|catalyst|inhibitor|modifier|rate)&nbsp;</code><code class="dtd-keyword">#REQUIRED</code><code class="dtd"><br />
+&nbsp;&nbsp;direction&nbsp;(forward|backward|both)&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&nbsp;&nbsp;delta_variable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&nbsp;&nbsp;stoichiometry&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">CDATA</code><code class="dtd">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="dtd-keyword">#IMPLIED</code><code class="dtd"><br />
+&gt;</code><br /></p>
+<p></p></p>
+<p><h2><a name="sec_math_scripting_functionality_in_cellml">B&nbsp;&nbsp;Scripting Functionality in CellML</a></h2></p>
+<p><h3><a name="sec_math_scripting_intro">B.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+MathML can be extended by defining new operators, the behaviour of which is not defined in MathML. These operators could be used to call functions implemented in software (i.e., implicitly) or defined using a scripting language (i.e., explicitly). CellML 1.1 does not require processing software to implement support for scripting functionality. This section contains some recommendations on best practices for adding scripting functionality to CellML.
+</p></p>
+<p><p class="text">
+For the purposes of this discussion, it is assumed that scripting functionality will be implemented via function calls. Software that extends the functionality of MathML in other ways should extrapolate these recommendations as appropriate.
+</p></p>
+<p><h3><a name="sec_math_availability_of_scripts">B.2&nbsp;&nbsp;Availability of Scripts</a></h3></p>
+<p><p class="text">
+Functions referenced in a CellML document that are defined using non-MathML syntax should be identified by, and accessible via, a URI. A function could, for instance, be accessible via HTTP from a database using a CGI script that takes an SQL expression as an argument.
+</p></p>
+<p><h3><a name="sec_math_embedding_scripts_in_cellml">B.3&nbsp;&nbsp;Embedding Scripts in CellML</a></h3></p>
+<p><p class="text">
+Functions should be defined within elements in an application-specific extension namespace, if the functions are embedded within CellML documents. If the embedded script is only referenced by a single component, the script should be defined within the corresponding <code class="xe">&lt;cellml:component&gt;</code> element. If the embedded script is referenced by more than one component, the script should be defined within the <code class="xe">&lt;cellml:model&gt;</code> element.
+</p></p>
+<p><h3><a name="sec_math_use_of_ecmascript">B.4&nbsp;&nbsp;Preferred Scripting Language</a></h3></p>
+<p><p class="text">
+Implementors considering adding scripting functionality to CellML processing software are encouraged to use ECMAScript. It is anticipated that, if scripting functionality is officially endorsed by a future version of CellML, ECMAScript will be the scripting language that processing software is required to implement. ECMAScript is the recommended language because it is simple, standardised, and open source interpreting libraries are freely available.
+</p></p>
+<p><p class="text">
+<a href="http://www.ecma.ch/">ECMA</a> is an international industry association that develops standards in information and communication for the European union. ECMA took the scripting language that <a href="http://www.netscape.com/">Netscape</a> developed for adding interactive content to its web browser and developed the formal language specification <a href="http://www.ecma.ch/ecma1/STAND/ECMA-262.HTM">ECMA-262 (ECMAScript Language Specification)</a>.
+</p></p>
+<p><h3><a name="sec_math_referencing_scripts_from_mathml">B.5&nbsp;&nbsp;Referencing Scripts from MathML</a></h3></p>
+<p><p class="text">
+The <a href="http://www.w3.org/TR/2001/REC-MathML2-20010221">MathML 2.0 Recommendation</a> defines a <code class="xe">&lt;mathml:csymbol&gt;</code> element for referencing mathematical symbols and constructs that are not defined by MathML. This element should be used for referencing functions defined using non-MathML syntax from within blocks of MathML. Processing software should take into account the following recommendations regarding the use of the <code class="xe">&lt;mathml:csymbol&gt;</code> element for this purpose.
+</p></p>
+<p><h4><a name="sec__spec_rules_mathml:csymbol_element">B.5.1&nbsp;&nbsp;The <code class="xe">&lt;mathml:csymbol&gt;</code> element</a></h4>
+<ol><li><strong>Recommended use of the <code class="xe">&lt;mathml:csymbol&gt;</code> element</strong>
+<ul><li></p>
+<p>        The <code class="xe">&lt;mathml:csymbol&gt;</code> element should only appear as the first child element within a <code class="xe">&lt;mathml:apply&gt;</code> element.</p>
+<p>      [&nbsp;A <code class="xe">&lt;mathml:csymbol&gt;</code> element should only be used as an operator, which is "applied" to some arguments.&nbsp;]
+    </li><li></p>
+<p>        After leading and trailing whitespace is removed, the content of a <code class="xe">&lt;mathml:csymbol&gt;</code> element must be a valid CellML identifier as discussed in <a href="http://nohost/cellml/specifications/archive/cellml_specification.html#sec_fundamentals_identifiers">Section 2.2.1</a>. This identifier must accurately represent the external function referenced.</p>
+<p>      [&nbsp;The content of a <code class="xe">&lt;mathml:csymbol&gt;</code> element should preferably be a human-readable identifier for the external function. If the function is defined using a common scripting or programming language, then this identifier should be the name of the function.&nbsp;]
+    </li><li></p>
+<p>        Each <code class="xe">&lt;mathml:csymbol&gt;</code> element should define a <code class="xa">definitionURL</code> and an <code class="xa">encoding</code> attribute.</p>
+<p>    </li></ul></li><li><strong>Recommended use of the <code class="xa">mathml:definitionURL</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">definitionURL</code> attribute should be a valid URI that identifies a single resource containing the definition of the external function.</p>
+<p>    </li></ul></li><li><strong>Recommended use of the <code class="xa">mathml:encoding</code> attribute</strong>
+<ul><li></p>
+<p>        The value of the <code class="xa">encoding</code> attribute should indicate to processing software the format of the externally defined function.</p>
+<p>      [&nbsp;In the version of CellML that describes how external functions are to be defined within the CellML framework, the <code class="xa">encoding</code> attribute will be moved into the CellML namespace and will be required to take a value from a controlled vocabulary.&nbsp;]
+    </li></ul></li></ol></p>
+<p><h3><a name="sec_math_execution_of_scripts">B.6&nbsp;&nbsp;Effects of Scripts</a></h3></p>
+<p><p class="text">
+Functions must be side-effect free. That is, a function must not assign values to variables that are not local to that function. In particular, functions must not alter the values of their arguments or global variables.
+</p></p>
+<p><h2><a name="sec_advanced_units">C&nbsp;&nbsp;Advanced Units Functionality</a></h2></p>
+<p><h3><a name="sec_adv_units_introduction">C.1&nbsp;&nbsp;Introduction</a></h3></p>
+<p><p class="text">
+CellML 1.1 lays the foundations of a flexible and robust system for the association of units with variables and constants in cellular models. However, it does not require software to make use of the units information contained in CellML documents. This section presents algorithms and examples demonstrating some of the advanced features related to units that CellML processing software might choose to offer modellers. For interoperability, CellML processing software that includes these features should achieve the same results as the algorithms described here, although the exact implementation may differ.
+</p></p>
+<p><h3><a name="sec_adv_units_terminology">C.2&nbsp;&nbsp;Terminology</a></h3></p>
+<p><h4><a name="sec_units_rules_units_equivalence">C.2.1&nbsp;&nbsp;Equivalence of units references</a></h4></p>
+<p><p class="text">
+Two units references are considered equivalent if they satisfy one of the following criteria:
+</p></p>
+<p><ul><li>They reference the same units definition from the standard dictionary.</li><li>They reference the same units definition in the current <code class="xe">&lt;component&gt;</code> element.</li><li>They reference the same units definition in the current <code class="xe">&lt;model&gt;</code> element, where that units definition is not superseded by a units definition with the same name in the current <code class="xe">&lt;component&gt;</code> element.</li></ul></p>
+<p><h4><a name="sec_units_rules_dimension_equivalence">C.2.2&nbsp;&nbsp;Dimensional equivalence of units definitions</a></h4></p>
+<p><p class="text">
+Two units definitions have dimensional equivalence if, when each is recursively expanded and simplified until left with nothing but products of SI and user-defined base units:
+</p></p>
+<p><ul><li>the expanded form of each units definition consists of the same set of base units, and</li><li>the exponent on each base unit is identical in each expanded units definition.</li></ul></p>
+<p><p class="text">
+Algorithms for the expansion and simplification of units definitions are given in <a href="#sec_units_rules_units_definition_expansion">Appendix C.3.4</a> and <a href="#sec_units_rules_simplification_of_units_definitions">Appendix C.3.1</a>, respectively.
+</p></p>
+<p><h3><a name="sec_adv_units_algorithms">C.3&nbsp;&nbsp;Algorithms</a></h3></p>
+<p><h4><a name="sec_units_rules_simplification_of_units_definitions">C.3.1&nbsp;&nbsp;Simplification of units definitions</a></h4></p>
+<p><p class="text">
+It is frequently convenient to be able to simplify a units definition, where this units definition is the result of the application of some mathematical operator to terms which have units associated with them. These operators include the <code class="xe">&lt;times&gt;</code>, <code class="xe">&lt;divide&gt;</code> and <code class="xe">&lt;diff&gt;</code> operators.
+</p></p>
+<p><p class="text">
+The simplification of a units definition is an iterative process in which the number of other units definitions referenced is systematically reduced. References to units definitions may be removed in the following cases:
+</p></p>
+<p><ul><li>If two units references are equivalent (as defined in <a href="#sec_units_rules_units_equivalence">Appendix C.2.1</a>) and have exponents with equal and opposite value, then they may be replaced by a reference to <code class="xeln">dimensionless</code>.</li><li>If two units references are equivalent (as defined in <a href="#sec_units_rules_units_equivalence">Appendix C.2.1</a>) then they may be replaced with a single units reference to the same units, where the exponent associated with that units reference is the sum of the exponents on the original two units references.</li><li>If a units definition references <code class="xeln">dimensionless</code> one or more times in addition to some other units, any references to <code class="xeln">dimensionless</code> may be removed.</li><li>If a units definition references <code class="xeln">dimensionless</code> one or more times and references no other units, the definition may be replaced with <code class="xeln">dimensionless</code>.</li></ul></p>
+<p><p class="text">
+The above rules only allow the removal of units references that are equivalent as defined in <a href="#sec_units_rules_units_equivalence">Appendix C.2.1</a>. This scheme would not allow references to identical units definitions in two different components to be cancelled and removed, because the references would not satisfy the equivalence criteria.
+</p></p>
+<p><h4><a name="sec_units_rules_restrictions_on_the_use_of_mathml_operators">C.3.2&nbsp;&nbsp;Units-based restrictions on the use of MathML operators</a></h4></p>
+<p><p class="text">
+This section describes restrictions on the units associated with a collection of terms to which each MathML operator in the CellML set (defined in <a href="http://nohost/cellml/specifications/archive/cellml_specification.html#sec_math_cellml_subset">Section 4.2.3</a>) can be applied. For instance, the <code class="xe">&lt;mathml:plus&gt;</code> operator can only be applied to terms that have dimensionally equivalent units. The restrictions invalidate the application of certain MathML operators to certain collections of terms based on their units, and are used in equation dimension checking, as described in <a href="#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a>.
+</p></p>
+<p><p class="text">
+The restrictions are given in <a href="#tab_mathml_operator_restrictions">Table 5</a>. The <code class="xe">&lt;mathml:root&gt;</code>, <code class="xe">&lt;mathml:diff&gt;</code> and <code class="xe">&lt;mathml:log&gt;</code> elements all take qualifiers, in addition to operands.
+</p></p>
+<p><hr /><a name="tab_mathml_operator_restrictions"></a><table cellpadding="5" class="center" border="1"><tr><th>Operator</th><th>Restrictions</th></tr><tr><td>
+<code class="xe">&lt;times&gt;</code>, <code class="xe">&lt;divide&gt;</code>, <code class="xe">&lt;abs&gt;</code>, <code class="xe">&lt;floor&gt;</code>, <code class="xe">&lt;ceiling&gt;</code>
+</td><td>
+There are no restrictions on the units of operands for these operators.
+</td></tr><tr><td>
+<code class="xe">&lt;eq&gt;</code>, <code class="xe">&lt;neq&gt;</code>, <code class="xe">&lt;gt&gt;</code>, <code class="xe">&lt;lt&gt;</code>, <code class="xe">&lt;geq&gt;</code>, <code class="xe">&lt;leq&gt;</code>, <code class="xe">&lt;plus&gt;</code>, <code class="xe">&lt;minus&gt;</code>
+</td><td>
+These operators, if applied to more than one operand, require all of their operands to have either equivalent units references, as defined in <a href="#sec_units_rules_units_equivalence">Appendix C.2.1</a>, or to reference units that have dimensional equivalence, as defined in <a href="#sec_units_rules_dimension_equivalence">Appendix C.2.2</a>.
+</td></tr><tr><td>
+<code class="xe">&lt;and&gt;</code>, <code class="xe">&lt;or&gt;</code>, <code class="xe">&lt;xor&gt;</code>, <code class="xe">&lt;not&gt;</code>
+</td><td>
+These operators require their operands to have units of <code class="xeln">cellml:boolean</code>, as defined in <a href="http://nohost/cellml/specifications/archive/cellml_specification.html#sec_units_rules_units_associated_with_the_mathml_constants_elements">Section 5.5.2</a>.
+</td></tr><tr><td>
+<code class="xe">&lt;exp&gt;</code>, <code class="xe">&lt;ln&gt;</code>, <code class="xe">&lt;factorial&gt;</code>, <code class="xe">&lt;sin&gt;</code>, <code class="xe">&lt;cos&gt;</code>, <code class="xe">&lt;tan&gt;</code>, <code class="xe">&lt;sec&gt;</code>, <code class="xe">&lt;csc&gt;</code>, <code class="xe">&lt;cot&gt;</code>, <code class="xe">&lt;sinh&gt;</code>, <code class="xe">&lt;cosh&gt;</code>, <code class="xe">&lt;tanh&gt;</code>, <code class="xe">&lt;sech&gt;</code>, <code class="xe">&lt;csch&gt;</code>, <code class="xe">&lt;coth&gt;</code>, <code class="xe">&lt;arcsin&gt;</code>, <code class="xe">&lt;arccos&gt;</code>, <code class="xe">&lt;arctan&gt;</code>, <code class="xe">&lt;arccosh&gt;</code>, <code class="xe">&lt;arccot&gt;</code>, <code class="xe">&lt;arccoth&gt;</code>, <code class="xe">&lt;arccsc&gt;</code>, <code class="xe">&lt;arccsch&gt;</code>, <code class="xe">&lt;arcsec&gt;</code>, <code class="xe">&lt;arcsech&gt;</code>, <code class="xe">&lt;arcsinh&gt;</code>, <code class="xe">&lt;arctanh&gt;</code>
+</td><td>
+These operators require their operands to have units of <code class="xeln">dimensionless</code>.
+</td></tr><tr><td>
+<code class="xe">&lt;power&gt;</code>
+</td><td>
+This is a binary arithmetic operator. Its first operand may have any units, and its second operand must have units of <code class="xeln">dimensionless</code>.
+</td></tr><tr><td>
+<code class="xe">&lt;root&gt;</code>
+</td><td>
+This is a qualified unary operator. Its operand may have any units. The value of the <code class="xe">&lt;degree&gt;</code> qualifier element, if present, must have units of <code class="xeln">dimensionless</code>.
+</td></tr><tr><td>
+<code class="xe">&lt;log&gt;</code>
+</td><td>
+This is a qualified unary operator. Its operand must have units of <code class="xeln">dimensionless</code>. The value of the <code class="xe">&lt;logbase&gt;</code> qualifier element, if present, must have units of <code class="xeln">dimensionless</code>.
+</td></tr><tr><td>
+<code class="xe">&lt;diff&gt;</code>
+</td><td>
+The operand of this operator and the value of the <code class="xe">&lt;bvar&gt;</code> qualifier element, if present, may have any units. The value of a <code class="xe">&lt;degree&gt;</code> qualifier element within the <code class="xe">&lt;bvar&gt;</code> qualifier element, if present, must have units of <code class="xeln">dimensionless</code>.
+</td></tr></table><p class="caption"><strong>Table 5</strong> 
+The restrictions on the units associated with operands and qualifiers for each MathML operator. All elements in this table are in the MathML namespace.
+</p><hr /></p>
+<p><h4><a name="sec_units_rules_applying_operators_to_units_definitions">C.3.3&nbsp;&nbsp;Applying operators to units definitions</a></h4></p>
+<p><p class="text">
+This section defines the units resulting from the application of MathML operators to a collection of terms, each with known units. This is needed for units definition conversion and equation dimension checking, as described in <a href="#sec_units_rules_conversion_between_units_definitions">Appendix C.3.5</a> and <a href="#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a>, respectively. The units on each of the terms in the collection must satisfy the restrictions defined in <a href="#sec_units_rules_restrictions_on_the_use_of_mathml_operators">Appendix C.3.2</a> for the current operator.
+</p></p>
+<p><p class="text">
+The full set of units calculation rules are described in <a href="#tab_mathml_operator_result_units">Table 6</a>.
+</p></p>
+<p><hr /><a name="tab_mathml_operator_result_units"></a><table cellpadding="5" class="center" border="1"><tr><th>Operator</th><th>Result Units</th></tr><tr><td>
+<code class="xe">&lt;eq&gt;</code>, <code class="xe">&lt;neq&gt;</code>, <code class="xe">&lt;gt&gt;</code>, <code class="xe">&lt;lt&gt;</code>, <code class="xe">&lt;geq&gt;</code>, <code class="xe">&lt;leq&gt;</code>, <code class="xe">&lt;and&gt;</code>, <code class="xe">&lt;or&gt;</code>, <code class="xe">&lt;xor&gt;</code>, <code class="xe">&lt;not&gt;</code>
+</td><td>
+The result of these operators has units of <code class="xeln">cellml:boolean</code>.
+</td></tr><tr><td>
+<code class="xe">&lt;exp&gt;</code>, <code class="xe">&lt;ln&gt;</code>, <code class="xe">&lt;log&gt;</code>, <code class="xe">&lt;factorial&gt;</code>, <code class="xe">&lt;sin&gt;</code>, <code class="xe">&lt;cos&gt;</code>, <code class="xe">&lt;tan&gt;</code>, <code class="xe">&lt;sec&gt;</code>, <code class="xe">&lt;csc&gt;</code>, <code class="xe">&lt;cot&gt;</code>, <code class="xe">&lt;sinh&gt;</code>, <code class="xe">&lt;cosh&gt;</code>, <code class="xe">&lt;tanh&gt;</code>, <code class="xe">&lt;sech&gt;</code>, <code class="xe">&lt;csch&gt;</code>, <code class="xe">&lt;coth&gt;</code>, <code class="xe">&lt;arcsin&gt;</code>, <code class="xe">&lt;arccos&gt;</code>, <code class="xe">&lt;arctan&gt;</code>, <code class="xe">&lt;arccosh&gt;</code>, <code class="xe">&lt;arccot&gt;</code>, <code class="xe">&lt;arccoth&gt;</code>, <code class="xe">&lt;arccsc&gt;</code>, <code class="xe">&lt;arccsch&gt;</code>, <code class="xe">&lt;arcsec&gt;</code>, <code class="xe">&lt;arcsech&gt;</code>, <code class="xe">&lt;arcsinh&gt;</code>, <code class="xe">&lt;arctanh&gt;</code>
+</td><td>
+The result of these operators has units of <code class="xeln">dimensionless</code>.
+</td></tr><tr><td>
+<code class="xe">&lt;plus&gt;</code>, <code class="xe">&lt;minus&gt;</code>, <code class="xe">&lt;abs&gt;</code>, <code class="xe">&lt;floor&gt;</code>, <code class="xe">&lt;ceiling&gt;</code>
+</td><td>
+The result of these operators has the same units as the operands.
+</td></tr><tr><td>
+<code class="xe">&lt;times&gt;</code>
+</td><td>
+The result of this operator has units that are the product of the units on the operands. This product may be simplified according to the rules outlined in <a href="#sec_units_rules_simplification_of_units_definitions">Appendix C.3.1</a>.
+</td></tr><tr><td>
+<code class="xe">&lt;divide&gt;</code>
+</td><td>
+The result of this operator has units that are the quotient of the units on the first and second operands. This quotient may be simplified according to the rules outlined in <a href="#sec_units_rules_simplification_of_units_definitions">Appendix C.3.1</a>.
+</td></tr><tr><td>
+<code class="xe">&lt;power&gt;</code>
+</td><td>
+The result of this operator has units that are the units on the first operand raised to the power of the second operand. If the first operand has units of <code class="xeln">dimensionless</code>, the result also has units of <code class="xeln">dimensionless</code>.
+</td></tr><tr><td>
+<code class="xe">&lt;root&gt;</code>
+</td><td>
+The result of this operator has units that are the units on the first operand raised to one over the value of the <code class="xe">&lt;degree&gt;</code> qualifier element (the default value of which is 2.0). If the first operand has units of <code class="xeln">dimensionless</code>, the result also has units of <code class="xeln">dimensionless</code>.
+</td></tr><tr><td>
+<code class="xe">&lt;diff&gt;</code>
+</td><td>
+The result of this operator has units that are the quotient of the units of the operand over the units of the term in the <code class="xe">&lt;bvar&gt;</code> qualifier element raised to the value of the <code class="xe">&lt;degree&gt;</code> qualifier element inside the <code class="xe">&lt;bvar&gt;</code> qualifier element (the default value of which is 1.0). This quotient may be simplified according to the rules outlined in <a href="#sec_units_rules_simplification_of_units_definitions">Appendix C.3.1</a>.
+</td></tr></table><p class="caption"><strong>Table 6</strong> 
+The units of the result after applying each MathML operator to a collection of terms, where the units on those terms satisfy the restrictions in <a href="#sec_units_rules_restrictions_on_the_use_of_mathml_operators">Appendix C.3.2</a>. All elements in this table are in the MathML namespace.
+</p><hr /></p>
+<p><h4><a name="sec_units_rules_units_definition_expansion">C.3.4&nbsp;&nbsp;Expansion of units definitions</a></h4></p>
+<p><p class="text">
+This section presents the recommended algorithm for expanding a given units definition into an expression that relates the defined units to only SI and user-defined base units. This algorithm may be used in the conversion of units definitions and equation dimension checking, algorithms for which are defined in <a href="#sec_units_rules_conversion_between_units_definitions">Appendix C.3.5</a> and <a href="#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a>, respectively. Examples of the expansion of units definitions are given in <a href="#sec_units_examples_expansion">Appendix C.4.2</a>.
+</p></p>
+<p><p class="text">
+The specific steps in the algorithm depend on whether the units definition to be expanded is simple or complex, as defined in <a href="http://nohost/cellml/specifications/archive/cellml_specification.html#sec_units_user_defined_units">Section 5.2.2</a>. Both derivations use recursive methods. At each step, any units that are not base units are replaced with expansions based on the appropriate definition.
+</p></p>
+<p><h4><a name="sec_units_rules_expansion_of_simple_units_definitions">Expansion of simple units definitions</a></h4></p>
+<p><p class="text">
+The formula relating a variable <em>x<sub>U</sub></em> with units of <code class="xeln">U</code> (where <code class="xeln">U</code> are simple units), to a variable <em>x<sub>1</sub></em> with units of <code class="xeln">u<sub>1</sub></code> (the subunits referenced by the <code class="xa">units</code> attribute on the <code class="xe">&lt;unit&gt;</code> element inside the units definition for <code class="xeln">U</code>), is given in <a href="#eqn_uresud_1">Equation 9</a>. This is based on the simple units definition formula given in <a href="#eqn_simple_units">Equation 3</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_uresud_1"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_9.gif" alt="Equation: uresud_1" title="" /></td><td align="right">(9)</td></tr></table></p>
+<p><p class="text">
+<em>m<sub>1</sub></em>, <em>p<sub>1</sub></em> and <em>o<sub>1</sub></em> correspond to the <code class="xa">multiplier</code>, <code class="xa">prefix</code> and <code class="xa">offset</code> attributes on the <code class="xe">&lt;unit&gt;</code> element, respectively.
+</p></p>
+<p><p class="text">
+The formula relating a variable with units of <code class="xeln">u<sub>1</sub></code> to its subunits <code class="xeln">u<sub>2</sub></code>, as referenced in the units definition for <code class="xeln">u<sub>1</sub></code>, is given in <a href="#eqn_uresud_2">Equation 10</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_uresud_2"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_10.gif" alt="Equation: uresud_2" title="" /></td><td align="right">(10)</td></tr></table></p>
+<p><p class="text">
+<a href="#eqn_uresud_2">Equation 10</a> can be substituted into <a href="#eqn_uresud_1">Equation 9</a> to give <a href="#eqn_uresud_3">Equation 11</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_uresud_3"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_11.gif" alt="Equation: uresud_3" title="" /></td><td align="right">(11)</td></tr></table></p>
+<p><p class="text">
+The expression defining each new set of units in terms of its subunits can be substituted into the current expression recursively until an expression is reached that relates <em>x<sub>U</sub></em> to <em>x<sub>n</sub></em> with units <code class="xeln">u<sub>n</sub></code>, which are SI or user-defined base units. At this point expansion stops, and the resulting expression can be simplified. This simplification combines multiplier, prefix and offset terms and combines their units based on the rules defined in <a href="#sec_units_rules_applying_operators_to_units_definitions">Appendix C.3.3</a>. The result is an expression of the form given in <a href="#eqn_uresud_4">Equation 12</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_uresud_4"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_12.gif" alt="Equation: uresud_4" title="" /></td><td align="right">(12)</td></tr></table></p>
+<p><p class="text">
+The values of <em>m<sub>t</sub></em> and <em>o<sub>t</sub></em> are given by <a href="#eqn_uresud_5">Equation 13</a> and <a href="#eqn_uresud_6">Equation 14</a>, respectively.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_uresud_5"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_13.gif" alt="Equation: uresud_5" title="" /></td><td align="right">(13)</td></tr></table></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_uresud_6"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_14.gif" alt="Equation: uresud_6" title="" /></td><td align="right">(14)</td></tr></table></p>
+<p><h4><a name="sec_units_rules_expansion_of_complex_units_definitions">Expansion of complex units definitions</a></h4></p>
+<p><p class="text">
+The formula relating a variable <em>x<sub>U</sub></em> with complex units <code class="xeln">U</code> to a variable <em>x<sub>A</sub></em> with units that are the product of the subunits referenced in the units definition for <code class="xeln">U</code> is given in <a href="#eqn_urecud_1">Equation 15</a>. This is based on the complex units definition formula given in <a href="#eqn_complex_units">Equation 4</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_urecud_1"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_15.gif" alt="Equation: urecud_1" title="" /></td><td align="right">(15)</td></tr></table></p>
+<p><p class="text">
+The <em>m<sub>Ai</sub></em>, <em>p<sub>Ai</sub></em>, <code class="xeln">u<sub>Ai</sub></code> and <em>e<sub>Ai</sub></em> refer to the values of the <code class="xa">multiplier</code>, <code class="xa">prefix</code>, <code class="xa">units</code> and <code class="xa">exponent</code> attributes on the <em>i</em>-th <code class="xe">&lt;unit&gt;</code> element inside the units definition for <code class="xeln">U</code>, respectively. If, at the first step, the <em>c</em>-th set of units referenced is not SI or user-defined base units, the formula relating <code class="xeln">u<sub>Ac</sub></code> to the <em>c</em>-th set of units referenced to its subunits is given in 
+<a href="#eqn_urecud_2">Equation 16</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_urecud_2"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_16.gif" alt="Equation: urecud_2" title="" /></td><td align="right">(16)</td></tr></table></p>
+<p><p class="text">
+Note that if <code class="xeln">u<sub>Ac</sub></code> is a simple units definition, then the right hand side of <a href="#eqn_urecud_2">Equation 16</a> will take the form of a simple units definition, but <em>without the constant offset term</em>.
+</p></p>
+<p><p class="text">
+An expansion for <em>x<sub>A</sub></em> that incorporates the expansion for <code class="xeln">u<sub>Ac</sub></code> is obtained by multiplying both sides of <a href="#eqn_urecud_2">Equation 16</a> by unitary coefficients with units of the product of all of the units referenced on the right hand side of <a href="#eqn_urecud_1">Equation 15</a> with the exception of <code class="xeln">u<sub>Ac</sub></code>. Expansion of units definitions involves constructing expansions for the variable on the right hand side. The expansion continues recursively as long as any of the units on the right hand side of <a href="#eqn_urecud_1">Equation 15</a> are not SI or user-defined base units. The resulting expansion can be simplified by combining multiplier and prefix terms to give an expression with the form given in <a href="#eqn_urecud_3">Equation 17</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_urecud_3"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_17.gif" alt="Equation: urecud_3" title="" /></td><td align="right">(17)</td></tr></table></p>
+<p><p class="text">
+<code class="xeln">u<sub>Ii</sub></code> corresponds to the units referenced by the <em>i</em>-th units definition referenced in the <em>I</em>-th definition to be expanded, and <em>m<sub>t</sub></em> is given by <a href="#eqn_urecud_4">Equation 18</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_urecud_4"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_18.gif" alt="Equation: urecud_4" title="" /></td><td align="right">(18)</td></tr></table></p>
+<p><p class="text">
+<em>m<sub>Ii</sub></em>, <em>p<sub>Ii</sub></em> and <em>e<sub>Ii</sub></em> correspond to the values of the <code class="xa">multiplier</code>, <code class="xa">prefix</code> and <code class="xa">exponent</code> attributes on the <em>i</em>-th <code class="xe">&lt;unit&gt;</code> element in the <em>I</em>-th definition to be expanded.
+</p></p>
+<p><h4><a name="sec_units_rules_conversion_between_units_definitions">C.3.5&nbsp;&nbsp;Conversion between units definitions</a></h4></p>
+<p><p class="text">
+This section presents an algorithm that specifies a possible method for converting a variable's value from one set of units to another. An example demonstrating the use of this algorithm is given in <a href="#sec_units_examples_conversion_of_units_definitions">Appendix C.4.3</a>.
+</p></p>
+<p><p class="text">
+If the two variable declarations that are to be mapped both reference equivalent units definitions as defined in <a href="#sec_units_rules_units_equivalence">Appendix C.2.1</a>, then there is a one-to-one mapping between the variable's value in both components.
+</p></p>
+<p><p class="text">
+If the two variable declarations that are to be mapped reference different units definitions, then software may choose to calculate a conversion formula as follows. Given a variable <em>x</em> with units <code class="xeln">U<sub>x</sub></code>, the value of which is to be passed to a variable <em>y</em> with units <code class="xeln">U<sub>y</sub></code>, the following steps should be followed:
+</p></p>
+<p><ol><li>
+<p class="text">
+The units definitions for <code class="xeln">U<sub>x</sub></code> and <code class="xeln">U<sub>y</sub></code> are fully expanded and simplified according to the algorithm presented in <a href="#sec_units_rules_units_definition_expansion">Appendix C.3.4</a>. This yields expressions for <em>x</em> and <em>y</em> in terms of <em>x<sub>n</sub></em> and <em>y<sub>n</sub></em>, the units of which are products of only SI and user-defined base units. The expression for <em>x</em> will be of the form given in <a href="#eqn_cbud_1">Equation 19</a> if <code class="xeln">U<sub>x</sub></code> is a simple units definition, or of the form given in <a href="#eqn_cbud_2">Equation 20</a> if <code class="xeln">U<sub>x</sub></code> is a complex units definition.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_cbud_1"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_19.gif" alt="Equation: cbud_1" title="" /></td><td align="right">(19)</td></tr></table></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_cbud_2"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_20.gif" alt="Equation: cbud_2" title="" /></td><td align="right">(20)</td></tr></table></p>
+<p><p class="text">
+In <a href="#eqn_cbud_1">Equation 19</a>, <code class="xeln">u<sub>x</sub></code> corresponds to the base units referenced in the full expansion of <code class="xeln">U<sub>x</sub></code>, whereas in <a href="#eqn_cbud_2">Equation 20</a>, <code class="xeln">u<sub>x</sub></code> corresponds to the product of all of the base units in the full expansion raised to the appropriate exponents.
+</p>
+  </li><li>
+<p class="text">
+It should be considered an error if the units for <em>x<sub>n</sub></em> (<code class="xeln">u<sub>x</sub></code>) and <em>y<sub>n</sub></em> (<code class="xeln">u<sub>y</sub></code>) do not have equivalent dimensions as defined in <a href="#sec_units_rules_dimension_equivalence">Appendix C.2.2</a>. 
+</p>
+  </li><li>
+<p class="text">
+The expansion of <em>x</em> is inverted to give an expression for <em>x<sub>n</sub></em>. The inverted forms of <a href="#eqn_cbud_1">Equation 19</a> and <a href="#eqn_cbud_2">Equation 20</a> are given in <a href="#eqn_cbud_3">Equation 21</a> and <a href="#eqn_cbud_4">Equation 22</a>, respectively.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_cbud_3"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_21.gif" alt="Equation: cbud_3" title="" /></td><td align="right">(21)</td></tr></table></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_cbud_4"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_22.gif" alt="Equation: cbud_4" title="" /></td><td align="right">(22)</td></tr></table></p>
+<p><p class="text">
+The appropriate expression for <em>x<sub>n</sub></em> can then be substituted for <em>y<sub>n</sub></em> in the expansion of <em>y</em>. This yields an equation for <em>y</em> in terms of <em>x</em>, which can be used to convert variable values.
+</p>
+  </li></ol></p>
+<p><h4><a name="sec_units_rules_equation_dimension_checking">C.3.6&nbsp;&nbsp;Equation dimension checking</a></h4></p>
+<p><p class="text">
+This section presents an algorithm that can be used to verify that an equation is consistent with respect to the dimensions of the units definitions referenced by all numbers and variables. An example that demonstrates the process of equation dimension checking for an equation defined in MathML and CellML is given in <a href="#sec_units_examples_equation_dimension_checking">Appendix C.4.4</a>.
+</p></p>
+<p><p class="text">
+This algorithm relies on the restrictions and behaviour of the different operators with respect to units defined in <a href="#sec_units_rules_restrictions_on_the_use_of_mathml_operators">Appendix C.3.2</a> and <a href="#sec_units_rules_applying_operators_to_units_definitions">Appendix C.3.3</a>. Future versions of the specification may extend this algorithm to handle other operators. The steps in the algorithm are:
+</p></p>
+<p><ol><li>
+    <p class="text">
+The equation is split into a tree of terms, in which each parent term is obtained by the application of a single operator to its children. The root of the tree is the entire equation, which is created by applying a relational operator (typically the equals operator) to its child terms. All other terms in the tree are created by applying arithmetic operators to child terms.
+    </p>
+  </li><li>
+    <p class="text">
+The units definitions for the terms at the leaves of the tree (which will be variables, numbers, or MathML constants elements) are expanded into functions of the SI and user-defined base units, using the algorithm presented in <a href="#sec_units_rules_units_definition_expansion">Appendix C.3.4</a>.
+    </p>
+  </li><li>
+    <p class="text">
+Starting at the leaves of the tree, sets of child terms are recursively removed from the tree and units assigned to the parent terms. The removal of each set of terms follows the following steps:
+    </p>
+    <ol><li>
+        <p class="text">
+          The child terms are compared against the restrictions described in <a href="#sec_units_rules_restrictions_on_the_use_of_mathml_operators">Appendix C.3.2</a> for the current operator. It should be considered an error if they do not satisfy these restrictions, in which case the equation has inconsistent dimensions.
+        </p>
+      </li><li>
+        <p class="text">
+          Units are assigned to the parent term as defined in <a href="#sec_units_rules_applying_operators_to_units_definitions">Appendix C.3.3</a> for the current operator.
+        </p>
+      </li></ol>
+  </li><li>
+    The equation has self-consistent dimensions if no inconsistencies were found during the recursive removal of child terms during the traversal from leaves to root.
+  </li></ol></p>
+<p><h3><a name="sec_adv_units_examples">C.4&nbsp;&nbsp;Examples</a></h3></p>
+<p><h4><a name="sec_adv_units_examples_units_definitions">C.4.1&nbsp;&nbsp;User-defined units and new base units</a></h4></p>
+<p><p class="text">
+In <a href="#fig_adv_units_definition_examples">Figure 20</a>, the example units definitions given in <a href="http://nohost/cellml/specifications/archive/cellml_specification.html#sec_units_examples">Section 5.3</a> are reproduced. These examples are used in the subsequent advanced examples.
+</p></p>
+<p><hr /><a name="fig_adv_units_definition_examples"></a>
+<p class="embedded-xml">
+<code class="xc">&lt;!--&nbsp;User-defined&nbsp;Base&nbsp;Units&nbsp;--&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">pH</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">base_units="</code><code class="xac">yes</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xc">&lt;!--&nbsp;Simple&nbsp;Units&nbsp;Definitions&nbsp;--&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">inch</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">multiplier="</code><code class="xac">2.54</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">centi</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">metre</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">fahrenheit</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">multiplier="</code><code class="xac">1.8</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">celsius</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">offset="</code><code class="xac">32.0</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xc">&lt;!--&nbsp;Complex&nbsp;Units&nbsp;Definitions&nbsp;--&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">celsius_per_centimetre</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">celsius</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">centi</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">metre</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">fahrenheit_per_inch</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">fahrenheit</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">inch</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">pH_per_celsius</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">pH</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">celsius</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/units&gt;</code>
+</p>
+<p class="caption"><strong>Figure 20</strong> 
+Some examples of the use of the <code class="xe">&lt;units&gt;</code> element demonstrating the definition of simple and complex units.
+</p><hr /></p>
+<p><h4><a name="sec_units_examples_expansion">C.4.2&nbsp;&nbsp;Expansion of user-defined units</a></h4></p>
+<p><p class="text">
+In this section, the expansion of user-defined units according to the algorithm described in <a href="#sec_units_rules_units_definition_expansion">Appendix C.3.4</a> is demonstrated for each of the units definitions given in <a href="#fig_adv_units_definition_examples">Figure 20</a>.
+</p></p>
+<p><p class="text">
+The first <code class="xe">&lt;units&gt;</code> element in <a href="#fig_adv_units_definition_examples">Figure 20</a> defines units named <code class="xeln">pH</code>, and defines a <code class="xa">base_units</code> attribute with a value of <code class="xa">"</code><code class="xac">yes</code><code class="xa">"</code>. This indicates that it should be treated by processing software as if it were an SI base unit, and that it cannot be expanded.
+</p></p>
+<p><p class="text">
+The definition of <code class="xeln">inch</code> in <a href="#fig_adv_units_definition_examples">Figure 20</a> is a simple units definition as it references only a single unit with an exponent of one. When the appropriate terms are substituted into <a href="#eqn_simple_units">Equation 3</a>, the conversion from <code class="xeln">metre</code> to <code class="xeln">inch</code> is given by <a href="#eqn_inch_definition">Equation 23</a>. <code class="xeln">metre</code> is a SI base unit, so no further expansion is necessary.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_inch_definition"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_23.gif" alt="Equation: inch_definition" title="" /></td><td align="right">(23)</td></tr></table></p>
+<p><p class="text">
+The definition of <code class="xeln">fahrenheit</code> is in terms of <code class="xeln">celsius</code>, which is an SI derived unit. The expansion from <code class="xeln">celsius</code> to <code class="xeln">kelvin</code>, an SI base unit, is obtained from Section 2.1.1.5 of the SI standard, and is given in <a href="#eqn_celsius_definition">Equation 24</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_celsius_definition"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_24.gif" alt="Equation: celsius_definition" title="" /></td><td align="right">(24)</td></tr></table></p>
+<p><p class="text">
+The first step in the expansion of the <code class="xeln">fahrenheit</code> definition is given in <a href="#eqn_fahrenheit_definition_1">Equation 25</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_fahrenheit_definition_1"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_25.gif" alt="Equation: fahrenheit_definition_1" title="" /></td><td align="right">(25)</td></tr></table></p>
+<p><p class="text">
+The <em>x<sub>c</sub></em> term can be replaced with the expansion of the <code class="xeln">celsius</code> definition from <a href="#eqn_celsius_definition">Equation 24</a>, as shown in <a href="#eqn_fahrenheit_definition_2">Equation 26</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_fahrenheit_definition_2"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_26.gif" alt="Equation: fahrenheit_definition_2" title="" /></td><td align="right">(26)</td></tr></table></p>
+<p><p class="text">
+The 1.0 and 273.15 terms can be multiplied by the 1.8. The units on the resulting terms are the products of the units on the operands, as described in <a href="#sec_units_rules_applying_operators_to_units_definitions">Appendix C.3.3</a>, and these can be simplified according to the rules given in <a href="#sec_units_rules_simplification_of_units_definitions">Appendix C.3.1</a>. The final expansion of fahrenheit is given in <a href="#eqn_fahrenheit_definition_3">Equation 27</a>
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_fahrenheit_definition_3"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_27.gif" alt="Equation: fahrenheit_definition_3" title="" /></td><td align="right">(27)</td></tr></table></p>
+<p><p class="text">
+<code class="xeln">celsius_per_centimetre</code> is the first of the complex units definitions given in <a href="#fig_adv_units_definition_examples">Figure 20</a>. The first step in the expansion of this definition is given by <a href="#eqn_cpcm_definition_1">Equation 28</a>, which is obtained by substituting the appropriate terms in <a href="#eqn_complex_units">Equation 4</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_cpcm_definition_1"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_28.gif" alt="Equation: cpcm_definition_1" title="" /></td><td align="right">(28)</td></tr></table></p>
+<p><p class="text">
+The expansion of the <em>x<sub>old</sub></em> term, which has units that are a product, is not obvious. This term must be expanded to continue. <code class="xeln">metre</code> is an SI base unit, so need not be expanded. However, <code class="xeln">celsius</code> is an SI derived unit, the expansion of which is given in <a href="#eqn_celsius_definition">Equation 24</a>. Because this expansion is to be substituted into a complex units definition, the offset term is dropped. The next step in the expansion makes use of the modified celsius definition in <a href="#eqn_celsius_definition_no_offset">Equation 29</a> and the identity in <a href="#eqn_inverse_metre_identity">Equation 30</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_celsius_definition_no_offset"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_29.gif" alt="Equation: celsius_definition_no_offset" title="" /></td><td align="right">(29)</td></tr></table></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_inverse_metre_identity"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_30.gif" alt="Equation: inverse_metre_identity" title="" /></td><td align="right">(30)</td></tr></table></p>
+<p><p class="text">
+The result of multiplying <a href="#eqn_inverse_metre_identity">Equation 30</a> and  <a href="#eqn_celsius_definition_no_offset">Equation 29</a> is given in <a href="#eqn_inverse_metre_times_celsius">Equation 31</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_inverse_metre_times_celsius"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_31.gif" alt="Equation: inverse_metre_times_celsius" title="" /></td><td align="right">(31)</td></tr></table></p>
+<p><p class="text">
+The <em>v<sub>new</sub></em> and <em>y<sub>new</sub></em> variables can be multiplied together to produce a new unknown <em>z<sub>new</sub></em> which has units which are the product of the units on <em>v<sub>new</sub></em> and <em>y<sub>new</sub></em>. Similarly <em>z<sub>old</sub></em> is the product of <em>v<sub>old</sub></em> and <em>y<sub>old</sub></em>. The result is given in <a href="#eqn_inverse_metre_times_celsius_simplified">Equation 32</a>, where the scale factors have also been multiplied.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_inverse_metre_times_celsius_simplified"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_32.gif" alt="Equation: inverse_metre_times_celsius_simplified" title="" /></td><td align="right">(32)</td></tr></table></p>
+<p><p class="text">
+<em>z<sub>new</sub></em> from <a href="#eqn_inverse_metre_times_celsius_simplified">Equation 32</a> can be substituted in place of <a href="#eqn_cpcm_definition_1">Equation 28</a>, and the result simplified to give the complete expansion of <code class="xeln">celsius_per_centimetre</code> shown in <a href="#eqn_cpcm_definition_2">Equation 33</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_cpcm_definition_2"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_33.gif" alt="Equation: cpcm_definition_2" title="" /></td><td align="right">(33)</td></tr></table></p>
+<p><p class="text">
+The definition of <code class="xeln">fahrenheit_per_inch</code> can be handled in the same way. The first step in the expansion is given by <a href="#eqn_fpi_definition_1">Equation 34</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_fpi_definition_1"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_34.gif" alt="Equation: fpi_definition_1" title="" /></td><td align="right">(34)</td></tr></table></p>
+<p><p class="text">
+The expansion of <em>x<sub>old</sub></em> requires the removal of the offset from the expansion of <code class="xeln">fahrenheit</code> from <a href="#eqn_fahrenheit_definition_3">Equation 27</a> and the inversion of the expansion of <code class="xeln">inch</code> from <a href="#eqn_inch_definition">Equation 23</a>. These are given in <a href="#eqn_modified_fahrenheit_definition">Equation 35</a> and <a href="#eqn_inverted_inch_definition">Equation 36</a>, respectively.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_modified_fahrenheit_definition"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_35.gif" alt="Equation: modified_fahrenheit_definition" title="" /></td><td align="right">(35)</td></tr></table></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_inverted_inch_definition"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_36.gif" alt="Equation: inverted_inch_definition" title="" /></td><td align="right">(36)</td></tr></table></p>
+<p><p class="text">
+Multiplying <a href="#eqn_modified_fahrenheit_definition">Equation 35</a> and <a href="#eqn_inverted_inch_definition">Equation 36</a> and simplifying yields <a href="#eqn_fpi_definition_2">Equation 37</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_fpi_definition_2"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_37.gif" alt="Equation: fpi_definition_2" title="" /></td><td align="right">(37)</td></tr></table></p>
+<p><p class="text">
+<em>z<sub>new</sub></em> from <a href="#eqn_fpi_definition_2">Equation 37</a> can be substituted into <a href="#eqn_fpi_definition_1">Equation 34</a> in place of <em>x<sub>old</sub></em> and the result simplified to give the complete expansion of <code class="xeln">fahrenheit_per_inch</code> in <a href="#eqn_fpi_definition_3">Equation 38</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_fpi_definition_3"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_38.gif" alt="Equation: fpi_definition_3" title="" /></td><td align="right">(38)</td></tr></table></p>
+<p><p class="text">
+The first step in the expansion of <code class="xeln">pH_per_celsius</code> is given in <a href="#eqn_pH_per_celsius_definition_1">Equation 39</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_pH_per_celsius_definition_1"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_39.gif" alt="Equation: pH_per_celsius_definition_1" title="" /></td><td align="right">(39)</td></tr></table></p>
+<p><p class="text">
+When user-defined base units are referenced in a simple or complex units definition, they are treated in the same way as SI base units, and not expanded. The final expansion into a combination of user-defined and SI base units is given in <a href="#eqn_pH_per_celsius_definition_2">Equation 40</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_pH_per_celsius_definition_2"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_40.gif" alt="Equation: pH_per_celsius_definition_2" title="" /></td><td align="right">(40)</td></tr></table></p>
+<p><h4><a name="sec_units_examples_conversion_of_units_definitions">C.4.3&nbsp;&nbsp;Conversion between units definitions</a></h4></p>
+<p><p class="text">
+In this section, the algorithm defined in <a href="#sec_units_rules_conversion_between_units_definitions">Appendix C.3.5</a> for converting a variable's value from one set of units to another is presented with respect to a practical example. <a href="#fig_tiny_mapping_model">Figure 21</a> contains part of a CellML model definition, consisting of two components and one connection. The <code class="xeln">legacy_imperial</code> component defines a variable <code class="xeln">x</code> with units of <code class="xeln">fahrenheit_per_inch</code>. The <code class="xeln">modern_si</code> component defines a variable <code class="xeln">y</code> with units of <code class="xeln">celsius_per_centimetre</code>. A connection between the two components maps <code class="xeln">x</code> to <code class="xeln">y</code>.
+</p></p>
+<p><hr /><a name="fig_tiny_mapping_model"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">legacy_imperial</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">x</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">out</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">fahrenheit_per_inch</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">modern_si</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">y</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">public_interface="</code><code class="xac">in</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">celsius_per_centimetre</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/component&gt;</code><code class="xec"><br />
+<br />
+</code><code class="xe">&lt;connection</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;map_components</code><code class="xec">&nbsp;</code><code class="xa">component_1="</code><code class="xac">legacy_imperial</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">component_2="</code><code class="xac">modern_si</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;map_variables</code><code class="xec">&nbsp;</code><code class="xa">variable_1="</code><code class="xac">x</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">variable_2="</code><code class="xac">y</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/connection&gt;</code>
+</p>
+<p class="caption"><strong>Figure 21</strong> 
+In this model fragment, a connection maps a variable <code class="xeln">x</code> with units of <code class="xeln">fahrenheit_per_inch</code> to a variable <code class="xeln">y</code> with units of <code class="xeln">celsius_per_centimetre</code>.
+</p><hr /></p>
+<p><p class="text">
+The CellML definitions of both <code class="xeln">fahrenheit_per_inch</code> and <code class="xeln">celsius_per_centimetre</code> are given in <a href="#fig_adv_units_definition_examples">Figure 20</a>. It was shown how to obtain expressions that relate each of these units definitions to the SI base units in <a href="#sec_units_examples_expansion">Appendix C.4.2</a>. These expressions are reproduced in <a href="#eqn_fpi_definition_tmm">Equation 41</a> and <a href="#eqn_cpcm_definition_tmm">Equation 42</a>, respectively.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_fpi_definition_tmm"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_41.gif" alt="Equation: fpi_definition_tmm" title="" /></td><td align="right">(41)</td></tr></table></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_cpcm_definition_tmm"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_42.gif" alt="Equation: cpcm_definition_tmm" title="" /></td><td align="right">(42)</td></tr></table></p>
+<p><p class="text">
+The value of <em>x</em> is transferred to the variable <em>y</em> in the mapping. Therefore an equation expressing <code class="xeln">celsius_per_centimetre</code> in terms of <code class="xeln">fahrenheit_per_inch</code> is needed. This can be obtained by rearranging <a href="#eqn_fpi_definition_tmm">Equation 41</a> for <em>w<sub>kpm</sub></em>, substituting the resulting expression in place of <em>z<sub>kpm</sub></em> in <a href="#eqn_cpcm_definition_tmm">Equation 42</a>, and simplifying the result according to the rules defined in <a href="#sec_units_rules_simplification_of_units_definitions">Appendix C.3.1</a>. This gives the expression in <a href="#eqn_tmm_mapping">Equation 43</a>.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_tmm_mapping"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_43.gif" alt="Equation: tmm_mapping" title="" /></td><td align="right">(43)</td></tr></table></p>
+<p><h4><a name="sec_units_examples_equation_dimension_checking">C.4.4&nbsp;&nbsp;Equation dimension checking</a></h4></p>
+<p><p class="text">
+In this section, the algorithm defined in <a href="#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a> for checking that an equation has consistent units is presented with respect to a practical example. <a href="#fig_hh_alpha_m_equation">Figure 22</a> contains the definition of a CellML component <code class="xeln">sodium_channel_m_gate</code>. This component defines three sets of units (<code class="xeln">per_millisecond</code>, <code class="xeln">millivolt</code>, and <code class="xeln">per_millivolt</code>), two variables (<code class="xeln">V</code> and <code class="xeln">alpha_m</code>) and an equation that calculates the value of <code class="xeln">alpha_m</code>.
+</p></p>
+<p><hr /><a name="fig_hh_alpha_m_equation"></a>
+<p class="embedded-xml">
+<code class="xe">&lt;component</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">sodium_channel_m_gate</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">per_millisecond</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">milli</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">second</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">milli</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">volt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;units</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">per_millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;unit</code><code class="xec">&nbsp;</code><code class="xa">prefix="</code><code class="xac">milli</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">volt</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">exponent="</code><code class="xac">-1</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/units&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">V</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;variable</code><code class="xec">&nbsp;</code><code class="xa">name="</code><code class="xac">alpha_m</code><code class="xa">"</code><code class="xec">&nbsp;</code><code class="xa">units="</code><code class="xac">per_millisecond</code><code class="xa">"</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+<br />
+&nbsp;&nbsp;</code><code class="xe">&lt;math</code><code class="xec">&nbsp;</code><code class="xns">xmlns="</code><code class="xnsc">http://www.w3.org/1998/Math/MathML</code><code class="xns">"</code><code class="xe">&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;eq</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;alpha_m&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">per_millisecond</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;1.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;divide</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">per_millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;0.1&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;plus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;25.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;minus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;exp</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;times</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">per_millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;0.1&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;apply</code><code class="xe">&gt;</code><code class="xe">&lt;plus</code><code class="xe">&nbsp;/&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;ci</code><code class="xe">&gt;</code><code class="xec">&nbsp;V&nbsp;</code><code class="xe">&lt;/ci&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">millivolt</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;25.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;cn</code><code class="xec">&nbsp;</code><code class="xa">cellml:units="</code><code class="xac">dimensionless</code><code class="xa">"</code><code class="xe">&gt;</code><code class="xec">&nbsp;1.0&nbsp;</code><code class="xe">&lt;/cn&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="xe">&lt;/apply&gt;</code><code class="xec"><br />
+&nbsp;&nbsp;</code><code class="xe">&lt;/math&gt;</code><code class="xec"><br />
+</code><code class="xe">&lt;/component&gt;</code>
+</p>
+<p class="caption"><strong>Figure 22</strong> 
+Parts of the CellML definition of the Hodgkin Huxley squid axon model. The <code class="xeln">sodium_channel_m_gate</code> component defines three sets of units, two variables <code class="xeln">V</code> and <code class="xeln">alpha_m</code>, and the calculation of <code class="xeln">alpha_m</code>.
+</p><hr /></p>
+<p><p class="text">
+<a href="#eqn_hh_alpha_m_no_units">Equation 44</a> gives the equation in <a href="#fig_hh_alpha_m_equation">Figure 22</a>, where units have been omitted. <a href="#eqn_hh_alpha_m_units">Equation 45</a> gives the same equation, with the units associated with each number and variable are included. The first 1.0 in the equation is included specifically for units consistency. It would be possible to associate more complex units with the 0.1 in the numerator of the equation, but this would not accurately reflect the intent of the original model authors. CellML processing software is free to find this and similar terms that do not affect the mathematics and ignore them when interpreting the equation.
+</p></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_hh_alpha_m_no_units"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_44.gif" alt="Equation: hh_alpha_m_no_units" title="" /></td><td align="right">(44)</td></tr></table></p>
+<p><table border="0" width="100%"><tr><td align="center"><a name="eqn_hh_alpha_m_units"></a><img src="http://nohost/cellml/specifications/archive/20030930/equations/eqn_45.gif" alt="Equation: hh_alpha_m_units" title="" /></td><td align="right">(45)</td></tr></table></p>
+<p><p class="text">
+The first step in the algorithm proposed in <a href="#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a> for verifying that a given equation has consistent dimensions is to convert the equation into a tree of equation parts. <a href="#eqn_hh_alpha_m_units">Equation 45</a> can be broken up into the tree shown in <a href="#fig_units_example_equation_tree">Figure 23</a>.
+</p></p>
+<p><hr /><a name="fig_units_example_equation_tree"></a><div class="center"><img src="http://nohost/cellml/specifications/archive/20010518/images/equation_tree.gif" alt="the tree form of alpha_m equation" title="" /></div><p class="caption"><strong>Figure 23</strong> 
+The tree form of <a href="#eqn_hh_alpha_m_units">Equation 45</a>, in which each non-leaf node is obtained by the application of a single operator to its children. Each operator is represented by a number in square brackets. The effect of each operator is discussed in the text.
+</p><hr /></p>
+<p><p class="text">
+At each branch in the tree, a single operator is applied to the child nodes, combining them into a larger parent equation part. Each equation part in the tree has units associated with it. In the case of leaf nodes, these units are obtained from the MathML equation definition. Parent nodes have units defined by the operator and the units on their child nodes, as described in <a href="#sec_units_rules_applying_operators_to_units_definitions">Appendix C.3.3</a>. Dimension checking begins at the leaf nodes, which are recursively removed as the units are evaluated for their parent nodes, which in turn become leaf nodes, as described in <a href="#sec_units_rules_equation_dimension_checking">Appendix C.3.6</a>.
+</p></p>
+<p><p class="text">
+In the equation tree diagram in <a href="#fig_units_example_equation_tree">Figure 23</a>, the application of each operator to a set of child nodes is denoted by a number in square brackets, where the number reflects the order in which the operations are processed. These operations are discussed below.
+</p></p>
+<p><ol><li>
+The <code class="xe">&lt;plus&gt;</code> operator combines the variable "<em>V</em>" and the number "<code>25.0</code>" that occur in the denominator of the fraction in <a href="#eqn_hh_alpha_m_units">Equation 45</a>. The <code class="xe">&lt;plus&gt;</code> operator requires all of its operands to be dimensionally equivalent, as described in <a href="#sec_units_rules_dimension_equivalence">Appendix C.2.2</a>. The resulting equation part will have the same units as the operands. Both "<em>V</em>" and "<code>25.0</code>" have units of <code class="xeln">millivolt</code>, and so the parent equation part "<em>V</em> + <code>25.0</code>" also has units of <code class="xeln">millivolt</code>.
+</li><li>
+The <code class="xe">&lt;times&gt;</code> operator (which is not explicitly rendered in <a href="#eqn_hh_alpha_m_units">Equation 45</a>) multiplies the "<em>V</em> + <code>25.0</code>" term that is the result of the first operation by the number "<code>0.1</code>" which has units of <code class="xeln">per_millivolt</code>. The <code class="xe">&lt;times&gt;</code> operator can be applied to any operands, independent of their units, and the resulting equation part has units that are the product of the units on the operands. In this case, the resultant "<code>0.1(</code><em>V</em> + <code>25.0)</code>" term has units that are the product of <code class="xeln">millivolt</code> and <code class="xeln">per_millivolt</code>, which simplifies to <code class="xeln">dimensionless</code> (as described in <a href="#sec_units_rules_simplification_of_units_definitions">Appendix C.3.1</a>).
+</li><li>
+The <code class="xe">&lt;exp&gt;</code> operator is a unary arithmetic operator and its operand must have units of <code class="xeln">dimensionless</code>. The result of applying the operator, in this case "exp<code>(0.1(</code><em>V</em> + <code>25.0))</code>", also has units of <code class="xeln">dimensionless</code>.
+</li><li>
+The <code class="xe">&lt;minus&gt;</code> operator subtracts the number "<code>1.0</code>", which has units of <code class="xeln">dimensionless</code>, from the term resulting from operation 3. The <code class="xe">&lt;minus&gt;</code> operator requires both its operands to have the same units and the result assumes those units.
+</li><li>
+The <code class="xe">&lt;plus&gt;</code> operator is applied to the variable "<em>V</em>" and the number "<code>25.0</code>" from the numerator of the fraction in <a href="#eqn_hh_alpha_m_units">Equation 45</a>. Units are handled as in operation 1.
+</li><li>
+Exactly as in operation 2, where the operands are now in the numerator of the fraction in <a href="#eqn_hh_alpha_m_units">Equation 45</a>.
+</li><li>
+The <code class="xe">&lt;divide&gt;</code> operator is applied to the results of operations 6 and 4, which both have units of <code class="xeln">dimensionless</code>. The <code class="xe">&lt;divide&gt;</code> operator can be applied to any operands, independent of their units, and the result has the quotient of the units on the operands. In this case, the resulting fraction has units of <code class="xeln">dimensionless</code>.
+</li><li>
+The <code class="xe">&lt;times&gt;</code> operator is applied to the number "<code>1.0</code>", which has units of <code class="xeln">per_millisecond</code> and the result of operation 7, which has units of <code class="xeln">dimensionless</code>. The resulting term has units of <code class="xeln">per_millisecond</code>.
+</li><li>
+Finally, the <code class="xe">&lt;equals&gt;</code> operator is applied to the variable "<em>alpha_m</em>" and the term resulting from operation 8. The <code class="xe">&lt;equals&gt;</code> operator requires that its operands have dimensionally equivalent units.
+</li></ol></p>
+<p><h2><a name="sec_changes">D&nbsp;&nbsp;Changes</a></h2></p>
+<p><h3><a name="sec_20021106_changes">D.1&nbsp;&nbsp;Changes between the 6 November 2002 Draft and the 30 September 2003 Draft</a></h3></p>
+<p><p class="text">
+<strong>Editorial Changes</strong>
+  <ul><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html">Specification Wide</a>
+      <ul><li>Several minor editorial changes have been made to all sections of the specification.</li></ul>
+    </li></ul>  
+</p></p>
+<p><p class="text">
+<strong>Changes to the Language</strong>
+  <ul><li><a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html">Specification Wide</a>
+      <ul><li>The <code class="xe">&lt;import_model&gt;</code> element was changed to the <code class="xe">&lt;import&gt;</code> element.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_structure_component_element">Section 3.2.2: Definition of components</a>
+      <ul><li>Added the <code class="xa">component_ref</code> attribute.</li><li>Added description about how <code class="xe">&lt;component&gt;</code> element depends on its context.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_structure_variable_element">Section 3.2.3: Definition of variables</a>
+      <ul><li>Removed description of the <code class="xa">units_model</code> attribute.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_structure_connection_element">Section 3.2.4: Definition of connections</a>
+      <ul><li>Removed description of the <code class="xa">model_1</code> and <code class="xa">model_2</code> attributes.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_structure_spec_rules_component_element">Section 3.4.2: The <code class="xe">&lt;component&gt;</code> element</a>
+      <ul><li>Added rules about the <code class="xa">component_ref</code> attribute.</li><li>Added context-based rules.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_structure_spec_rules_variable_element">Section 3.4.3: The <code class="xe">&lt;variable&gt;</code> element</a>
+      <ul><li>Removed the <code class="xa">units_model</code> attribute.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_structure_spec_rules_map_components_element">Section 3.4.5: The <code class="xe">&lt;map_components&gt;</code> element</a>
+      <ul><li>Removed all references to the <code class="xa">model_1</code> and <code class="xa">model_2</code> attributes.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_user_defined_units">Section 5.2.2: User defined units</a>
+      <ul><li>Removed the <code class="xa">units_model</code> attribute.</li><li>Added the <code class="xa">units_ref</code> attribute.</li><li>Added description about how <code class="xe">&lt;units&gt;</code> element depends on its context.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_spec_rules_units_element">Section 5.4.1: The <code class="xe">&lt;units&gt;</code> element</a>
+      <ul><li>Added rules about the <code class="xa">units_ref</code> attribute.</li><li>Added context-based rules.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_units_spec_rules_unit_element">Section 5.4.2: The <code class="xe">&lt;unit&gt;</code> element</a>
+      <ul><li>Removed the <code class="xa">units_model</code> attribute.</li></ul>
+    </li><li><a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#sec_import_model">Section 9: Import Model</a>
+      <ul><li>This entire section has been re-written because the ideas behind the import feature have changed drastically. Instead of importing the entire model, the modeller now has a choice in the parts of the model that are imported.</li><li>The <code class="xa">xlink:title</code> attribute is no longer in use.</li></ul>
+    </li></ul> 
+</p> </p>
+<p><h3><a name="sec_20011008_changes">D.2&nbsp;&nbsp;Changes between the 10 August 2001 Recommendation and the 6 November 2002 Draft</a></h3></p>
+<p><p class="text">
+The full list of changes made between the 10 August 2001 Recommendation of the CellML 1.0 specification and the 6 November 2002 Draft of the CellML 1.1 specification can be found at <a href="http://nohost/cellml/specifications/archive/20021106/cellml_specification.html#changes">Appendix D of the 6 November 2002 Draft</a>. 
+</p></p>
+<p><h3><a name="sec_20010518_changes">D.3&nbsp;&nbsp;Changes between 18 May 2001 Final Draft and the 10 August 2001 Recommendation</a></h3></p>
+<p><p class="text">
+The full list of changes made between the 18 May 2001 Final Draft and the 10 August 2001 Recommendation of the CellML 1.0 specification can be found at <a href="http://nohost/cellml/specifications/archive/20010810/cellml_specification.html#changes">Appendix D of the 10 August 2001 Recommendation</a>. 
+</p></p>
+<p><h3><a name="sec_20010302_changes">D.4&nbsp;&nbsp;Changes between 2 March 2001 Draft and the 18 May 2001 Final Draft</a></h3></p>
+<p><p class="text">
+The complete list of changes made between the 2 March 2001 Draft and the 18 May 2001 Final Draft of the CellML 1.0 specification can be found at <a href="http://nohost/cellml/specifications/archive/20010518/cellml_specification.html#sec_changes">Appendix D of the 18 May 2001 Final Draft</a>.
+</p></p>
+<p></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="top"></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td><td valign="top"></td><td width="1" bgcolor="#ffffff"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#aaaaaa"></td><td width="6" bgcolor="#ffffff"></td><td valign="bottom"><table border="0" cellspacing="5" cellpadding="0" width="100%"><tr><td colspan="2"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td></tr><tr><td colspan="2"><hr /></td></tr><tr><td><p class="footer">E-mail&nbsp;questions,&nbsp;criticism,&nbsp;submissions&nbsp;or&nbsp;info&nbsp;to&nbsp;<a href="mailto:info@cellml.org">info@cellml.org</a>.<br />Input&nbsp;document&nbsp;last&nbsp;modified&nbsp;:&nbsp;Tue Sep 30 14:43:07 NZST 2003</p></td><td align="right"><a href="http://validator.w3.org/check/referer"></a><a href="http://jigsaw.w3.org/css-validator/check/referer"></a><a href="http://www.w3.org/XML/"></a></td></tr></table></td><td width="6" bgcolor="#ffffff"></td><td width="1" bgcolor="#aaaaaa"></td><td width="1" bgcolor="#cccccc"></td><td width="1" bgcolor="#eeeeee"></td><td width="1" bgcolor="#ffffff"></td></tr><tr><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff" rowspan="5"></td><td valign="top" rowspan="5" colspan="5"></td><td height="6" bgcolor="#ffffff"></td><td valign="top" rowspan="5" colspan="5"></td></tr><tr><td height="1" bgcolor="#aaaaaa"></td><td height="1" bgcolor="#aaaaaa"></td></tr><tr><td height="1" bgcolor="#cccccc"></td><td height="1" bgcolor="#cccccc"></td></tr><tr><td height="1" bgcolor="#eeeeee"></td><td height="1" bgcolor="#eeeeee"></td></tr><tr><td height="1" bgcolor="#ffffff"></td><td height="1" bgcolor="#ffffff"></td></tr></table>

@@ -1,0 +1,122 @@
+---
+title: "Meeting Minutes 19 December 2007"
+date: "2007-12-21T17:00:08+13:00"
+lastmod: "2007-12-22T11:50:44+13:00"
+url: "/community/meeting/minutes/2007/12.19/"
+weight: 1
+ploneType: "Document"
+plonePath: "/community/meeting/minutes/2007/12.19"
+---
+<p>Present: Randall Britten, Sarala Dissanayake, Peter Hunter, James
+Lawson, Catherine Lloyd, Justin Marsh, Andrew Miller, Poul Nielsen,
+Tommy Yu</p><p><br /></p>
+<p>
+</p>
+<p><b>Sarala's presentation on her work on generating a graphical
+representation of a biological model</b></p>
+<ul><li><p>CellML model – generating
+	visual diagram to show the underlying biological model.</p>
+	<ul><li><p>CellML -&gt; CellMLOWL -&gt;
+		CellMLBioOWL -&gt; SVG Visual</p>
+		<ul><li><p>In the scope of CellMLOwl, each
+			element has an ontology, which is what Sarala generates.</p>
+		</li></ul>
+	</li></ul>
+	</li><li><p>CellML imports normally don't
+	have access to variables inside the encapsulated components.</p>
+	</li><li><p>RDF is then used to append
+	metadata in the CellMLOWL domain with the range in the CellML
+	components to enable addressing the objects inside the imported
+	components.</p>
+	</li><li><p>The cmeta:id of the variable is
+	annotated with RDF (an RDF graph about the cmeta:id), however the
+	problem is, if the model was imported twice, the flattened model
+	will have duplicate cmeta:id</p>
+	<ul><li><p>Poul pointed out this is not a
+		concern, as each individual imports should have its own identifier,
+		which are unique.</p>
+	</li></ul>
+	</li><li><p>Sarala also introduced methods to
+	collapse groups of links such as entity &lt;–&gt; process &lt;–&gt;
+	entity into entity to aid diagram generation, also describes how she
+	split up the model based on the biophysical level and the biological
+	level.</p>
+	<ul><li><p>There were further discussions on the
+		specifics of collapsing groups of entities and process into an
+		entity or process.</p>
+	</li></ul>
+</li></ul>
+<br />
+<p><b>Review of last week's action items</b></p>
+<ul><li><p>Tommy will implement this new model download page</p>
+	<ul><li><p>He has not start working on it yet.</p>
+		</li><li><p>Peter pointed out that the design should also include pointing out that the PCEnv session link is preferred if it exists.</p>
+		</li><li><p>This item will now be tracked by the tracker.</p>
+	</li></ul>
+	</li><li><p>Poul to look for those minutes (pre-2001) (on the naming
+	convention)</p>
+	<ul><li><p>Poul has found something but not relevant, but gave what he
+		found to Andrew anyway.</p>
+		</li><li><p>The decision to allow an identifier that begins in
+		underscore(s) with a numeric digit following right after will need
+		to be re-evaluated with the next specification.</p>
+		</li><li><p><b>Action item</b>: Andrew will check the tracker for the
+		issue of variable naming.</p>
+	</li></ul>
+	</li><li><p>James to change the current development page to include
+	search links to the tracker with relevant explanations.</p>
+	<ul><li><p>James will remove the outdated page and will add links to
+		the tracker.</p>
+	</li></ul>
+	</li><li><p>Andrew needs to come up with
+	terminologies for different model types</p>
+	<ul><li><p>See below.</p>
+	</li></ul>
+</li></ul>
+<br />
+<p><b>Agenda</b></p>
+<p><i>CellML 1.2</i></p>
+<ul><li><p>Andrew did sent out the email soliciting suggestions on which
+	terminologies to define that will aid the explanation of the
+	difference between between models at different stages of imports.</p>
+	<ul><li><p>There has not been much feedback.</p>
+		</li><li><p>CellML XML Infoset may possibly
+		be a candidate term. Not quite resolved yet.</p>
+	</li></ul>
+	</li><li><p>Normative specification is nearly
+	done. Andrew has rewritten it in a more technical style of writing.</p>
+	</li><li><p>Perhaps developing the informative
+	document in parallel might assist in finding discrepancy between
+	these two documents sooner. Involving more people in this process
+	will help also.</p>
+	</li><li><p>The time frame to finish this
+	finish these documents is uncertain, as Andrew is doing the bulk of
+	the writing and has other responsibilities. Justin could possibly
+	help.</p>
+</li></ul>
+<p><i>PCEnv Renaming, Prominence on the CellML website</i></p>
+<ul><li>Alan wouldn't be too concerned about the timing: we have known for months that we want to rename PCEnv/COR, so... If anything, he suggests we probably want to come up with a new name by March, i.e. by the time of the next CellML workshop.<br /></li><li><p>However it was noted the purpose of PCEnv
+	may be redefined at that time, thus it's better to wait until then
+	before deciding for a suitable name.</p>
+	</li><li><p>As for the giving PCEnv
+	special attention on the CellML website, Andre does not want to give
+	one particular tool too much emphasis. So making a quick links
+	section to point to PCEnv is also deferred.</p>
+	</li><li><p>Despite of that, there needs
+	to be more clear instructions for new users of CellML to know where
+	to get the tools, for instance when they are browsing models in the
+	repository, they need to know how to run the models there.</p>
+</li></ul>
+<p><i>CellML workshop/meeting 2008</i></p>
+<ul><li><p>The rough outline for the programme of the workshop is put
+	together. Twelve speakers were identified.</p>
+	</li><li><p>The Japanese group will be sending three or four people, but
+	Taishin Nomura and Yoshihisa Kurachi will  not be attending the
+	conference as there is a different conference in Japan they will be
+	attending. However, they will be visiting Auckland on 21 and 22
+	February instead to do discussions on ontologies in particular.</p>
+</li></ul>
+<p><i>PMR2</i></p>
+<ul><li><p>Tommy still picking up specifics of Zope 3 and Plone 3, but
+	he has put what he originally did in Plone 2.5 partially into the
+	Plone 3 framework.</p></li></ul><br /><b>Final Notes<br /></b><ul><li>This is the last meeting of this year. Next meeting will be held 9 January 2008.<br /></li></ul>
