@@ -1,4 +1,4 @@
-// Light/dark switch and the small-screen menu.
+// Light/dark switch, the small-screen menu and "Report a problem" links.
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -28,6 +28,17 @@
   });
   system.addEventListener("change", label);
   label();
+
+  // Report the address as it is when clicked, with any #section or search
+  function fillReport(event) {
+    var url = new URL(event.currentTarget.href);
+    url.searchParams.set("page", location.href);
+    event.currentTarget.href = url.href;
+  }
+  document.querySelectorAll("[data-report]").forEach(function (link) {
+    link.addEventListener("click", fillReport);
+    link.addEventListener("auxclick", fillReport);
+  });
 
   var menu = document.querySelector(".menu-toggle");
   function setMenu(open) { menu.setAttribute("aria-expanded", String(open)); }

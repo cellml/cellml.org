@@ -21,6 +21,9 @@
         <li><a href="{{ .URL }}">{{ .Name }}</a></li>
         {{- end }}
         <li><a href="{{ "sitemap.xml" | relURL }}">Site map</a></li>
+        {{- if site.Params.repository }}
+        <li><a data-report href="{{ partial "report-url.html" . }}">Report a problem with this page</a></li>
+        {{- end }}
       </ul>
     </nav>
   </div>
