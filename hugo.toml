@@ -23,6 +23,8 @@ timeout = "300s"
   page = ["html"]
 
 [params]
+  # Where "Report a problem" links go. Leave empty to hide them.
+  repository = "https://github.com/cellml/cellml.org"
   description = "CellML is an open standard based on XML for describing mathematical models."
 
 [markup.goldmark.renderer]

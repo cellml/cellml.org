@@ -86,6 +86,12 @@ the publishing workflow sets to wherever the site is published. So the site
 works as a github.io project site while it is being prepared, and on cellml.org
 later. Do not start links in pages with `/`: they would break on a project site.
 
+### Problem reports
+
+The flag in the page header and a link in the footer open a new issue in the
+repository set in `hugo.toml` (`params.repository`), with the page's address
+filled in. The form is `.github/ISSUE_TEMPLATE/page-problem.yml`.
+
 ### Redirects
 
 GitHub Pages cannot send real redirects. Instead, the theme writes a small

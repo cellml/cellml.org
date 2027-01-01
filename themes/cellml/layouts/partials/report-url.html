@@ -1,0 +1,4 @@
+{{- /* Address of a new GitHub issue about this page. "template" and "page" match
+     .github/ISSUE_TEMPLATE/page-problem.yml. assets/js/site.js swaps in the
+     address the visitor is really at, which matters on the 404 page. */ -}}
+{{- return printf "%s/issues/new?%s" site.Params.repository (querify "template" "page-problem.yml" "page" .Permalink) -}}

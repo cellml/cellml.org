@@ -1,0 +1,46 @@
+# The "Report a problem" links on the site open this form and fill in "page".
+# They rely on this file's name and on that id: see
+# themes/cellml/layouts/partials/report-url.html
+name: Problem with a page
+description: Report a broken link, a mistake, or a page that does not display properly
+title: "Page problem: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping to improve the CellML website. Reports are public, so please leave out private details.
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: Filled in for you if you came from a link on the site.
+      placeholder: https://cellml.org/...
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Broken link or missing file
+        - Missing page
+        - Mistake or out-of-date information
+        - Page does not display properly
+        - Search
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong?
+      description: For a broken link, say which one. Screenshots are welcome.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: Only needed if the page does not display properly.
+      placeholder: Firefox on Windows, Safari on iPhone
