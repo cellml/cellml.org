@@ -243,6 +243,9 @@ h4, h5, h6 { font-size: 1rem; }
   font-weight: 600;
   text-decoration: none;
   border: 2px solid var(--button);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
 }
 .button:hover { background: var(--button-hover); border-color: var(--button-hover); color: #fff; }
 .button-quiet { background: transparent; color: var(--heading); border-color: var(--ink-muted); }

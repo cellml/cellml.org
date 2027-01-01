@@ -81,8 +81,10 @@ Front matter fields used by the theme:
 
 ### Links
 
-All links are relative, so the site works at any address: a github.io project
-site while it is being prepared, and cellml.org later.
+Links inside pages are relative. Links in the theme start from `baseURL`, which
+the publishing workflow sets to wherever the site is published. So the site
+works as a github.io project site while it is being prepared, and on cellml.org
+later. Do not start links in pages with `/`: they would break on a project site.
 
 ### Redirects
 

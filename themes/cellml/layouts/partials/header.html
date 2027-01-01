@@ -1,7 +1,7 @@
 {{- $current := . }}
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="CellML home">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="CellML home">
       {{- partial "logo.html" . }}
     </a>
     <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
