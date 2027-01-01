@@ -20,6 +20,12 @@ images. Everything about how the site looks is in `themes/cellml/`, and its
 colours, fonts and spacing are set at the top of
 `themes/cellml/assets/css/main.css`.
 
+The site has a light and a dark mode. It follows the visitor's system setting
+until they use the switch in the header, which their browser remembers. Each
+colour in `main.css` is written `light-dark(<light>, <dark>)`, so both modes
+are set in the same place. The logo always keeps its own colours, as the rules
+at `/about/cellmllogos/` ask; in dark mode it sits on a white plate.
+
 ## Working on the site
 
 Install Hugo (the version is pinned in `.github/workflows/pages.yml`), then
@@ -51,7 +57,7 @@ Front matter fields used by the theme:
 | `date`, `lastmod` | Publication and last-change dates |
 | `weight` | Order within its section |
 | `navExclude` | Leave out of the section navigation |
-| `menus` | Shown in the main navigation |
+| `menus` | Shown in the main navigation (`main`) or the page footer (`footer`) |
 | `items`, `view` | Listing shown by folders without their own text |
 | `image`, `imageCaption` | Picture shown above a news item |
 | `math` | Load MathJax for this page |

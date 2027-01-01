@@ -5,8 +5,21 @@
 <meta name="description" content="{{ . | plainify }}">
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- /* Applies a saved light or dark choice before anything is drawn. Without one
+     the page follows the system setting. */}}
+<script>
+  (function (root) {
+    root.classList.add("js");
+    try {
+      var theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+    } catch (e) {}
+  })(document.documentElement);
+</script>
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 <link rel="icon" href="{{ "favicon.ico" | relURL }}">
 {{- if .IsHome }}
 {{- with .OutputFormats.Get "rss" }}
