@@ -20,6 +20,12 @@ images. Everything about how the site looks is in `themes/cellml/`, and its
 colours, fonts and spacing are set at the top of
 `themes/cellml/assets/css/main.css`.
 
+The site has a light and a dark mode. It follows the visitor's system setting
+until they use the switch in the header, which their browser remembers. Each
+colour in `main.css` is written `light-dark(<light>, <dark>)`, so both modes
+are set in the same place. The logo always keeps its own colours, as the rules
+at `/about/cellmllogos/` ask; in dark mode it sits on a white plate.
+
 ## Working on the site
 
 Install Hugo (the version is pinned in `.github/workflows/pages.yml`), then
@@ -37,6 +43,22 @@ To build the site into `public/`:
 hugo
 ```
 
+### Search
+
+[Pagefind](https://pagefind.app/) makes the search index from the built pages,
+so `hugo server` alone shows the search page without results. To try search,
+with Node.js installed, build the site, then index and serve it:
+
+```sh
+hugo
+npx pagefind@1.6.0 --site public --serve
+```
+
+The publishing workflow does the indexing with the Pagefind version pinned in
+`.github/workflows/pages.yml`. Pages in archives and members' folders rank
+lower in the results: the theme marks them in `layouts/partials/page-body.html`
+and `assets/js/search.js` lowers their scores.
+
 ### Pages from the old site
 
 Pages migrated from the old site are HTML files with a front matter header.
@@ -51,7 +73,7 @@ Front matter fields used by the theme:
 | `date`, `lastmod` | Publication and last-change dates |
 | `weight` | Order within its section |
 | `navExclude` | Leave out of the section navigation |
-| `menus` | Shown in the main navigation |
+| `menus` | Shown in the main navigation (`main`) or the page footer (`footer`) |
 | `items`, `view` | Listing shown by folders without their own text |
 | `image`, `imageCaption` | Picture shown above a news item |
 | `math` | Load MathJax for this page |
@@ -59,8 +81,10 @@ Front matter fields used by the theme:
 
 ### Links
 
-All links are relative, so the site works at any address: a github.io project
-site while it is being prepared, and cellml.org later.
+Links inside pages are relative. Links in the theme start from `baseURL`, which
+the publishing workflow sets to wherever the site is published. So the site
+works as a github.io project site while it is being prepared, and on cellml.org
+later. Do not start links in pages with `/`: they would break on a project site.
 
 ### Redirects
 

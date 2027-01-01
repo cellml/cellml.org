@@ -6,8 +6,10 @@ title = "CellML"
 locale = "en"
 theme = "cellml"
 
-# Links work at any address: a github.io project site or cellml.org
-relativeURLs = true
+# Keep this off. The theme's links start from baseURL, so they work on
+# cellml.org, on a github.io project site, and on the "not found" page, which
+# is shown in any folder. Relative links break when baseURL includes a folder.
+relativeURLs = false
 # Keep the paths of the old site exactly, including their capital letters
 disablePathToLower = true
 

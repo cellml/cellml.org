@@ -1,0 +1,27 @@
+{{- /* The index is made by Pagefind after Hugo has run: see README.md */ -}}
+{{ define "main" }}
+{{- $js := resources.Get "js/search.js" | minify | fingerprint }}
+<div class="container">
+  <main id="main" class="content content-narrow">
+    <h1>{{ .Title }}</h1>
+    <form class="search-form" role="search">
+      <label class="visually-hidden" for="search-query">Search the site</label>
+      <input id="search-query" name="q" type="search" autocomplete="off" placeholder="Search the site">
+      <label class="visually-hidden" for="search-section">Section</label>
+      <select id="search-section" name="section">
+        <option value="">All sections</option>
+        {{- range append site.Menus.footer site.Menus.main }}
+        {{- with .Page }}
+        <option>{{ .LinkTitle }}</option>
+        {{- end }}
+        {{- end }}
+      </select>
+    </form>
+    <p class="search-status" role="status"></p>
+    <ol class="listing search-results"></ol>
+    <button class="button button-quiet search-more" type="button" hidden>More results</button>
+    <noscript><p>Searching this site needs JavaScript.</p></noscript>
+  </main>
+</div>
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

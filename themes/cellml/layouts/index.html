@@ -10,28 +10,26 @@
     </ul>
   </div>
 </section>
-<div class="container">
-  <div class="layout layout-home">
-    <main id="main" class="content">
-      <div class="prose">
-        {{ .Content }}
-      </div>
-    </main>
-    {{- with site.GetPage "/about/news" }}
-    {{- $news := where .RegularPages "Params.ploneType" "News Item" }}
-    <aside class="news-panel" aria-labelledby="latest-news">
-      <h2 id="latest-news">Latest news</h2>
-      <ul>
-        {{- range first 5 $news.ByDate.Reverse }}
-        <li>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
-        </li>
-        {{- end }}
-      </ul>
-      <p><a class="more" href="{{ .RelPermalink }}">All news</a></p>
-    </aside>
-    {{- end }}
+<main id="main" class="container home">
+  <div class="prose">
+    {{ .Content }}
   </div>
-</div>
+  {{- with site.GetPage "/about/news" }}
+  {{- $news := where .RegularPages "Params.ploneType" "News Item" }}
+  <section class="news" aria-labelledby="latest-news">
+    <div class="news-head">
+      <h2 id="latest-news">Latest news</h2>
+      <a href="{{ .RelPermalink }}">All news</a>
+    </div>
+    <ul>
+      {{- range first 4 $news.ByDate.Reverse }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</main>
 {{ end }}
