@@ -1,9 +1,16 @@
+{{- /* What the search index holds for this page. assets/js/search.js ranks
+     pages marked as old material below others. */ -}}
+{{- $section := .FirstSection.LinkTitle }}
+{{- $old := findRE `(?i)^/(archive|members)/|/archive/` .Path 1 }}
 <div class="container">
   {{- partial "breadcrumbs.html" . }}
   <div class="layout">
     {{- partial "sidenav.html" . }}
     <main id="main" class="content">
-      <article>
+      <article data-pagefind-body data-pagefind-filter="section:{{ $section }}">
+        <span hidden data-pagefind-meta="section:{{ $section }}"></span>
+        {{- if $old }}<span hidden data-pagefind-filter="age:old"></span>{{ end }}
+        {{- if not .Lastmod.IsZero }}<span hidden data-pagefind-meta="updated:{{ .Lastmod.Format "2006" }}"></span>{{ end }}
         <header class="page-header">
           <h1>{{ .Title }}</h1>
           {{- if and (eq .Params.ploneType "News Item") (not .Date.IsZero) }}

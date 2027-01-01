@@ -43,6 +43,22 @@ To build the site into `public/`:
 hugo
 ```
 
+### Search
+
+[Pagefind](https://pagefind.app/) makes the search index from the built pages,
+so `hugo server` alone shows the search page without results. To try search,
+with Node.js installed, build the site, then index and serve it:
+
+```sh
+hugo
+npx pagefind@1.6.0 --site public --serve
+```
+
+The publishing workflow does the indexing with the Pagefind version pinned in
+`.github/workflows/pages.yml`. Pages in archives and members' folders rank
+lower in the results: the theme marks them in `layouts/partials/page-body.html`
+and `assets/js/search.js` lowers their scores.
+
 ### Pages from the old site
 
 Pages migrated from the old site are HTML files with a front matter header.
